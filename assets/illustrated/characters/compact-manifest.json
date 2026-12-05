@@ -1,0 +1,249 @@
+{
+  "version": 2,
+  "generated_date": "2026-12-03",
+  "method": "Built-in image_gen",
+  "use_case": "style-transfer",
+  "purpose": "Original compact low-resolution pixel redraw of all eleven existing human identity/outfit kits, preserving four cardinal directions and three authored walking poses per kit.",
+  "world_aspect": 1.5,
+  "atlas": {
+    "columns": 4,
+    "rows": 3,
+    "directions": [
+      "down",
+      "left",
+      "right",
+      "up"
+    ],
+    "poses": [
+      "neutral",
+      "left_foot_forward",
+      "right_foot_forward"
+    ],
+    "transparent_background": true
+  },
+  "crop_contract": {
+    "generator": "tools/make_illustrated_characters.py",
+    "output": "src/data/illustratedCharacters.js",
+    "alpha_bound_threshold": 64,
+    "padding_pixels": 2,
+    "scale": "One shared extent over all twelve poses; center horizontally and anchor feet at the bottom.",
+    "pixels": "Generated RGBA PNGs are copied unchanged; no reshaping, recoloring or alpha threshold is applied to their pixels.",
+    "portrait_footprints": "Existing portrait layout aspect ratios are retained; world actors use world_aspect."
+  },
+  "assets": [
+    {
+      "id": "hero-man-grove",
+      "output": "assets/illustrated/characters/hero-man-grove.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-man-grove.png",
+      "prompt": "Use case: style-transfer. Asset type: production sprite sheet for an original 2D RPG.\nCreate a genuinely LOW-RESOLUTION PIXEL ART redraw of the hero shown in identity reference image 1. Preserve his identity and outfit: warm tan skin, dark brown wavy side-swept hair, cream and forest-green athletic shirt, green shorts over charcoal leggings, olive belt pouch, green sneakers. Image 2 is a reference ONLY for pixel size, compact sprite proportions, and readable cardinal walk animation; do not copy its character or clothes.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, a restrained palette around 24 colors, hard single-pixel dark warm outlines, no smooth vector edges, no high-definition cartoon rendering, no blur, no gradients, no anti-aliasing. Make compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy little shoes. Elevated three-quarter top-down game camera, front faces remain visible, backs show hair and back of outfit.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns in this order: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows in this order: standing neutral with feet together; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame must have identical character size and camera, aligned center horizontally with consistent baseline. Place each figure safely inside its own cell with at least 12% padding on every side. The alternate walking strides must actually change the feet and hands. All heads, hair, feet, and hands complete.\nTrue TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-grove.png": "f6e0141d9f982e0a2637107b1502723af978683bbd9db78105aaebd20929b19e"
+      },
+      "output_sha256": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+    },
+    {
+      "id": "hero-woman-pace",
+      "output": "assets/illustrated/characters/hero-woman-pace.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-pace.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-pace.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-woman-pace.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Warm light-medium skin, dark eyes, brunette high bun and side fringe. Navy and white short-sleeve athletic hoodie over dark undersleeves, fitted navy training pants, blue waist pouch, navy sneakers. Preserve her bun silhouette and clear woman identity.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-pace.png": "2831335c0cd64552f9521ac6cc7b70a20527d9a9f33033811e23635dfa6172b7",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "c6109bb39984ba77a81737ad1b1cd47cdc5aae68ddb61604cb0b59c7e261ad1e"
+    },
+    {
+      "id": "hero-nonbinary-spark",
+      "output": "assets/illustrated/characters/hero-nonbinary-spark.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-spark.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-spark.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-spark.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Light warm skin, short tousled lavender-purple hair, dark eyes, androgynous identity. Coral athletic hoodie with gold side accents and dark undersleeves, burgundy capri joggers, orange waist pouch, coral trainers. Preserve distinct purple hair and relaxed build.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-spark.png": "1ad6b0c8a8ba170363e66ff9512bce204716f58a218c14c46f14c552e55d2864",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "a160a2c71fa47163a8fabbf34487e4481bc9dc693eb58689555780dd7119dc5d"
+    },
+    {
+      "id": "coach-maple-default",
+      "output": "assets/illustrated/characters/coach-maple-default.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/coach-maple-default.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/coach-maple-default.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/coach-maple-default.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Coach Maple is a smiling older woman with rich warm brown skin, short curly gray hair and white forelock, orange flower hair clip, small gold hoop earrings, orange neck scarf. Green and cream training jacket, charcoal capri joggers with pale side stripe, green trainers, whistle necklace. Preserve mature age, warm smile, wider curly silhouette, gray hair and scarf.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/coach-maple-default.png": "2091cf51c62d69c2b04da6079de207ebe04895bc045c7d570494c3b424d69d3f",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "29265a0f6b14d2df417189c24e3abfae52f26b669dec938b3bb29f35e7cd5532"
+    },
+    {
+      "id": "hero-rowan-default",
+      "output": "assets/illustrated/characters/hero-rowan-default.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-rowan-default.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-rowan-default.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-rowan-default.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Rowan is a friendly athletic adult man with tan skin, short curly brown hair, yellow sports headband, coral orange zip-neck short sleeve sports top with tiny gold chevron, charcoal track pants with pale side stripe, cream trainers with orange details. Slightly broader and sturdier than the young player, recognizable headband and curls.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-rowan-default.png": "40aae3cd87676ec9b6df4f200f0a26b90525e1779d76f5818583baa803b4ea22",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "b8289a26ae9f0a641c6390c30ce3e1569d43a63927fb634bdac3fd1aa1436353"
+    },
+    {
+      "id": "hero-man-pace",
+      "output": "assets/illustrated/characters/hero-man-pace.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-pace.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-pace.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-man-pace.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Warm tan skin, dark brown wavy side-swept hair and dark eyes, same male identity as pixel reference. Navy and cream athletic shirt, navy shorts over charcoal leggings, blue waist pouch, blue and cream running shoes. Keep the exact compact silhouette, face, hair and animation style of image 2, changing only to this blue outfit.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-pace.png": "d22cbb7a4972c2dd626a3b6bb99d23180c4a76546d94cf546ad66d7012d2e9a5",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "2bc61e07dab54df74b3339b5e4d7e858975b440dd6bd24004c32b4c0d38a8b84"
+    },
+    {
+      "id": "hero-man-spark",
+      "output": "assets/illustrated/characters/hero-man-spark.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-spark.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-spark.png",
+        "assets/illustrated/characters/hero-man-grove.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-man-spark.png",
+      "prompt": "Use case: style-transfer. Asset type: production transparent sprite sheet for an original 2D RPG.\nImage 1 supplies the exact original character IDENTITY and clothing. Image 2 supplies the PIXEL STYLE, compact proportions, pixel cluster size, and sprite layout. Redraw image 1 as original LOW-RESOLUTION PIXEL ART, not as a smooth cartoon.\nThe output must look hand-drawn on a 32-by-40-pixel grid PER FIGURE then enlarged with NEAREST NEIGHBOR. Chunky discrete square pixel clusters, exact stair-step silhouette edges, restrained palette around 24 colors, hard single-pixel dark warm outlines. NO smooth vector edges, high-definition cel rendering, blur, gradients or anti-aliasing. Compact 2.4-head-tall bodies, oversized readable heads, simple dark pixel eyes, short arms and sturdy shoes. Elevated three-quarter top-down game camera.\nATLAS CONTRACT: FOUR equal columns by THREE equal rows on a 4:3 canvas, exactly TWELVE sprites. Columns: FRONT/DOWN, LEFT profile, RIGHT profile, BACK/UP. Rows: standing neutral; walking left foot forward and opposite arm forward; walking right foot forward and opposite arm forward. Every frame identical scale/camera, centered in its cell with consistent baseline and at least 10% padding. Distinct opposite feet and arm swings in the two stride rows. All heads, hair, hands and feet complete. True TRANSPARENT background. No floor, cast shadow, scene, labels, words, border or grid.\n\nIDENTITY TO PRESERVE: Warm tan skin, dark brown wavy side-swept hair and dark eyes, same male identity as pixel reference. Cream and coral athletic shirt, burgundy shorts over dark burgundy leggings, orange waist pouch, coral-orange and cream running shoes. Keep the exact compact silhouette, face, hair and animation style of image 2, changing only to this coral outfit.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-man-spark.png": "8e29cc7d672a464e66f1cd20ad42e10dc216cf8ce847fd8b3b09414337d7fe0b",
+        "assets/illustrated/characters/hero-man-grove.png": "b223b4dc2f714147fabd81d4657c1f783f9d46eef7a79c0cff34fad0fb5ecc18"
+      },
+      "output_sha256": "201606dd27e0ad200da3eb87b15752795d406bad6c8cb4d93a3ecd016b8bfcfa"
+    },
+    {
+      "id": "hero-woman-grove",
+      "output": "assets/illustrated/characters/hero-woman-grove.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-grove.png",
+        "assets/illustrated/characters/hero-woman-pace.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/hero-woman-pace.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-woman-grove.png",
+      "prompt": "Use case: precise-object-edit. Edit this original pixel character sprite atlas to its alternate outfit.\nChange ONLY the clothing palette and outfit details to: Forest-green and cream short-sleeve athletic hoodie, dark undersleeves, fitted green training pants, olive waist pouch, green and cream sneakers.\nKeep identical character identity, face, skin, hair, anatomy, hairstyle, small chunky pixel scale, silhouette, camera, and 12-frame placement. The brunette character remains a woman with high bun; the purple-haired character remains androgynous with tousled lavender hair. Keep the supplied actual character.\nPreserve genuinely low-resolution PIXEL ART: square color clusters, hard staircase edges, limited palette, single logical pixel dark outline, no antialiasing, blur, smooth cel shading, gradients or detailed texture. Do not increase visual resolution.\nExactly FOUR equal columns by THREE equal rows on the same 4:3 canvas: down/front, left, right, up/back columns; neutral, left-foot-forward walk, right-foot-forward walk rows. Opposite arms and legs visibly alternate. Same center and baseline each cell, complete head and shoes, transparent padding.\nTrue TRANSPARENT background. No shadows, ground, text, numbers, labels, grid or border.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-grove.png": "e975aec9f0e7a234406e932b58328e7891eb4b32189e1c78f9c0d5be296c9084",
+        "assets/illustrated/characters/hero-woman-pace.png": "c6109bb39984ba77a81737ad1b1cd47cdc5aae68ddb61604cb0b59c7e261ad1e"
+      },
+      "output_sha256": "e4240d76d6bbf2f711a97e24bfa38b8795cf837db87e4c66daaf5654e3e0f60e"
+    },
+    {
+      "id": "hero-woman-spark",
+      "output": "assets/illustrated/characters/hero-woman-spark.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-spark.png",
+        "assets/illustrated/characters/hero-woman-pace.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/hero-woman-pace.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-woman-spark.png",
+      "prompt": "Use case: precise-object-edit. Edit this original pixel character sprite atlas to its alternate outfit.\nChange ONLY the clothing palette and outfit details to: Cream and coral short-sleeve athletic hoodie, dark undersleeves, fitted burgundy training pants, orange waist pouch, coral and cream sneakers.\nKeep identical character identity, face, skin, hair, anatomy, hairstyle, small chunky pixel scale, silhouette, camera, and 12-frame placement. The brunette character remains a woman with high bun; the purple-haired character remains androgynous with tousled lavender hair. Keep the supplied actual character.\nPreserve genuinely low-resolution PIXEL ART: square color clusters, hard staircase edges, limited palette, single logical pixel dark outline, no antialiasing, blur, smooth cel shading, gradients or detailed texture. Do not increase visual resolution.\nExactly FOUR equal columns by THREE equal rows on the same 4:3 canvas: down/front, left, right, up/back columns; neutral, left-foot-forward walk, right-foot-forward walk rows. Opposite arms and legs visibly alternate. Same center and baseline each cell, complete head and shoes, transparent padding.\nTrue TRANSPARENT background. No shadows, ground, text, numbers, labels, grid or border.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-woman-spark.png": "1b77e5c6feda9fd80aee4e27ed0ba98a4dd5d39b18f23b417b12386f34bdf989",
+        "assets/illustrated/characters/hero-woman-pace.png": "c6109bb39984ba77a81737ad1b1cd47cdc5aae68ddb61604cb0b59c7e261ad1e"
+      },
+      "output_sha256": "7a1aebaaf4fb85f4af0a26a0c58f88b4d00a5851d005f17e63451c7903136113"
+    },
+    {
+      "id": "hero-nonbinary-pace",
+      "output": "assets/illustrated/characters/hero-nonbinary-pace.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-pace.png",
+        "assets/illustrated/characters/hero-nonbinary-spark.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/hero-nonbinary-spark.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-pace.png",
+      "prompt": "Use case: precise-object-edit. Edit this original pixel character sprite atlas to its alternate outfit.\nChange ONLY the clothing palette and outfit details to: Navy and royal blue athletic hoodie with cream-gold side panels, dark undersleeves, navy capri joggers with small gold accents, blue waist pouch, blue and cream sneakers.\nKeep identical character identity, face, skin, hair, anatomy, hairstyle, small chunky pixel scale, silhouette, camera, and 12-frame placement. The brunette character remains a woman with high bun; the purple-haired character remains androgynous with tousled lavender hair. Keep the supplied actual character.\nPreserve genuinely low-resolution PIXEL ART: square color clusters, hard staircase edges, limited palette, single logical pixel dark outline, no antialiasing, blur, smooth cel shading, gradients or detailed texture. Do not increase visual resolution.\nExactly FOUR equal columns by THREE equal rows on the same 4:3 canvas: down/front, left, right, up/back columns; neutral, left-foot-forward walk, right-foot-forward walk rows. Opposite arms and legs visibly alternate. Same center and baseline each cell, complete head and shoes, transparent padding.\nTrue TRANSPARENT background. No shadows, ground, text, numbers, labels, grid or border.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-pace.png": "84376db0eb795810cfee5102e7059dcfd539a96237bb3c2b56a138581f95ee12",
+        "assets/illustrated/characters/hero-nonbinary-spark.png": "a160a2c71fa47163a8fabbf34487e4481bc9dc693eb58689555780dd7119dc5d"
+      },
+      "output_sha256": "65afecb8c8bac83884651c99c5e5a0ce489b9c93baa11fb11a2f5faa00527a01"
+    },
+    {
+      "id": "hero-nonbinary-grove",
+      "output": "assets/illustrated/characters/hero-nonbinary-grove.png",
+      "source_paths": [
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-grove.png",
+        "assets/illustrated/characters/hero-nonbinary-spark.png"
+      ],
+      "generation_source_paths": [
+        "assets/illustrated/characters/hero-nonbinary-spark.png"
+      ],
+      "original_identity_source": "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-grove.png",
+      "prompt": "Use case: precise-object-edit. Edit this original pixel character sprite atlas to its alternate outfit.\nChange ONLY the clothing palette and outfit details to: Forest-green athletic hoodie with cream side panels and subtle gold trim, dark undersleeves, dark green capri joggers, olive waist pouch, green and cream sneakers.\nKeep identical character identity, face, skin, hair, anatomy, hairstyle, small chunky pixel scale, silhouette, camera, and 12-frame placement. The brunette character remains a woman with high bun; the purple-haired character remains androgynous with tousled lavender hair. Keep the supplied actual character.\nPreserve genuinely low-resolution PIXEL ART: square color clusters, hard staircase edges, limited palette, single logical pixel dark outline, no antialiasing, blur, smooth cel shading, gradients or detailed texture. Do not increase visual resolution.\nExactly FOUR equal columns by THREE equal rows on the same 4:3 canvas: down/front, left, right, up/back columns; neutral, left-foot-forward walk, right-foot-forward walk rows. Opposite arms and legs visibly alternate. Same center and baseline each cell, complete head and shoes, transparent padding.\nTrue TRANSPARENT background. No shadows, ground, text, numbers, labels, grid or border.",
+      "visual_review": "Reviewed all twelve frames for compact pixel clusters, original identity and outfit, complete limbs, front/left/right/back order and distinct opposite-foot poses.",
+      "source_sha256": {
+        "assets/illustrated/characters/reference-pre-pixel/hero-nonbinary-grove.png": "1ddedd95b40d6297163818100e089654702abd2e57bb3fa5d0f9e4dfbcfa4711",
+        "assets/illustrated/characters/hero-nonbinary-spark.png": "a160a2c71fa47163a8fabbf34487e4481bc9dc693eb58689555780dd7119dc5d"
+      },
+      "output_sha256": "fc5f46be9237a900a0822714a5a31fd713841e8d3bb005854727861048ee6d29"
+    }
+  ],
+  "style": "Chunky square pixel clusters, short 2.4-head bodies, hard stair-step outlines, limited color ramps; supplied character sheets are stylistic references only."
+}

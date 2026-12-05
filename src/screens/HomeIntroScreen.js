@@ -2,9 +2,10 @@ import React, { useRef, useState } from 'react';
 import { WorldScreen, CompanionStatus } from '../components';
 import { useGame, useCompanion } from '../state';
 import { useNav } from './navContext';
-import { BEDROOM, DOWNSTAIRS, isWalkable, interactionForCode } from '../data/maps';
+import { BEDROOM, DOWNSTAIRS, HUB, isWalkable, interactionAt, tileAt } from '../data/maps';
 import { playSfx } from '../audio';
 import { recallSpot, rememberSpot } from './placeMemory';
+import useWorldTransition from '../state/useWorldTransition';
 
 // The two rooms come from data/maps.js; the intro brings the route through
 // them. The front door used to dump you onto a 9×7 stub "lane" and then a
@@ -14,23 +15,23 @@ const AREAS = {
   bedroom: {
     ...BEDROOM,
     name: 'Your Room — Upstairs',
-    spawn: { x: 5, y: 8 },
-    exit: { x: 9, y: 11 },
+    spawn: BEDROOM.anchors.introSpawn,
+    exitCode: 's',
     hint: 'Use the stick to walk — that is how you move in every room. Stairs are in the far corner.',
     next: 'downstairs',
   },
   downstairs: {
     ...DOWNSTAIRS,
     name: 'Your Home — Downstairs',
-    spawn: { x: 11, y: 2 },
-    exit: { x: 6, y: 14 },
+    spawn: DOWNSTAIRS.anchors.fromStairs,
+    exitCode: 'D',
     hint: 'The stick walks you through the door onto Sunkist Lane. On the trail later, only real walking counts.',
     next: 'hub',
   },
 };
 
 // Just south of the house door on HUB, facing the lane.
-const LANE_FROM_HOUSE = { x: 2, y: 6, facing: 'down' };
+const LANE_FROM_HOUSE = HUB.anchors.fromHouse;
 
 function persistArea(areaId, spot) {
   rememberSpot('intro:area', areaId);
@@ -48,6 +49,7 @@ export default function HomeIntroScreen() {
   const companion = useCompanion();
   const [areaId, setAreaId] = useState(() => recallSpot('intro:area', 'bedroom'));
   const area = AREAS[areaId];
+  const transition = useWorldTransition(`intro:${areaId}`);
   const [player, setPlayer] = useState(() =>
     recallSpot(`intro:${areaId}`, { ...area.spawn, facing: 'down' }, (s) => isWalkable(area, s.x, s.y))
   );
@@ -69,6 +71,7 @@ export default function HomeIntroScreen() {
   };
 
   const move = (dir) => {
+    if (transition.isBlocked()) return false;
     const { x, y } = playerRef.current;
     const nx = dir === 'left' ? x - 1 : dir === 'right' ? x + 1 : x;
     const ny = dir === 'up' ? y - 1 : dir === 'down' ? y + 1 : y;
@@ -83,16 +86,19 @@ export default function HomeIntroScreen() {
     // the kitchen shelf is the cookbook. Persist first so Back remounts
     // this floor rather than the bedroom default.
     if (blocked) {
-      const station = interactionForCode(area.grid[ny] && area.grid[ny][nx], area);
+      const station = interactionAt(area, nx, ny);
       setFacing(station);
       if (station && station.screen) {
         playSfx('confirm');
-        setTimeout(() => navigate(station.screen, station.params || {}), 140);
+        transition.schedule(() => navigate(station.screen, station.params || {}), 140);
       }
-      return;
+      return false;
     }
     setFacing(null);
-    if (next.x === area.exit.x && next.y === area.exit.y) setTimeout(() => enter(area.next), 120);
+    if (tileAt(area, next.x, next.y) === area.exitCode) {
+      transition.schedule(() => enter(area.next), 120);
+      return false;
+    }
   };
 
   return (

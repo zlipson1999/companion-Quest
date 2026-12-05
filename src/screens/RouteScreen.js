@@ -2,16 +2,20 @@
 // character advances, milestones drop items, and trail markers reveal
 // encounters — companions to meet and bad habits to work through.
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Animated, Modal, Platform, Pressable, ScrollView, View } from 'react-native';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { isPracticeMode } from '../state/practice';
+import { AppState, Modal, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useKeepAwake } from 'expo-keep-awake';
-import { Screen, ProgressBar, PixelText, PixelSprite, PixelButton, TrailAction, CardioConsole, Tile, MenuButton, TOP_INSET, HorizonSky, FieldCard } from '../components';
-import { palette, space, screen, tokens } from '../theme';
-import { sceneTone } from '../data/sceneSky';
+import { Screen, ProgressBar, PixelText, PixelButton, TrailAction, CardioConsole, TOP_INSET, FieldCard, CompanionStatus } from '../components';
+import { HudButton, HudPanel } from '../components/PixelHud';
+import TrailScene from '../components/TrailScene';
+import { palette, space, tokens } from '../theme';
 import { useGame, useCompanion } from '../state';
 import { useNav, PLACE_LABELS } from './navContext';
 import { playSfx } from '../audio';
-import { pacingForGoal, formatMiles } from '../data/route';
+import { pacingForGoal, formatMiles, STEPS_PER_MILE } from '../data/route';
+import { TRAIL_WORLD_PIXELS_PER_MILE } from '../data/trailSections';
+import { trailTravelDuration } from '../data/trailMotion';
 import { isGrownForm, rollWildEncounter } from '../data/wild';
 import { encounterContext, encounterMeterScale } from '../state/companionLife';
 import { encourageLine } from '../data/personality';
@@ -22,98 +26,63 @@ import {
   isRegionalWarden,
   trailOf,
   trailReady,
-  trailRow,
   wardenBattle,
 } from '../data/routes';
 import { getCreature } from '../data/creatures';
 import { getWarden } from '../data/wardens';
 import { breakdownSince, formatBreakdown } from '../data/exercises';
 import { getWorkout } from '../data/workouts';
-import { outfitPalette } from '../data/outfits';
-import { playerSprite } from '../data/characters';
 import { routeCheer, pickupLine } from '../coach';
 import useCardio from './useCardio';
 import { forgetSpot, recallSpot, rememberSpot } from './placeMemory';
-import { DEFAULT_BODY_WEIGHT_LB } from '../state/cardioMaths';
+import { DEFAULT_BODY_WEIGHT_LB, formatClock } from '../state/cardioMaths';
 import { saveGame } from '../state/storage';
-
-const ROUTE_TS = 22;
-
-function ScrollingScene({ width, height, moving, trailId }) {
-  const offset = useRef(new Animated.Value(0)).current;
-  const route = getRoute(trailId);
-  const scene = sceneTone(route.stageTone || trailId);
-  const skyH = Math.round(height * (route.horizon || 0.16));
-  const groundH = Math.max(ROUTE_TS * 4, height - skyH);
-  const cols = Math.ceil(width / ROUTE_TS);
-  const rows = Math.ceil(groundH / ROUTE_TS) + 1;
-  const [frame, setFrame] = useState(0);
-
-  useEffect(() => {
-    let loop;
-    if (moving) {
-      offset.setValue(0);
-      loop = Animated.loop(Animated.timing(offset, { toValue: 1, duration: 620, useNativeDriver: true }));
-      loop.start();
-    } else {
-      offset.setValue(0);
-    }
-    return () => loop && loop.stop();
-  }, [offset, moving]);
-
-  useEffect(() => {
-    const t = setInterval(() => setFrame((f) => f + 1), 620);
-    return () => clearInterval(t);
-  }, []);
-
-  const translate = offset.interpolate({ inputRange: [0, 1], outputRange: [0, ROUTE_TS] });
-  const sceneMap = useMemo(() => {
-    const grid = Array.from({ length: rows * 2 }, (_, r) => trailRow(trailId, r % rows, cols));
-    return { id: route.mapId, cols, rows: rows * 2, grid };
-  }, [rows, cols, trailId, route.mapId]);
-
-  const strip = useMemo(
-    () => sceneMap.grid.map((row, r) => (
-      <View key={r} style={{ flexDirection: 'row' }}>
-        {row.split('').map((code, x) => (
-          <Tile key={x} code={code} s={ROUTE_TS} frame={frame} x={x} y={r} map={sceneMap} />
-        ))}
-      </View>
-    )),
-    [sceneMap, frame]
-  );
-
-  return (
-    <View style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden', backgroundColor: scene.ground }}>
-      <HorizonSky tone={route.stageTone || trailId} horizon={route.horizon || 0.16} />
-      <Animated.View style={{ position: 'absolute', top: skyH - ROUTE_TS, transform: [{ translateY: translate }] }}>
-        {strip}
-      </Animated.View>
-    </View>
-  );
-}
+import { trailEndpointState, trailEncounterLandmark } from '../state/trailJourney';
+import BagScreen from './BagScreen';
 
 export default function RouteScreen({ params = {} }) {
   useKeepAwake();
   const { state, dispatch } = useGame();
   const companion = useCompanion();
   const { navigate, toBattle } = useNav();
+  const { width, height } = useWindowDimensions();
+  const landscape = width >= 620 && width > height * 1.45;
+  const wide = width >= 900 || landscape;
+  const [sceneSize, setSceneSize] = useState({ width, height });
+  const [frameHeight, setFrameHeight] = useState(height);
+  const [headerHeight, setHeaderHeight] = useState(0);
   const pacing = pacingForGoal(state.goalId);
   const { route, progress } = trailOf(state.trails);
+  const keeper = useMemo(() => {
+    const trainer = getWarden(route.id);
+    const creature = getCreature(route.warden);
+    return trainer && creature ? { ...trainer, creature } : null;
+  }, [route.id, route.warden]);
   const ready = trailReady(route, progress);
   const regionalWarden = isRegionalWarden(route);
   const gateTitle = regionalWarden ? 'Warden' : 'Keeper';
+  const endpointState = trailEndpointState(route, progress);
+  const atTrailEnd = endpointState !== 'walking';
+  const [visuallyArrived, setVisuallyArrived] = useState(atTrailEnd);
+  const nextTrail = ROUTES[ROUTES.findIndex((item) => item.id === route.id) + 1];
+  const nextTrailUnlocked = nextTrail && isTrailUnlocked(nextTrail.id, state.trails);
 
   const onWeb = Platform.OS === 'web';
+  const practice = isPracticeMode();
   const [message, setMessage] = useState(
-    Platform.OS === 'web'
+    practice
+      ? 'Follow the path into the woods. The trail ends at a clearing.'
+      : Platform.OS === 'web'
       ? 'A browser can show the trail. It cannot walk it. Open this on a phone — real steps are the only input.'
       : 'The trail opens up ahead. Every real step carries you forward!'
   );
   const [encMeter, setEncMeter] = useState(0);
-  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheet, setSheet] = useState(null);
+  const sheetOpen = sheet !== null;
   const [endingSession, setEndingSession] = useState(false);
-  const [stride, setStride] = useState(0);
+  const [practiceWalking, setPracticeWalking] = useState(false);
+  const [practiceBurst, setPracticeBurst] = useState(false);
+  const burstTimer = useRef(null);
   const session = useRef(
     recallSpot('route:session', null) || {
       miles: state.stats.distanceMi,
@@ -135,10 +104,42 @@ export default function RouteScreen({ params = {} }) {
 
   const encMiRef = useRef(0);
   const encThreshRef = useRef(pacing.encMin + Math.random() * (pacing.encMax - pacing.encMin));
+  const encounterStartRef = useRef({ routeId: route.id, miles: progress.miles });
   const busyRef = useRef(false);
   const encTimer = useRef(null);
+  const pendingEncounter = useRef(null);
+  const displayedTravel = useRef(null);
+  const [approachingEncounter, setApproachingEncounter] = useState(false);
   const trailRef = useRef(route);
   trailRef.current = route;
+
+  const onTravelFrame = useCallback((frame) => {
+    displayedTravel.current = frame;
+    const pending = pendingEncounter.current;
+    if (!pending) return;
+    const visible = frame.active && AppState.currentState !== 'background' && AppState.currentState !== 'inactive'
+      && (typeof document === 'undefined' || !document.hidden);
+    if (!visible || sheetOpen || endingSession || frame.routeId !== pending.routeId || frame.miles + 1e-7 < pending.miles) {
+      if (encTimer.current) { clearTimeout(encTimer.current); encTimer.current = null; }
+      return;
+    }
+    // The roll already happened when accepted distance crossed its threshold.
+    // Wait here until the feet finish that batch, then allow time to read the
+    // encounter line. No timer guesses how long the terrain animation takes.
+    if (approachingEncounter) setApproachingEncounter(false);
+    if (encTimer.current) return;
+    const timer = setTimeout(() => {
+      if (encTimer.current !== timer) return;
+      encTimer.current = null;
+      if (pendingEncounter.current !== pending || !displayedTravel.current?.active
+        || displayedTravel.current.routeId !== pending.routeId || sheetOpen || endingSession
+        || AppState.currentState === 'background' || AppState.currentState === 'inactive'
+        || (typeof document !== 'undefined' && document.hidden)) return;
+      pendingEncounter.current = null;
+      toBattle(pending.battle);
+    }, 550);
+    encTimer.current = timer;
+  }, [approachingEncounter, sheetOpen, endingSession, toBattle]);
 
   const { dist, moving } = useCardio({
     routeId: route.id,
@@ -155,6 +156,8 @@ export default function RouteScreen({ params = {} }) {
       setEncMeter(Math.min(1, encMiRef.current / thresh));
       if (encMiRef.current < thresh) return;
       busyRef.current = true;
+      setPracticeWalking(false);
+      setPracticeBurst(false);
       const enc = rollWildEncounter(
         state.stats.milestonesReached + 1,
         current.companions,
@@ -173,18 +176,82 @@ export default function RouteScreen({ params = {} }) {
             ? `${c.name} is a grown form you already know. This meeting is a challenge, not an invitation.`
             : `${c.name} gathers across the path.`
       );
-      encTimer.current = setTimeout(() => toBattle({
+      pendingEncounter.current = { routeId: current.id,
+        miles: Math.min(current.miles, encounterStartRef.current.miles + encMiRef.current), battle: {
         ...enc,
         from: 'route',
         routeId: current.id,
         stageTone: current.stageTone,
         horizon: current.horizon,
-      }), 550);
+      } };
+      setApproachingEncounter(true);
     },
     onMilestone: (item) => setMessage(`Milestone! ${pickupLine(item.name)} ${routeCheer()}`),
   });
 
-  const running = moving || dist.running;
+  const practiceAdvance = useRef(dist.advancePractice);
+  practiceAdvance.current = dist.advancePractice;
+  useEffect(() => {
+    if (!practice || !practiceWalking || atTrailEnd || sheetOpen || endingSession) return undefined;
+    const advance = () => {
+      if (busyRef.current || (typeof document !== 'undefined' && document.hidden)) {
+        setPracticeWalking(false);
+        return;
+      }
+      practiceAdvance.current(8);
+    };
+    advance();
+    const timer = setInterval(advance, 500);
+    const stop = () => { setPracticeWalking(false); setPracticeBurst(false); };
+    const sub = AppState.addEventListener('change', (value) => { if (value !== 'active') stop(); });
+    const visibility = () => { if (document.hidden) stop(); };
+    if (typeof document !== 'undefined') document.addEventListener('visibilitychange', visibility);
+    return () => {
+      clearInterval(timer);
+      sub.remove();
+      if (typeof document !== 'undefined') document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [practice, practiceWalking, atTrailEnd, sheetOpen, endingSession, route.id]);
+  useEffect(() => {
+    if (!atTrailEnd) return;
+    setPracticeWalking(false);
+    setPracticeBurst(false);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
+  }, [atTrailEnd]);
+  useEffect(() => () => { if (burstTimer.current) clearTimeout(burstTimer.current); }, []);
+  const trailMoving = !atTrailEnd && !sheetOpen && !endingSession
+    && (approachingEncounter || !busyRef.current && (practice ? practiceWalking || practiceBurst : moving));
+  // Continue recording real activity while waiting, but hold the pictured
+  // encounter at the batch that found it rather than moving its destination.
+  const sceneProgressMiles = pendingEncounter.current?.routeId === route.id
+    ? Math.min(progress.miles, pendingEncounter.current.miles) : progress.miles;
+  const exploreFarther = () => {
+    if (busyRef.current || endingSession) return;
+    setPracticeBurst(!atTrailEnd);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
+    const steps = 100;
+    burstTimer.current = setTimeout(() => setPracticeBurst(false),
+      trailTravelDuration(steps / STEPS_PER_MILE * TRAIL_WORLD_PIXELS_PER_MILE) + 500);
+    dist.advancePractice(steps);
+  };
+
+  const running = practice ? trailMoving : moving || dist.running;
+  const sceneEncounterContext = companion ? encounterContext(state, {
+    sessionMiles: encMiRef.current,
+    trailId: route.id,
+    bond: companion.bond,
+  }) : null;
+  const encounterAtMiles = companion ? trailEncounterLandmark(
+    route.miles,
+    encounterStartRef.current.routeId === route.id ? encounterStartRef.current.miles : progress.miles,
+    encThreshRef.current * encounterMeterScale(companion.creature, sceneEncounterContext)
+  ) : null;
+  const endpointMessage = endpointState === 'cleared'
+    ? nextTrailUnlocked ? `Trail cleared. ${nextTrail.name} is ready when you are.` : 'Trail cleared. You have reached the final clearing.'
+    : ready ? `You have reached the trail's end. The ${gateTitle} is waiting in the clearing.`
+      : `You have reached the trail's end. Explore the clearing for challenges: ${Math.max(0, route.reps - progress.reps)} more reps to meet the ${gateTitle}.`;
+  const visibleMessage = atTrailEnd && !busyRef.current
+    ? visuallyArrived ? endpointMessage : 'Following the last bend into the clearing.' : message;
   const sessionMiles = Math.max(0, state.stats.distanceMi - session.current.miles);
   const sessionSteps = Math.max(0, state.stats.totalSteps - session.current.steps);
   const breakdown = useMemo(
@@ -196,15 +263,10 @@ export default function RouteScreen({ params = {} }) {
   );
   const sessionWorkouts = Math.max(0, state.stats.sets - session.current.sets);
 
-  useEffect(() => {
-    if (!running) {
-      setStride(0);
-      return undefined;
-    }
-    const legs = setInterval(() => setStride((s) => (s + 1) % 3), 150);
-    return () => clearInterval(legs);
-  }, [running]);
-  useEffect(() => () => { if (encTimer.current) clearTimeout(encTimer.current); }, []);
+  useEffect(() => () => {
+    pendingEncounter.current = null;
+    if (encTimer.current) clearTimeout(encTimer.current);
+  }, []);
 
   const toggleRun = async () => {
     if (dist.running) {
@@ -219,7 +281,9 @@ export default function RouteScreen({ params = {} }) {
   const endTrailSession = async () => {
     if (endingSession) return;
     setEndingSession(true);
-    setSheetOpen(false);
+    setSheet(null);
+    pendingEncounter.current = null;
+    setApproachingEncounter(false);
     if (encTimer.current) {
       clearTimeout(encTimer.current);
       encTimer.current = null;
@@ -244,6 +308,16 @@ export default function RouteScreen({ params = {} }) {
 
   const pickTrail = (id) => {
     if (!isTrailUnlocked(id, state.trails)) return;
+    pendingEncounter.current = null;
+    setApproachingEncounter(false);
+    if (encTimer.current) { clearTimeout(encTimer.current); encTimer.current = null; }
+    busyRef.current = false;
+    const nextProgress = trailOf({ ...state.trails, activeId: id }).progress;
+    encounterStartRef.current = { routeId: id, miles: nextProgress.miles };
+    setPracticeWalking(false);
+    setPracticeBurst(false);
+    setVisuallyArrived(false);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
     dispatch({ type: 'SET_TRAIL', payload: { routeId: id } });
     encMiRef.current = 0;
     setEncMeter(0);
@@ -252,20 +326,24 @@ export default function RouteScreen({ params = {} }) {
   };
 
   const challengeWarden = () => {
-    if (!ready || busyRef.current) return;
+    if (!ready || !visuallyArrived || busyRef.current) return;
     if (!companion) {
       setMessage(`Meet Coach Maple in the gym — then the ${gateTitle} has someone to meet.`);
       return;
     }
     busyRef.current = true;
-    const battle = wardenBattle(route);
+    const battle = { ...wardenBattle(route), trailViewport: {
+      width: sceneSize.width, height: sceneSize.height,
+      frameWidth: sceneSize.width + (landscape ? 252 : 0), frameHeight, headerHeight, landscape,
+      trailMiles: route.miles, name: route.name, region: route.region,
+      progressLabel: `${formatMiles(progress.miles)} / ${route.miles} mi · ${progress.reps} / ${route.reps} challenge reps`,
+    } };
     const c = getCreature(battle.creatureId);
-    const keeper = getWarden(route.id);
     dispatch({ type: 'SEE_CREATURE', payload: { id: battle.creatureId } });
     playSfx('encounter');
     setMessage(
       keeper
-        ? `${keeper.name} sends ${c.name} out. ${battle.regionalWarden ? `The Warden of ${route.region} guards the way forward.` : `Clear this Keeper challenge to open the next trail.`}`
+        ? `${keeper.name} and ${c.name} are ready. ${battle.regionalWarden ? `The Warden of ${route.region} guards the way forward.` : `Clear this Keeper challenge to open the next trail.`}`
         : `${c.name} takes the path.`
     );
     encTimer.current = setTimeout(() => toBattle(battle), 550);
@@ -298,7 +376,14 @@ export default function RouteScreen({ params = {} }) {
     </CardioConsole>
   );
 
-  const stepPanel = dist.showInjector ? (
+  const stepPanel = practice ? (
+    <FieldCard tone="ink" pad={10} style={{ marginBottom: space.sm }}>
+      <PixelText size="small" color={palette.secondary}>Your practice journey</PixelText>
+      <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 6, lineHeight: 17 }}>
+        Close this menu and use the practice walking controls to explore. Distance, exercise logs, rewards, and companions stay in this separate save. No account or fitness history is shared.
+      </PixelText>
+    </FieldCard>
+  ) : dist.showInjector ? (
     <FieldCard tone="ink" pad={10} style={{ marginBottom: space.sm }}>
       <PixelText size="tiny" color={palette.danger}>No step counter available</PixelText>
       {dist.pedDiag ? (
@@ -307,7 +392,7 @@ export default function RouteScreen({ params = {} }) {
           {dist.pedDiag.error ? `\nerror: ${dist.pedDiag.error}` : ''}
         </PixelText>
       ) : null}
-      <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 6, lineHeight: 12 }}>
+      <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 6, lineHeight: 12 }}>
         Until it works, these buttons stand in for real steps.
       </PixelText>
       <View style={{ flexDirection: 'row', marginTop: space.sm }}>
@@ -331,7 +416,7 @@ export default function RouteScreen({ params = {} }) {
           This phone reports motion at {dist.motionHz} Hz, which is too slow to catch every footfall — your real step count is higher than this. A development build fixes it properly; see docs/STEP_COUNTING.md.
         </PixelText>
       ) : null}
-      <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 4, lineHeight: 12 }}>
+      <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 4, lineHeight: 12 }}>
         {dist.source === 'pedometer'
           ? 'Your phone counts steps even with the screen off. Tap Start Run for GPS distance.'
           : 'No step counter on this build, so the app is reading motion itself — that only works while this screen is open. Start Run uses GPS instead and works better outdoors.'}
@@ -340,81 +425,160 @@ export default function RouteScreen({ params = {} }) {
   );
 
   return (
-    <Screen padTop={false} style={{ padding: 0 }}>
-      <View style={{ flex: 1, backgroundColor: palette.grass }}>
-        <ScrollingScene width={screen.width} height={screen.height} moving={running} trailId={route.id} />
-        <View style={{ position: 'absolute', left: 0, right: 0, bottom: screen.height * 0.30, alignItems: 'center' }}>
-          <View style={{ flexDirection: 'row', alignItems: 'flex-end' }}>
-            <PixelSprite
-              spriteKey={playerSprite(state.playerGender, 'down', stride)}
-              palette={outfitPalette(state.playerOutfit, state.playerGender, playerSprite(state.playerGender, 'down', stride))}
-              size={40}
-              bob={running}
-            />
-            {companion ? (
-              <>
-                <View style={{ width: 10 }} />
-                <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={92} bob={running} />
-              </>
+    <Screen padTop={false} style={{ padding: 0, backgroundColor: tokens.surface }}>
+      <View testID="trail-screen-frame" style={{ flex: 1, flexDirection: landscape ? 'row' : 'column' }} onLayout={(e) => {
+        const nextHeight = e.nativeEvent.layout.height;
+        if (nextHeight && nextHeight !== frameHeight) setFrameHeight(nextHeight);
+      }}>
+        <View style={{ flex: 1, minWidth: 0, minHeight: 0 }}>
+        <HudPanel testID="trail-scene-header" textured onLayout={(event) => setHeaderHeight(event.nativeEvent.layout.height)}
+          style={{ paddingTop: landscape ? 4 : TOP_INSET, paddingBottom: landscape ? 4 : 8,
+            paddingHorizontal: landscape ? 8 : wide ? 16 : 8, flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            {!landscape ? <PixelText size="tiny" color={tokens.accent} style={{ fontSize: 10, letterSpacing: 1.8, fontWeight: '700' }}>
+              {route.region.toUpperCase()}
+            </PixelText> : null}
+            <PixelText size="heading" color={tokens.textOnDark} numberOfLines={1} style={{ marginTop: landscape ? 0 : 2, fontSize: landscape ? 20 : wide ? 27 : 23 }}>
+              {route.name}
+            </PixelText>
+            {!landscape ? <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 3 }}>
+              {formatMiles(progress.miles)} / {route.miles} mi · {progress.reps} / {route.reps} challenge reps
+            </PixelText> : null}
+          </View>
+          {wide && !landscape ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginRight: 10 }}>
+            <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: trailMoving ? tokens.growth : tokens.disabledInk }} />
+            <PixelText size="small" color={tokens.textOnDarkDim}>{trailMoving ? 'Walking together' : dist.running ? 'GPS connected' : 'At your own pace'}</PixelText>
+          </View> : null}
+          <HudButton label="Open backpack" icon="bag" caption={wide ? 'Bag' : undefined}
+            disabled={endingSession || busyRef.current}
+            onPress={() => { if (!endingSession && !busyRef.current) setSheet('backpack'); }} />
+          <HudButton label="Journal" icon="book" caption={width >= 390 ? 'Journal' : undefined}
+            onPress={() => setSheet('journal')} />
+        </HudPanel>
+
+        <View testID="trail-scene-viewport" onLayout={(e) => {
+          const { width: w, height: h } = e.nativeEvent.layout;
+          if (w && h && (w !== sceneSize.width || h !== sceneSize.height)) setSceneSize({ width: w, height: h });
+        }} style={{ flex: 1, overflow: 'hidden', backgroundColor: tokens.surfaceRaised }}>
+          <TrailScene width={sceneSize.width} height={sceneSize.height} moving={trailMoving}
+            playerGender={state.playerGender} playerOutfit={state.playerOutfit} companion={companion} keeper={keeper} tone={route.stageTone || route.id}
+            routeId={route.id} progressMiles={sceneProgressMiles} trailMiles={route.miles}
+            encounterAtMiles={encounterAtMiles} encounterProgress={encMeter} endpointState={endpointState}
+            onArrivalChange={setVisuallyArrived} onTravelFrame={onTravelFrame} />
+          {companion ? <View pointerEvents="none" style={{ position: 'absolute', left: 8, top: 8, width: landscape ? 144 : 164 }}>
+            <CompanionStatus companion={companion} compact />
+          </View> : null}
+        </View>
+        </View>
+
+        <View style={{ width: landscape ? 252 : '100%', backgroundColor: tokens.surface, paddingHorizontal: landscape ? 12 : wide ? 24 : 16,
+          borderTopWidth: landscape ? 0 : 1, borderLeftWidth: landscape ? 1 : 0, borderColor: tokens.frameLight }}>
+          <ScrollView showsVerticalScrollIndicator={false} style={landscape ? { flex: 1, minHeight: 0 } : { maxHeight: Math.max(72, frameHeight * 0.26), flexGrow: 0 }}
+            contentContainerStyle={{ paddingTop: 12, paddingBottom: 12 }}>
+            <View style={{ width: '100%', maxWidth: 1060, alignSelf: 'center' }}>
+              <View style={{ flexDirection: wide && !landscape ? 'row' : 'column', gap: wide && !landscape ? 32 : 12, alignItems: wide && !landscape ? 'center' : 'stretch' }}>
+                {!landscape ? <PixelText size="small" color={tokens.textOnDark} style={{ flex: wide ? 1 : undefined, lineHeight: 20 }}>
+                  {visibleMessage}
+                </PixelText> : null}
+                <View style={{ flexDirection: 'row', flexWrap: landscape ? 'wrap' : 'nowrap', alignItems: 'center', gap: landscape ? 12 : wide ? 24 : 18, width: wide && !landscape ? 390 : '100%' }}>
+                  <View>
+                    <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ fontSize: 10, letterSpacing: 0.7 }}>THIS WALK</PixelText>
+                    <PixelText size="body" color={tokens.textOnDark} style={{ fontSize: 20, fontWeight: '700', marginTop: 2 }}>
+                      {sessionMiles.toFixed(2)} <PixelText size="tiny" color={tokens.textOnDarkDim}>mi</PixelText>
+                    </PixelText>
+                  </View>
+                  <View>
+                    <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ fontSize: 10, letterSpacing: 0.7 }}>TIME</PixelText>
+                    <PixelText size="body" color={tokens.textOnDark} style={{ fontSize: 20, fontWeight: '700', marginTop: 2 }}>
+                      {formatClock(seconds)}
+                    </PixelText>
+                  </View>
+                  <HudPanel style={{ flex: 1, minWidth: 94, padding: 6, flexBasis: landscape ? '100%' : undefined }}>
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 7, gap: 5 }}>
+                      <PixelText size="tiny" color={tokens.textOnDarkDim}>Trail signs</PixelText>
+                      <PixelText size="tiny" color={tokens.accent}>{Math.round(encMeter * 100)}%</PixelText>
+                    </View>
+                    <ProgressBar value={Math.round(encMeter * 100)} max={100} color={tokens.accent}
+                      height={7} showText={false} accessibilityLabel="Progress toward the next discovery" />
+                  </HudPanel>
+                </View>
+              </View>
+              {onWeb && !practice && dist.source === 'none' && !dist.running && !dist.showInjector ? (
+                <PixelText size="tiny" color={palette.secondary} style={{ marginTop: 10 }}>
+                  For real distance, play on your phone. To explore on a desktop, return to the title and choose the separate practice adventure.
+                </PixelText>
+              ) : null}
+              {dist.gpsError ? <PixelText size="tiny" color={palette.danger} style={{ marginTop: 8 }}>{dist.gpsError}</PixelText> : null}
+            </View>
+          </ScrollView>
+
+          <View style={{ width: '100%', maxWidth: 1060, alignSelf: 'center', paddingBottom: 12,
+            flexDirection: wide && !landscape ? 'row' : 'column', gap: 8 }}>
+            {practice ? (
+              <View style={{ flex: wide && !landscape ? 1 : undefined, flexDirection: landscape ? 'column' : 'row', gap: 8 }}>
+                {!atTrailEnd ? <PixelButton label={practiceWalking ? 'Stop walking' : 'Start walking'} tone={practiceWalking ? 'dark' : 'primary'} size="small"
+                  disabled={endingSession || busyRef.current || (atTrailEnd && !visuallyArrived)} style={{ flex: 1, paddingVertical: 10 }}
+                  onPress={() => { if (!busyRef.current && !endingSession) { setPracticeBurst(false); setPracticeWalking((value) => !value); } }} /> : null}
+                <PixelButton label={atTrailEnd ? 'Explore clearing' : 'Explore farther'} tone="gold" size="small"
+                  disabled={endingSession || busyRef.current || (atTrailEnd && !visuallyArrived)} style={{ flex: 1, paddingVertical: 10 }}
+                  onPress={exploreFarther} />
+              </View>
+            ) : (
+              <PixelButton label={dist.running ? 'Stop Run' : 'Start Run (GPS)'}
+                tone={dist.running ? 'danger' : 'primary'} sound="confirm" size="small"
+                style={{ flex: wide && !landscape ? 1 : undefined }} onPress={toggleRun} />
+            )}
+            {ready ? (
+              <PixelButton label={`Challenge the ${gateTitle}`} tone="gold" size="small"
+                disabled={!visuallyArrived} style={{ flex: wide && !landscape ? 1 : undefined }} onPress={challengeWarden} />
+            ) : progress.pin && nextTrailUnlocked ? (
+              <PixelButton label={`Continue to ${nextTrail.name}`} tone="primary" size="small"
+                style={{ flex: wide && !landscape ? 1 : undefined }}
+                onPress={() => { pickTrail(nextTrail.id); setSheet(null); }} />
+            ) : progress.pin ? (
+              <View style={{ justifyContent: 'center', paddingVertical: 4, paddingHorizontal: wide ? 14 : 0 }}>
+                <PixelText size="tiny" color={palette.secondary} align="center">
+                  {regionalWarden ? `${route.pinName} earned · next region open` : 'Trail cleared · next trail open'}
+                </PixelText>
+              </View>
             ) : null}
           </View>
         </View>
-
-        <View style={{ position: 'absolute', top: TOP_INSET, left: space.sm, right: space.sm, flexDirection: 'row', alignItems: 'flex-start' }}>
-          <View style={{ flex: 1 }}>{trailPanel}</View>
-          <View style={{ marginLeft: space.sm }}><MenuButton onPress={() => setSheetOpen(true)} /></View>
-        </View>
-
-        <View style={{ position: 'absolute', left: space.sm, right: space.sm, bottom: space.lg }}>
-          <FieldCard tone="paper" pad={12} style={{ minHeight: 56 }}>
-            <PixelText size="small" color={palette.windowText} style={{ lineHeight: 18 }}>{message}</PixelText>
-          </FieldCard>
-          {onWeb && dist.source === 'none' && !dist.running && !dist.showInjector ? (
-            <PixelText size="tiny" color={palette.secondary} style={{ marginTop: space.sm, lineHeight: 14 }}>
-              Published web cannot count steps, and there are no walk buttons. GPS on a desktop almost never works. The engine lives on a phone.
-            </PixelText>
-          ) : null}
-          {dist.gpsError ? <PixelText size="tiny" color={palette.danger} style={{ marginTop: space.sm }}>{dist.gpsError}</PixelText> : null}
-          {ready ? (
-            <PixelButton label={`Challenge the ${gateTitle}`} tone="gold" style={{ marginTop: space.sm }} onPress={challengeWarden} />
-          ) : progress.pin ? (
-            <PixelText size="tiny" color={palette.secondary} style={{ marginTop: space.sm }} align="center">
-              {regionalWarden ? `${route.pinName} earned · next region open` : 'Trail cleared · next trail open'}
-            </PixelText>
-          ) : null}
-          <PixelButton
-            label={dist.running ? 'Stop Run' : 'Start Run (GPS)'}
-            tone={dist.running ? 'danger' : 'primary'}
-            sound="confirm"
-            style={{ marginTop: space.sm }}
-            onPress={toggleRun}
-          />
-        </View>
       </View>
 
-      <Modal visible={sheetOpen} transparent animationType="fade" onRequestClose={() => setSheetOpen(false)}>
-        <Pressable style={{ flex: 1, backgroundColor: '#000000cc' }} onPress={() => setSheetOpen(false)}>
-          <Pressable onPress={() => {}} style={{ marginTop: 'auto', backgroundColor: tokens.surface, borderTopColor: tokens.line, borderTopWidth: 3, padding: space.md, maxHeight: '78%' }}>
-            <PixelText size="small" color={tokens.textOnDark} style={{ marginBottom: space.sm }}>ON THE TRAIL</PixelText>
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', marginBottom: space.sm }}>
-              {ROUTES.map((r) => {
-                const unlocked = isTrailUnlocked(r.id, state.trails);
-                const active = r.id === route.id;
-                return (
-                  <PixelButton
-                    key={r.id}
-                    label={r.name}
-                    tone={active ? 'gold' : 'dark'}
-                    size="small"
-                    disabled={!unlocked}
-                    sound="cursor"
-                    style={{ marginRight: 6, marginBottom: 6, paddingVertical: 8, paddingHorizontal: 10 }}
-                    onPress={() => pickTrail(r.id)}
-                  />
-                );
-              })}
+      {sheet === 'backpack' ? <Modal visible animationType="fade" onRequestClose={() => setSheet(null)}>
+        <BagScreen onClose={() => setSheet(null)} />
+      </Modal> : null}
+      <Modal visible={sheet === 'journal'} transparent animationType="fade" onRequestClose={() => setSheet(null)}>
+        <Pressable style={{ flex: 1, backgroundColor: '#081C2BEE', padding: wide ? 28 : 12,
+          alignItems: 'center', justifyContent: 'center' }} onPress={() => setSheet(null)}>
+          <Pressable onPress={() => {}} style={{ width: '100%', maxWidth: 760, maxHeight: '92%',
+            backgroundColor: tokens.surface, borderColor: tokens.frameLight, borderWidth: 1,
+            borderRadius: 3, padding: wide ? 24 : 16 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+              <View>
+                <PixelText size="tiny" color="#c9cc9f" style={{ letterSpacing: 1.7 }}>YOUR JOURNEY</PixelText>
+                <PixelText size="heading" color={tokens.textOnDark} style={{ marginTop: 3 }}>Trail journal</PixelText>
+              </View>
+              <PixelButton label="Close" tone="dark" size="small" onPress={() => setSheet(null)} />
             </View>
-            <ScrollView showsVerticalScrollIndicator={false}>{stepPanel}</ScrollView>
+            <ScrollView showsVerticalScrollIndicator contentContainerStyle={{ paddingBottom: 16 }}>
+              <PixelText size="small" color="#dce4ca" style={{ marginBottom: 14 }}>{visibleMessage}</PixelText>
+              {trailPanel}
+              <View style={{ marginTop: 16 }}>{stepPanel}</View>
+              <PixelText size="small" color={palette.secondary} style={{ marginTop: 5, marginBottom: 10, fontWeight: '700' }}>Choose a trail</PixelText>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>
+                {ROUTES.map((r) => {
+                  const unlocked = isTrailUnlocked(r.id, state.trails);
+                  const active = r.id === route.id;
+                  return (
+                    <PixelButton key={r.id} label={r.name} tone={active ? 'gold' : 'dark'} size="small"
+                      disabled={!unlocked} sound="cursor" style={{ paddingVertical: 8, paddingHorizontal: 12 }}
+                      onPress={() => pickTrail(r.id)} />
+                  );
+                })}
+              </View>
+            </ScrollView>
             <TrailAction
               label={endingSession ? 'Saving trail progress...' : 'End Trail Session & Save'}
               sublabel={`Keep partial miles and challenge progress · return to ${PLACE_LABELS.hub}`}
@@ -422,7 +586,6 @@ export default function RouteScreen({ params = {} }) {
               disabled={endingSession}
               onPress={endTrailSession}
             />
-            <TrailAction label="Close" tone="quiet" style={{ marginTop: space.sm }} onPress={() => setSheetOpen(false)} />
           </Pressable>
         </Pressable>
       </Modal>

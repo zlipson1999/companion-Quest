@@ -10,7 +10,8 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, PanResponder, View } from 'react-native';
-import { palette } from '../theme';
+import { palette, tokens } from '../theme';
+import useReducedMotion from '../state/useReducedMotion';
 import { playSfx } from '../audio';
 
 const BASE = 118;
@@ -36,6 +37,9 @@ export default function Joystick({ onMove, style }) {
   const timer = useRef(null);
   const moveRef = useRef(onMove);
   const [active, setActive] = useState(false);
+  const reduce = useReducedMotion();
+  const reduceRef = useRef(reduce);
+  reduceRef.current = reduce;
 
   useEffect(() => {
     moveRef.current = onMove;
@@ -48,7 +52,8 @@ export default function Joystick({ onMove, style }) {
     }
     dirRef.current = null;
     setActive(false);
-    Animated.spring(knob, { toValue: { x: 0, y: 0 }, useNativeDriver: true, speed: 24, bounciness: 6 }).start();
+    if (reduceRef.current) { knob.stopAnimation(); knob.setValue({ x: 0, y: 0 }); }
+    else Animated.spring(knob, { toValue: { x: 0, y: 0 }, useNativeDriver: true, speed: 24, bounciness: 3 }).start();
   }, [knob]);
 
   // A held direction repeats on one interval that reads dirRef, so leaning from
@@ -99,24 +104,28 @@ export default function Joystick({ onMove, style }) {
           width: BASE,
           height: BASE,
           borderRadius: BASE / 2,
-          backgroundColor: palette.windowFillAlt || palette.bgAlt,
+          backgroundColor: tokens.surfaceSunken,
           borderWidth: 3,
-          borderColor: active ? palette.accent : palette.ink,
+          borderColor: active ? tokens.accent : tokens.frameLight,
           alignItems: 'center',
           justifyContent: 'center',
         },
         style,
       ]}
     >
+      <View pointerEvents="none" style={{ position: 'absolute', width: BASE - 18, height: BASE - 18, borderRadius: BASE / 2, borderWidth: 1, borderColor: tokens.line }} />
+      <View pointerEvents="none" style={{ position: 'absolute', width: BASE - 26, height: 1, backgroundColor: tokens.line, opacity: 0.55 }} />
+      <View pointerEvents="none" style={{ position: 'absolute', height: BASE - 26, width: 1, backgroundColor: tokens.line, opacity: 0.55 }} />
       <Animated.View
         pointerEvents="none"
         style={{
           width: KNOB,
           height: KNOB,
           borderRadius: KNOB / 2,
-          backgroundColor: active ? palette.primaryDark : palette.primary,
+          backgroundColor: active ? palette.primary : tokens.surfaceTop,
           borderWidth: 3,
-          borderColor: palette.ink,
+          borderColor: tokens.frameLight,
+          shadowColor: tokens.shadow, shadowOpacity: 0.7, shadowRadius: 0, shadowOffset: { width: 0, height: 3 },
           transform: [{ translateX: knob.x }, { translateY: knob.y }],
         }}
       />

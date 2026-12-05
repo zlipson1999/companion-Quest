@@ -1,106 +1,43 @@
-// Trail Action — the one way an action is offered.
-//
-// Buttons across the app had press states only where someone remembered to add
-// one, and selection was signalled by colour alone. This one has real press
-// depth (the face drops onto its own shadow), a disabled state that reads
-// without colour vision, and selection marked by an outline and a leading rule
-// as well as a fill.
-
-import React, { useRef } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+// Shared navigation and choice control. Colour, keyline and a diamond mark
+// carry selection without requiring an animation or relying on colour alone.
+import React, { useState } from 'react';
+import { Pressable, View } from 'react-native';
 import PixelText from './PixelText';
-import { tokens, scale, motion } from '../theme';
+import InterfaceGlyph from './InterfaceGlyph';
+import { tokens, scale } from '../theme';
+import useReducedMotion from '../state/useReducedMotion';
+import TextSurfaceContext from '../theme/TextSurfaceContext';
 
 const TONES = {
-  primary: { fill: tokens.growthDeep, text: tokens.textOnDark, edge: tokens.growth },
-  accent: { fill: tokens.resolveDeep, text: tokens.textOnDark, edge: tokens.resolve },
-  quiet: { fill: tokens.surfaceRaised, text: tokens.textOnDark, edge: tokens.line },
-  paper: { fill: tokens.sheet, text: tokens.textOnPaper, edge: tokens.sheetEdge },
+  primary: { fill: '#754332', text: tokens.textOnDark, edge: '#3D241C', sub: tokens.textOnDark, light: '#B68158' },
+  accent: { fill: tokens.accent, text: tokens.textOnPaper, edge: tokens.accentDeep, sub: tokens.textOnPaperDim, light: tokens.sheetHighlight },
+  quiet: { fill: tokens.surfaceRaised, text: tokens.textOnDark, edge: tokens.frame, sub: tokens.textOnDarkDim, light: tokens.frameLight },
+  paper: { fill: tokens.sheet, text: tokens.textOnPaper, edge: tokens.sheetEdge, sub: tokens.textOnPaperDim, light: tokens.sheetHighlight },
 };
 
-export default function TrailAction({
-  label,
-  sublabel,
-  tone = 'quiet',
-  selected = false,
-  disabled = false,
-  onPress,
-  style,
-}) {
-  const depth = useRef(new Animated.Value(0)).current;
+export default function TrailAction({ label, sublabel, tone = 'quiet', selected = false, disabled = false, onPress, style, icon }) {
+  const [focused, setFocused] = useState(false);
+  const reduce = useReducedMotion();
   const t = TONES[tone] || TONES.quiet;
-
-  const press = (to) =>
-    Animated.timing(depth, {
-      toValue: to,
-      duration: motion.feedback,
-      useNativeDriver: true,
-    }).start();
-
-  const fill = disabled ? tokens.surfaceRaised : t.fill;
-  const text = disabled ? tokens.disabledInk : t.text;
-  const edge = disabled ? tokens.disabledInk : selected ? tokens.accent : t.edge;
-
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ disabled, selected }}
-      disabled={disabled}
-      onPressIn={() => press(1)}
-      onPressOut={() => press(0)}
-      onPress={onPress}
-      style={[{ minHeight: scale.touchMin, paddingBottom: scale.shadowOffset, paddingRight: scale.shadowOffset }, style]}
-    >
-      <View
-        style={{
-          position: 'absolute',
-          left: scale.shadowOffset,
-          top: scale.shadowOffset,
-          right: 0,
-          bottom: 0,
-          backgroundColor: tokens.lineStrong,
-          borderRadius: scale.radius.small,
-        }}
-      />
-      <Animated.View
-        style={{
-          transform: [
-            { translateX: depth.interpolate({ inputRange: [0, 1], outputRange: [0, scale.shadowOffset] }) },
-            { translateY: depth.interpolate({ inputRange: [0, 1], outputRange: [0, scale.shadowOffset] }) },
-          ],
-          backgroundColor: fill,
-          borderColor: edge,
-          // Selection is a heavier outline as well as a colour, so it survives
-          // being read without colour vision.
-          borderWidth: selected ? 3 : 2,
-          borderRadius: scale.radius.small,
-          minHeight: scale.touchMin,
-          paddingHorizontal: scale.gap.md,
-          paddingVertical: scale.gap.sm,
-          justifyContent: 'center',
-          flexDirection: 'row',
-          alignItems: 'center',
-        }}
-      >
-        {selected ? (
-          <View
-            style={{
-              width: scale.unit,
-              height: scale.gap.lg,
-              backgroundColor: tokens.accent,
-              marginRight: scale.gap.sm,
-            }}
-          />
-        ) : null}
+    <Pressable accessibilityRole="button" accessibilityLabel={label} accessibilityHint={sublabel || undefined} accessibilityState={{ disabled, selected }}
+      disabled={disabled} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onPress={onPress} style={({ pressed, hovered }) => [
+        { minHeight: scale.touchMin, backgroundColor: t.fill, borderColor: selected || focused ? tokens.focus : t.edge,
+          borderWidth: 2, borderBottomWidth: 4, borderRadius: scale.radius.small,
+          paddingHorizontal: 14, paddingVertical: sublabel ? 11 : 10,
+          flexDirection: 'row', alignItems: 'center', opacity: disabled ? 0.45 : hovered ? 0.94 : 1,
+          transform: [{ translateY: pressed && !reduce ? 1 : 0 }], }, style,
+      ]}>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 3, right: 3, top: 2, height: 1, backgroundColor: t.light }} />
+      <View pointerEvents="none" style={{ position: 'absolute', left: 3, right: 3, bottom: 2, height: 1, backgroundColor: t.edge, opacity: 0.6 }} />
+      <TextSurfaceContext.Provider value={tone === 'paper' || tone === 'accent' ? 'paper' : 'ink'}>
+        {icon ? <InterfaceGlyph name={icon} size={23} color={t.text} style={{ marginRight: 12 }} /> : null}
         <View style={{ flex: 1 }}>
-          <PixelText size="tiny" color={text}>{label}</PixelText>
-          {sublabel ? (
-            <PixelText size="tiny" color={disabled ? tokens.disabledInk : tokens.textOnDarkDim} style={{ marginTop: 3 }}>
-              {sublabel}
-            </PixelText>
-          ) : null}
+          <PixelText size="small" color={t.text} style={{ fontWeight: '800' }}>{label}</PixelText>
+          {sublabel ? <PixelText size="tiny" color={t.sub} style={{ marginTop: 3 }}>{sublabel}</PixelText> : null}
         </View>
-      </Animated.View>
+        {selected ? <View style={{ marginLeft: 12, width: 8, height: 8, backgroundColor: tone === 'accent' ? tokens.accentDeep : tokens.accent, transform: [{ rotate: '45deg' }] }} /> : null}
+      </TextSurfaceContext.Provider>
     </Pressable>
   );
 }

@@ -28,6 +28,7 @@ export function blankDay(date) {
     cardioMin: 0,      // active gym-cardio minutes across those sessions
     battles: 0,
     workouts: 0,
+    laneWarmup: false,
     habitLogs: 0,
     goalsMet: 0,
     load: 0,        // training strain, from the Forge analyser

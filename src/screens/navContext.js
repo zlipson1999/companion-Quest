@@ -9,6 +9,7 @@ export const PLACE_LABELS = {
   hub: 'Sunkist Lane',
   gym: 'the gym',
   rest: 'Home',
+  cottage: 'Garden Cottage',
   route: 'the trails',
   world: 'the world map',
 };

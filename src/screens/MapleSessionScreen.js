@@ -16,7 +16,7 @@
 // meta.mapleSessionDone so it can never be farmed.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Screen, DialogueBox, PixelText, PixelButton, PixelSprite, ProgressBar, FieldCard } from '../components';
 import { palette, space } from '../theme';
 import { useGame, useCompanion } from '../state';
@@ -191,9 +191,9 @@ export default function MapleSessionScreen() {
 
   if (phase === 'welcome') {
     return (
-      <Screen style={{ padding: space.md, justifyContent: 'flex-end' }}>
+      <Screen maxWidth={760} style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-          <PixelSprite spriteKey="coach_maple" size={104} bob accessibilityLabel="Coach Maple" />
+          <PixelSprite spriteKey="portrait_maple" size={104} bob accessibilityLabel="Coach Maple" />
         </View>
         <DialogueBox lines={WELCOME} onComplete={() => { setPhase('work'); playSfx('confirm'); }} />
       </Screen>
@@ -202,7 +202,7 @@ export default function MapleSessionScreen() {
 
   if (phase === 'result') {
     return (
-      <Screen style={{ padding: space.md, justifyContent: 'flex-end' }}>
+      <Screen maxWidth={760} style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {companion ? (
             <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
@@ -217,7 +217,7 @@ export default function MapleSessionScreen() {
   const remaining = stage.kind === 'timer' ? Math.max(0, stage.seconds - st.elapsed) : 0;
 
   return (
-    <Screen style={{ padding: space.md }}>
+    <Screen maxWidth={760} style={{ padding: space.md }}>
       <PixelText size="heading" color={palette.secondary} align="center" style={{ marginVertical: space.sm }}>
         Maple's First Session
       </PixelText>
@@ -225,11 +225,12 @@ export default function MapleSessionScreen() {
         Movement {idx + 1} of {STAGES.length}
       </PixelText>
 
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ flexGrow: 1, paddingBottom: space.md }}>
       {/* She coaches from beside the card, and your companion does the session
           with you — the two of them are the whole reason none of this is a
           form to fill in. */}
       <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', marginBottom: space.sm }}>
-        <PixelSprite spriteKey="coach_maple" size={64} accessibilityLabel="Coach Maple" />
+        <PixelSprite spriteKey="portrait_maple" size={64} accessibilityLabel="Coach Maple" />
         {companion ? (
           <View style={{ marginLeft: space.lg, alignItems: 'center' }}>
             <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={64} bob />
@@ -304,6 +305,7 @@ export default function MapleSessionScreen() {
       </FieldCard>
       </View>
 
+      </ScrollView>
       <View style={{ flexDirection: 'row', marginTop: space.sm }}>
         <PixelButton
           label={st.easier ? 'Standard version' : `Easier: ${stage.alt.name}`}

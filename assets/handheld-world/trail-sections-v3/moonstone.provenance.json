@@ -1,0 +1,305 @@
+{
+  "biome": "moonstone",
+  "type": "loopable-trail-middle-section",
+  "generationMode": "built-in image_gen",
+  "prompt": "Create a NEW 1024 x 1536 portrait pixel-art game terrain asset: a vertically LOOPABLE MIDDLE SECTION of the supplied trail, preserving the source's fine crisp pixel grain, detailed authored terrain, elevated looking-down camera, light direction, and material palette. The source is a style and biome reference only; RECOMPOSE its layout completely into a continuation segment. This is a terrain tile, not a complete landscape painting.\n\nCRITICAL PLAYABLE GEOMETRY: One single unobstructed winding walking road, about 90 pixels wide (at 1024px canvas width), that enters exactly centered at x512 on the BOTTOM edge and exits exactly centered at x512 on the TOP edge. The first 160 pixels from the top and the final 160 pixels toward the bottom must have perfectly straight vertical road centered x512, consistent road width, scale and surface. Between y160 and y1376 the road makes 3 to 5 broad readable bends: drift right near y340, left near y600, right near y880, left near y1120, then smoothly return to center. Keep the whole road within x230..790. Never fork the road. No obstacles, benches, buildings, gates or trees on the road. Keep its entire walking surface visible and plausible. Road width must NOT shrink with height.\n\nCRITICAL LOOP JOIN: TOP 120 pixels and BOTTOM 120 pixels show ONLY the SAME quiet, low ground surface and the centered road, with a few tiny low plants. They must match each other in lighting, scale, color distribution and road cross-section so the images can repeat vertically. No tall tree canopies, cliffs, silhouettes, large stones, shadows or water may cross either horizontal edge. Maintain quiet flat matching ground bands there; all tall features must be inside y200..1336. No sky, no horizon, no vista, no distant scenery, no final clearing, no arena, no circular platform, no terminal destination. The entire canvas is nearby terrain at one consistent game scale. No characters, creatures, UI, text, watermark, border or collage. Full-bleed PNG, opaque background.\n\nBIOME DIRECTION: Moonlit enchanted terrain with a single pale lavender-gray irregular cobblestone path, cool blue-violet grass, tiny silver-white and violet flowers, small luminous lavender crystals and weathered low stone fragments. A few dark blue-leaf trees and blue stream details may sit only inside the central region, well off the road. Moonlight comes consistently from upper left, but there is NO actual moon, sky, star field, horizon, vista, arches, temple or terminal circular platform anywhere. Match the original saturated midnight-blue/violet/silver fine pixel material. Matching edge bands are quiet low blue-violet turf with pale cobblestone path; no crystals/tall objects crossing either edge.",
+  "sourceReference": "/workspace/sites/companion-quest-release-transfer/assets/handheld-world/trails-v2/moonstone.png",
+  "generatedPath": "/workspace/scratch/7e277a448596/generated_images/exec-5cea9800-03bd-4c25-b5f7-80424c6020c1.png",
+  "savedPath": "assets/handheld-world/trail-sections-v3/moonstone.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1536
+  },
+  "sha256": "96025d9e0314fa3ab910487ee67b55d19b8ab309ff0593d1c88652e29d46e47f",
+  "pathPointOrder": "bottom-to-top",
+  "coordinateSpace": "native pixels, x from left, y from top",
+  "pathPoints": [
+    [
+      512,
+      1536
+    ],
+    [
+      512,
+      1460
+    ],
+    [
+      512,
+      1380
+    ],
+    [
+      512,
+      1360
+    ],
+    [
+      513,
+      1340
+    ],
+    [
+      514,
+      1320
+    ],
+    [
+      512,
+      1300
+    ],
+    [
+      508,
+      1280
+    ],
+    [
+      499,
+      1260
+    ],
+    [
+      477,
+      1240
+    ],
+    [
+      444,
+      1220
+    ],
+    [
+      396,
+      1200
+    ],
+    [
+      343,
+      1180
+    ],
+    [
+      298,
+      1160
+    ],
+    [
+      270,
+      1140
+    ],
+    [
+      256,
+      1120
+    ],
+    [
+      261,
+      1100
+    ],
+    [
+      274,
+      1080
+    ],
+    [
+      302,
+      1060
+    ],
+    [
+      348,
+      1040
+    ],
+    [
+      417,
+      1020
+    ],
+    [
+      497,
+      1000
+    ],
+    [
+      578,
+      980
+    ],
+    [
+      642,
+      960
+    ],
+    [
+      683,
+      940
+    ],
+    [
+      699,
+      920
+    ],
+    [
+      702,
+      900
+    ],
+    [
+      692,
+      880
+    ],
+    [
+      677,
+      860
+    ],
+    [
+      646,
+      840
+    ],
+    [
+      597,
+      820
+    ],
+    [
+      527,
+      800
+    ],
+    [
+      442,
+      780
+    ],
+    [
+      358,
+      760
+    ],
+    [
+      292,
+      740
+    ],
+    [
+      246,
+      720
+    ],
+    [
+      222,
+      700
+    ],
+    [
+      207,
+      680
+    ],
+    [
+      201,
+      660
+    ],
+    [
+      202,
+      640
+    ],
+    [
+      212,
+      620
+    ],
+    [
+      229,
+      600
+    ],
+    [
+      262,
+      580
+    ],
+    [
+      315,
+      560
+    ],
+    [
+      395,
+      540
+    ],
+    [
+      494,
+      520
+    ],
+    [
+      592,
+      500
+    ],
+    [
+      668,
+      480
+    ],
+    [
+      717,
+      460
+    ],
+    [
+      740,
+      440
+    ],
+    [
+      748,
+      420
+    ],
+    [
+      750,
+      400
+    ],
+    [
+      741,
+      380
+    ],
+    [
+      719,
+      360
+    ],
+    [
+      682,
+      340
+    ],
+    [
+      634,
+      320
+    ],
+    [
+      585,
+      300
+    ],
+    [
+      547,
+      280
+    ],
+    [
+      525,
+      260
+    ],
+    [
+      515,
+      240
+    ],
+    [
+      514,
+      220
+    ],
+    [
+      514,
+      200
+    ],
+    [
+      514,
+      180
+    ],
+    [
+      512,
+      160
+    ],
+    [
+      512,
+      80
+    ],
+    [
+      512,
+      0
+    ]
+  ],
+  "manualVerification": {
+    "inspected": true,
+    "route": "One continuous painted walking road. Its full centerline was corrected using native-pixel road-surface boundaries and then visually checked on coordinate overlays; the x\u22128 and x+8 foot-contact lanes remain on the walking surface through every bend.",
+    "edgeBands": "Both horizontal edges have the same low midnight-blue turf and tiny flowers with a centered straight cobble path. No tall silhouette crosses either edge.",
+    "limitations": "Join materials and scale match visually, not pixel-exactly. The road remains narrowest on the vertical approaches; its native center and horizontal eight-pixel foot-contact offsets were checked against the unmodified artwork.",
+    "fullRoadClearanceReview": {
+      "date": "2026-12-03",
+      "nativeImageUnchanged": true,
+      "reviewedYRange": [
+        0,
+        1536
+      ],
+      "horizontalFootOffsets": [
+        -8,
+        8
+      ],
+      "method": "Full original-image inspection plus overlapping native-coordinate road overlays at y160\u2013560, y550\u2013950 and y940\u20131340. Material-color boundary samples assisted the three revised traces; every selected centerline and eight-pixel horizontal foot lane was visually reviewed.",
+      "result": "Painted road contacts remain clear of adjoining vegetation, cliff faces, crystals and water.",
+      "traceDisposition": "Refined full centerline at 20px interior intervals",
+      "pointCount": 66
+    }
+  },
+  "asset": "assets/handheld-world/trail-sections-v3/moonstone.png"
+}

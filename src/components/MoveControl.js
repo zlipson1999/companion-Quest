@@ -17,13 +17,13 @@ export const CONTROL_MODES = [
   { id: 'dpad', name: 'D-Pad', blurb: 'One tap per square.' },
 ];
 
-export default function MoveControl({ onMove, hint, style }) {
+export default function MoveControl({ onMove, hint, style, compact = false }) {
   const { state } = useGame();
   const mode = (state.settings && state.settings.control) || 'dpad';
 
   return (
     <View style={[{ alignItems: 'center' }, style]}>
-      {mode === 'dpad' ? <Dpad onMove={onMove} /> : <Joystick onMove={onMove} />}
+      {mode === 'dpad' ? <Dpad onMove={onMove} compact={compact} /> : <Joystick onMove={onMove} />}
       {hint ? (
         <PixelText size="tiny" color={palette.windowTextDim} align="center" style={{ marginTop: 6, lineHeight: 12 }}>
           {hint}

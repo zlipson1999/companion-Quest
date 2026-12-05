@@ -1,0 +1,129 @@
+[
+  {
+    "id": "forest",
+    "routes": [
+      "maple",
+      "rill"
+    ],
+    "file": "assets/illustrated/trail-forest.png"
+  },
+  {
+    "id": "meadow",
+    "routes": [
+      "gale",
+      "cometgrass",
+      "starfall"
+    ],
+    "file": "assets/illustrated/trail-meadow.png"
+  },
+  {
+    "id": "coast",
+    "routes": [
+      "saltglass",
+      "tideglass"
+    ],
+    "file": "assets/illustrated/trail-coast.png"
+  },
+  {
+    "id": "arid",
+    "routes": [
+      "suncrack",
+      "redmesa"
+    ],
+    "file": "assets/illustrated/trail-arid.png"
+  },
+  {
+    "id": "volcanic",
+    "routes": [
+      "ember"
+    ],
+    "file": "assets/illustrated/trail-volcanic.png"
+  },
+  {
+    "id": "snow",
+    "routes": [
+      "needlesnow"
+    ],
+    "file": "assets/illustrated/trail-snow.png"
+  },
+  {
+    "id": "wetland",
+    "routes": [
+      "reedwalk",
+      "moonfen"
+    ],
+    "file": "assets/illustrated/trail-wetland.png"
+  },
+  {
+    "id": "deep-forest",
+    "routes": [
+      "canopy",
+      "mangrove"
+    ],
+    "file": "assets/illustrated/trail-deep-forest.png"
+  },
+  {
+    "id": "rocky",
+    "routes": [
+      "cairn",
+      "echorail"
+    ],
+    "file": "assets/illustrated/trail-rocky.png"
+  },
+  {
+    "id": "ice-cavern",
+    "routes": [
+      "frostpine"
+    ],
+    "file": "assets/illustrated/trail-ice-cavern.png"
+  },
+  {
+    "id": "geothermal",
+    "routes": [
+      "copper"
+    ],
+    "file": "assets/illustrated/trail-geothermal.png"
+  },
+  {
+    "id": "orchard",
+    "routes": [
+      "honeyfall",
+      "amber"
+    ],
+    "file": "assets/illustrated/trail-orchard.png"
+  },
+  {
+    "id": "alpine",
+    "routes": [
+      "staticridge",
+      "thunderstep"
+    ],
+    "file": "assets/illustrated/trail-alpine.png"
+  },
+  {
+    "id": "mangrove",
+    "routes": [
+      "rootwater"
+    ],
+    "file": "assets/illustrated/trail-mangrove.png"
+  },
+  {
+    "id": "petrified",
+    "routes": [
+      "ringwood"
+    ],
+    "file": "assets/illustrated/trail-petrified.png"
+  },
+  {
+    "id": "moonstone",
+    "routes": [
+      "deephorizon"
+    ],
+    "file": "assets/illustrated/trail-moonstone.png"
+  },
+  {
+    "id": "gym",
+    "routes": [],
+    "file": "assets/illustrated/battle-gym.png"
+  }
+]

@@ -1,12 +1,12 @@
-// A field instrument for an exercise challenge. Both sides use the same
-// centered composition; Resolve is current capacity and Growth is long-term
-// progress. Avoid franchise-signature status-card geometry and vocabulary.
+// A compact, clearly outlined instrument for an exercise challenge. Resolve
+// is current capacity and Growth is long-term progress.
 
 import React, { useEffect, useRef } from 'react';
 import { Animated, View } from 'react-native';
 import PixelText from './PixelText';
 import BarFill from './BarFill';
-import { palette } from '../theme';
+import { HudPanel } from './PixelHud';
+import { palette, tokens } from '../theme';
 
 function Bar({ ratio, color, height, track }) {
   const anim = useRef(new Animated.Value(ratio)).current;
@@ -26,6 +26,8 @@ export default function StatusPlate({
   showNumbers = false,
   tag,
   tagColor,
+  compact = false,
+  onLayout,
   style,
 }) {
   const ratio = maxHp > 0 ? Math.max(0, Math.min(1, hp / maxHp)) : 0;
@@ -33,54 +35,26 @@ export default function StatusPlate({
   const mine = xpNeeded != null;
 
   return (
-    <View style={[{ backgroundColor: palette.ink, padding: 1 }, style]}>
-      <View style={{ backgroundColor: palette.windowFrame, padding: 3 }}>
-        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, backgroundColor: palette.windowFrameLight }} />
-        <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 1, backgroundColor: palette.windowFrameDark }} />
-        <View style={{ borderWidth: 1, borderColor: palette.inkSoft, backgroundColor: palette.bgAlt }}>
-        <View style={{ paddingHorizontal: 8, paddingTop: 7, paddingBottom: 6 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-            <PixelText size="small" color={palette.windowFill} numberOfLines={1} style={{ flex: 1, marginRight: 6 }}>
-              {name}
-            </PixelText>
-            {level != null ? (
-              <PixelText size="tiny" color={palette.secondary}>
-                Lv{level}
-              </PixelText>
-            ) : null}
-            {tag ? (
-              <PixelText size="tiny" color={tagColor || palette.danger}>
-                {tag}
-              </PixelText>
-            ) : null}
-          </View>
-
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 7 }}>
-            <PixelText size="tiny" color={palette.secondary} style={{ marginRight: 5 }}>
-              RESOLVE
-            </PixelText>
-            <Bar ratio={ratio} color={hpColor} height={9} track={palette.barTrack} />
-          </View>
-
-          {showNumbers ? (
-            <PixelText size="tiny" color={palette.windowFill} align="right" style={{ marginTop: 5 }}>
-              {Math.max(0, Math.round(hp))}/{maxHp}
-            </PixelText>
-          ) : null}
-        </View>
-
-          {/* Growth is shown only for the bonded companion. */}
-          {mine ? (
-            <View style={{ flexDirection: 'row', alignItems: 'center', paddingLeft: 8, paddingRight: 3, paddingBottom: 3 }}>
-              <PixelText size="tiny" color={palette.xp} style={{ marginRight: 5 }}>
-                GROWTH
-              </PixelText>
-              <Bar ratio={xpNeeded > 0 ? Math.max(0, Math.min(1, xpInto / xpNeeded)) : 0} color={palette.xp} height={6} track={palette.ink} />
-            </View>
-          ) : null}
-        </View>
+    <HudPanel onLayout={onLayout} accessibilityLabel={`${name}${level != null ? `, level ${level}` : ''}${tag ? `, ${tag}` : ''}. Resolve ${Math.max(0, Math.round(hp))} of ${maxHp}${mine ? `. Growth ${xpInto} of ${xpNeeded}` : ''}.`}
+      style={[{ paddingHorizontal: compact ? 8 : 10, paddingVertical: compact ? 6 : 8 }, style]}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+        <PixelText size="small" color={tokens.textOnDark} numberOfLines={mine ? 1 : undefined} style={{ flex: 1, minWidth: 0, fontWeight: '800' }}>{name}</PixelText>
+        {level != null ? <PixelText size="tiny" color={tokens.accent} style={{ lineHeight: 16, fontWeight: '700' }}>Lv{level}</PixelText> : null}
       </View>
-    </View>
+      {/* Give species names the full row; measured card height handles wrapping. */}
+      {tag && !compact ? <View style={{ alignSelf: 'flex-start', maxWidth: '100%', marginTop: 2, backgroundColor: tokens.surfaceSunken, paddingHorizontal: 4, borderRadius: 1 }}>
+        <PixelText size="tiny" color={tagColor === palette.danger ? tokens.danger : tokens.growth} style={{ lineHeight: 16 }}>{tag}</PixelText>
+      </View> : null}
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 3, marginBottom: 3 }}>
+        <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ lineHeight: 16 }}>Resolve</PixelText>
+        {showNumbers ? <PixelText size="tiny" color={tokens.textOnDark} style={{ lineHeight: 16, fontWeight: '700' }}>{Math.max(0, Math.round(hp))}/{maxHp}</PixelText> : null}
+      </View>
+      <View style={{ flexDirection: 'row' }}><Bar ratio={ratio} color={hpColor} height={8} track={tokens.surfaceSunken} /></View>
+      {mine ? <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 5, gap: 6 }}>
+        {!compact ? <PixelText size="tiny" color={tokens.info} style={{ lineHeight: 16 }}>Growth</PixelText> : null}
+        <Bar ratio={xpNeeded > 0 ? Math.max(0, Math.min(1, xpInto / xpNeeded)) : 0} color={palette.xp} height={5} track={tokens.surfaceSunken} />
+      </View> : null}
+    </HudPanel>
   );
 }
 

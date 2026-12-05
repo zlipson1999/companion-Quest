@@ -1,0 +1,41 @@
+{
+  "sheet": "rear-12.png",
+  "identities": [
+    "mumblewool",
+    "heatheram",
+    "moorwarden",
+    "skiprock",
+    "basalisk",
+    "breakwater",
+    "glimrice",
+    "paddyglow",
+    "terracelume"
+  ],
+  "reference": "assets/illustrated/companions-v2/sheet-12.png",
+  "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. mumblewool (reference identity 1, reading left to right then top to bottom).\n2. heatheram (reference identity 2, reading left to right then top to bottom).\n3. moorwarden (reference identity 3, reading left to right then top to bottom).\n4. skiprock (reference identity 4, reading left to right then top to bottom).\n5. basalisk (reference identity 5, reading left to right then top to bottom).\n6. breakwater (reference identity 6, reading left to right then top to bottom).\n7. glimrice (reference identity 7, reading left to right then top to bottom).\n8. paddyglow (reference identity 8, reading left to right then top to bottom).\n9. terracelume (reference identity 9, reading left to right then top to bottom).",
+  "provider": "built-in image_gen",
+  "generated_at": "2026-12-03",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "columns": 3,
+  "rows": 9,
+  "row_bounds": [
+    0,
+    171,
+    341,
+    512,
+    683,
+    853,
+    1024,
+    1195,
+    1365,
+    1536
+  ],
+  "sha256": "0aa137d1d1d54bcec28685c6c85386cf8982d8499702a59dba1c5f7a2fc15584",
+  "alpha_zero_fraction": 0.6005541483561198,
+  "alpha_under_16_fraction": 0.7138684590657552,
+  "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-cf3344fb-e04a-41ca-ada1-0a1e87662732.png",
+  "orientation": "rear/up"
+}

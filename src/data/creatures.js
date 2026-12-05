@@ -3,7 +3,7 @@ import { HORIZON_CREATURES, HORIZON_COMPANION_IDS } from './horizonCreatures';
 // Original creature roster. Two kinds of wild creature:
 //  - befriendable COMPANIONS (catchable: starters + wild species), each of
 //    which can join your team; some evolve.
-//  - bad-habit OBSTACLES (Sludgewad, the Snooze, ...) which you can only clear.
+//  - bad-habit OBSTACLES (Sludge, the Snooze, ...) which you can only clear.
 // All names/designs are 100% original.
 //
 // `sprite` -> key in src/data/sprites.js (in-engine pixel art).
@@ -23,13 +23,13 @@ export const CREATURES = {
     evolvesTo: 'bloomtail', evolveLevel: 5, evolvePoints: 30,
   },
   bloomtail: {
-    id: 'bloomtail', stage: 2, name: 'Bloomtail', sprite: 'bloomtail', palette: 'bloom',
+    id: 'bloomtail', stage: 2, name: 'Sweetpea', sprite: 'bloomtail', palette: 'bloom',
     species: 'Blossom Companion', kind: 'evolution', type: 'grove', baseHp: 100, scale: 1.18, catchable: false,
     flavor: 'Sproutle in full bloom — its petals open a little wider with every steady week.',
     evolvesTo: 'groveheart', evolveLevel: 14, evolvePoints: 110,
   },
   groveheart: {
-    id: 'groveheart', stage: 3, name: 'Groveheart', sprite: 'groveheart', palette: 'grove',
+    id: 'groveheart', stage: 3, name: 'Bower', sprite: 'groveheart', palette: 'grove',
     species: 'Grove Guardian Companion', kind: 'evolution', type: 'grove', baseHp: 152, scale: 1.32, catchable: false,
     flavor: 'Seasons of steady days, grown into one standing thing. It keeps the pace you set.',
     evolvesTo: null,
@@ -44,13 +44,13 @@ export const CREATURES = {
     evolvesTo: 'pyrelynx', evolveLevel: 5, evolvePoints: 30,
   },
   pyrelynx: {
-    id: 'pyrelynx', stage: 2, name: 'Pyrelynx', sprite: 'pyrelynx', palette: 'pyre',
+    id: 'pyrelynx', stage: 2, name: 'Flicker', sprite: 'pyrelynx', palette: 'pyre',
     species: 'Flame Lynx Companion', kind: 'evolution', type: 'grove', baseHp: 108, scale: 1.18, catchable: false,
     flavor: 'Emberkit, grown bold and blazing. It paces beside you, ready for the next set.',
     evolvesTo: 'cindermane', evolveLevel: 14, evolvePoints: 110,
   },
   cindermane: {
-    id: 'cindermane', stage: 3, name: 'Cindermane', sprite: 'cindermane', palette: 'cinder',
+    id: 'cindermane', stage: 3, name: 'Wildfire', sprite: 'cindermane', palette: 'cinder',
     species: 'Blazing Mane Companion', kind: 'evolution', type: 'grove', baseHp: 164, scale: 1.32, catchable: false,
     flavor: 'Every set you ever finished, burning at once. It does not flinch at heavy days.',
     evolvesTo: null,
@@ -58,20 +58,20 @@ export const CREATURES = {
 
   // --- Starter line: Distance ---
   dewbble: {
-    id: 'dewbble', stage: 1, name: 'Dewbble', sprite: 'dewbble', palette: 'dew',
+    id: 'dewbble', stage: 1, name: 'Drip', sprite: 'dewbble', palette: 'dew',
     species: 'Dewdrop Companion', kind: 'starter', type: 'grove', goalId: 'lean',
     baseHp: 58, catchable: true, catchRate: 0.55,
     flavor: 'A bright dewdrop sprite. It rolls a little farther with every step you take together.',
     evolvesTo: 'tidewade', evolveLevel: 5, evolvePoints: 30,
   },
   tidewade: {
-    id: 'tidewade', stage: 2, name: 'Tidewade', sprite: 'tidewade', palette: 'tide',
+    id: 'tidewade', stage: 2, name: 'Skipper', sprite: 'tidewade', palette: 'tide',
     species: 'Tidewalker Companion', kind: 'evolution', type: 'grove', baseHp: 96, scale: 1.18, catchable: false,
-    flavor: 'Dewbble, deepened into a rolling tide. Distance means nothing to it now.',
+    flavor: 'Drip, deepened into a rolling tide. Distance means nothing to it now.',
     evolvesTo: 'maelstride', evolveLevel: 14, evolvePoints: 110,
   },
   maelstride: {
-    id: 'maelstride', stage: 3, name: 'Maelstride', sprite: 'maelstride', palette: 'maels',
+    id: 'maelstride', stage: 3, name: 'Riptide', sprite: 'maelstride', palette: 'maels',
     species: 'Deep Current Companion', kind: 'evolution', type: 'grove', baseHp: 146, scale: 1.32, catchable: false,
     flavor: 'A current with somewhere to be. Every mile you have walked is still moving in it.',
     evolvesTo: null,
@@ -85,13 +85,13 @@ export const CREATURES = {
     evolvesTo: 'cairnhound', evolveLevel: 5, evolvePoints: 30,
   },
   cairnhound: {
-    id: 'cairnhound', stage: 2, name: 'Cairnhound', sprite: 'cairnhound', palette: 'rock',
+    id: 'cairnhound', stage: 2, name: 'Shale', sprite: 'cairnhound', palette: 'rock',
     species: 'Cairn Hound Companion', kind: 'evolution', type: 'stone', baseHp: 112, scale: 1.18, catchable: false,
     flavor: 'Steady days have lengthened its stride and settled every stone into place.',
     evolvesTo: 'monolithound', evolveLevel: 14, evolvePoints: 110,
   },
   monolithound: {
-    id: 'monolithound', stage: 3, name: 'Monolithound', sprite: 'monolithound', palette: 'rock',
+    id: 'monolithound', stage: 3, name: 'Cairn', sprite: 'monolithound', palette: 'rock',
     species: 'Monolith Guardian Companion', kind: 'evolution', type: 'stone', baseHp: 170, scale: 1.32, catchable: false,
     flavor: 'A patient guardian built one dependable day at a time.',
     evolvesTo: null,
@@ -103,31 +103,31 @@ export const CREATURES = {
     evolvesTo: 'galegait', evolveLevel: 5, evolvePoints: 30,
   },
   galegait: {
-    id: 'galegait', stage: 2, name: 'Galegait', sprite: 'galegait', palette: 'air',
+    id: 'galegait', stage: 2, name: 'Zephyr', sprite: 'galegait', palette: 'air',
     species: 'Gale Cat Companion', kind: 'evolution', type: 'wind', baseHp: 94, scale: 1.18, catchable: false,
     flavor: 'Its stride carries the clean momentum of a morning breeze.',
     evolvesTo: 'skywhorl', evolveLevel: 14, evolvePoints: 110,
   },
   skywhorl: {
-    id: 'skywhorl', stage: 3, name: 'Skywhorl', sprite: 'skywhorl', palette: 'air',
+    id: 'skywhorl', stage: 3, name: 'Squall', sprite: 'skywhorl', palette: 'air',
     species: 'Dawnwind Guardian Companion', kind: 'evolution', type: 'wind', baseHp: 148, scale: 1.32, catchable: false,
     flavor: 'Every mile circles its bright heart like wind around a sunrise.',
     evolvesTo: null,
   },
   sporelet: {
-    id: 'sporelet', stage: 1, name: 'Sporelet', sprite: 'sporelet', palette: 'spore',
+    id: 'sporelet', stage: 1, name: 'Button', sprite: 'sporelet', palette: 'spore',
     species: 'Sporeling Companion', kind: 'wild', type: 'rest', baseHp: 62, catchable: true, catchRate: 0.5,
     flavor: 'A cheerful little mushroom sprite that thrives on rest and good routines.',
     evolvesTo: 'mycobloom', evolveLevel: 5, evolvePoints: 30,
   },
   mycobloom: {
-    id: 'mycobloom', stage: 2, name: 'Mycobloom', sprite: 'mycobloom', palette: 'spore',
+    id: 'mycobloom', stage: 2, name: 'Russet', sprite: 'mycobloom', palette: 'spore',
     species: 'Restorative Scout Companion', kind: 'evolution', type: 'rest', baseHp: 104, scale: 1.18, catchable: false,
     flavor: 'Good rest gathers beneath its cap as warm, guiding spores.',
     evolvesTo: 'canopore', evolveLevel: 14, evolvePoints: 110,
   },
   canopore: {
-    id: 'canopore', stage: 3, name: 'Canopore', sprite: 'canopore', palette: 'spore',
+    id: 'canopore', stage: 3, name: 'Parasol', sprite: 'canopore', palette: 'spore',
     species: 'Living Canopy Companion', kind: 'evolution', type: 'rest', baseHp: 158, scale: 1.32, catchable: false,
     flavor: 'A sheltering grove grown from recovery practiced without guilt.',
     evolvesTo: null,
@@ -135,19 +135,19 @@ export const CREATURES = {
 
   // --- Trail companions: 12 families of 3, same evolve gates as the first six ---
   spinseed: {
-    id: 'spinseed', stage: 1, name: 'Spinseed', sprite: 'spinseed', palette: 'samara',
+    id: 'spinseed', stage: 1, name: 'Maplekey', sprite: 'spinseed', palette: 'samara',
     species: 'Samara Companion', kind: 'wild', type: 'grove', baseHp: 56, catchable: true, catchRate: 0.55,
     flavor: 'A maple-key spirit. It helicopters beside you for as long as you keep walking.',
     evolvesTo: 'whirlkey', evolveLevel: 5, evolvePoints: 30,
   },
   whirlkey: {
-    id: 'whirlkey', stage: 2, name: 'Whirlkey', sprite: 'whirlkey', palette: 'samara',
+    id: 'whirlkey', stage: 2, name: 'Sway', sprite: 'whirlkey', palette: 'samara',
     species: 'Twin-Wing Companion', kind: 'evolution', type: 'grove', baseHp: 96, scale: 1.18, catchable: false,
     flavor: 'The wings lengthen. A walk that used to spin it now carries it.',
     evolvesTo: 'samaraile', evolveLevel: 14, evolvePoints: 110,
   },
   samaraile: {
-    id: 'samaraile', stage: 3, name: 'Samaraile', sprite: 'samaraile', palette: 'grove',
+    id: 'samaraile', stage: 3, name: 'Samara', sprite: 'samaraile', palette: 'grove',
     species: 'Key-Sail Companion', kind: 'evolution', type: 'grove', baseHp: 148, scale: 1.32, catchable: false,
     flavor: 'A standing sail of maple-keys. Every mile you walked is still turning in it.',
     evolvesTo: null,
@@ -159,31 +159,31 @@ export const CREATURES = {
     evolvesTo: 'briarthicket', evolveLevel: 5, evolvePoints: 30,
   },
   briarthicket: {
-    id: 'briarthicket', stage: 2, name: 'Briarthicket', sprite: 'briarthicket', palette: 'bramble',
+    id: 'briarthicket', stage: 2, name: 'Briar', sprite: 'briarthicket', palette: 'bramble',
     species: 'Thicket Companion', kind: 'evolution', type: 'grove', baseHp: 104, scale: 1.18, catchable: false,
     flavor: 'The knot becomes a walking thicket. It still lets you through.',
     evolvesTo: 'hedgeroot', evolveLevel: 14, evolvePoints: 110,
   },
   hedgeroot: {
-    id: 'hedgeroot', stage: 3, name: 'Hedgeroot', sprite: 'hedgeroot', palette: 'grove',
+    id: 'hedgeroot', stage: 3, name: 'Hawthorn', sprite: 'hedgeroot', palette: 'grove',
     species: 'Hedge Guardian Companion', kind: 'evolution', type: 'grove', baseHp: 160, scale: 1.32, catchable: false,
     flavor: 'A rooted hedge that keeps the lane. Steady days grew it this wide.',
     evolvesTo: null,
   },
   lanternbud: {
-    id: 'lanternbud', stage: 1, name: 'Lanternbud', sprite: 'lanternbud', palette: 'lantern',
+    id: 'lanternbud', stage: 1, name: 'Glim', sprite: 'lanternbud', palette: 'lantern',
     species: 'Sap-Lantern Companion', kind: 'wild', type: 'grove', baseHp: 58, catchable: true, catchRate: 0.52,
     flavor: 'A closed bud that holds a bead of sap-light. It brightens when you show up.',
     evolvesTo: 'gleambud', evolveLevel: 5, evolvePoints: 30,
   },
   gleambud: {
-    id: 'gleambud', stage: 2, name: 'Gleambud', sprite: 'gleambud', palette: 'lantern',
+    id: 'gleambud', stage: 2, name: 'Taper', sprite: 'gleambud', palette: 'lantern',
     species: 'Opening Lantern Companion', kind: 'evolution', type: 'grove', baseHp: 98, scale: 1.18, catchable: false,
     flavor: 'The petals part. The sap-light is no longer a secret.',
     evolvesTo: 'grovelamp', evolveLevel: 14, evolvePoints: 110,
   },
   grovelamp: {
-    id: 'grovelamp', stage: 3, name: 'Grovelamp', sprite: 'grovelamp', palette: 'grove',
+    id: 'grovelamp', stage: 3, name: 'Lantern', sprite: 'grovelamp', palette: 'grove',
     species: 'Path-Lamp Companion', kind: 'evolution', type: 'grove', baseHp: 150, scale: 1.32, catchable: false,
     flavor: 'A standing bloom that keeps the path lit. Showing up is what filled it.',
     evolvesTo: null,
@@ -195,49 +195,49 @@ export const CREATURES = {
     evolvesTo: 'cairnstack', evolveLevel: 5, evolvePoints: 30,
   },
   cairnstack: {
-    id: 'cairnstack', stage: 2, name: 'Cairnstack', sprite: 'cairnstack', palette: 'rock',
+    id: 'cairnstack', stage: 2, name: 'Stack', sprite: 'cairnstack', palette: 'rock',
     species: 'Stone-Pile Companion', kind: 'evolution', type: 'stone', baseHp: 112, scale: 1.18, catchable: false,
     flavor: 'More stones joined. The face is still in the middle.',
     evolvesTo: 'dolmenhold', evolveLevel: 14, evolvePoints: 110,
   },
   dolmenhold: {
-    id: 'dolmenhold', stage: 3, name: 'Dolmenhold', sprite: 'dolmenhold', palette: 'rock',
+    id: 'dolmenhold', stage: 3, name: 'Dolmen', sprite: 'dolmenhold', palette: 'rock',
     species: 'Standing-Stone Companion', kind: 'evolution', type: 'stone', baseHp: 170, scale: 1.32, catchable: false,
     flavor: 'A doorway of stone that learned to walk. It marks the cut you finished.',
     evolvesTo: null,
   },
   chockit: {
-    id: 'chockit', stage: 1, name: 'Chockit', sprite: 'chockit', palette: 'chock',
+    id: 'chockit', stage: 1, name: 'Chip', sprite: 'chockit', palette: 'chock',
     species: 'Wedge-Stone Companion', kind: 'wild', type: 'stone', baseHp: 68, catchable: true, catchRate: 0.46,
     flavor: 'A climbing wedge with grip-toes. It likes a path that leans uphill.',
     evolvesTo: 'crackwedge', evolveLevel: 5, evolvePoints: 30,
   },
   crackwedge: {
-    id: 'crackwedge', stage: 2, name: 'Crackwedge', sprite: 'crackwedge', palette: 'chock',
+    id: 'crackwedge', stage: 2, name: 'Wedge', sprite: 'crackwedge', palette: 'chock',
     species: 'Strata Wedge Companion', kind: 'evolution', type: 'stone', baseHp: 110, scale: 1.18, catchable: false,
     flavor: 'The bands show. It holds a crack the way you hold a habit.',
     evolvesTo: 'cliffchock', evolveLevel: 14, evolvePoints: 110,
   },
   cliffchock: {
-    id: 'cliffchock', stage: 3, name: 'Cliffchock', sprite: 'cliffchock', palette: 'chock',
+    id: 'cliffchock', stage: 3, name: 'Talus', sprite: 'cliffchock', palette: 'chock',
     species: 'Cliff-Hitch Companion', kind: 'evolution', type: 'stone', baseHp: 168, scale: 1.32, catchable: false,
     flavor: 'A hitch the size of a decision. Uphill days settled every band.',
     evolvesTo: null,
   },
   facetel: {
-    id: 'facetel', stage: 1, name: 'Facetel', sprite: 'facetel', palette: 'quartz',
+    id: 'facetel', stage: 1, name: 'Glint', sprite: 'facetel', palette: 'quartz',
     species: 'Quartz Cluster Companion', kind: 'wild', type: 'stone', baseHp: 64, catchable: true, catchRate: 0.48,
     flavor: 'A shy face lives in the largest facet. Catch the light and it looks back.',
     evolvesTo: 'prismore', evolveLevel: 5, evolvePoints: 30,
   },
   prismore: {
-    id: 'prismore', stage: 2, name: 'Prismore', sprite: 'prismore', palette: 'quartz',
+    id: 'prismore', stage: 2, name: 'Amethyst', sprite: 'prismore', palette: 'quartz',
     species: 'Crystal Cluster Companion', kind: 'evolution', type: 'stone', baseHp: 108, scale: 1.18, catchable: false,
     flavor: 'A body grew around the heart-face. The head is still only crystal.',
     evolvesTo: 'quartzspire', evolveLevel: 14, evolvePoints: 110,
   },
   quartzspire: {
-    id: 'quartzspire', stage: 3, name: 'Quartzspire', sprite: 'quartzspire', palette: 'quartz',
+    id: 'quartzspire', stage: 3, name: 'Spire', sprite: 'quartzspire', palette: 'quartz',
     species: 'Heart-Facet Companion', kind: 'evolution', type: 'stone', baseHp: 164, scale: 1.32, catchable: false,
     flavor: 'A standing prism. One face on the crown, one in the heart.',
     evolvesTo: null,
@@ -249,13 +249,13 @@ export const CREATURES = {
     evolvesTo: 'reedgale', evolveLevel: 5, evolvePoints: 30,
   },
   reedgale: {
-    id: 'reedgale', stage: 2, name: 'Reedgale', sprite: 'reedgale', palette: 'air',
+    id: 'reedgale', stage: 2, name: 'Whittle', sprite: 'reedgale', palette: 'air',
     species: 'Gale-Reed Companion', kind: 'evolution', type: 'wind', baseHp: 94, scale: 1.18, catchable: false,
     flavor: 'The reed lengthens. A faster walk writes a clearer note.',
     evolvesTo: 'stormflute', evolveLevel: 14, evolvePoints: 110,
   },
   stormflute: {
-    id: 'stormflute', stage: 3, name: 'Stormflute', sprite: 'stormflute', palette: 'air',
+    id: 'stormflute', stage: 3, name: 'Piper', sprite: 'stormflute', palette: 'air',
     species: 'Wind-Instrument Companion', kind: 'evolution', type: 'wind', baseHp: 148, scale: 1.32, catchable: false,
     flavor: 'A living instrument. Open country is the song it was waiting for.',
     evolvesTo: null,
@@ -267,49 +267,49 @@ export const CREATURES = {
     evolvesTo: 'ribbonsail', evolveLevel: 5, evolvePoints: 30,
   },
   ribbonsail: {
-    id: 'ribbonsail', stage: 2, name: 'Ribbonsail', sprite: 'ribbonsail', palette: 'kite',
+    id: 'ribbonsail', stage: 2, name: 'Sash', sprite: 'ribbonsail', palette: 'kite',
     species: 'Ribbon-Ray Companion', kind: 'evolution', type: 'wind', baseHp: 92, scale: 1.18, catchable: false,
     flavor: 'The sail widens. The ribbons write your pace on the air.',
     evolvesTo: 'skysheet', evolveLevel: 14, evolvePoints: 110,
   },
   skysheet: {
-    id: 'skysheet', stage: 3, name: 'Skysheet', sprite: 'skysheet', palette: 'kite',
+    id: 'skysheet', stage: 3, name: 'Pennant', sprite: 'skysheet', palette: 'kite',
     species: 'Sky-Sheet Companion', kind: 'evolution', type: 'wind', baseHp: 146, scale: 1.32, catchable: false,
     flavor: 'A sheet of sky that chose you. Gale days are what grew it.',
     evolvesTo: null,
   },
   loftburr: {
-    id: 'loftburr', stage: 1, name: 'Loftburr', sprite: 'loftburr', palette: 'puff',
+    id: 'loftburr', stage: 1, name: 'Pom', sprite: 'loftburr', palette: 'puff',
     species: 'Seed-Parachute Companion', kind: 'wild', type: 'wind', baseHp: 50, catchable: true, catchRate: 0.62,
     flavor: 'A puff of seed-down with thread legs. It drifts until you give it somewhere to land.',
     evolvesTo: 'driftpuff', evolveLevel: 5, evolvePoints: 30,
   },
   driftpuff: {
-    id: 'driftpuff', stage: 2, name: 'Driftpuff', sprite: 'driftpuff', palette: 'puff',
+    id: 'driftpuff', stage: 2, name: 'Tuft', sprite: 'driftpuff', palette: 'puff',
     species: 'Parachute Companion', kind: 'evolution', type: 'wind', baseHp: 90, scale: 1.18, catchable: false,
     flavor: 'More down, longer threads. It lands when you do.',
     evolvesTo: 'cloudburr', evolveLevel: 14, evolvePoints: 110,
   },
   cloudburr: {
-    id: 'cloudburr', stage: 3, name: 'Cloudburr', sprite: 'cloudburr', palette: 'puff',
+    id: 'cloudburr', stage: 3, name: 'Dandelion', sprite: 'cloudburr', palette: 'puff',
     species: 'Cloud-Seed Companion', kind: 'evolution', type: 'wind', baseHp: 144, scale: 1.32, catchable: false,
     flavor: 'A drifting seed-cloud. It stays because you gave it a place.',
     evolvesTo: null,
   },
   fernap: {
-    id: 'fernap', stage: 1, name: 'Fernap', sprite: 'fernap', palette: 'fern',
+    id: 'fernap', stage: 1, name: 'Curl', sprite: 'fernap', palette: 'fern',
     species: 'Fiddlehead Companion', kind: 'wild', type: 'rest', baseHp: 60, catchable: true, catchRate: 0.5,
     flavor: 'A curled fern that unfurls a little more after an honest rest.',
     evolvesTo: 'fiddlefrond', evolveLevel: 5, evolvePoints: 30,
   },
   fiddlefrond: {
-    id: 'fiddlefrond', stage: 2, name: 'Fiddlefrond', sprite: 'fiddlefrond', palette: 'fern',
+    id: 'fiddlefrond', stage: 2, name: 'Fiddle', sprite: 'fiddlefrond', palette: 'fern',
     species: 'Unfurling Companion', kind: 'evolution', type: 'rest', baseHp: 102, scale: 1.18, catchable: false,
     flavor: 'The spiral opens. Rest is what it was waiting to do.',
     evolvesTo: 'frondrest', evolveLevel: 14, evolvePoints: 110,
   },
   frondrest: {
-    id: 'frondrest', stage: 3, name: 'Frondrest', sprite: 'frondrest', palette: 'grove',
+    id: 'frondrest', stage: 3, name: 'Bracken', sprite: 'frondrest', palette: 'grove',
     species: 'Shelter-Frond Companion', kind: 'evolution', type: 'rest', baseHp: 156, scale: 1.32, catchable: false,
     flavor: 'A frond you can sit under. Recovery practiced without guilt grew it.',
     evolvesTo: null,
@@ -321,31 +321,31 @@ export const CREATURES = {
     evolvesTo: 'glimmoth', evolveLevel: 5, evolvePoints: 30,
   },
   glimmoth: {
-    id: 'glimmoth', stage: 2, name: 'Glimmoth', sprite: 'glimmoth', palette: 'dapple',
+    id: 'glimmoth', stage: 2, name: 'Tansy', sprite: 'glimmoth', palette: 'dapple',
     species: 'Light-Spot Companion', kind: 'evolution', type: 'rest', baseHp: 96, scale: 1.18, catchable: false,
     flavor: 'Broader wings, more light. Stillness is how the spots stay.',
     evolvesTo: 'leaflight', evolveLevel: 14, evolvePoints: 110,
   },
   leaflight: {
-    id: 'leaflight', stage: 3, name: 'Leaflight', sprite: 'leaflight', palette: 'grove',
+    id: 'leaflight', stage: 3, name: 'Luna', sprite: 'leaflight', palette: 'grove',
     species: 'Canopy-Moth Companion', kind: 'evolution', type: 'rest', baseHp: 152, scale: 1.32, catchable: false,
     flavor: 'A canopy of wings. Shade you earned by not rushing.',
     evolvesTo: null,
   },
   stillcup: {
-    id: 'stillcup', stage: 1, name: 'Stillcup', sprite: 'stillcup', palette: 'moss',
+    id: 'stillcup', stage: 1, name: 'Raincup', sprite: 'stillcup', palette: 'moss',
     species: 'Rain-Cup Companion', kind: 'wild', type: 'rest', baseHp: 58, catchable: true, catchRate: 0.52,
     flavor: 'A moss-kid with a pearl of rain in a cabbage crown. Stillness is how it stays full.',
     evolvesTo: 'dewbasin', evolveLevel: 5, evolvePoints: 30,
   },
   dewbasin: {
-    id: 'dewbasin', stage: 2, name: 'Dewbasin', sprite: 'dewbasin', palette: 'moss',
+    id: 'dewbasin', stage: 2, name: 'Basin', sprite: 'dewbasin', palette: 'moss',
     species: 'Dew-Bowl Companion', kind: 'evolution', type: 'rest', baseHp: 100, scale: 1.18, catchable: false,
     flavor: 'Bowl-shoulders hold the pool. A sleepy oblong head rises from the still water.',
     evolvesTo: 'rainhold', evolveLevel: 14, evolvePoints: 110,
   },
   rainhold: {
-    id: 'rainhold', stage: 3, name: 'Rainhold', sprite: 'rainhold', palette: 'moss',
+    id: 'rainhold', stage: 3, name: 'Wellspring', sprite: 'rainhold', palette: 'moss',
     species: 'Still-Basin Companion', kind: 'evolution', type: 'rest', baseHp: 154, scale: 1.32, catchable: false,
     flavor: 'A walking basin. The face sits in the chest; the walk overflows because you stopped.',
     evolvesTo: null,
@@ -353,84 +353,84 @@ export const CREATURES = {
 
   // --- Obstacle creatures (bad habits — cleared, not caught) ---
   sludgewad: {
-    id: 'sludgewad', name: 'Sludgewad', sprite: 'sludgewad', palette: 'sludge',
+    id: 'sludgewad', name: 'Sludge', sprite: 'sludgewad', palette: 'sludge',
     species: 'Sluggishness', kind: 'obstacle', type: 'grove', baseHp: 40, catchable: false,
     flavor: 'A blob of that heavy, sluggish feeling. A few good reps melt it right away.',
   },
   snoozeghoul: {
-    id: 'snoozeghoul', name: 'Snoozeghoul', sprite: 'snoozeghoul', palette: 'snooze',
+    id: 'snoozeghoul', name: 'Doze', sprite: 'snoozeghoul', palette: 'snooze',
     species: 'The Snooze', kind: 'obstacle', type: 'stone', baseHp: 50, catchable: false,
     flavor: 'The drowsy fog that whispers "five more minutes." Movement chases it off.',
   },
   achefang: {
-    id: 'achefang', name: 'Achefang', sprite: 'achefang', palette: 'ache',
+    id: 'achefang', name: 'Grumble', sprite: 'achefang', palette: 'ache',
     species: 'Soreness', kind: 'obstacle', type: 'wind', baseHp: 60, catchable: false,
     flavor: 'Yesterday\'s soreness, baring its teeth. Move gently and it loses its bite.',
   },
   couchlurk: {
-    id: 'couchlurk', name: 'Couchlurk', sprite: 'couchlurk', palette: 'couch',
+    id: 'couchlurk', name: 'Slump', sprite: 'couchlurk', palette: 'couch',
     species: 'The Slump', kind: 'obstacle', type: 'rest', baseHp: 75, catchable: false,
     flavor: 'The cozy pull of the couch. Tougher than it looks — but you are tougher still.',
   },
   brinegnash: {
-    id: 'brinegnash', name: 'Brinegnash', sprite: 'brinegnash', palette: 'brine',
+    id: 'brinegnash', name: 'Cramp', sprite: 'brinegnash', palette: 'brine',
     species: 'The Cramp', kind: 'obstacle', type: 'tide', baseHp: 95, catchable: false,
     flavor: 'Salt and skipped water, grinding in the calves. Drink, then move through it.',
   },
   cindergrind: {
-    id: 'cindergrind', name: 'Cindergrind', sprite: 'cindergrind', palette: 'art_cindergrind',
+    id: 'cindergrind', name: 'Burnout', sprite: 'cindergrind', palette: 'art_cindergrind',
     species: 'The Overwork', kind: 'obstacle', type: 'ember', baseHp: 120, catchable: false,
     flavor: 'The grind that will not sit down. Hard days without recovery, given teeth.',
   },
 
   // --- Horizon region Wardens' companions (cleared, not caught) ---
   saltcramp: {
-    id: 'saltcramp', name: 'Saltcramp', sprite: 'saltcramp', palette: 'art_saltcramp',
+    id: 'saltcramp', name: 'Dryspell', sprite: 'saltcramp', palette: 'art_saltcramp',
     species: 'Skipped Water', kind: 'obstacle', type: 'tide', baseHp: 88, catchable: false,
     flavor: 'A coastal cramp made of a dry bottle. Drink, then the blackwave yields.',
   },
   heatgrind: {
-    id: 'heatgrind', name: 'Heatgrind', sprite: 'heatgrind', palette: 'art_heatgrind',
+    id: 'heatgrind', name: 'Scald', sprite: 'heatgrind', palette: 'art_heatgrind',
     species: 'Sun Overwork', kind: 'obstacle', type: 'ember', baseHp: 128, catchable: false,
     flavor: 'Mesa heat with no pause. The plates remember the set you skipped resting.',
   },
   mirelurk: {
-    id: 'mirelurk', name: 'Mirelurk', sprite: 'mirelurk', palette: 'art_mirelurk',
+    id: 'mirelurk', name: 'Bogey', sprite: 'mirelurk', palette: 'art_mirelurk',
     species: 'Marsh Slump', kind: 'obstacle', type: 'rest', baseHp: 92, catchable: false,
     flavor: 'The fen\'s couch. It sits in the reeds and will not float unless you rest honestly.',
   },
   nightsnooze: {
-    id: 'nightsnooze', name: 'Nightsnooze', sprite: 'nightsnooze', palette: 'art_nightsnooze',
+    id: 'nightsnooze', name: 'Hush', sprite: 'nightsnooze', palette: 'art_nightsnooze',
     species: 'Winter Snooze', kind: 'obstacle', type: 'rest', baseHp: 96, catchable: false,
     flavor: 'Five more minutes in a snow cave. Night already did the work — you have to let it.',
   },
   muterail: {
-    id: 'muterail', name: 'Muterail', sprite: 'muterail', palette: 'art_muterail',
+    id: 'muterail', name: 'Mute', sprite: 'muterail', palette: 'art_muterail',
     species: 'Broken Streak', kind: 'obstacle', type: 'stone', baseHp: 100, catchable: false,
     flavor: 'A copper bell that stopped ringing. Showing up unmutes it — skipping does not.',
   },
   stillhoof: {
-    id: 'stillhoof', name: 'Stillhoof', sprite: 'stillhoof', palette: 'art_stillhoof',
+    id: 'stillhoof', name: 'Stall', sprite: 'stillhoof', palette: 'art_stillhoof',
     species: 'Unwalked Mile', kind: 'obstacle', type: 'wind', baseHp: 104, catchable: false,
     flavor: 'A prairie that never left the gate. The first honest mile is the fight.',
   },
   skipcomb: {
-    id: 'skipcomb', name: 'Skipcomb', sprite: 'skipcomb', palette: 'art_skipcomb',
+    id: 'skipcomb', name: 'Hollow', sprite: 'skipcomb', palette: 'art_skipcomb',
     species: 'Skipped Meal', kind: 'obstacle', type: 'grove', baseHp: 98, catchable: false,
     flavor: 'A coffee-only day given a body. The orchard will not run on air.',
   },
   flathorn: {
-    id: 'flathorn', name: 'Flathorn', sprite: 'flathorn', palette: 'art_flathorn',
+    id: 'flathorn', name: 'Doldrum', sprite: 'flathorn', palette: 'art_flathorn',
     species: 'Unmoved Heart', kind: 'obstacle', type: 'wind', baseHp: 110, catchable: false,
     flavor: 'A ridge with no heartbeat. Cardio is the weather it cannot stand.',
   },
   rootrush: {
-    id: 'rootrush', name: 'Rootrush', sprite: 'rootrush', palette: 'art_rootrush',
+    id: 'rootrush', name: 'Overrun', sprite: 'rootrush', palette: 'art_rootrush',
     species: 'Skipped Recovery', kind: 'obstacle', type: 'tide', baseHp: 108, catchable: false,
     flavor: 'A mangrove that will not stop. Rest is the training it refuses.',
   },
   voidglyph: {
-    id: 'voidglyph', name: 'Voidglyph', sprite: 'voidglyph', palette: 'art_voidglyph',
+    id: 'voidglyph', name: 'Blank', sprite: 'voidglyph', palette: 'art_voidglyph',
     species: 'Erased Day', kind: 'obstacle', type: 'stone', baseHp: 132, catchable: false,
     flavor: 'A ruin with the date scraped off. Kept days are the only thing that fills it.',
   },

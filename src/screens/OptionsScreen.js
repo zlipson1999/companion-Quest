@@ -1,7 +1,7 @@
 // Options — sound toggles and save management.
 
 import React, { useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Screen, PixelText, FieldCard, TrailAction, ObjectiveRibbon, CONTROL_MODES } from '../components';
 import { palette, space, tokens } from '../theme';
 import { useGame, wipeSave } from '../state';
@@ -9,11 +9,13 @@ import { DEFAULT_BODY_WEIGHT_LB, displayWeight } from '../state/cardioMaths';
 import { useNav } from './navContext';
 import { forgetAll } from './placeMemory';
 import { setMuted, setBgmMuted, playSfx } from '../audio';
+import { isPracticeMode } from '../state/practice';
 
 export default function OptionsScreen() {
   const { state, dispatch } = useGame();
   const { navigate, goBack, back } = useNav();
   const [confirm, setConfirm] = useState(false);
+  const practice = isPracticeMode();
 
   const sfxOn = !state.settings.muted;
   const bgmOn = !state.settings.bgmMuted;
@@ -34,9 +36,10 @@ export default function OptionsScreen() {
   };
 
   return (
-    <Screen style={{ padding: space.md }}>
+    <Screen maxWidth={760} style={{ padding: space.md }}>
       <ObjectiveRibbon place="Options" objective="Sound, movement, and the number the console uses" />
 
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.md }}>
       <FieldCard tone="ink" title="Sound" style={{ marginTop: space.md }}>
         <TrailAction label="Sound FX" sublabel={sfxOn ? 'On' : 'Off'} tone={sfxOn ? 'primary' : 'quiet'} selected={sfxOn} onPress={toggleSfx} />
         <TrailAction label="Music" sublabel={bgmOn ? 'On' : 'Off'} tone={bgmOn ? 'primary' : 'quiet'} selected={bgmOn} onPress={toggleBgm} style={{ marginTop: space.sm }} />
@@ -101,19 +104,20 @@ export default function OptionsScreen() {
 
       <FieldCard tone="ink" title="About" caption="Companion Quest — your real life is the adventure. Move, train, and grow alongside a friend who believes in you. v1.0" style={{ marginTop: space.md }} />
 
-      <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+      </ScrollView>
+      <View style={{ paddingTop: space.sm }}>
         {confirm ? (
-          <FieldCard tone="paper" title="Erase your save and start over?" style={{ marginBottom: space.sm }}>
+          <FieldCard tone="paper" title={practice ? "Reset this practice adventure?" : "Erase your save and start over?"} style={{ marginBottom: space.sm }}>
             <TrailAction label="Cancel" tone="quiet" onPress={() => setConfirm(false)} />
             <TrailAction
-              label="Erase"
+              label={practice ? "Reset practice" : "Erase"}
               tone="accent"
               style={{ marginTop: space.sm }}
               onPress={async () => { await wipeSave(); forgetAll(); dispatch({ type: 'RESET' }); navigate('title'); }}
             />
           </FieldCard>
         ) : (
-          <TrailAction label="Erase Save" tone="quiet" style={{ marginBottom: space.sm }} onPress={() => setConfirm(true)} />
+          <TrailAction label={practice ? "Reset practice" : "Erase Save"} tone="quiet" style={{ marginBottom: space.sm }} onPress={() => setConfirm(true)} />
         )}
         <TrailAction label={back.label} tone="quiet" onPress={goBack} />
       </View>

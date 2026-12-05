@@ -7,12 +7,20 @@
 // point of the plugin system.
 
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
+import { View } from 'react-native';
+import PracticeBanner from '../components/PracticeBanner';
+import { isPracticeMode, createPracticeSave } from './practice';
+import { forgetAll } from '../screens/placeMemory';
 import { getCreature } from '../data/creatures';
+import { validPlayerOutfit } from '../data/wardrobe';
+import { battleMoveRound } from '../data/battleMoves';
+import { collectHomeManual, grantKeeperManuals, teachTrailMove } from './trailManuals';
 import { getItem } from '../data/items';
 import { priceOf } from '../data/shop';
 import { charmForTrail, CHARM_BY_ID } from '../data/charms';
 import { getQuest, questSnapshot, questProgress, MAX_ACTIVE_QUESTS } from '../data/quests';
 import { pacingForGoal } from '../data/route';
+import { LANE_WARMUP_ID } from '../data/workouts';
 import {
   addTrailMiles,
   addTrailReps,
@@ -22,7 +30,7 @@ import {
   getRoute,
 } from '../data/routes';
 import { xpProgress, levelFromXp, maxHpFor } from './leveling';
-import { loadGame, saveGame, clearGame } from './storage';
+import { loadGame, saveGame, clearGame, clearCardioDraft } from './storage';
 import { pullCloudSave, pushCloudSaveSoon } from './cloudSave';
 import { stamp, trim } from './history';
 import { computeRecovery } from './recovery';
@@ -146,6 +154,7 @@ function reducer(state, action) {
       return hydrateSave(action.payload);
 
     case 'RESET':
+      if (isPracticeMode()) return hydrateSave(createPracticeSave(FRESH, today()));
       return {
         ...FRESH,
         meta: { createdAt: today(), lastPlayedDate: today(), sparDone: false },
@@ -174,6 +183,10 @@ function reducer(state, action) {
         playerOutfit: state.playerOutfit || action.payload.outfitId,
         playerGender: state.playerGender || action.payload.gender,
       };
+
+    case 'SET_PLAYER_OUTFIT':
+      if (!validPlayerOutfit(action.payload?.outfitId) || !state.playerGender) return state;
+      return { ...state, playerOutfit: action.payload.outfitId };
 
     case 'ADD_DISTANCE': {
       const mi = Math.max(0, action.payload.miles || 0);
@@ -304,11 +317,23 @@ function reducer(state, action) {
       };
     }
 
+    case 'COLLECT_HOME_MANUAL':
+      return collectHomeManual(state);
+
+    case 'TEACH_TRAIL_MOVE':
+      return teachTrailMove(state, action.payload);
+
+    case 'ADVANCE_BATTLE_MOVES': {
+      const round = battleMoveRound(state.meta.battleMoveRound);
+      if (round !== action.payload.round) return state;
+      return { ...state, meta: { ...state.meta, battleMoveRound: round + 1 } };
+    }
+
     case 'USE_ITEM': {
       const { itemId } = action.payload;
       if (!state.bag[itemId] || state.bag[itemId] <= 0) return state;
       const item = getItem(itemId);
-      if (!item.effect) return state;
+      if (!item?.effect) return state;
       let next = updateActive(state, (m) => applyEffect(m, item.effect));
       next = { ...next, bag: { ...state.bag, [itemId]: state.bag[itemId] - 1 } };
       return item.logAs ? logModule(next, item.logAs, { mintCredit: false }) : next;
@@ -416,7 +441,7 @@ function reducer(state, action) {
           discoveredCharms = { ...discoveredCharms, [charm.id]: true };
         }
       }
-      return {
+      return grantKeeperManuals({
         ...withHeart,
         trails: clear.trails,
         bag,
@@ -430,7 +455,7 @@ function reducer(state, action) {
         },
         dex: spar ? state.dex : seenDex(state.dex, targetId),
         meta: spar ? { ...state.meta, sparDone: true } : state.meta,
-      };
+      });
     }
 
     case 'CATCH': {
@@ -522,7 +547,8 @@ function reducer(state, action) {
     }
 
     case 'COMPLETE_WORKOUT': {
-      const { xp = 0, bond = 0 } = action.payload.reward || {};
+      const { workoutId, reward, sets } = action.payload;
+      const { xp = 0, bond = 0 } = reward || {};
       const mult = pacingForGoal(state.goalId).workoutXpMult || 1;
       const next = updateActive(state, (m) => {
         let mem = applyEffect(
@@ -541,18 +567,18 @@ function reducer(state, action) {
           xp: Math.round(xp * mult),
           bond,
           workouts: 1,
+          ...(workoutId === LANE_WARMUP_ID ? { laneWarmup: true } : {}),
           load: Math.round(xp * mult * LOAD_PER_WORKOUT_XP * 10) / 10,
         }),
         stats: {
           ...state.stats,
           creditCarry: paid.creditCarry,
-          sets: state.stats.sets + (action.payload.sets || 1),
+          sets: state.stats.sets + (sets || 1),
           workoutsDone: state.stats.workoutsDone + 1,
-          exercises: action.payload.workoutId
+          exercises: workoutId
             ? {
               ...state.stats.exercises,
-              [`workout:${action.payload.workoutId}`]:
-                (state.stats.exercises[`workout:${action.payload.workoutId}`] || 0) + 1,
+              [`workout:${workoutId}`]: (state.stats.exercises[`workout:${workoutId}`] || 0) + 1,
             }
             : state.stats.exercises,
         },
@@ -685,20 +711,25 @@ export function GameProvider({ children }) {
   const [state, dispatch] = useReducer(reducer, FRESH);
   const [hydrated, setHydrated] = React.useState(false);
   const [saveError, setSaveError] = React.useState(null);
+  const [practiceEpoch, setPracticeEpoch] = React.useState(0);
+  const practice = isPracticeMode();
 
   useEffect(() => {
     let mounted = true;
     (async () => {
       const saved = await loadGame();
       if (mounted && saved) dispatch({ type: 'HYDRATE', payload: saved });
-      if (!saved || !saved.started) {
+      if (mounted && !saved && practice) {
+        dispatch({ type: 'HYDRATE', payload: createPracticeSave(FRESH, today()) });
+      }
+      if (!practice && (!saved || !saved.started)) {
         const cloud = await pullCloudSave();
         if (mounted && cloud) dispatch({ type: 'HYDRATE', payload: cloud });
       }
       if (mounted) setHydrated(true);
     })();
     return () => { mounted = false; };
-  }, []);
+  }, [practice]);
 
   useEffect(() => {
     if (!hydrated) return undefined;
@@ -711,7 +742,25 @@ export function GameProvider({ children }) {
     return () => { cancelled = true; };
   }, [state, hydrated]);
 
-  return <GameContext.Provider value={{ state, dispatch, hydrated, saveError }}>{children}</GameContext.Provider>;
+  const resetPractice = async () => {
+    if (!practice) return;
+    const fresh = hydrateSave(createPracticeSave(FRESH, today()));
+    const ok = await saveGame(fresh);
+    if (!ok) { setSaveError('Could not reset practice. Please try again.'); return; }
+    await clearCardioDraft();
+    forgetAll();
+    dispatch({ type: 'HYDRATE', payload: fresh });
+    setPracticeEpoch((value) => value + 1);
+  };
+
+  return (
+    <GameContext.Provider value={{ state, dispatch, hydrated, saveError, practice }}>
+      <View style={{ flex: 1 }}>
+        {practice ? <PracticeBanner onReset={resetPractice} /> : null}
+        <View key={practiceEpoch} style={{ flex: 1 }}>{children}</View>
+      </View>
+    </GameContext.Provider>
+  );
 }
 
 export function useGame() {

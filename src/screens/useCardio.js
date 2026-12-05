@@ -10,10 +10,12 @@
 // reducer's distance policy reserves trail quota, milestones and Quest Credits
 // for a selected route; the trail caller alone decides encounters.
 
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useGame, useDistance } from '../state';
 import { PICKUP_POOL, getItem } from '../data/items';
 import { playSfx } from '../audio';
+import { isPracticeMode, practiceStepCount } from '../state/practice';
+import { STEPS_PER_MILE } from '../data/route';
 
 // A step counter speaks at footfall cadence; GPS speaks in coarser samples.
 // Holding the bike pose across the expected gap prevents a rider from visibly
@@ -50,7 +52,24 @@ export const STROKE_MOVING_MS = 3000;
 
 export default function useCardio({ active = true, gpsOnly = false, activity, onDelta, onMilestone, routeId } = {}) {
   const { state, dispatch } = useGame();
-  const dist = useDistance();
+  const practice = isPracticeMode();
+  const sensed = useDistance({ enabled: !practice });
+  const [sample, setSample] = useState({ miles: 0, steps: 0 });
+  const advancePractice = useCallback((value) => {
+    const steps = practiceStepCount(value, practice);
+    if (!steps) return;
+    setSample((previous) => ({
+      miles: previous.miles + steps / STEPS_PER_MILE,
+      steps: previous.steps + steps,
+    }));
+  }, [practice]);
+  const dist = practice ? {
+    ...sensed,
+    ...sample,
+    source: 'practice',
+    showInjector: false,
+    advancePractice,
+  } : sensed;
   const [moving, setMoving] = useState(false);
 
   const lastMiles = useRef(0);
@@ -65,7 +84,7 @@ export default function useCardio({ active = true, gpsOnly = false, activity, on
     // while somebody walks around the room, so park the baseline whenever the
     // console is inactive. A bike is GPS-only for the same reason: walking to
     // the gym cannot become the first hundred metres of a ride.
-    if (!active || (gpsOnly && !dist.running)) {
+    if (!active || (gpsOnly && !dist.running && !practice)) {
       lastMiles.current = dist.miles;
       lastSteps.current = dist.steps;
       return;
@@ -91,7 +110,7 @@ export default function useCardio({ active = true, gpsOnly = false, activity, on
 
     if (cbs.current.onDelta) cbs.current.onDelta(dM, dS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dist.miles, dist.steps, dist.running, active, gpsOnly]);
+  }, [dist.miles, dist.steps, dist.running, active, gpsOnly, practice]);
 
   // Milestones are counted by the reducer, so watching the stat is the honest
   // way to notice one: it cannot report a milestone that was not actually paid.

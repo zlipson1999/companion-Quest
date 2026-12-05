@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "authored_date": "2026-12-02",
+  "technique": "New original SVG path drawings authored in code; no raster transformation, thresholding or tracing of old pixels.",
+  "brief": "Early-2000s through mid-2010s original handheld adventure presentation. Rounded objects, clear ink-blue contour, restrained cel shading, pale highlights and warm gold details. Preserve each existing item/token/badge identity and all game IDs and mechanics.",
+  "rendering_contract": {
+    "view_box": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "inspected_sizes": [
+      24,
+      40,
+      64
+    ],
+    "native_renderer": "src/components/GameIcon.js",
+    "token_adapter": "src/components/TokenSprite.js",
+    "crop": "No cropping: every complete path is within the fixed view box.",
+    "missing_art": "A neutral newly drawn UI emblem retains the requested actor footprint. Never render indexed or substitute creature art."
+  },
+  "vector_source": "src/data/handheldIcons.js",
+  "vector_source_sha256": "63cdee28146fd35c395a2b9331f3a820b2aee5420de2bbf57dcee2def613a92c",
+  "preview": "assets/illustrated/ui-icons/preview.svg",
+  "preview_command": "node --import ./tools/register-esm.mjs tools/preview_handheld_icons.mjs",
+  "retained_current_character_art": {
+    "companion_portraits": 190,
+    "companion_gaits": 190,
+    "compact_human_kits": 11,
+    "reason": "Inspected current atlas samples and verified complete live roster coverage. Existing new artwork already matches the agreed rounded, outlined direction and preserves original anatomy."
+  },
+  "archived_runtime_registries": [
+    "src/data/itemImages.js",
+    "src/data/tokenImages.js",
+    "src/data/companionImages.js",
+    "src/data/portraitImages.js",
+    "src/data/sprites.js"
+  ],
+  "assets": [
+    {
+      "key": "item_apple",
+      "kind": "item",
+      "label": "Crisp Apple",
+      "preserved_form": "Red and golden apple with brown stem and green leaf.",
+      "identity_reference": "assets/items/item_apple.png",
+      "identity_reference_sha256": "c68df81c940ed5a3ab20640cdd181926139e1a5af285c926fd0a1e1971997c51",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_water",
+      "kind": "item",
+      "label": "Spring Water",
+      "preserved_form": "Rounded clear spring-water bottle, cork, tied collar and leaf.",
+      "identity_reference": "assets/items/item_water.png",
+      "identity_reference_sha256": "31d3fd6b39b903c8a13b87de8439583e2fc93571a3089ee80b8831382df93f3c",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_energybar",
+      "kind": "item",
+      "label": "Energy Bar",
+      "preserved_form": "Golden wrapped oat bar with exposed ends and a pale paper band.",
+      "identity_reference": "assets/items/item_energybar.png",
+      "identity_reference_sha256": "388f0339396fd07e66941d600ec79fc2e865795736ca1ed7496b6a7af6437ed8",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_charm",
+      "kind": "item",
+      "label": "Bond Charm",
+      "preserved_form": "Pink heart pendant with golden rim and teal center stone.",
+      "identity_reference": "assets/items/item_charm.png",
+      "identity_reference_sha256": "4f08cdca1b44b7b97a706afa4da3803725fc728939caf976f4a2bb764c4c61e7",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_knot",
+      "kind": "item",
+      "label": "Kinship Knot",
+      "preserved_form": "Two interwoven golden and teal cord loops with a blue central bond spark.",
+      "identity_reference": "assets/items/item_knot.png",
+      "identity_reference_sha256": "2a2ce8027a0e16afba037fb1d54570877f44b33b9a37e73d483c850e6467d080",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_smoothie_green",
+      "kind": "item",
+      "label": "Field Greens Blend",
+      "preserved_form": "Green smoothie in a lidded cup with one straw.",
+      "identity_reference": "assets/items/item_smoothie_green.png",
+      "identity_reference_sha256": "74966f99500215c8494ed1dd5d0366a613bf0aa526c94818f408b7518685fcd9",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_smoothie_berry",
+      "kind": "item",
+      "label": "Bramble Blend",
+      "preserved_form": "Berry smoothie in a lidded cup with two straws and berries.",
+      "identity_reference": "assets/items/item_smoothie_berry.png",
+      "identity_reference_sha256": "ea91f1a7bda52f89cb9abdeaa6b1b1d560211536bb3d6ca8658389949337a70d",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "item_smoothie_gold",
+      "kind": "item",
+      "label": "Sunrise Blend",
+      "preserved_form": "Golden sunrise smoothie in a lidded cup with one straw.",
+      "identity_reference": "assets/items/item_smoothie_gold.png",
+      "identity_reference_sha256": "7e4408fba11c53fd28dfd551a3e601282721aa21fa250334cf4de6a657290c60",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "second-wind-band",
+      "kind": "charm",
+      "label": "Second Wind Band",
+      "preserved_form": "Green wrist band with a silver leaf medallion.",
+      "identity_reference": "assets/items/second-wind-band.png",
+      "identity_reference_sha256": "d40ed7dba89bb105a40c96179c24c3f4785c88525d2151bdba7abf7fa47e4774",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "morning-dew",
+      "kind": "charm",
+      "label": "Morning Dew",
+      "preserved_form": "Rounded blue teardrop charm with a silver cap.",
+      "identity_reference": "assets/items/morning-dew.png",
+      "identity_reference_sha256": "cab4aa070bef4333fe7a0bf9d6672c1da2f962ead9e074202b7081bcc9ecf90f",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "pace-token",
+      "kind": "charm",
+      "label": "Pace Token",
+      "preserved_form": "Round gray medallion with an orange spiral and cord loop.",
+      "identity_reference": "assets/items/pace-token.png",
+      "identity_reference_sha256": "2c0d55e4a07586f833d9d2845b5778b57f6846ee02ea3718286db1e4890098cb",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "momentum-feather",
+      "kind": "charm",
+      "label": "Momentum Feather",
+      "preserved_form": "Orange feather with a round golden attachment.",
+      "identity_reference": "assets/items/momentum-feather.png",
+      "identity_reference_sha256": "5ba573b7d1be0ed500da527f8cc6866f5a27265986cc96ffbcadbcffe9b4fb2f",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "hydration-bead",
+      "kind": "charm",
+      "label": "Hydration Bead",
+      "preserved_form": "Pointed aqua teardrop gemstone in a silver frame.",
+      "identity_reference": "assets/items/hydration-bead.png",
+      "identity_reference_sha256": "dbe463161519dc24ea3afbfe86ac30baf2bfef33e42eee4e339d32302fb3fefe",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "recovery-shell",
+      "kind": "charm",
+      "label": "Recovery Shell",
+      "preserved_form": "Blue coiled shell divided by pale cream ribs.",
+      "identity_reference": "assets/items/recovery-shell.png",
+      "identity_reference_sha256": "a92cf25e92233d747dc773ffc1d9a5c56627638851b61f442ace9f3a22094974",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "steady-cord",
+      "kind": "charm",
+      "label": "Steady Cord",
+      "preserved_form": "Coiled blue cord bracelet with a linked silver clasp.",
+      "identity_reference": "assets/items/steady-cord.png",
+      "identity_reference_sha256": "4525bc8283c14a67f13a2bb634cb1677144356cfff466aa29214c7c01f132c0e",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "trail-spark",
+      "kind": "charm",
+      "label": "Trail Spark",
+      "preserved_form": "Golden faceted crystal with angular mounting and a small spark.",
+      "identity_reference": "assets/items/trail-spark.png",
+      "identity_reference_sha256": "f50f03503fe35b381fc00d30ed1e94a450f0b4b1cd274e88dd696825b8dcc436",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "balance-root",
+      "kind": "charm",
+      "label": "Balance Root",
+      "preserved_form": "Interwoven brown root ring around a green faceted stone.",
+      "identity_reference": "assets/items/balance-root.png",
+      "identity_reference_sha256": "2de7f1fb2472abac2a9042e3f0cc7ded2534399f6551606248eb6d5357b7ebda",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "form-ribbon",
+      "kind": "charm",
+      "label": "Form Ribbon",
+      "preserved_form": "Long curled pink ribbon with a folded tail.",
+      "identity_reference": "assets/items/form-ribbon.png",
+      "identity_reference_sha256": "5b89fad72f2f4e6e507c0abc432a91e10ff664999d9775f5927983cc91e1348a",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "focus-stone",
+      "kind": "charm",
+      "label": "Focus Stone",
+      "preserved_form": "Tall purple faceted stone secured by a dark pronged setting.",
+      "identity_reference": "assets/items/focus-stone.png",
+      "identity_reference_sha256": "0971a4193d1ddd8ccb3ab60bcb906bf953a502ef6cd1c100c5b096bcefbef87f",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "fuelseed",
+      "kind": "charm",
+      "label": "Fuelseed",
+      "preserved_form": "Golden seed with curled husk sections and a pale inner kernel.",
+      "identity_reference": "assets/items/fuelseed.png",
+      "identity_reference_sha256": "b03f293c904a8e8e16eae2bed699c11125ec50e024eaf2acadd0c3d166ef34f1",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "breath-bell",
+      "kind": "charm",
+      "label": "Breath Bell",
+      "preserved_form": "Bronze bell with a green hanging strap and round clapper.",
+      "identity_reference": "assets/items/breath-bell.png",
+      "identity_reference_sha256": "aa088d005ab2261f378f6d8052d79373872090caea032936e74ef0e48da13763",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "restleaf-charm",
+      "kind": "charm",
+      "label": "Restleaf Charm",
+      "preserved_form": "Green leaf pendant with a spiral vein and a golden ring.",
+      "identity_reference": "assets/items/restleaf-charm.png",
+      "identity_reference_sha256": "6e8eefcbd7698b7fbe28d6c47ff01ca5f89f924566bccc5acfe2d2a899632290",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "kinship-thread",
+      "kind": "charm",
+      "label": "Kinship Thread",
+      "preserved_form": "Wooden spool wound with teal and gold braided thread.",
+      "identity_reference": "assets/items/kinship-thread.png",
+      "identity_reference_sha256": "a4021865e5d03674dfc14b2f8a86c6a03f568c9bae347ff28ddc744c72830ac2",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "grove-badge",
+      "kind": "badge",
+      "label": "Grove Badge",
+      "preserved_form": "Gold-edged green maple leaf with a round central gem.",
+      "identity_reference": "tools/reference_art/badges/grove-badge.png",
+      "identity_reference_sha256": "90213fa5ea856b7c8cff2824e76ddf714928beb13c147afd2d72f101c8abd672",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "tideglass-badge",
+      "kind": "badge",
+      "label": "Tideglass Badge",
+      "preserved_form": "Aqua shard with a curled wave and pale rim.",
+      "identity_reference": "tools/reference_art/badges/tideglass-badge.png",
+      "identity_reference_sha256": "0ac4e4a78e3640a0c096e8f18dd461ecd3813effac440eab084d58a3f29b9e8e",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mesa-badge",
+      "kind": "badge",
+      "label": "Mesa Badge",
+      "preserved_form": "Golden hexagonal frame containing a red mesa and small sun.",
+      "identity_reference": "tools/reference_art/badges/mesa-badge.png",
+      "identity_reference_sha256": "a180e4d446c90993e282fc1a51654b7533c998216b22018c5dccf3da20cee145",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "fen-badge",
+      "kind": "badge",
+      "label": "Moonfen Badge",
+      "preserved_form": "Purple and teal flower petals surrounding a pale moon.",
+      "identity_reference": "tools/reference_art/badges/fen-badge.png",
+      "identity_reference_sha256": "4103659b2caea2d0a31b21535a52dbdfc50af8063e9a5f95144e99f293106f9a",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "frost-badge",
+      "kind": "badge",
+      "label": "Frostpine Badge",
+      "preserved_form": "Icy six-pointed frame containing a conifer.",
+      "identity_reference": "tools/reference_art/badges/frost-badge.png",
+      "identity_reference_sha256": "0a3c9b04cb1be10cee569a07e6c3463469f33ec2f1fbf5470be96eb4ba9f19b5",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "copper-badge",
+      "kind": "badge",
+      "label": "Copper Canyon Badge",
+      "preserved_form": "Copper-rimmed green ring with a pendant-shaped emerald at the bottom.",
+      "identity_reference": "tools/reference_art/badges/copper-badge.png",
+      "identity_reference_sha256": "5fccf4f9542dd80dfea73b2c68f663fdd55ce7ec54621cdfc0973071e124d1e4",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "prairie-badge",
+      "kind": "badge",
+      "label": "Starfall Badge",
+      "preserved_form": "Tapered night-blue comet shape with a gold star and wheat-like trail.",
+      "identity_reference": "tools/reference_art/badges/prairie-badge.png",
+      "identity_reference_sha256": "0f84eb99c86d4a6eb1c3666335ac00c72593b8cf82189d5b1a65af0e1ef63250",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "orchard-badge",
+      "kind": "badge",
+      "label": "Amber Orchard Badge",
+      "preserved_form": "Cluster of warm gold and amber honeycomb cells.",
+      "identity_reference": "tools/reference_art/badges/orchard-badge.png",
+      "identity_reference_sha256": "0aba2431fb683648e32c742029617dcb7203ddb4fbaca7525c71456a7eaa1e58",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "summit-badge",
+      "kind": "badge",
+      "label": "Thunderstep Badge",
+      "preserved_form": "Mountain diamond with blue clouds, gold lightning and a red top jewel.",
+      "identity_reference": "tools/reference_art/badges/summit-badge.png",
+      "identity_reference_sha256": "f0989afe149926dab3e64d927ab73277faf3b7d6031bd25bf7bd1e4b448bc082",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "rootwater-badge",
+      "kind": "badge",
+      "label": "Mangrove Badge",
+      "preserved_form": "An arch of green and brown mangrove roots above rippling water.",
+      "identity_reference": "tools/reference_art/badges/rootwater-badge.png",
+      "identity_reference_sha256": "f2d98c0d9f5b45577babce0d879607ebcc2b586be8b91c39acfc5a499e1f08e9",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "horizon-badge",
+      "kind": "badge",
+      "label": "Deep Horizon Badge",
+      "preserved_form": "Dark blue scalloped shield with a coiled wave, pale center and gold horizon.",
+      "identity_reference": "tools/reference_art/badges/horizon-badge.png",
+      "identity_reference_sha256": "5ee1799693bbf222718e1214381e4bea963e8dacf45c09708a681abb7e58b343",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_droplet",
+      "kind": "module",
+      "label": "Hydration",
+      "preserved_form": "Blue droplet for the existing Hydration habit.",
+      "identity_reference": "src/modules/hydration.js",
+      "identity_reference_sha256": "763e00000183faef5e0faa97c411af43c67ea7bf3da443390e12f50401a493a1",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_plate",
+      "kind": "module",
+      "label": "Nourish",
+      "preserved_form": "Produce and grain bowl for the existing Nourish habit.",
+      "identity_reference": "src/modules/diet.js",
+      "identity_reference_sha256": "42e6bb4fcc441bd0e84bd582c218cf83536578975c82798053b82527e5197803",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_barbell",
+      "kind": "module",
+      "label": "Forge",
+      "preserved_form": "Blue barbell with gold grip for the existing Forge habit.",
+      "identity_reference": "src/modules/forge/index.js",
+      "identity_reference_sha256": "81f1d7f2614c6b723631f16500ee01b3a80a2f1d319512ecd794a647207283e1",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_moon",
+      "kind": "module",
+      "label": "Sleep",
+      "preserved_form": "Golden crescent with a small star for the existing Sleep habit.",
+      "identity_reference": "src/modules/sleep.js",
+      "identity_reference_sha256": "e146501bfb713b07c8d3ebe1fd596a6c987091a115665790d5fe6e5e733bb666",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_still",
+      "kind": "module",
+      "label": "Stillness",
+      "preserved_form": "Leaf above calm ripples for the existing Stillness habit.",
+      "identity_reference": "src/modules/meditation.js",
+      "identity_reference_sha256": "0ca1ba90c6483d7de8ce11be6de069e91217fc936ea61f301fe58456835a6ce1",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "mod_check",
+      "kind": "module",
+      "label": "Habit check-in",
+      "preserved_form": "Green checkmark for an existing module without its own named art.",
+      "identity_reference": "src/modules/index.js",
+      "identity_reference_sha256": "022a504d15ac1a2c2dbf19818353e70f10e52baef2c8a34e6290653a401907ed",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_stride",
+      "kind": "token",
+      "label": "Stride Token",
+      "preserved_form": "Octagonal token with shoe and trail marks.",
+      "identity_reference": "assets/items/tokens/stride.png",
+      "identity_reference_sha256": "9bf5672004a9f7a4843b453db95942d96b98dbc1551958121e40fc2791760aa2",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_forge",
+      "kind": "token",
+      "label": "Forge Token",
+      "preserved_form": "Octagonal token with barbell.",
+      "identity_reference": "assets/items/tokens/forge.png",
+      "identity_reference_sha256": "3f629ac90d49dc3b1f15b283d808f888154df25179e96d49dde43b8189736abd",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_harvest",
+      "kind": "token",
+      "label": "Harvest Token",
+      "preserved_form": "Octagonal token with a bowl of grain and produce.",
+      "identity_reference": "assets/items/tokens/harvest.png",
+      "identity_reference_sha256": "be78f442bc9206c71b1466226aa07372a1959068376ec031cb4e9b28b39b6321",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_rill",
+      "kind": "token",
+      "label": "Rill Token",
+      "preserved_form": "Octagonal token with a water bottle and ripples.",
+      "identity_reference": "assets/items/tokens/rill.png",
+      "identity_reference_sha256": "9b13c28fa06d660f0eeb92a9920d4953b6fff30a350f3a9dddbc4f4cfa6c66dc",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_hearth",
+      "kind": "token",
+      "label": "Hearth Token",
+      "preserved_form": "Octagonal token with moon and pillow.",
+      "identity_reference": "assets/items/tokens/hearth.png",
+      "identity_reference_sha256": "270bda7c05a6d14d945dd7f5c4a71e1869c7a3847aebbb65d8e9827e862b07d2",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_stillwater",
+      "kind": "token",
+      "label": "Stillwater Token",
+      "preserved_form": "Octagonal token with a leaf and still-water ripples.",
+      "identity_reference": "assets/items/tokens/stillwater.png",
+      "identity_reference_sha256": "0c1c49c1cf37b1461dbd1e965dd7e6cad3ad332e210951ec39f9899802638721",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "token_root",
+      "kind": "token",
+      "label": "Root Token",
+      "preserved_form": "Octagonal token with checked calendar, leaves and roots.",
+      "identity_reference": "assets/items/tokens/root.png",
+      "identity_reference_sha256": "3a60263d435659faa21a307ac844ee38bdd7cc541792bdbb574c2203cea081b5",
+      "vector_source": "src/data/handheldIcons.js"
+    },
+    {
+      "key": "ui_art_pending",
+      "kind": "placeholder",
+      "label": "Illustration unavailable",
+      "preserved_form": "Quiet compass-like UI emblem; no person or creature substitution.",
+      "identity_reference": null,
+      "vector_source": "src/data/handheldIcons.js"
+    }
+  ]
+}

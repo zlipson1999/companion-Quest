@@ -1,0 +1,75 @@
+{
+  "tool": "built-in image_gen",
+  "intent": "Original game scenery adapted from the user's14 supplied references",
+  "layout": "Four equal-width panorama rows per square source atlas; preserve original raster bytes.",
+  "atlases": [
+    {
+      "id": "a",
+      "file": "assets/handheld-world/trail-horizons-a.png",
+      "rows": [
+        "forest",
+        "deep-forest",
+        "meadow",
+        "coast"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art environment atlas for Companion Quest, a polished elevated-view adventure game. Adapt the supplied reference images into NEW matching original scenery. Create ONE square atlas with exactly FOUR equally tall horizontal panorama bands, stacked top to bottom, each spanning the entire width. No border, no gutter, no writing, no labels, no logo, no watermark, no characters, no HUD. Square 2048x2048 composition; each of the four panoramas has a very wide 4:1 aspect ratio. Each is a complete distant landscape intended to occupy the horizon above a playable bird's-eye path. All major landmarks must be within the central 70% of each band. Keep generous scenic depth and a high, gently downward looking camera. Do NOT put a big foreground road converging to a vanishing point; the game draws its own real winding path below these horizons. Consistent premium 16-bit pixel-art language: clean deliberate clusters, richly shaded natural materials, crisp stepping at silhouettes, restrained dithering, no blurry painting, no thick cartoon outlines. Beautiful layered depth, luminous atmosphere, readable landmarks. Lower quarter of every band should transition into that biome's matching midground vegetation or rock shelf, ready to connect to an elevated playable map. The references specify palette, atmosphere and natural forms; recompose their portrait subjects into these wide scenes. TOP band 1 FOREST: reference1 pine-framed snowy mountain valley, cloud towers, layered teal evergreen ridges, stream glints, fresh green mossy lower rim. Band2 DEEP FOREST: reference2 enormous old trunks and turquoise woodland depth with warm golden canopy rays, open central distant woodland, moss-green lower rim. Band3 MEADOW: reference3 rolling golden-green prairie with grand cream clouds and open grassy hills, warm olive and straw foreground, no dense forest. BOTTOM band4 COAST: reference4 lofty gray stone coastal cliffs with vivid leafy crowns, turquoise-blue sea, sunlight and white clouds; broad rocky grass headland lower rim. Preserve each scene's clearly different palette while using identical pixel detail scale.",
+      "referenceFiles": [
+        "docs/visual-references/biomes/image(20261203-152120).webp",
+        "docs/visual-references/biomes/image(20261203-152133).webp",
+        "docs/visual-references/biomes/image(20261203-152147).webp",
+        "docs/visual-references/biomes/image(20261203-152212).webp"
+      ]
+    },
+    {
+      "id": "b",
+      "file": "assets/handheld-world/trail-horizons-b.png",
+      "rows": [
+        "arid",
+        "volcanic",
+        "snow",
+        "wetland"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art environment atlas for Companion Quest, a polished elevated-view adventure game. Adapt the supplied reference images into NEW matching original scenery. Create ONE square atlas with exactly FOUR equally tall horizontal panorama bands, stacked top to bottom, each spanning the entire width. No border, no gutter, no writing, no labels, no logo, no watermark, no characters, no HUD. Square 2048x2048 composition; each of the four panoramas has a very wide 4:1 aspect ratio. Each is a complete distant landscape intended to occupy the horizon above a playable bird's-eye path. All major landmarks must be within the central 70% of each band. Keep generous scenic depth and a high, gently downward looking camera. Do NOT put a big foreground road converging to a vanishing point; the game draws its own real winding path below these horizons. Consistent premium 16-bit pixel-art language: clean deliberate clusters, richly shaded natural materials, crisp stepping at silhouettes, restrained dithering, no blurry painting, no thick cartoon outlines. Beautiful layered depth, luminous atmosphere, readable landmarks. Lower quarter of every band should transition into that biome's matching midground vegetation or rock shelf, ready to connect to an elevated playable map. The references specify palette, atmosphere and natural forms; recompose their portrait subjects into these wide scenes. TOP band1 ARID: reference1 orange red sandstone dunes and mesa valley at sunset, cacti, peach sun and plum shadows, terracotta ochre lower rim. Band2 VOLCANIC: reference2 blue-charcoal basalt caldera with an imposing distant volcano and luminous orange lava channels, charcoal storm layers, slate/ember lower rim; no temple UI or structures. Band3 SNOW: reference3 frosted dark pine forest, cyan snow shadows, distant pink-gold winter sky and mountain gap; snowy icy-blue lower rim. BOTTOM band4 WETLAND: reference4 luminous pale turquoise freshwater pond surrounded by sage-green trees and pink reeds, warm canopy light, moss and reed-green banks lower rim. Every band must show rich scenic depth and be instantly distinct. Identical pixel detail scale across all four.",
+      "referenceFiles": [
+        "docs/visual-references/biomes/image(20261203-152409).webp",
+        "docs/visual-references/biomes/image(20261203-152425).webp",
+        "docs/visual-references/biomes/image(20261203-152441).webp",
+        "docs/visual-references/biomes/image(20261203-152454).webp"
+      ]
+    },
+    {
+      "id": "c",
+      "file": "assets/handheld-world/trail-horizons-c.png",
+      "rows": [
+        "rocky",
+        "ice-cavern",
+        "geothermal",
+        "orchard"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art environment atlas for Companion Quest, a polished elevated-view adventure game. Adapt the supplied reference images into NEW matching original scenery. Create ONE square atlas with exactly FOUR equally tall horizontal panorama bands, stacked top to bottom, each spanning the entire width. No border, no gutter, no writing, no labels, no logo, no watermark, no characters, no HUD. Square 2048x2048 composition; each of the four panoramas has a very wide 4:1 aspect ratio. Each is a complete distant landscape intended to occupy the horizon above a playable bird's-eye path. All major landmarks must be within the central 70% of each band. Keep generous scenic depth and a high, gently downward looking camera. Do NOT put a big foreground road converging to a vanishing point; the game draws its own real winding path below these horizons. Consistent premium 16-bit pixel-art language: clean deliberate clusters, richly shaded natural materials, crisp stepping at silhouettes, restrained dithering, no blurry painting, no thick cartoon outlines. Beautiful layered depth, luminous atmosphere, readable landmarks. Lower quarter of every band should transition into that biome's matching midground vegetation or rock shelf, ready to connect to an elevated playable map. The references specify palette, atmosphere and natural forms; recompose their portrait subjects into these wide scenes. TOP band1 ROCKY FOOTHILLS: adapt reference1 mountain language into exposed gray slate foothills, boulder shelves, sparse small pines, distant steep blue mountains and clear sky; stone and muted sage lower rim. Band2 ICE CAVERN: extend reference2 icy palette into a spectacular enclosed blue ice cavern, large crystalline ice walls, turquoise light from an opening, dark blue depth, pale icy shelf lower rim; no outdoor trees. Band3 GEOTHERMAL: reference3 terraced turquoise mineral pools in a mossy stone gorge with soft steam and dense ferns; translate its painterly surface into the SAME crisp pixel style as other bands, pale cream mineral stone and sage lower rim. BOTTOM band4 ORCHARD: reference4 warm amber apple orchard, rows of leafy fruit trees, red apple accents, pale blue sky and distant small countryside house, warm gold grass and brown wood lower rim. No large foreground apples or looming trunks.",
+      "referenceFiles": [
+        "docs/visual-references/biomes/image(20261203-152120).webp",
+        "docs/visual-references/biomes/image(20261203-152441).webp",
+        "docs/visual-references/biomes/image(20261203-152544).webp",
+        "docs/visual-references/biomes/image(20261203-152603).webp"
+      ]
+    },
+    {
+      "id": "d",
+      "file": "assets/handheld-world/trail-horizons-d.png",
+      "rows": [
+        "alpine",
+        "mangrove",
+        "petrified",
+        "moonstone"
+      ],
+      "prompt": "Use case: stylized-concept. Asset type: production pixel-art environment atlas for Companion Quest, a polished elevated-view adventure game. Adapt the supplied reference images into NEW matching original scenery. Create ONE square atlas with exactly FOUR equally tall horizontal panorama bands, stacked top to bottom, each spanning the entire width. No border, no gutter, no writing, no labels, no logo, no watermark, no characters, no HUD. Square 2048x2048 composition; each of the four panoramas has a very wide 4:1 aspect ratio. Each is a complete distant landscape intended to occupy the horizon above a playable bird's-eye path. All major landmarks must be within the central 70% of each band. Keep generous scenic depth and a high, gently downward looking camera. Do NOT put a big foreground road converging to a vanishing point; the game draws its own real winding path below these horizons. Consistent premium 16-bit pixel-art language: clean deliberate clusters, richly shaded natural materials, crisp stepping at silhouettes, restrained dithering, no blurry painting, no thick cartoon outlines. Beautiful layered depth, luminous atmosphere, readable landmarks. Lower quarter of every band should transition into that biome's matching midground vegetation or rock shelf, ready to connect to an elevated playable map. The references specify palette, atmosphere and natural forms; recompose their portrait subjects into these wide scenes. TOP band1 ALPINE TWILIGHT: reference1 sharply peaked snow mountains at dusk, rose horizon, blue-gray lake reflections and dark slender conifers; cool slate and sparse alpine grass lower rim. Band2 MANGROVE: reference2 misty green root forest with tangled mangrove trees and still dark teal channels, layered canopy, roots and mossy green bank lower rim. Band3 PETRIFIED FOREST: adapt reference3 dramatic plateau valley and monumental tree forms into beautiful ANCIENT STONE TREES, mineralized trunks with clear fossil growth rings and pale stone logs, sparse sage vegetation, layered distant mesas, turquoise sky, muted gray tan mauve minerals lower rim. It must clearly be petrified woodland rather than lush ordinary forest. BOTTOM band4 MOONSTONE: reference4 spectacular moonlit blue-violet starry sky above pale silver stone ruins and a distant valley, an enormous luminous moon in the upper part, indigo hills and silver mineral outcrops lower rim. Omit the red-cloaked person and all characters. Cohesive pixel style, with distinct intentional lighting.",
+      "referenceFiles": [
+        "docs/visual-references/biomes/image(20261203-152620).webp",
+        "docs/visual-references/biomes/image(20261203-152639).webp",
+        "docs/visual-references/biomes/image(20261203-152656).webp",
+        "docs/visual-references/biomes/image(20261203-152709).webp"
+      ]
+    }
+  ]
+}

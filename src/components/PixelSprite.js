@@ -1,27 +1,19 @@
-// Animated wrapper around PixelArt that knows the sprite registry. Handles the
-// classic handheld creature animations: a breathing idle, a shake + white flash
-// when hit, and a faint (fade + drop). Drive the hit animation by incrementing
-// `hitCount`.
-//
-// The idle used to be a three-pixel translate and nothing else, which slides a
-// rigid card: the silhouette never changed, so the creature never moved. It
-// alternates two DRAWN frames now (`data/idleFrame.js`) — the second is the
-// first with a row squeezed out of its torso, so the body compresses, the head
-// rides down and the feet stay planted. The translate is still there at one
-// pixel, opposed to the squash: the drawn frame carries the breath and the
-// motion just keeps it from sitting perfectly still between beats. At the old
-// three it swamped the one pixel the drawing was worth.
+// Animated art renderer. Illustrated atlases supply every person and
+// companion; the handheld vector registry supplies objects and UI emblems.
+// A failed atlas retains its footprint with a quiet, newly drawn placeholder.
+// Original indexed and painted masters stay in the repository for provenance
+// and tooling, but no legacy artwork can enter this rendering path.
+// Both current art paths share hit, lunge, faint and reduced-motion behavior.
+// Drive the hit animation by incrementing `hitCount`.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Image, PixelRatio } from 'react-native';
-import PixelArt from './PixelArt';
-import { SPRITES } from '../data/sprites';
-import { idleFrame } from '../data/idleFrame';
+import { Animated, Easing, View } from 'react-native';
 import useReducedMotion from '../state/useReducedMotion';
-import { lodGrid } from '../data/spriteLod';
-import { paletteFor } from '../data/spritePalette';
-import { standinSprite } from '../data/spriteStandins';
-import { ITEM_IMAGES } from '../data/itemImages';
+import { illustratedArtFor, silhouetteColorFor } from '../data/characterArt';
+import { handheldIconFor } from '../data/handheldIcons';
+import CroppedSprite from './CroppedSprite';
+import GameIcon from './GameIcon';
+import CharacterWearables from './CharacterWearables';
 
 // One beat of the idle. Matches the translate's leg so the drawn squash and the
 // movement are the same breath.
@@ -32,6 +24,14 @@ export default function PixelSprite({
   palette,
   size = 96,
   bob = false,
+  walking = false,
+  // A travelling scene supplies its distance-derived phase so footsteps,
+  // follower poses and ground motion share the same pause/visibility clock.
+  gaitCycle,
+  locomotion = false,
+  facing = 'down',
+  outfit,
+  backpack = false,
   hitCount = 0,
   // Increment to make the sprite lunge toward its opponent — the attack HAS a
   // body now instead of damage simply appearing on the other side.
@@ -39,13 +39,10 @@ export default function PixelSprite({
   lungeDir = { x: 1, y: 0 },
   fainting = false,
   flip = false,
+  silhouette,
   accessibilityLabel,
   style,
 }) {
-  const resolvedKey = SPRITES[spriteKey]
-    ? spriteKey
-    : standinSprite(spriteKey, typeof palette === 'string' ? palette : null, 1);
-  const sprite = SPRITES[resolvedKey] || SPRITES[spriteKey];
   const bobY = useRef(new Animated.Value(0)).current;
   const shakeX = useRef(new Animated.Value(0)).current;
   const flash = useRef(new Animated.Value(0)).current;
@@ -53,45 +50,62 @@ export default function PixelSprite({
   const lunge = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
   // Used instead of the white flash when motion is reduced.
   const hitDim = useRef(new Animated.Value(0)).current;
+  const imageBreath = useRef(new Animated.Value(0)).current;
   const [squashed, setSquashed] = useState(false);
+  const [failedImage, setFailedImage] = useState(null);
+  const [walkCycle, setWalkCycle] = useState(0);
   const reduce = useReducedMotion();
   const firstHit = useRef(true);
   const firstLunge = useRef(true);
-  const png = ITEM_IMAGES[spriteKey];
+  const sceneGait = gaitCycle !== undefined;
+  const requestedArt = illustratedArtFor(spriteKey, { outfit, palette, walking: walking && !reduce, locomotion, cycle: gaitCycle ?? walkCycle, facing, reduceMotion: reduce });
+  const illustratedArt = failedImage === spriteKey ? null : requestedArt;
+  const icon = handheldIconFor(spriteKey);
+  const tintColor = silhouetteColorFor(palette, silhouette);
 
-  // ONE timer drives the whole breath. An Animated.loop for the movement and a
-  // separate setInterval for the drawn frame is two clocks, and two clocks
-  // drift: within a minute the squash lands while the sprite is rising and the
-  // motion stops reading as one thing. The interval owns the beat and the
-  // translate follows the state it sets.
+  useEffect(() => {
+    if (!walking || reduce || sceneGait) { setWalkCycle(0); return undefined; }
+    const timer = setInterval(() => setWalkCycle((value) => (value + 1) % 4), 125);
+    return () => clearInterval(timer);
+  }, [walking, reduce, sceneGait]);
+
+  // One timer owns the idle beat; authored walking poses have their own gait.
   useEffect(() => {
     // A breath is small and continuous, but it is on every companion on every
     // screen at once — which is the definition of the thing this setting turns
     // off. It holds still instead.
-    if (!bob || reduce) {
+    if (!bob || walking || reduce) {
       setSquashed(false);
       return undefined;
     }
     const timer = setInterval(() => setSquashed((v) => !v), IDLE_BEAT_MS);
     return () => clearInterval(timer);
-  }, [bob, reduce]);
+  }, [bob, walking, reduce]);
 
-  // Tall on the up beat, squashed on the down beat — a creature is at its
-  // shortest when it has just settled, not when it is rising. The translate is
-  // the smaller half of the motion now; the drawn frame carries the breath, and
-  // at the old three pixels the slide swamped the pixel the drawing was worth.
+  // The illustrated breath is a subtle, foot-anchored change in scale.
+  // Objects may lift slightly on a completed habit, but never deform.
   useEffect(() => {
-    if (!bob || reduce) {
+    if (!bob || walking || reduce) {
       Animated.timing(bobY, { toValue: 0, duration: 200, useNativeDriver: true }).start();
+      imageBreath.stopAnimation();
+      imageBreath.setValue(0);
       return;
     }
-    Animated.timing(bobY, {
-      toValue: squashed ? 0 : -2,
-      duration: IDLE_BEAT_MS,
-      easing: Easing.inOut(Easing.ease),
-      useNativeDriver: true,
-    }).start();
-  }, [bob, squashed, bobY, reduce]);
+    Animated.parallel([
+      Animated.timing(bobY, {
+        toValue: squashed ? 0 : -2,
+        duration: IDLE_BEAT_MS,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }),
+      Animated.timing(imageBreath, {
+        toValue: squashed ? 1 : 0,
+        duration: IDLE_BEAT_MS,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      }),
+    ]).start();
+  }, [bob, walking, squashed, bobY, imageBreath, reduce]);
 
   useEffect(() => {
     if (firstHit.current) {
@@ -99,6 +113,10 @@ export default function PixelSprite({
       return;
     }
     if (reduce) {
+      shakeX.stopAnimation();
+      shakeX.setValue(0);
+      flash.stopAnimation();
+      flash.setValue(0);
       // A hit still has to be legible — the HP bar alone is easy to miss in the
       // middle of a turn — but a 60ms white overlay on a sprite being hit
       // repeatedly is a strobe, and the shake is the vestibular half. One slow
@@ -128,7 +146,11 @@ export default function PixelSprite({
     }
     // A lunge is the largest movement a sprite makes, so it is the first thing
     // to go: the attack still reads from the opponent's dip and the HP bar.
-    if (reduce) return;
+    if (reduce) {
+      lunge.stopAnimation();
+      lunge.setValue({ x: 0, y: 0 });
+      return;
+    }
     // Sharp out, soft back: the strike is fast and the recovery settles.
     Animated.sequence([
       Animated.timing(lunge, {
@@ -140,7 +162,7 @@ export default function PixelSprite({
       Animated.timing(lunge, { toValue: { x: 0, y: 0 }, duration: 240, easing: Easing.inOut(Easing.ease), useNativeDriver: true }),
     ]).start();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lungeCount]);
+  }, [lungeCount, reduce]);
 
   useEffect(() => {
     if (fainting) {
@@ -150,7 +172,7 @@ export default function PixelSprite({
     }
   }, [fainting, faint]);
 
-  const faintTranslate = faint.interpolate({ inputRange: [0, 1], outputRange: [0, 14] });
+  const faintTranslate = faint.interpolate({ inputRange: [0, 1], outputRange: [0, reduce ? 0 : 14] });
   const faintOpacity = faint.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
   // Fainting and being hit can overlap, so the two opacities multiply rather
   // than one winning.
@@ -160,7 +182,7 @@ export default function PixelSprite({
       opacity: Animated.multiply(faintOpacity, hitOpacity),
       transform: [
         { translateX: Animated.add(shakeX, lunge.x) },
-        { translateY: Animated.add(lunge.y, Animated.add(bobY, faintTranslate)) },
+        { translateY: Animated.add(lunge.y, Animated.add(requestedArt ? 0 : bobY, faintTranslate)) },
         { scaleX: flip ? -1 : 1 },
       ],
     },
@@ -172,69 +194,45 @@ export default function PixelSprite({
     accessibilityLabel,
   };
 
-  // Painted plates (charms, knot, shop food) — full isolated PNG, not the 96-cell trace.
-  if (png) {
+  if (illustratedArt) {
+    const height = size * illustratedArt.aspect;
+    const breathing = illustratedArt.kind === 'companion' && bob && !walking && !reduce ? {
+      transform: [
+        { translateY: imageBreath.interpolate({ inputRange: [0, 1], outputRange: [0, height * 0.006] }) },
+        { scaleX: imageBreath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.006] }) },
+        { scaleY: imageBreath.interpolate({ inputRange: [0, 1], outputRange: [1, 0.988] }) },
+      ],
+    } : null;
     return (
-      <Animated.View {...a11y} style={[{ width: size, height: size }, ...motionStyle]}>
-        <Image
-          source={png}
-          resizeMode="contain"
-          fadeDuration={0}
-          style={{ width: size, height: size }}
-        />
+      <Animated.View {...a11y} style={[{ width: size, height }, ...motionStyle]}>
+        <Animated.View style={[{ width: size, height }, breathing]}>
+          <CroppedSprite art={illustratedArt} size={size} tintColor={tintColor} flash={!reduce ? flash : null} onError={() => setFailedImage(spriteKey)} />
+          {illustratedArt.kind === 'person' && !tintColor ? <CharacterWearables art={illustratedArt}
+            size={size} outfit={outfit} backpack={backpack} /> : null}
+        </Animated.View>
       </Animated.View>
     );
   }
 
-  if (!sprite) return null;
-  // Traced art owns its palette; see data/spritePalette.js for why this is
-  // decided in one place rather than at each call site.
-  const pal = paletteFor(sprite, palette);
-  // The idle's second frame, squashed at FULL resolution — squashRows is
-  // measured against the grid it is given, and taking the row before the
-  // downsample keeps the breath a whole pixel after it.
-  const framed = bob && squashed ? idleFrame(resolvedKey, sprite.grid, size) : sprite.grid;
-  // Then the drawing that actually fits. A 96-row creature at 44 points gives
-  // each sprite pixel 0.92 of a device pixel, and PixelArt lays one View per
-  // run — so the layout has to snap sub-pixel boxes and neighbouring runs merge
-  // into each other. That is what turned every companion outside battle into a
-  // coloured blob. The cache key carries the squash, or the breathing frame and
-  // the still one would share an entry and the idle would stop moving.
-  const grid = lodGrid(
-    squashed ? `${resolvedKey}~sq` : resolvedKey,
-    framed,
-    pal,
-    size,
-    PixelRatio.get()
-  );
-  const cols = grid[0].length;
-  const rows = grid.length;
-  // Then snap a sprite pixel to a WHOLE number of device pixels.
-  //
-  // Choosing the right resolution is only half of it. 48 rows at 44 points is
-  // 1.83 device pixels per row, and a row cannot be 1.83 pixels tall — so the
-  // layout gives some rows two and some rows one, and the creature comes out
-  // in horizontal stripes. Fixing the density without fixing the snapping just
-  // trades a blob for a barcode; both halves are needed.
-  //
-  // The sprite therefore ends up a little larger or smaller than the size
-  // asked for — 44 becomes 48 here. That is the right trade at these scales:
-  // a few points of layout against every pixel landing where it was drawn.
-  const dpr = PixelRatio.get() || 1;
-  const px = Math.max(1, Math.round((size / cols) * dpr)) / dpr;
-  const w = cols * px;
-  const h = rows * px;
-  // Must cover the full 90-index alphabet: at 8 entries the flash overlay
-  // resolved to transparent for almost every pixel of a modern sprite, which
-  // made the hit flash invisible.
-  const whitePal = Array(96).fill('#ffffff');
-
-  return (
-    <Animated.View {...a11y} style={[{ width: w, height: h }, ...motionStyle]}>
-      <PixelArt grid={grid} palette={pal} pixelSize={px} />
-      <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: flash }}>
-        <PixelArt grid={grid} palette={whitePal} pixelSize={px} />
+  if (icon) {
+    return (
+      <Animated.View {...a11y} style={[{ width: size, height: size }, ...motionStyle]}>
+        <GameIcon iconKey={spriteKey} size={size} tintColor={tintColor} />
+        {!reduce ? <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: flash }}>
+          <GameIcon iconKey={spriteKey} size={size} tintColor="#ffffff" />
+        </Animated.View> : null}
       </Animated.View>
+    );
+  }
+
+  // Missing art is a neutral UI state, never a substitute creature or an old
+  // sprite. Keep the original footprint so a load failure cannot shift actors.
+  const height = size * (requestedArt ? requestedArt.aspect : 1);
+  return (
+    <Animated.View {...a11y} style={[{ width: size, height }, ...motionStyle]}>
+      <View pointerEvents="none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', opacity: 0.3 }}>
+        <GameIcon iconKey="ui_art_pending" size={Math.min(size * 0.5, 40)} />
+      </View>
     </Animated.View>
   );
 }

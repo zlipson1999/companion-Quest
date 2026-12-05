@@ -1,6 +1,7 @@
 // Load a save through every version gate. Isolated from the React provider
 // so a Node fixture can walk a v1 blob without Metro.
 
+import { battleMoveRound, normalizeTaughtMoves } from '../data/battleMoves';
 import { migrateGoalId } from '../data/goals';
 import { emptyTrails, normalizeTrails } from '../data/routes';
 import { rollAllModules, todayKey } from '../modules';
@@ -8,6 +9,7 @@ import { DEFAULT_BODY_WEIGHT_LB } from './cardioMaths';
 import { cardioTotals, normalizeCardioSessions } from './cardioHistory';
 import { normalizeGymCheckIns } from './gymCheckIns';
 import { trim } from './history';
+import { grantKeeperManuals } from './trailManuals';
 
 export const SAVE_VERSION = 14;
 
@@ -133,7 +135,7 @@ export function hydrateSave(saved) {
     },
     dex: { ...(saved.dex || {}) },
     settings: { ...FRESH.settings, ...(saved.settings || {}) },
-    meta: { ...FRESH.meta, ...(saved.meta || {}) },
+    meta: { ...FRESH.meta, ...(saved.meta || {}), battleMoveRound: battleMoveRound(saved.meta?.battleMoveRound) },
   };
   // Migrate a v1 single-companion save into a party.
   let party = Array.isArray(saved.party) ? saved.party : null;
@@ -151,6 +153,7 @@ export function hydrateSave(saved) {
       ...(m.behaviors || {}),
     },
     memories: Array.isArray(m.memories) ? m.memories : [],
+    taughtMoves: normalizeTaughtMoves(m.taughtMoves),
   }));
   merged.activeIndex = clamp(saved.activeIndex || 0, 0, Math.max(0, merged.party.length - 1));
   delete merged.companion;
@@ -252,5 +255,5 @@ export function hydrateSave(saved) {
     merged.stats.daysActive += 1;
   }
   merged.meta.lastPlayedDate = todayKey();
-  return merged;
+  return grantKeeperManuals(merged);
 }

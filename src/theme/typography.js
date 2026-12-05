@@ -1,16 +1,17 @@
-// Pixel font config. We use Press Start 2P everywhere for that handheld feel.
-// The font is loaded in App.js via @expo-google-fonts/press-start-2p.
+// Journal-style display headings with clear, native-resolution body copy.
+import { Platform } from 'react-native';
 
-export const FONT_FAMILY = 'PressStart2P_400Regular';
+export const FONT_FAMILY = Platform.select({ ios: 'System', android: 'sans-serif', default: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' });
+export const DISPLAY_FAMILY = Platform.select({ ios: 'Georgia', android: 'serif', default: 'Georgia, "Palatino Linotype", serif' });
 
 export const fonts = {
-  tiny: { fontFamily: FONT_FAMILY, fontSize: 7, lineHeight: 12 },
-  small: { fontFamily: FONT_FAMILY, fontSize: 9, lineHeight: 16 },
-  body: { fontFamily: FONT_FAMILY, fontSize: 11, lineHeight: 19 },
-  label: { fontFamily: FONT_FAMILY, fontSize: 12, lineHeight: 20 },
-  heading: { fontFamily: FONT_FAMILY, fontSize: 16, lineHeight: 26 },
-  title: { fontFamily: FONT_FAMILY, fontSize: 24, lineHeight: 34 },
-  hero: { fontFamily: FONT_FAMILY, fontSize: 30, lineHeight: 42 },
+  tiny: { fontFamily: FONT_FAMILY, fontSize: 12, lineHeight: 17, fontWeight: '500' },
+  small: { fontFamily: FONT_FAMILY, fontSize: 14, lineHeight: 20, fontWeight: '500' },
+  body: { fontFamily: FONT_FAMILY, fontSize: 16, lineHeight: 22, fontWeight: '500' },
+  label: { fontFamily: FONT_FAMILY, fontSize: 16, lineHeight: 22, fontWeight: '700' },
+  heading: { fontFamily: DISPLAY_FAMILY, fontSize: 24, lineHeight: 30, fontWeight: '800' },
+  title: { fontFamily: DISPLAY_FAMILY, fontSize: 32, lineHeight: 39, fontWeight: '800' },
+  hero: { fontFamily: DISPLAY_FAMILY, fontSize: 52, lineHeight: 58, fontWeight: '800' },
 };
 
 export default fonts;

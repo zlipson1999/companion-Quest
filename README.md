@@ -1,152 +1,242 @@
 # Companion Quest
 
-A wellness adventure that turns **real-life healthy behavior** into the
-game. Walk in real life and your companion moves with you; do real push-ups, squats,
-and planks to overcome obstacles; grow and evolve a friend who believes in you.
+An original creature-companion adventure where walking, exercise sessions, and
+daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
+befriend companions on the trails, and develop a Circle that evolves with you.
 
-Its identity comes from an original trail-and-care world, tactile pixel art,
-typewriter dialogue, bordered field-kit menus, exercise encounters, and original
-chiptune audio — using **100% original** creatures, art, and audio.
+[Play Companion Quest](https://zlipson1999.github.io/companion-Quest/) ·
+[Start a browser practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
 
-> **Core rule:** there are no "walk" buttons. Movement comes only from real
-> measurement — the OS step counter, the accelerometer detector when that is
-> unreachable, or GPS on a run. Battles are real exercise. The companion grows
-> from real behavior.
+Handheld pixel art gives Sunkist Lane warm timber, rich foliage, gravel walks,
+and layered woodland. Rowan guides players through town after the home
+tutorial, and Quest Fitness has distinct rowing, stair-climbing, and running
+animations. The roster includes 58 three-stage companion families and
+16 encounter opponents with drawn sprite art.
 
-## Quick start (Expo Go)
+Trails use one continuous scenic view across the full canvas. The title and
+forest trails use the mountain/forest vista; other trail environments use
+their regional scene crops. Perspective foreground objects and the party's
+walking poses share the same travel clock, so stopping freezes both together.
+Battle layouts keep the larger nearby companion and farther
+opponent clear of the status panels. Rooms open in a complete-room view that
+includes artwork beyond the map grid; a closer view is optional. Natural prop
+proportions, visible doors and stations, and clear controls remain part of the
+verified room presentation.
+
+All reachable runtime raster artwork comes from the current human, companion,
+and handheld-world asset sets. Older artwork remains in source control for
+provenance and archival checks. A missing character image shows a quiet new
+vector emblem; it never brings back an old indexed sprite. Menus, item and
+reward icons, meters, and navigation use the current code-native visual system.
+
+**Browser first, then iPhone and Android.** A separate browser practice adventure
+lets you play through the systems without a phone step counter. The normal
+journey keeps real activity and practice data separate. See the
+[project definition](docs/PROJECT_DEFINITION.md) for scope and release acceptance.
+
+## Play in a browser
+
+Install Node.js and npm, then run:
 
 ```bash
-npm install
-npx expo start
+npm ci
+npm run dev -- --port 4173
 ```
 
-Scan the QR code with **Expo Go** (iOS/Android).
+Open [localhost:4173](http://localhost:4173) and choose **Try a practice adventure**.
+You can also open [practice directly](http://localhost:4173/?practice=1).
 
-- **On a real phone:** the pedometer drives walking, and GPS drives outdoor runs
-  and Bike Rides started from the stationary bikes in Quest Fitness.
-- **Gym cardio stays gym cardio:** bicycle and treadmill miles are saved in the
-  Phone, Week, recent-session history and noticeboard sync, but never
-  advance a trail or its milestones and never earn Quest Credits.
-- **Reception is attendance only:** walking into the desk records the local date
-  and first arrival time for that day. Streaks, total check-in days and visit
-  history live in the Phone's Personal Tracker, and the desk's Quest Ledger
-  sells healthy-habit quests for 5–15 Quest Credits — their Tokens are proof,
-  not currency.
-- **On desktop/simulator/web:** a **DEV-ONLY step injector** appears on the Route
-  screen and the treadmill/rower deck (`+0.05mi / +0.25mi / +1mi`) so the loop can be
-  tested where there is no pedometer. It is gated on `__DEV__`, which is false in
-  **every release build — the published web build included** — so it is absent
-  from anything a player runs, not merely hidden on phones. That is the core rule
-  above being enforced rather than trusted; the consequence is that testing
-  anything downstream of distance in a release build needs a throwaway build with
-  the gate lifted.
+Practice starts with level-one Sproutle, Emberkit, and Dewbble, sample supplies,
+and the first trail. Use the trail's practice walking controls to reach
+discoveries and exercise challenges. Gym cardio consoles also provide sample
+activity controls. A persistent banner identifies practice and offers reset or
+exit. Practice has its own local save and cannot upload progress, access your
+account, or contact friends or the remote Coach. The normal save stays intact.
+See [practice mode](docs/PRACTICE.md) for the full isolation contract.
 
-Android needs the *Physical activity* permission (declared in `app.json`; Expo Go prompts).
+**Controls:** use arrow keys or WASD in rooms, click/tap a destination or station,
+or use the on-screen movement controls. Approach doors, furniture, and equipment
+to use them. Room navigation does not count as fitness distance. In a normal
+journey, trail distance comes from supported device sensors; the browser does
+not supply a phone pedometer.
+
+## Run on iPhone or Android
+
+```bash
+npm start
+```
+
+Open the project in a compatible Expo Go installation, or use the project's
+native development build. The phone journey uses the pedometer, accelerometer
+fallback, and supported GPS activities. Motion, location, and camera features
+need the relevant permissions. Camera form check is a live mirror with movement
+cues; exercise repetitions are confirmed by the player.
+
+Use [the phone test plan](docs/PHONE_TEST.md) to validate actual sensors,
+permission denial, interruption, and resume behavior. A successful JavaScript
+bundle or browser practice session does not verify those device features.
+
+## What is implemented
+
+- **A connected world:** Sunkist Lane, Quest Fitness, and a two-floor home with
+  interactive stations, doors, room memory, keyboard navigation, and touch controls.
+- **Companion progression:** 190 creature entries, comprising 174 companion forms
+  across 58 three-stage families and 16 obstacles. The Team, Creature Index,
+  bonding, leveling, and evolution systems use the existing roster and save data.
+- **Trail adventure:** 26 trails across 11 regions, discoveries, exercise
+  challenges, Kinship Knots, Keepers, regional Wardens, Quest Pins, and Trail Charms.
+- **Training:** preset sessions, the Workout Forge, movement guidance, a muscle
+  map, a camera mirror, and five cardio machine types with session history.
+- **Daily care:** hydration, nourishment, sleep, stillness, recipes, personal
+  tracking, and the weekly journal.
+- **Quest economy:** earned Quest Credits, supplies, shop purchases, and the
+  Quest Ledger. Completed sessions, challenge wins, habit goals, and eligible
+  movement contribute according to the existing reward rules. Gym cardio uses
+  measured active time and does not advance trail mileage or trail milestones.
+- **Persistent progress:** local saving and migrations, interrupted cardio
+  recovery, options, reduced motion, and original audio. Accounts, cloud saves,
+  friends, and remote Coach replies require a configured backend. Factual Coach
+  answers based on your saved game also work locally.
+
+These are implemented systems, not a claim that every platform or online
+provider has completed release validation. The
+[acceptance checklist](docs/PROJECT_DEFINITION.md#release-acceptance) separates
+code coverage, browser playtesting, and physical-device checks.
+
+## Build for web hosting
+
+```bash
+npm run build
+```
+
+This produces a production web export in `dist/` for a site hosted at the domain
+root, including the managed browser preview's hosting arrangement.
+
+For the repository's existing GitHub Pages subpath:
+
+```bash
+npm run build:web
+```
+
+`build:web` keeps the `/companion-Quest` base path from `app.json`. Override the
+base path explicitly for a different host:
+
+```bash
+CQ_WEB_BASE_URL= npm run build:web                 # domain root
+CQ_WEB_BASE_URL=/your-path npm run build:web       # custom subpath
+```
+
+The app uses its own router and Expo's single-page web output. Serve the export
+through an HTTP server; opening `dist/index.html` as a local file is not the
+supported launch path. See [deployment](docs/DEPLOY.md) for backend and native
+build configuration.
+
+## Verify changes
+
+The complete test command includes server checks, reproducible source-art
+checks, and guards for the current runtime artwork.
+Install their dependencies first:
+
+```bash
+npm ci
+npm --prefix server ci
+python3 -m pip install -r tools/requirements.txt
+npm test
+```
+
+The image tooling requires **Pillow==12.0.0**. The pin is intentional: other
+versions can change palette quantization and fail the committed-art comparison.
+The suite covers documentation, original art provenance, current character
+and icon coverage, world atlas bounds, scene crops, connected trail landscapes,
+complete-room framing, the runtime art import graph, saves, activity accounting,
+progression, practice isolation, navigation, and backend auth/friends behavior.
+It does not replace rendered UI inspection or testing with real motion, GPS,
+camera, and account providers.
+
+Focused current-art gates, also included in `npm test`:
+
+```bash
+python3 tools/check_handheld_world.py
+node --import ./tools/register-esm.mjs tools/test_world_scene_art.mjs
+node --import ./tools/register-esm.mjs tools/test_trail_landscape.mjs
+node --import ./tools/register-esm.mjs tools/test_world_frame.mjs
+node tools/test_runtime_art.mjs
+```
+
+The runtime guard follows local imports, re-exports, and literal loads from
+`App.js` without executing the application. Every reachable raster must exist
+in an approved current-art directory. Archived originals and the pre-compact
+human references must remain unreachable; unchanged audio is allowed.
+
+Bundle checks:
+
+```bash
+npm run build
+EXPO_OFFLINE=1 CI=1 npx expo export --platform android --output-dir /tmp/cq-android
+```
+
+When changing the original indexed-sprite or synthesized-audio pipeline:
+
+```bash
+python3 tools/make_sprites.py
+python3 tools/make_audio.py
+python3 tools/check_art.py
+```
+
+Inspect any generated diff. The sprite generator maintains archival indexed
+art and its reproduction checks; that art is not a runtime fallback. The audio
+generator maintains the existing sound assets. Neither generator recreates
+the new pixel-art world. All 13 current generation jobs are recorded in
+[generation-prompts.json](assets/handheld-world/generation-prompts.json), with
+output hashes and source metadata in
+[provenance.json](assets/handheld-world/provenance.json). Atlas layouts
+remain beside the runtime assets.
 
 ## Project structure
 
-```
+```text
 src/
-  theme/       palette + Trailkeeper tokens, pixel typography, metrics
-  data/        original creatures, goals, items, exercises, obstacles, workouts,
-               the four maps (+ floor zones), 140 movements, 74 recipes, the
-               shop, route tuning, and the GENERATED sprites.js / tileAtlas.js
-  state/       game reducer + context (auto-persist), leveling, evolution,
-               history, recovery, economy (Quest Credits), cardio maths,
-               distance (pedometer / accelerometer / GPS)
-  components/  32 blocks — WorldScreen, HorizonSky, GrowthCeremony, TileMap/TileImage,
-                CardioConsole, CompanionStatus, Joystick, the Trailkeeper primitives, ...
-  modules/     the life-module plugin system + 5 modules (the Forge is one)
-  coach/       the companion/Coach's warm, in-character dialogue
-  audio/       expo-av sound manager for the original SFX + chiptune loops
-  screens/     30 screens + the Router (with a real back stack)
-assets/sfx/    generated 8-bit WAV SFX + looping chiptune tracks
-assets/tiles/  generated tile atlas + room lighting
-tools/         asset generators (make_sprites.py, make_audio.py), the three
-               reference-art converters, and check_docs.py
+  theme/       ink-blue/teal handheld palette, readable type, surfaces, spacing
+  data/        creatures, regions, maps, activities, and image manifests
+  state/       reducer, persistence, progression, sensors, practice isolation
+  components/  world renderer, illustrated characters, controls, shared UI
+  modules/     life-module plugin system + 5 modules, including the Workout Forge
+  screens/     game screens and the back-stack router
+  coach/       local game-aware answers and optional remote Coach client
+  audio/       sound manager
+assets/
+  handheld-world/ current pixel props, nature, materials, scenes, vista, manifests
+  illustrated/
+    characters/      current compact human kits and provenance
+    companions-v2/   current creature portrait atlases
+    companions-walk/ current creature locomotion atlases and provenance
+  characters/  archived original human portrait masters
+  sfx/         synthesized effects and music
+tools/
+  reference_art/ original companion and obstacle image masters
+  test_*.mjs    regression checks
+server/         optional account, cloud, friends, and remote Coach backend
 ```
 
-### Original assets are generated, not copied
+The [art record](docs/ILLUSTRATED_ART.md) identifies the active manifests and
+preserves the earlier generation briefs.
 
-- **Pixel art** (`tools/make_sprites.py`): each creature (96x96), character
-  (26x48) and item (24x24) is a grid of palette indices, validated, previewed to
-  `tools/sprite_preview.png`, and emitted to `src/data/sprites.js`. Tiles are the
-  exception — they are packed into `assets/tiles/tile-atlas.png` and cropped at
-  render time, because a View per colour run cost ~28,000 Views for one map.
-  Everything in both paths is generated by the script; the only committed source
-  images are the reference masters the creature and character art is traced from.
-- **Audio** (`tools/make_audio.py`): all SFX and the town/battle loops are synthesized
-  from square/triangle/noise waves into WAVs in `assets/sfx/`. Seeded, so re-running
-  it and diffing tells you whether the committed audio is what the code produces.
+The stack is Expo/React Native with React Native Web, AsyncStorage,
+expo-sensors, expo-location, expo-camera, expo-av, and Three.js for the muscle
+map. Progression runs through one reducer and a small custom router.
 
-Regenerate any time (the generators need Pillow; `make_audio.py` needs nothing):
+## Project references
 
-```bash
-python3 -m pip install -r tools/requirements.txt
-python3 tools/make_sprites.py
-python3 tools/make_audio.py
-python3 tools/check_docs.py      # docs still agree with the code
-python3 tools/check_art.py       # masters reproduce, and stages are not clones
-```
+- [Project definition and release acceptance](docs/PROJECT_DEFINITION.md)
+- [Browser practice adventure](docs/PRACTICE.md)
+- [Illustrated art direction and provenance](docs/ILLUSTRATED_ART.md)
+- [Game Bible: mechanics, formulas, and save schema](docs/GAME_BIBLE.md)
+- [Adding characters](docs/CREATING_CHARACTERS.md)
+- [Accounts and friends](docs/ACCOUNTS.md)
+- [Deployment](docs/DEPLOY.md) and [phone testing](docs/PHONE_TEST.md)
+- [Development history](docs/HISTORY.md) and [contributor verification](docs/AGENTS.md)
 
-## What's in this build
-
-- **Real movement = in-game movement.** Your steps become miles (~2000/mi), or tap
-  **Start Run** for GPS-tracked outdoor miles (`expo-location`). Distance auto-advances
-  you along the trail. No pedometer (desktop/sim)? Stand-in buttons appear — but only
-  in a **development** build, because a button that adds distance you did not walk is
-  the one thing this game must not ship.
-- **Trail discoveries.** As you move, the route reveals encounters — either a
-  **befriendable companion** or a **bad-habit obstacle** (Sludgewad, the Snooze, ...).
-- **Challenge = real exercise.** Your active companion helps; your real push-ups,
-  squats, and planks build resolve, and every set you confirm is counted. Offer a
-  **Kinship Knot** to a companion that has seen you do the work and is still standing;
-  **Rotate** your Circle; clear obstacles for growth + bond.
-- **Build a Circle.** Keep your first bonded companion and befriend companions
-  encountered on the trail. Set your active buddy from the **Team** screen (the
-  fiction calls it your Circle; the screen is labelled Team).
-- **Goal-tuned pacing.** Your chosen goal tunes milestone spacing, encounter cadence,
-  and workout XP over the same shared mechanics.
-- **Three places you walk around, where the room is the menu.** Sunkist Lane, the gym
-  (Quest Fitness) and your own house. Walk into a rack to write a session, the treadmill
-  to run it in the room with a real console (time, distance, laps, pace, kcal, sets,
-  reps), Coach for a session off the shelf, the turf for walking stretches, the mats for
-  bodyweight work, the kitchen shelf for 74 recipes, your bed to log last night.
-- **Quest Credits**, earned only by moving — never bought — and spent at the gym's
-  smoothie bar.
-- **Life modules** (hydration, nourish, sleep, stillness) and the **Workout Forge**:
-  build your own plans, with a 3D muscle map and on-device analysis.
-- Plus: Status, Creature Index, Bag, your Week, recovery advice, a domain-locked AI
-  Coach, level-ups + evolutions, full persistence, original art + chiptune audio.
-
-## Phase 2 — AI Companion Coach (domain-locked chat)
-
-Chat with your companion by walking into **Coach Maple** on the gym floor. It answers **only**
-fitness, exercise, nutrition, hydration, and recovery questions:
-
-- **Pre-send guardrail** (`src/coach/guardrail.js`) classifies each message and
-  refuses off-domain / jailbreak attempts locally, in-character.
-- **Domain-locked, jailbreak-resistant system prompt** enforced server-side; user
-  text is treated as untrusted. No medical advice — injuries are referred out.
-- **The Anthropic API key never ships in the app.** The client talks to a minimal
-  proxy in `server/` that holds the key. Uses the official `@anthropic-ai/sdk`
-  (default model `claude-opus-5`, override with `COACH_MODEL`).
-
-Setup is in **`server/README.md`** — run the proxy, then start Expo with
-`EXPO_PUBLIC_COACH_API_URL` pointing at it. Without it, the Coach screen still
-runs (guardrail + persona) but won't produce live replies.
-
-## Roadmap
-
-See `CLAUDE.md` for the phase-by-phase history and `docs/GAME_BIBLE.md` for every
-system with its exact numbers, and run `python3 tools/check_docs.py` after changing
-any figure either of them quotes. Lifetime reps, sets and held seconds now read back
-out on the Status screen, and the Coach's brief reports sets. Four trails, Wardens
-and Quest Pins live in `src/data/routes.js`.
-
-## Tech
-
-Expo (React Native) · expo-sensors (Pedometer + accelerometer fallback) ·
-expo-location (GPS) · expo-camera (the form-check mirror) · expo-gl + three (the
-3D muscle map) · AsyncStorage · expo-av · @expo-google-fonts/press-start-2p ·
-expo-keep-awake. No navigation or state library — one reducer and a small router.
+For optional online services, configure `EXPO_PUBLIC_COACH_API_URL` to point at
+your backend and follow the deployment/account setup. Provider credentials and
+remote model keys belong on the server. Practice remains local even when those
+services are configured.

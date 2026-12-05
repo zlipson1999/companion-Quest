@@ -85,7 +85,7 @@ export const CARDIO_MACHINES = [
     code: 'm',
     tracking: 'steps',
     met: 6,
-    pose: { facing: 'up', ms: 300 },
+    pose: { facing: 'left', ms: 300 },
     manual: [
       { key: 'machineMiles', label: 'Distance (mi)', step: 0.1, max: 20, loggableWork: true },
       { key: 'level', label: 'Resistance', step: 1, max: 25 },

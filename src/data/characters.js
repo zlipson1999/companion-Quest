@@ -71,3 +71,4 @@ export function playerPortrait(id) {
 
 export const COACH_PORTRAIT = 'portrait_maple';
 export const COACH_SPRITE = 'coach_maple';
+export const ROWAN_PARTNER_ID = 'pebblepup';

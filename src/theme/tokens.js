@@ -1,82 +1,64 @@
-// Trailkeeper Field Journal — the semantic layer.
-//
-// `palette` in colors.js is a flat bag of one-off names (windowFillAlt,
-// primaryDark, grassTall) accumulated screen by screen, which is why no two
-// screens agree on what "a panel" looks like. These are ramps with roles
-// instead: a scene picks one dominant ramp, one support ramp and one accent,
-// and every surface in it comes from those.
-//
-// This is additive. `palette` keeps working and keeps its meaning; screens move
-// over to tokens as they are restyled, rather than in one sweep that would have
-// to touch twenty files at once to avoid looking half-finished.
-
+// Walnut frames, leather recesses, parchment pages and restrained brass.
+// Surface roles stay stable so every menu and HUD keeps readable text.
 export const ramps = {
-  // Text, outlines, and the darkest structural values.
-  ink: ['#171923', '#292B38', '#454858'],
-  // Paper stock: the journal surfaces most information sits on.
-  paper: ['#FFF4D6', '#E8D7B3', '#C2A982'],
-  // Growth, companions, and the outdoors.
-  grove: ['#173F35', '#276451', '#4F8A62', '#91BD69'],
-  // Wood, leather, path, and signage.
-  trail: ['#68462F', '#9A6843', '#C89255', '#E8BE73'],
-  // Sky, water, and cool distance.
-  sky: ['#183B56', '#327092', '#67A9B5', '#B9DDD2'],
-  // Effort, warmth, and reward.
-  ember: ['#7D302C', '#C65338', '#EB8B44', '#FFD078'],
+  ink: ['#241A16', '#3A2921', '#77543B'],
+  paper: ['#F2E3BE', '#E5D0A2', '#B79965'],
+  grove: ['#244B3C', '#3D6B49', '#75A56A', '#A5CE82'],
+  trail: ['#654327', '#997042', '#C69A50', '#E4BE75'],
+  sky: ['#234653', '#36717F', '#7EBFC7', '#C3E0D9'],
+  ember: ['#622C2A', '#8E4238', '#C27955', '#E5BC70'],
 };
 
-// Roles, so a screen never reaches for a raw hex.
 export const tokens = {
-  // surfaces
   surface: ramps.ink[0],
   surfaceRaised: ramps.ink[1],
-  surfaceSunken: '#101219',
+  surfaceTop: '#5B3B2B',
+  surfaceSunken: '#17120F',
   sheet: ramps.paper[0],
+  sheetAlt: ramps.paper[1],
+  sheetHighlight: '#FFF4D8',
   sheetEdge: ramps.paper[2],
-
-  // text
-  textOnDark: ramps.paper[0],
-  textOnDarkDim: ramps.paper[2],
-  textOnPaper: ramps.ink[0],
-  textOnPaperDim: ramps.ink[2],
-
-  // structure
-  line: ramps.ink[2],
-  lineStrong: ramps.ink[0],
-
-  // the two meters the whole game is built around
+  textOnDark: '#F5E9CE',
+  textOnDarkDim: '#D7C3A4',
+  textOnPaper: '#38271D',
+  textOnPaperDim: '#604A36',
+  line: '#775439',
+  lineStrong: '#503624',
+  frame: '#67472B',
+  frameLight: '#B79459',
+  shadow: '#100C09',
   resolve: ramps.ember[3],
   resolveDeep: ramps.ember[1],
   growth: ramps.grove[3],
   growthDeep: ramps.grove[1],
-
-  // states. Never colour alone — pair with shape, icon or copy.
-  danger: '#C46A5E',
+  danger: '#E6A391',
+  dangerOnPaper: '#923C31',
   caution: ramps.ember[2],
   success: ramps.grove[2],
-  disabledInk: '#5A5D6B',
-  disabledPaper: '#8E8778',
-
-  // accents
+  successOnPaper: '#3D6135',
+  info: ramps.sky[2],
+  infoOnPaper: '#315B66',
+  disabledInk: '#B7A18B',
+  disabledPaper: '#786552',
   accent: ramps.trail[3],
-  accentDeep: ramps.trail[0],
+  accentDeep: '#745025',
+  selection: '#EAD5A2',
+  selectionEdge: '#9C743D',
+  focus: ramps.trail[3],
 };
 
-// 4px base unit. Touch targets never go below 44.
 export const scale = {
   unit: 4,
   gap: { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 },
-  radius: { small: 3, panel: 6, ceremony: 10 },
+  radius: { small: 2, panel: 3, ceremony: 4 },
   touchMin: 44,
-  // Panels get one hard offset shadow, not a diffuse web blur.
   shadowOffset: 3,
 };
 
-// Three motion speeds, so timings stop being invented per component.
 export const motion = {
-  feedback: 90,     // immediate: press, tick, toggle
-  transition: 190,  // normal UI movement
-  ceremony: 620,    // reward, evolution, bonding
+  feedback: 90,
+  transition: 190,
+  ceremony: 620,
 };
 
 export default { ramps, tokens, scale, motion };

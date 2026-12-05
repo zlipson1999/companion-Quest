@@ -1,0 +1,112 @@
+{
+  "purpose": "Complete three interrupted walking sheets from prior overhaul",
+  "assets": [
+    {
+      "sheet": "walk-19.png",
+      "generated_at": "2026-12-02",
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-19.png",
+      "identities": [
+        "tinkid",
+        "alpengait",
+        "summitbell",
+        "sludgewad",
+        "snoozeghoul",
+        "achefang",
+        "couchlurk",
+        "brinegnash",
+        "cindergrind"
+      ],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "columns": 3,
+      "rows": 9,
+      "row_bounds": [
+        0,
+        178,
+        352,
+        538,
+        687,
+        848,
+        1020,
+        1176,
+        1330,
+        1536
+      ],
+      "sha256": "6dc0f9e2dd033256e7f64d7cacf7d028d699086a0b2edd947e0e7b99757c327c",
+      "alpha_zero_fraction": 0.6391754150390625,
+      "alpha_under_16_fraction": 0.7390333811442057,
+      "prompt": "Use case: identity-preserve\nAsset type: transparent 2D game character walk-cycle sprite atlas.\nInput image 1 is the IDENTITY AND STYLE REFERENCE: it contains 9 distinct existing Companion Quest creatures in 3-by-3 row-major order. Preserve every design exactly; do not invent or merge creatures.\n\nPrimary request: Draw all 9 referenced creatures as a walk-cycle atlas, EXACTLY 3 columns and 9 rows, 27 separate complete figures. Canvas 1024 x 1536 pixels, portrait. Every output row is ONE creature, repeated across three DIFFERENT animation poses. Keep a fixed head size and fixed torso size in all three cells of a row: the standing frame and walking frames must not look like different sizes or stages of growth. Move limbs around the same body; do not enlarge the body for walking. Do not copy the input 3x3 layout. Transform its row-major nine identities into nine horizontal strips. The row identity list below is mandatory.\n\nAnimation columns, left to right:\n1. Neutral standing pose, relaxed limbs.\n2. First clear walking extreme: left foot or front-left paw forward, right foot or front-right paw back; opposite arm swing. For quadrupeds use opposing diagonal leg pairs. For wings use one distinct wing beat, for flowing bodies use an anatomical flowing stride.\n3. Opposite walking extreme: right foot or front-right paw forward, left foot or front-left paw back; opposite arm swing. For wings use opposite wing beat. This must visibly change leg/limb/wing articulation, not just translate, rotate, stretch or recolor a repeated standing drawing.\n\nAnatomy rule: animate only existing body parts. Never add legs to a legless creature, or turn a quadruped into a biped. Legless spirits/rock stacks/crystal clusters can make a small hop by articulating their existing stones, leaves, fins, appendages or flexible base; show distinct shape/appendage changes rather than translated copies.\n\nOrientation: all figures face SCREEN-RIGHT in consistent front three-quarter view. Their nose points toward the RIGHT EDGE of the canvas, even if the input art looks left. Preserve identity while turning the body coherently. Never turn the head or camera between frames of one creature. Each creature keeps identical scale, body proportions, markings, colors, lighting and body-center alignment across all three poses.\n\nGrid: exactly 3 equal-width columns and 9 equal-height rows. Centers of figures at 1/6, 1/2 and 5/6 canvas width. Within every row use the same ground baseline at 86% of row height. Leave a broad, completely empty horizontal gap between every pair of rows. All figures should fit within the middle 74% of their row height, with ample transparent space above their head and below their feet. Keep complete ears, leaves, fire, tails, feet, wings and bubbles inside their own cell with at least 10% clear margin. No feet or limbs may cross a cell edge. Rows have equal height; count all 9 rows before finishing. No grid lines or labels.\n\nRow identity assignment, TOP TO BOTTOM:\nOutput row 1: Tinkid (tinkid), from reference row 1, column 1. Alpine Bell Kid Companion\nOutput row 2: Alpengait (alpengait), from reference row 1, column 2. Floral-Bell Antelope Companion\nOutput row 3: Summitbell (summitbell), from reference row 1, column 3. Summit Bell Guardian Companion\nOutput row 4: Sludgewad (sludgewad), from reference row 2, column 1. Sluggishness\nOutput row 5: Snoozeghoul (snoozeghoul), from reference row 2, column 2. The Snooze\nOutput row 6: Achefang (achefang), from reference row 2, column 3. Soreness\nOutput row 7: Couchlurk (couchlurk), from reference row 3, column 1. The Slump\nOutput row 8: Brinegnash (brinegnash), from reference row 3, column 2. The Cramp\nOutput row 9: Cindergrind (cindergrind), from reference row 3, column 3. The Overwork\n\nStyle: match the reference's smooth clean outlined hand-drawn 2D art, gentle cel shading and soft gradients, upper-left lighting. This is production game art viewed at about 80 pixels, so emphasize readable silhouettes and a clear changing gait. Keep outlines clean with no colored halo, stray pixels or speckles. Preserve the complete original character designs and their distinctive accessories; only walking pose and requested orientation change.\n\nBackground: actual transparent alpha everywhere except the figures. No scenery, floor, ground disks, shadows, checkerboard pattern, colored glow spill, captions, text, numbers, watermarks or border. No pixel blocks, no 3D plastic. EXACTLY 9 rows by 3 columns; all 27 full figures visible.\n\nWinged creatures: use distinct articulated wing beats in the two movement poses, keeping the same torso/head size; do not animate only feet while holding wings fixed. Do not add long dangling legs to flying figures.\n\nSpecific identity locks for this obstacle sheet: Row4 Sludgewad is a legless olive slime puddle; animate its existing drips and soft base, never invent feet. Row7 Couchmound includes the PURPLE COUCH as part of the original creature design: preserve the whole couch, wooden couch legs and seated tan potato spirit in all3frames. Animate a slight squash of the cushion, body lean and alternating movement of the existing couch legs; do not remove the couch or give the seated potato new arms/legs. Keep the couch the same width/height in all3cells. Row5 keep the purple sleeping cap and drool. Row6 preserve the single oversized ivory fang and crossed bandage.\n",
+      "pixels_modified": false,
+      "review": "All identities and three distinct anatomical poses inspected. Original RGBA output copied unchanged; alpha-derived row bounds prevent clipping. All rows face right. RGB values underneath transparent pixels are ignored by runtime compositing."
+    },
+    {
+      "sheet": "walk-20.png",
+      "generated_at": "2026-12-02",
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-20.png",
+      "identities": [
+        "saltcramp",
+        "heatgrind",
+        "mirelurk",
+        "nightsnooze",
+        "muterail",
+        "stillhoof",
+        "skipcomb",
+        "flathorn",
+        "rootrush"
+      ],
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "columns": 3,
+      "rows": 9,
+      "row_bounds": [
+        0,
+        155,
+        318,
+        483,
+        658,
+        828,
+        1000,
+        1164,
+        1330,
+        1536
+      ],
+      "sha256": "c395709394b70e4f55fd21c617d9af1da9b9bcfcdf090f46a7f3cd57b6216383",
+      "alpha_zero_fraction": 0.5692392985026041,
+      "alpha_under_16_fraction": 0.6918913523356119,
+      "prompt": "Use case: identity-preserve\nAsset type: transparent 2D game character walk-cycle sprite atlas.\nInput image 1 is the IDENTITY AND STYLE REFERENCE: it contains 9 distinct existing Companion Quest creatures in 3-by-3 row-major order. Preserve every design exactly; do not invent or merge creatures.\n\nPrimary request: Draw all 9 referenced creatures as a walk-cycle atlas, EXACTLY 3 columns and 9 rows, 27 separate complete figures. Canvas 1024 x 1536 pixels, portrait. Every output row is ONE creature, repeated across three DIFFERENT animation poses. Keep a fixed head size and fixed torso size in all three cells of a row: the standing frame and walking frames must not look like different sizes or stages of growth. Move limbs around the same body; do not enlarge the body for walking. Do not copy the input 3x3 layout. Transform its row-major nine identities into nine horizontal strips. The row identity list below is mandatory.\n\nAnimation columns, left to right:\n1. Neutral standing pose, relaxed limbs.\n2. First clear walking extreme: left foot or front-left paw forward, right foot or front-right paw back; opposite arm swing. For quadrupeds use opposing diagonal leg pairs. For wings use one distinct wing beat, for flowing bodies use an anatomical flowing stride.\n3. Opposite walking extreme: right foot or front-right paw forward, left foot or front-left paw back; opposite arm swing. For wings use opposite wing beat. This must visibly change leg/limb/wing articulation, not just translate, rotate, stretch or recolor a repeated standing drawing.\n\nAnatomy rule: animate only existing body parts. Never add legs to a legless creature, or turn a quadruped into a biped. Legless spirits/rock stacks/crystal clusters can make a small hop by articulating their existing stones, leaves, fins, appendages or flexible base; show distinct shape/appendage changes rather than translated copies.\n\nOrientation: all figures face SCREEN-RIGHT in consistent front three-quarter view. Their nose points toward the RIGHT EDGE of the canvas, even if the input art looks left. Preserve identity while turning the body coherently. Never turn the head or camera between frames of one creature. Each creature keeps identical scale, body proportions, markings, colors, lighting and body-center alignment across all three poses.\n\nGrid: exactly 3 equal-width columns and 9 equal-height rows. Centers of figures at 1/6, 1/2 and 5/6 canvas width. Within every row use the same ground baseline at 86% of row height. Leave a broad, completely empty horizontal gap between every pair of rows. All figures should fit within the middle 74% of their row height, with ample transparent space above their head and below their feet. Keep complete ears, leaves, fire, tails, feet, wings and bubbles inside their own cell with at least 10% clear margin. No feet or limbs may cross a cell edge. Rows have equal height; count all 9 rows before finishing. No grid lines or labels.\n\nRow identity assignment, TOP TO BOTTOM:\nOutput row 1: Saltcramp (saltcramp), from reference row 1, column 1. Skipped Water\nOutput row 2: Heatgrind (heatgrind), from reference row 1, column 2. Sun Overwork\nOutput row 3: Mirelurk (mirelurk), from reference row 1, column 3. Marsh Slump\nOutput row 4: Nightsnooze (nightsnooze), from reference row 2, column 1. Winter Snooze\nOutput row 5: Muterail (muterail), from reference row 2, column 2. Broken Streak\nOutput row 6: Stillhoof (stillhoof), from reference row 2, column 3. Unwalked Mile\nOutput row 7: Skipcomb (skipcomb), from reference row 3, column 1. Skipped Meal\nOutput row 8: Flathorn (flathorn), from reference row 3, column 2. Unmoved Heart\nOutput row 9: Rootrush (rootrush), from reference row 3, column 3. Skipped Recovery\n\nStyle: match the reference's smooth clean outlined hand-drawn 2D art, gentle cel shading and soft gradients, upper-left lighting. This is production game art viewed at about 80 pixels, so emphasize readable silhouettes and a clear changing gait. Keep outlines clean with no colored halo, stray pixels or speckles. Preserve the complete original character designs and their distinctive accessories; only walking pose and requested orientation change.\n\nBackground: actual transparent alpha everywhere except the figures. No scenery, floor, ground disks, shadows, checkerboard pattern, colored glow spill, captions, text, numbers, watermarks or border. No pixel blocks, no 3D plastic. EXACTLY 9 rows by 3 columns; all 27 full figures visible.\n\nWinged creatures: use distinct articulated wing beats in the two movement poses, keeping the same torso/head size; do not animate only feet while holding wings fixed. Do not add long dangling legs to flying figures.\n\nSpecific identity locks: Row4 sleepy owl keeps its blue nightcap, purple cloak, held clock and blue ice crystals; animate a small hop/wing movement while keeping the clock held steadily, no newly invented long legs. Row5 bronze locomotive creature remains a four-legged brass animal with all its boiler pipes/bell intact; animate its existing mechanical legs, never add wheels or tracks. Row9 keeps its tangled wooden body, blue eyes and blue water curling from its root limbs; articulate existing root limbs and water curls, do not add a generic animal body.\n",
+      "pixels_modified": false,
+      "review": "All identities and three distinct anatomical poses inspected. Original RGBA output copied unchanged; alpha-derived row bounds prevent clipping. All rows face right. RGB values underneath transparent pixels are ignored by runtime compositing."
+    },
+    {
+      "sheet": "walk-21.png",
+      "generated_at": "2026-12-02",
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-21.png",
+      "identities": [
+        "voidglyph"
+      ],
+      "dimensions": [
+        2172,
+        724
+      ],
+      "columns": 3,
+      "rows": 1,
+      "row_bounds": [
+        0,
+        724
+      ],
+      "sha256": "6d0436e4ec04de626a523d85deb8fe4ffc3e38d95b6e4ff05f2e8d7b28ef8fe4",
+      "alpha_zero_fraction": 0.5810084144765626,
+      "alpha_under_16_fraction": 0.6839401269802509,
+      "prompt": "Use case: identity-preserve\nAsset type: transparent 2D game character walk-cycle sprite atlas.\nInput image 1 is the IDENTITY AND STYLE REFERENCE: it contains 1 distinct existing Companion Quest creatures in 3-by-3 row-major order. Preserve every design exactly; do not invent or merge creatures.\n\nPrimary request: Draw all 1 referenced creatures as a walk-cycle atlas, EXACTLY 3 columns and 1 rows, 3 separate complete figures. Canvas 1536 x 512 pixels, landscape. Every output row is ONE creature, repeated across three DIFFERENT animation poses. Keep a fixed head size and fixed torso size in all three cells of a row: the standing frame and walking frames must not look like different sizes or stages of growth. Move limbs around the same body; do not enlarge the body for walking. Do not copy the input 3x3 layout. Use ONLY the single Voidglyph figure in the TOP-LEFT cell of the reference; the other eight source cells are empty and must remain unused. Draw exactly ONE horizontal strip of three Voidglyph animation poses. The row identity list below is mandatory.\n\nAnimation columns, left to right:\n1. Neutral standing pose, relaxed limbs.\n2. First clear walking extreme: left foot or front-left paw forward, right foot or front-right paw back; opposite arm swing. For quadrupeds use opposing diagonal leg pairs. For wings use one distinct wing beat, for flowing bodies use an anatomical flowing stride.\n3. Opposite walking extreme: right foot or front-right paw forward, left foot or front-left paw back; opposite arm swing. For wings use opposite wing beat. This must visibly change leg/limb/wing articulation, not just translate, rotate, stretch or recolor a repeated standing drawing.\n\nAnatomy rule: animate only existing body parts. Never add legs to a legless creature, or turn a quadruped into a biped. Legless spirits/rock stacks/crystal clusters can make a small hop by articulating their existing stones, leaves, fins, appendages or flexible base; show distinct shape/appendage changes rather than translated copies.\n\nOrientation: all figures face SCREEN-RIGHT in consistent front three-quarter view. Their nose points toward the RIGHT EDGE of the canvas, even if the input art looks left. Preserve identity while turning the body coherently. Never turn the head or camera between frames of one creature. Each creature keeps identical scale, body proportions, markings, colors, lighting and body-center alignment across all three poses.\n\nGrid: exactly 3 equal-width columns and 1 equal-height rows. Centers of figures at 1/6, 1/2 and 5/6 canvas width. Within every row use the same ground baseline at 86% of row height. Leave a broad, completely empty horizontal gap between every pair of rows. All figures should fit within the middle 74% of their row height, with ample transparent space above their head and below their feet. Keep complete ears, leaves, fire, tails, feet, wings and bubbles inside their own cell with at least 10% clear margin. No feet or limbs may cross a cell edge. Rows have equal height; count all 1 rows before finishing. No grid lines or labels.\n\nRow identity assignment, TOP TO BOTTOM:\nOutput row 1: Voidglyph (voidglyph), from reference row 1, column 1. Erased Day\n\nStyle: match the reference's smooth clean outlined hand-drawn 2D art, gentle cel shading and soft gradients, upper-left lighting. This is production game art viewed at about 80 pixels, so emphasize readable silhouettes and a clear changing gait. Keep outlines clean with no colored halo, stray pixels or speckles. Preserve the complete original character designs and their distinctive accessories; only walking pose and requested orientation change.\n\nBackground: actual transparent alpha everywhere except the figures. No scenery, floor, ground disks, shadows, checkerboard pattern, colored glow spill, captions, text, numbers, watermarks or border. No pixel blocks, no 3D plastic. EXACTLY 1 rows by 3 columns; all 3 full figures visible.\n\nWinged creatures: use distinct articulated wing beats in the two movement poses, keeping the same torso/head size; do not animate only feet while holding wings fixed. Do not add long dangling legs to flying figures.\n\nIdentity lock: Voidglyph is the original coiled purple crystal dragon encircling its blue spiral orb, with NO LEGS. Animate a flowing change in its existing coils, neck and tail between poses; preserve its purple crystals, blue eye and central spiral orb. No invented feet, wings, arms or detached body parts. The fixed torso volume and head size must match the standing reference.",
+      "pixels_modified": false,
+      "review": "All identities and three distinct anatomical poses inspected. Original RGBA output copied unchanged; alpha-derived row bounds prevent clipping. All rows face right. RGB values underneath transparent pixels are ignored by runtime compositing."
+    }
+  ]
+}

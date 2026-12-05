@@ -1,0 +1,236 @@
+{
+  "00": [
+    "sproutle",
+    "bloomtail",
+    "groveheart",
+    "emberkit",
+    "pyrelynx",
+    "cindermane",
+    "dewbble",
+    "tidewade",
+    "maelstride"
+  ],
+  "01": [
+    "pebblepup",
+    "cairnhound",
+    "monolithound",
+    "wispurr",
+    "galegait",
+    "skywhorl",
+    "sporelet",
+    "mycobloom",
+    "canopore"
+  ],
+  "02": [
+    "spinseed",
+    "whirlkey",
+    "samaraile",
+    "bramblet",
+    "briarthicket",
+    "hedgeroot",
+    "lanternbud",
+    "gleambud",
+    "grovelamp"
+  ],
+  "03": [
+    "rubblet",
+    "cairnstack",
+    "dolmenhold",
+    "chockit",
+    "crackwedge",
+    "cliffchock",
+    "facetel",
+    "prismore",
+    "quartzspire"
+  ],
+  "04": [
+    "whistlet",
+    "reedgale",
+    "stormflute",
+    "kitefin",
+    "ribbonsail",
+    "skysheet",
+    "loftburr",
+    "driftpuff",
+    "cloudburr"
+  ],
+  "05": [
+    "fernap",
+    "fiddlefrond",
+    "frondrest",
+    "dapple",
+    "glimmoth",
+    "leaflight",
+    "stillcup",
+    "dewbasin",
+    "rainhold"
+  ],
+  "06": [
+    "brineling",
+    "shoregleam",
+    "tidecrown",
+    "dusthorn",
+    "mesaquill",
+    "suncerast",
+    "mireblink",
+    "lunareed",
+    "fenoracle"
+  ],
+  "07": [
+    "pinepuff",
+    "rimecone",
+    "frostbough",
+    "clinket",
+    "bellstride",
+    "canyonchime",
+    "glintfoal",
+    "astramare",
+    "cometmane"
+  ],
+  "08": [
+    "propfin",
+    "mangrusk",
+    "rootback",
+    "zapram",
+    "voltibex",
+    "stormhorn",
+    "nectlet",
+    "combwing",
+    "apiarch"
+  ],
+  "09": [
+    "chipmagma",
+    "shardscale",
+    "obsidrake",
+    "bellbun",
+    "chimehare",
+    "bloomrunner",
+    "nailnut",
+    "ferracorn",
+    "ironstag"
+  ],
+  "10": [
+    "pipolyp",
+    "reeframble",
+    "coralith",
+    "veilisk",
+    "duneshade",
+    "mirajinn",
+    "plinkbat",
+    "cavernwing",
+    "rainvault"
+  ],
+  "11": [
+    "burrcalf",
+    "thistlebuck",
+    "prairieguard",
+    "prismink",
+    "aurorermine",
+    "polarveil",
+    "kneebit",
+    "swampstride",
+    "cypressage"
+  ],
+  "12": [
+    "mumblewool",
+    "heatheram",
+    "moorwarden",
+    "skiprock",
+    "basalisk",
+    "breakwater",
+    "glimrice",
+    "paddyglow",
+    "terracelume"
+  ],
+  "13": [
+    "roseling",
+    "facetram",
+    "quartzibex",
+    "wicklet",
+    "willowisp",
+    "mereweaver",
+    "sootfinch",
+    "ashlark",
+    "emberchorus"
+  ],
+  "14": [
+    "budice",
+    "petalfloe",
+    "glacibloom",
+    "niblet",
+    "cacaocrest",
+    "canopycacao",
+    "siltip",
+    "marshcoil",
+    "estuaryn"
+  ],
+  "15": [
+    "mistyak",
+    "cloudyak",
+    "skyburden",
+    "twigglypt",
+    "ringback",
+    "chronotree",
+    "glyphish",
+    "runefin",
+    "tideglyph"
+  ],
+  "16": [
+    "knockit",
+    "bamboar",
+    "canebrute",
+    "pepkit",
+    "capsiclaw",
+    "scovlion",
+    "pebbloom",
+    "selencore",
+    "moonvault"
+  ],
+  "17": [
+    "lotadpole",
+    "bloomnewt",
+    "lotosaur",
+    "kernelit",
+    "millwing",
+    "harvestail",
+    "conecko",
+    "barkglide",
+    "redwoodrake"
+  ],
+  "18": [
+    "bloopot",
+    "vaportoise",
+    "geyshell",
+    "figbat",
+    "orchardusk",
+    "noctifera",
+    "ammonip",
+    "spiralisk",
+    "aeoncoil"
+  ],
+  "19": [
+    "tinkid",
+    "alpengait",
+    "summitbell",
+    "sludgewad",
+    "snoozeghoul",
+    "achefang",
+    "couchlurk",
+    "brinegnash",
+    "cindergrind"
+  ],
+  "20": [
+    "saltcramp",
+    "heatgrind",
+    "mirelurk",
+    "nightsnooze",
+    "muterail",
+    "stillhoof",
+    "skipcomb",
+    "flathorn",
+    "rootrush"
+  ],
+  "21": [
+    "voidglyph"
+  ]
+}

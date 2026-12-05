@@ -1,23 +1,25 @@
 // Classic JRPG dialogue: a bordered window with a speaker name tab, text that
-// types out character-by-character with a blip, a blinking advance arrow, and
-// tap-to-advance (tap once to finish typing instantly, again to continue).
+// types out character-by-character with a blip and an explicit advance action.
+// Tap once to finish typing instantly, again to continue. The whole card stays
+// tappable, and keyboard/screen-reader users get the same named action.
 //
 // Pass a STABLE `lines` array ([{ speaker, text }]). onComplete fires after the
 // last line is advanced.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import FieldCard from './FieldCard';
 import PixelText from './PixelText';
-import Triangle from './Triangle';
-import { tokens, space } from '../theme';
+import { tokens, scale } from '../theme';
 import { playSfx } from '../audio';
 
 export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
   const [li, setLi] = useState(0);
   const [shown, setShown] = useState(0);
   const intervalRef = useRef(null);
-  const arrow = useRef(new Animated.Value(0)).current;
+  const completedRef = useRef(false);
+  const { width, height } = useWindowDimensions();
+  const compact = width < 620 || height < 500;
 
   const safeLines = lines && lines.length ? lines : [{ speaker: '', text: '' }];
   const line = safeLines[Math.min(li, safeLines.length - 1)];
@@ -25,6 +27,7 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
   const typing = shown < full.length;
 
   useEffect(() => {
+    completedRef.current = false;
     setLi(0);
     setShown(0);
   }, [lines]);
@@ -49,24 +52,11 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [li, lines]);
 
-  useEffect(() => {
-    if (typing) {
-      arrow.setValue(0);
-      return undefined;
-    }
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(arrow, { toValue: 1, duration: 450, useNativeDriver: true }),
-        Animated.timing(arrow, { toValue: 0, duration: 450, useNativeDriver: true }),
-      ])
-    );
-    loop.start();
-    return () => loop.stop();
-  }, [typing, arrow]);
-
   const handlePress = () => {
+    if (completedRef.current) return;
     if (typing) {
       if (intervalRef.current) clearInterval(intervalRef.current);
+      intervalRef.current = null;
       setShown(full.length);
       playSfx('cursor');
       return;
@@ -75,44 +65,37 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
       playSfx('confirm');
       setLi(li + 1);
     } else {
+      completedRef.current = true;
       playSfx('confirm');
       onComplete && onComplete();
     }
   };
 
   const speaker = line.speaker && line.speaker !== 'Narration' ? line.speaker : null;
+  const action = typing ? 'Show full text' : 'Continue';
 
   return (
-    <Pressable onPress={handlePress} style={style}>
-      {/* One panel language.
-          This used to be a `Window`: cream fill, purple frame, bevelled
-          highlights — chrome that appeared nowhere else, so the game showed
-          three different ideas of "a panel" depending on which screen you were
-          standing on. It is a FieldCard on its PAPER surface now, which is the
-          same card the lane and the objective ribbon use, in the same token
-          system, with the same offset shadow and border.
-          Paper is kept on purpose: dialogue reading as a page is the point, and
-          the token system already has the stock for it. What goes is the
-          one-off frame, not the character. */}
-      <FieldCard tone="paper" accent={tokens.accentDeep} title={speaker || undefined}>
-        <View style={{ minHeight: 88 }}>
+    <Pressable
+      onPress={handlePress}
+      accessibilityRole="button"
+      accessibilityLabel={action}
+      accessibilityHint={`${speaker ? `${speaker}: ` : ''}${full}`}
+      style={style}
+    >
+      <FieldCard tone="paper" accent={tokens.selectionEdge} title={speaker || undefined} pad={compact ? 12 : 16}>
+        <View style={{ minHeight: compact ? 44 : 88 }}>
           <PixelText size="body" color={tokens.textOnPaper} style={{ lineHeight: 22 }}>
             {full.slice(0, shown)}
           </PixelText>
         </View>
-        <Animated.View
-          style={{
-            position: 'absolute',
-            right: 4,
-            bottom: 0,
-            opacity: arrow,
-            // it bobs as well as blinks — a static blinking arrow reads as a
-            // cursor, a bobbing one reads as "there is more, tap me"
-            transform: [{ translateY: arrow.interpolate({ inputRange: [0, 1], outputRange: [2, -2] }) }],
-          }}
-        >
-          <Triangle direction="down" size={6} color={tokens.textOnPaperDim} />
-        </Animated.View>
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: compact ? 8 : 14, paddingTop: compact ? 8 : 12, borderTopWidth: 1, borderColor: tokens.sheetEdge }}>
+          <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ flex: 1 }}>
+            {safeLines.length > 1 ? `${li + 1} of ${safeLines.length}` : 'Tap this card'}
+          </PixelText>
+          <View style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: 'center', borderRadius: scale.radius.small, borderWidth: 2, borderBottomWidth: 3, borderColor: tokens.accentDeep, backgroundColor: tokens.accent }}>
+            <PixelText size="small" color={tokens.textOnPaper} style={{ fontWeight: '700' }}>{action}</PixelText>
+          </View>
+        </View>
       </FieldCard>
     </Pressable>
   );

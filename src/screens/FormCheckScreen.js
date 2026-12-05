@@ -9,7 +9,7 @@
 // live preview only, and the whole screen works without it if you decline.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import { Screen, PixelText, PixelButton, FieldCard } from '../components';
 import { palette, space } from '../theme';
@@ -22,6 +22,8 @@ const CUE_SECONDS = 5;
 
 export default function FormCheckScreen({ params }) {
   const { navigate, goBack, back } = useNav();
+  const { height } = useWindowDimensions();
+  const mirrorHeight = Math.max(160, Math.min(280, Math.round(height * 0.32)));
   const movement = getMovement(params.movementId);
   // Return to the session we came from, carrying its progress back with us.
   // Named `leave` rather than `goBack` because the router now owns that name.
@@ -70,14 +72,15 @@ export default function FormCheckScreen({ params }) {
   const ss = String(elapsed % 60).padStart(2, '0');
 
   return (
-    <Screen style={{ padding: space.md }}>
+    <Screen maxWidth={760} style={{ padding: space.md }}>
       <PixelText size="heading" color={palette.secondary} align="center" style={{ marginVertical: space.sm }}>
         {movement ? 'Form Check' : 'The Mirror'}
       </PixelText>
 
+      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.md }}>
       {/* upper pane: the mirror, or the offer of one */}
       <FieldCard tone="ink" pad={3}>
-        <View style={{ height: 250, backgroundColor: palette.ink, overflow: 'hidden' }}>
+        <View style={{ height: mirrorHeight, borderRadius: 14, backgroundColor: palette.ink, overflow: 'hidden' }}>
           {mirror && granted ? (
             <CameraView style={{ flex: 1 }} facing="front" />
           ) : (
@@ -109,7 +112,7 @@ export default function FormCheckScreen({ params }) {
           just a mirror and a set clock, which is what a mirror is. */}
       <FieldCard tone="paper" pad={14} style={{ marginTop: space.sm }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-          <PixelText size="small" color={palette.accentDark}>
+          <PixelText size="small" color={palette.accentDark} style={{ flex: 1, paddingRight: space.sm }}>
             {movement ? movement.name : 'Set clock'}
           </PixelText>
           <PixelText size="small" color={palette.windowText}>{mm}:{ss}</PixelText>
@@ -138,6 +141,7 @@ export default function FormCheckScreen({ params }) {
         Mirror and cues only — nothing is recorded, and the app is not judging your form. You are.
       </PixelText>
 
+      </ScrollView>
       <View style={{ flexDirection: 'row', marginTop: space.sm }}>
         <PixelButton
           label={params.planId ? 'Back to Set' : back.label}

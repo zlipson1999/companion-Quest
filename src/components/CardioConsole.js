@@ -97,6 +97,7 @@ export default function CardioConsole({
   children,
   style,
   compact = false,
+  sample = false,
 }) {
   const bike = station === 'bike';
   // `station` can be null — the trail is not a machine. It used to default to
@@ -134,7 +135,7 @@ export default function CardioConsole({
       { label: 'SPEED', value: formatSpeed(speed), unit: 'mph' },
       { label: 'CADENCE', value: manual.cadence ? String(manual.cadence) : '--', unit: 'rpm' },
       { label: 'KCAL', value: String(Math.round(kcal)) },
-      { label: 'GPS', value: gpsActive ? 'LIVE' : 'READY' },
+      { label: sample ? 'SOURCE' : 'GPS', value: sample ? 'SAMPLE' : gpsActive ? 'LIVE' : 'READY' },
     ] : station === 'rower' ? [
       { label: 'METRES', value: rowerMeters ? String(Math.round(rowerMeters)) : '--' },
       { label: 'SPLIT', value: split ? formatClock(split) : '--', unit: '/500m' },
@@ -190,8 +191,8 @@ export default function CardioConsole({
             // The console's own sunken surface, from the same token set as every
             // other panel — it was a hand-typed hex that happened to match.
             backgroundColor: `${tokens.surfaceSunken}ee`,
-            borderColor: tokens.line,
-            borderWidth: 3,
+            borderColor: tokens.frameLight,
+            borderWidth: 2,
             borderRadius: scale.radius.panel,
             padding: space.sm,
           },
@@ -219,7 +220,7 @@ export default function CardioConsole({
         ))}
 
         <PixelText size="tiny" color={tokens.textOnDarkDim} numberOfLines={2} style={{ marginTop: 6, lineHeight: 13 }}>
-          {`Active time pays Quest Credits — ${credits} so far. Gym cardio only: never trail progress.`}
+          {`${sample ? 'Sample active time' : 'Active time'} pays Quest Credits — ${credits} so far. Gym cardio only: never trail progress.`}
         </PixelText>
 
         {gpsError ? (
@@ -264,7 +265,7 @@ export default function CardioConsole({
           {bike && !gpsActive && onStartGps ? (
             <TrailAction
               label="Start Bike Ride"
-              sublabel="Start parked"
+              sublabel={sample ? 'Sample activity' : 'Start parked'}
               tone="primary"
               style={{ flex: 1, marginRight: 6 }}
               onPress={onStartGps}
@@ -294,8 +295,8 @@ export default function CardioConsole({
       style={[
         {
           backgroundColor: tokens.surfaceSunken,
-          borderColor: tokens.line,
-          borderWidth: 3,
+          borderColor: tokens.frameLight,
+          borderWidth: 2,
           borderRadius: scale.radius.panel,
           padding: space.sm,
         },

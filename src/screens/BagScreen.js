@@ -3,29 +3,36 @@
 // Existing game state remains the source of truth; this screen does not invent
 // a second set of wellness or progression counters.
 
-import React, { useMemo, useState } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { Screen, PixelText, PixelButton, PixelSprite, CardioHistoryList, GymCheckInList, FieldCard } from '../components';
-import { palette, space } from '../theme';
-import { gymCheckInStats, useGame, useCompanion } from '../state';
+import { palette, space, tokens } from '../theme';
+import InventorySlot from '../components/InventorySlot';
+import TrailManualMark from '../components/TrailManualMark';
+import InterfaceGlyph from '../components/InterfaceGlyph';
+import BackpackFrame, { BackpackPocket, BackpackSectionTitle, BackpackWell, EmptyInventorySlot, packColors } from '../components/BackpackFrame';
+import { backpackLayout } from '../components/backpackLayout';
+import { gymCheckInStats, useGame, useCompanion, useParty } from '../state';
 import { useNav } from './navContext';
 import { playSfx } from '../audio';
 import { ITEMS, getItem } from '../data/items';
+import { exerciseName } from '../data/exercises';
+import { TRAIL_MANUALS } from '../data/battleMoves';
 import { TRAIL_CHARMS } from '../data/charms';
 import { REGIONAL_BADGES } from '../data/badges';
 import { getGoal } from '../data/goals';
 import { DEFAULT_BODY_WEIGHT_LB, displayWeight } from '../state/cardioMaths';
 import { TOKENS, getQuest, questProgress } from '../data/quests';
-import { TOKEN_IMAGES } from '../data/tokenImages';
+import TokenSprite from '../components/TokenSprite';
 import { todayKey } from '../modules';
 
 const POCKETS = [
-  { id: 'phone', label: 'Phone', sub: 'Personal Tracker' },
-  { id: 'badges', label: 'Badge Case', sub: 'Regional Badges' },
-  { id: 'gear', label: 'Trail Gear', sub: 'Guardian Charms' },
-  { id: 'food', label: 'Smoothies & Snacks', sub: 'Food + recovery' },
-  { id: 'knots', label: 'Kinship Knots', sub: 'Bonding resource' },
-  { id: 'personal', label: 'Personal Items', sub: 'Keepsakes + accessories' },
+  { id: 'phone', label: 'Phone', shortLabel: 'Phone', railLabel: 'Phone', sub: 'Personal Tracker', icon: 'grid' },
+  { id: 'badges', label: 'Badge Case', shortLabel: 'Badge\nCase', railLabel: 'Badges', sub: 'Regional Badges', icon: 'spark' },
+  { id: 'gear', label: 'Trail Gear', shortLabel: 'Trail\nGear', railLabel: 'Gear', sub: 'Guardian Charms', sprite: 'second-wind-band' },
+  { id: 'food', label: 'Smoothies & Snacks', shortLabel: 'Smoothies\n& Snacks', railLabel: 'Food', sub: 'Food + recovery', sprite: 'item_smoothie_berry' },
+  { id: 'knots', label: 'Kinship Knots', shortLabel: 'Kinship\nKnots', railLabel: 'Knots', sub: 'Bonding resource', sprite: 'item_knot' },
+  { id: 'personal', label: 'Personal Items', shortLabel: 'Personal\nItems', railLabel: 'Personal', sub: 'Keepsakes', icon: 'book' },
 ];
 
 const REGION_NAMES = {
@@ -59,13 +66,6 @@ function statRow(label, value) {
   );
 }
 
-function titleCase(id) {
-  return String(id || '')
-    .replace(/^workout:/, '')
-    .replace(/[-_]/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
-}
-
 function exerciseSummary(value) {
   if (typeof value === 'number') return `${value}`;
   if (!value || typeof value !== 'object') return 'Logged';
@@ -78,12 +78,43 @@ function exerciseSummary(value) {
   return bits.length ? bits.join(' · ') : 'Logged';
 }
 
-export default function BagScreen() {
+function ItemDetail({ title, kind, spriteKey, spritePalette, art, quantity, status, description, wide, faded, children }) {
+  return <FieldCard tone="paper" pad={wide ? 16 : 12} style={{ minWidth: 0 }}>
+    <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ letterSpacing: 0.8, fontWeight: '800', marginBottom: 10 }}>{kind}</PixelText>
+    <View style={{ flexDirection: wide ? 'column' : 'row', alignItems: 'center', gap: wide ? 10 : 12 }}>
+      <View style={{ width: wide ? 132 : 74, height: wide ? 132 : 74, alignItems: 'center', justifyContent: 'center',
+        backgroundColor: tokens.sheetAlt, borderWidth: 1, borderColor: tokens.sheetEdge }}>
+        <View pointerEvents="none" style={{ position: 'absolute', left: 3, right: 3, top: 3, bottom: 3, borderWidth: 1, borderColor: tokens.sheetHighlight }} />
+        {art || <PixelSprite spriteKey={spriteKey} palette={spritePalette} size={wide ? 106 : 64} accessibilityLabel={title} style={faded ? { opacity: 0.2 } : null} />}
+      </View>
+      <View style={{ flex: wide ? undefined : 1, minWidth: 0, width: wide ? '100%' : undefined }}>
+        <PixelText size="heading" color={tokens.textOnPaper} align={wide ? 'center' : 'left'} style={{ fontSize: 21, lineHeight: 26 }}>{title}</PixelText>
+        <PixelText size="tiny" color={status === 'Equipped' ? tokens.successOnPaper : tokens.textOnPaperDim}
+          align={wide ? 'center' : 'left'} style={{ marginTop: 4, fontWeight: '800' }}>
+          {status || (quantity != null ? `${quantity} in the pack` : '')}
+        </PixelText>
+      </View>
+    </View>
+    {description ? <PixelText size="small" color={tokens.textOnPaper} style={{ marginTop: 12 }}>{description}</PixelText> : null}
+    {children}
+  </FieldCard>;
+}
+
+export default function BagScreen({ onClose } = {}) {
   const { state, dispatch } = useGame();
   const companion = useCompanion();
+  const party = useParty();
   const { navigate, goBack, back } = useNav();
-  const [pocket, setPocket] = useState(null);
-  const [toast, setToast] = useState('Your backpack. Everything you carry has a place.');
+  const [pocket, setPocket] = useState(() => Object.keys(state.discoveredCharms || {}).length ? 'gear' : 'food');
+  const [toast, setToast] = useState('Select an item to take a closer look.');
+  const [selectedFoodId, setSelectedFoodId] = useState(null);
+  const [selectedCharmId, setSelectedCharmId] = useState(null);
+  const [selectedBadgeId, setSelectedBadgeId] = useState(null);
+  const [selectedManualId, setSelectedManualId] = useState(null);
+  const [manualRecipient, setManualRecipient] = useState(null);
+  const { width, height } = useWindowDimensions();
+  const { shortLandscape, wide, splitInventory, itemColumns, pocketColumns, railWidth } = backpackLayout(width, height);
+  const scrollRef = useRef(null);
 
   const today = (state.history && state.history[localDayKey()]) || {};
   const goal = getGoal(state.goalId);
@@ -98,6 +129,8 @@ export default function BagScreen() {
     return true;
   });
   const ownedCharms = TRAIL_CHARMS.filter((c) => (state.bag[c.id] || 0) > 0 || state.discoveredCharms[c.id]);
+  const chosenFoodId = ownedFood.includes(selectedFoodId) ? selectedFoodId : ownedFood[0];
+  const chosenCharm = ownedCharms.find((c) => c.id === selectedCharmId) || ownedCharms.find((c) => companion && c.id === companion.charm) || ownedCharms[0];
   const exerciseEntries = Object.entries(state.stats.exercises || {}).filter(([id]) => !id.startsWith('workout:'));
   const routineEntries = Object.entries(state.stats.exercises || {}).filter(([id]) => id.startsWith('workout:'));
   const checkIns = gymCheckInStats(state.gymCheckIns);
@@ -131,7 +164,7 @@ export default function BagScreen() {
       <FieldCard tone="ink" pad={12} style={{ marginBottom: space.sm }}>
         <PixelText size="body" color={palette.secondary}>Personal Tracker</PixelText>
         <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4, lineHeight: 13 }}>
-          Real work done in Companion Quest feeds this tracker automatically. Care/imported health data can plug into this same view later.
+          Your walks, training, and logged progress in one place.
         </PixelText>
       </FieldCard>
 
@@ -174,7 +207,7 @@ export default function BagScreen() {
             const n = (state.quests.tokens || {})[t.id] || 0;
             return (
               <View key={t.id} style={{ width: '25%', alignItems: 'center', marginBottom: space.sm }}>
-                <Image source={TOKEN_IMAGES[t.id]} resizeMode="contain" fadeDuration={0} style={{ width: 56, height: 56, opacity: n ? 1 : 0.2 }} />
+                <TokenSprite tokenId={t.id} size={56} accessibilityLabel={t.name} style={{ opacity: n ? 1 : 0.2 }} />
                 <PixelText size="tiny" color={n ? palette.windowText : palette.windowTextDim} style={{ marginTop: 2 }}>
                   {n ? `x${n}` : '—'}
                 </PixelText>
@@ -191,7 +224,8 @@ export default function BagScreen() {
         <PixelText size="small" color={palette.windowText}>Profile</PixelText>
         {statRow('Goal', goal ? goal.name : 'Not chosen yet')}
         {statRow('Weight', weightWasExplicitlyChanged ? `${displayWeight(bodyWeight, units)} ${units}` : 'Not logged yet')}
-        <PixelButton label="Log / Update Weight" tone="plain" size="small" style={{ marginTop: space.sm }} onPress={() => navigate('options')} />
+        {!onClose ? <PixelButton label="Log / Update Weight" tone="plain" size="small"
+          style={{ marginTop: space.sm }} onPress={() => navigate('options')} /> : null}
       </FieldCard>
 
       <FieldCard tone="paper" pad={12} style={{ marginBottom: space.sm }}>
@@ -249,7 +283,7 @@ export default function BagScreen() {
 
       <FieldCard tone="paper" pad={12} style={{ marginBottom: space.sm }}>
         <PixelText size="small" color={palette.windowText}>Exercise Records</PixelText>
-        {exerciseEntries.length ? exerciseEntries.slice(0, 10).map(([id, value]) => statRow(titleCase(id), exerciseSummary(value))) : (
+        {exerciseEntries.length ? exerciseEntries.slice(0, 10).map(([id, value]) => statRow(exerciseName(id), exerciseSummary(value))) : (
           <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 6 }}>No gym exercises logged yet.</PixelText>
         )}
         <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: space.sm, lineHeight: 13 }}>
@@ -259,149 +293,182 @@ export default function BagScreen() {
     </>
   );
 
-  const renderBadges = () => (
-    <>
-      <FieldCard tone="ink" pad={12} style={{ marginBottom: space.sm }}>
-        <PixelText size="body" color={palette.secondary}>Regional Badge Case</PixelText>
-        <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4 }}>
-          {`${REGIONAL_BADGES.filter((b) => state.trails.progress[b.trailId] && state.trails.progress[b.trailId].pin).length} / ${REGIONAL_BADGES.length} earned`}
-        </PixelText>
-      </FieldCard>
-      {REGIONAL_BADGES.map((badge, index) => {
-        const earned = !!(state.trails.progress[badge.trailId] && state.trails.progress[badge.trailId].pin);
-        return (
-          <FieldCard key={badge.id} tone="paper" pad={10} style={{ marginBottom: space.sm }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 62, height: 62, alignItems: 'center', justifyContent: 'center', borderWidth: earned ? 0 : 1, borderColor: palette.windowTextDim }}>
-                <PixelSprite
-                  spriteKey={badge.sprite}
-                  size={54}
-                  accessibilityLabel={earned ? badge.name : `Locked badge outline for ${REGION_NAMES[badge.regionId]}`}
-                  style={earned ? null : { opacity: 0.14 }}
-                />
-              </View>
-              <View style={{ flex: 1, marginLeft: space.md }}>
-                <PixelText size="tiny" color={palette.windowTextDim}>{`${index + 1}. ${REGION_NAMES[badge.regionId] || badge.regionId}`}</PixelText>
-                <PixelText size="body" color={earned ? palette.windowText : palette.windowTextDim} style={{ marginTop: 4 }}>
-                  {earned ? badge.name : 'Badge Slot'}
-                </PixelText>
-                <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 4 }}>
-                  {earned ? 'Regional Warden defeated.' : 'Defeat this region\'s final Warden to fill this outline.'}
-                </PixelText>
-              </View>
-            </View>
-          </FieldCard>
-        );
-      })}
-    </>
-  );
+  const showDetails = (choose) => {
+    playSfx('cursor');
+    choose();
+    // Small screens bring the selected item's explicit action into view
+    // without performing it; a full desktop keeps both panes open.
+    if (!splitInventory || shortLandscape) requestAnimationFrame(() => scrollRef.current?.scrollToEnd({ animated: false }));
+  };
 
-  const renderGear = () => (
-    <>
-      <FieldCard tone="ink" pad={12} style={{ marginBottom: space.sm }}>
-        <PixelText size="body" color={palette.secondary}>Trail Gear</PixelText>
-        <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4, lineHeight: 13 }}>
-          Guardian Charms you have discovered. First clear gives one; Maple stocks extras afterward. Your active companion wears ONE — its effect is live in every battle.
-        </PixelText>
-      </FieldCard>
-      {ownedCharms.length ? ownedCharms.map((charm) => {
-        const count = state.bag[charm.id] || 0;
-        const worn = !!(companion && companion.charm === charm.id);
-        return (
-          <FieldCard key={charm.id} tone="paper" pad={10} style={{ marginBottom: space.sm }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <View style={{ width: 64, height: 64, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
-                <PixelSprite spriteKey={charm.id} palette={`art_${charm.id}`} size={64} accessibilityLabel={charm.name} />
+  const slotGrid = (entries, renderSlot, { title = 'CONTENTS', note } = {}) => {
+    // Empty wells communicate the material of the bag, never a carrying cap.
+    const empty = Math.max(0, itemColumns * 2 - entries.length);
+    return <BackpackWell title={title} note={note}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', margin: -3 }}>
+        {entries.map((entry, index) => <View key={entry.id || entry} style={{ width: `${100 / itemColumns}%`, padding: 3 }}>
+          {renderSlot(entry, index)}
+        </View>)}
+        {Array.from({ length: empty }, (_, index) => <View key={`empty-${index}`} style={{ width: `${100 / itemColumns}%`, padding: 3 }}><EmptyInventorySlot /></View>)}
+      </View>
+    </BackpackWell>;
+  };
+
+  const inventoryPanes = (grid, detail) => <View style={{ flexDirection: splitInventory ? 'row' : 'column', alignItems: 'flex-start', gap: 12 }}>
+    <View style={{ flex: splitInventory ? 1 : undefined, width: splitInventory ? undefined : '100%', minWidth: 0 }}>{grid}</View>
+    <View style={{ width: splitInventory ? shortLandscape ? 232 : 272 : '100%', minWidth: 0 }}>{detail}</View>
+  </View>;
+
+  const renderBadges = () => {
+    const earnedBadge = (badge) => !!state.trails.progress[badge.trailId]?.pin;
+    const badge = REGIONAL_BADGES.find((entry) => entry.id === selectedBadgeId) || REGIONAL_BADGES[0];
+    const earned = earnedBadge(badge);
+    return <>
+      <BackpackSectionTitle compact={shortLandscape} title="Badge Case" subtitle="A place for every region's Warden badge."
+        count={`${REGIONAL_BADGES.filter(earnedBadge).length} / ${REGIONAL_BADGES.length}`} />
+      {inventoryPanes(
+        slotGrid(REGIONAL_BADGES, (entry) => <InventorySlot compact label={earnedBadge(entry) ? entry.name : `Badge slot for ${REGION_NAMES[entry.regionId]}`}
+          spriteKey={entry.sprite} faded={!earnedBadge(entry)} status={earnedBadge(entry) ? 'EARNED' : undefined}
+          selected={entry.id === badge.id} onPress={() => showDetails(() => setSelectedBadgeId(entry.id))} />,
+        { title: 'REGIONAL BADGES' }),
+        <ItemDetail title={earned ? badge.name : 'Badge Slot'} kind={REGION_NAMES[badge.regionId]} spriteKey={badge.sprite}
+          status={earned ? 'Warden defeated' : 'Not earned yet'} wide={splitInventory && !shortLandscape} faded={!earned}
+          description={earned ? 'You completed this region’s final Warden challenge. This badge stays in your case.' : 'Defeat this region’s final Warden to fill this outline.'} />
+      )}
+    </>;
+  };
+
+  const renderGear = () => {
+    const charm = chosenCharm;
+    const count = charm ? state.bag[charm.id] || 0 : 0;
+    const worn = !!(charm && companion && companion.charm === charm.id);
+    const equipped = TRAIL_CHARMS.find((entry) => companion && entry.id === companion.charm);
+    return <>
+      <BackpackSectionTitle compact={shortLandscape} title="Trail Gear" subtitle="Guardian Charms collected along the trail." count={`${ownedCharms.length} discovered`} />
+      {inventoryPanes(
+        <>
+          {shortLandscape ? <PixelText size="tiny" color={tokens.accent} style={{ marginBottom: 7 }}>
+            {equipped ? `Worn: ${equipped.name}` : 'No charm equipped'}
+          </PixelText> : <BackpackWell style={{ marginBottom: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+              <View style={{ width: 48, height: 48, borderWidth: 1, borderColor: tokens.frameLight, alignItems: 'center', justifyContent: 'center' }}>
+                {equipped ? <PixelSprite spriteKey={equipped.id} palette={`art_${equipped.id}`} size={42} /> : <InterfaceGlyph name="compass" size={25} color={tokens.frameLight} />}
               </View>
-              <View style={{ flex: 1, marginLeft: space.md }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <PixelText size="body" color={palette.windowText}>{charm.name}</PixelText>
-                  <PixelText size="tiny" color={worn ? palette.success : palette.accentDark}>{worn ? 'WORN' : `x${count}`}</PixelText>
-                </View>
-                <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 4 }}>{charm.theme}</PixelText>
-                <PixelText size="tiny" color={palette.windowText} style={{ marginTop: 4, lineHeight: 13 }}>{charm.effect}</PixelText>
+              <View style={{ flex: 1 }}>
+                <PixelText size="tiny" color={tokens.textOnDarkDim}>{companion ? `${companion.creature.name}'s equipped charm` : 'Equipped charm'}</PixelText>
+                <PixelText size="small" color={tokens.accent} style={{ fontWeight: '800', marginTop: 3 }}>{equipped ? equipped.name : 'No charm equipped'}</PixelText>
               </View>
             </View>
-            {companion && worn ? (
-              <PixelButton
-                label={`Take off ${companion.creature.name}'s charm`}
-                tone="plain" size="small" sound="cancel" style={{ marginTop: space.sm }}
-                onPress={() => { dispatch({ type: 'UNEQUIP_CHARM' }); setToast(`${charm.name} goes back in the pack.`); }}
-              />
-            ) : companion && count > 0 ? (
-              <PixelButton
-                label={`Equip on ${companion.creature.name}`}
-                tone="gold" size="small" style={{ marginTop: space.sm }}
-                onPress={() => { dispatch({ type: 'EQUIP_CHARM', payload: { charmId: charm.id } }); setToast(`${companion.creature.name} wears the ${charm.name}.`); }}
-              />
-            ) : null}
-          </FieldCard>
-        );
-      }) : (
-        <FieldCard tone="paper" pad={16}>
-          <PixelText size="small" color={palette.windowTextDim} align="center">No Trail Gear discovered yet.</PixelText>
+          </BackpackWell>}
+          {slotGrid(ownedCharms, (entry) => <InventorySlot compact label={entry.name} spriteKey={entry.id} spritePalette={`art_${entry.id}`}
+            quantity={state.bag[entry.id] || 0} status={companion && companion.charm === entry.id ? 'WORN' : undefined}
+            selected={entry.id === charm?.id} onPress={() => showDetails(() => setSelectedCharmId(entry.id))} />,
+          { title: 'CHARM COLLECTION' })}
+          <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 8 }}>First clear gives one. Maple stocks extras after discovery.</PixelText>
+        </>,
+        charm ? <ItemDetail title={charm.name} kind="GUARDIAN CHARM" spriteKey={charm.id} spritePalette={`art_${charm.id}`}
+          quantity={count} status={worn ? 'Equipped' : undefined} description={charm.effect} wide={splitInventory && !shortLandscape}>
+          <View style={{ borderTopWidth: 1, borderTopColor: tokens.sheetEdge, marginTop: 12, paddingTop: 9 }}>
+            {statRow('Theme', charm.theme)}
+            {statRow('In the pack', count)}
+          </View>
+          {companion && worn ? <PixelButton label={`Take off ${companion.creature.name}'s charm`} tone="plain" size="small" sound="cancel" style={{ marginTop: 12 }}
+            onPress={() => { dispatch({ type: 'UNEQUIP_CHARM' }); setToast(`${charm.name} goes back in the pack.`); }} />
+            : companion && count > 0 ? <PixelButton label={`Equip on ${companion.creature.name}`} tone="gold" size="small" style={{ marginTop: 12 }}
+              onPress={() => { dispatch({ type: 'EQUIP_CHARM', payload: { charmId: charm.id } }); setToast(`${companion.creature.name} wears the ${charm.name}.`); }} />
+              : <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ marginTop: 12 }}>
+                {companion ? 'None in the pack. Check your team’s equipped charms, or visit Maple for another.' : 'Meet Coach Maple in the gym to begin traveling with a companion.'}
+              </PixelText>}
+          <PixelText size="tiny" color={tokens.textOnPaperDim} align="center" style={{ marginTop: 10 }}>One charm per companion. Its effect is live in every battle.</PixelText>
+        </ItemDetail> : <FieldCard tone="paper" pad={16}>
+          <PixelText size="heading" color={tokens.textOnPaper} style={{ fontSize: 21 }}>A place for your first charm</PixelText>
+          <PixelText size="small" color={tokens.textOnPaperDim} style={{ marginTop: 10 }}>No Trail Gear discovered yet. Complete a Keeper's trail to collect its Guardian Charm.</PixelText>
         </FieldCard>
       )}
-    </>
-  );
+    </>;
+  };
 
-  const renderFood = () => (
-    <>
-      <FieldCard tone="ink" pad={12} style={{ marginBottom: space.sm }}>
-        <PixelText size="body" color={palette.secondary}>Smoothies & Snacks</PixelText>
-        <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4 }}>Food, drinks, and recovery items you are carrying.</PixelText>
-      </FieldCard>
-      {ownedFood.length ? ownedFood.map((id) => {
-        const item = getItem(id);
-        return (
-          <FieldCard key={id} tone="paper" pad={10} style={{ marginBottom: space.sm }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-              <PixelSprite spriteKey={item.sprite} palette={item.palette} size={48} accessibilityLabel={item.name} />
-              <View style={{ flex: 1, marginLeft: space.md }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <PixelText size="body" color={palette.windowText}>{item.name}</PixelText>
-                  <PixelText size="tiny" color={palette.accentDark}>{`x${state.bag[id]}`}</PixelText>
-                </View>
-                <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 4, lineHeight: 13 }}>{item.description}</PixelText>
-              </View>
-            </View>
-            {item.effect ? <PixelButton label="Use" tone="gold" size="small" style={{ marginTop: space.sm }} onPress={() => consumeItem(id)} /> : null}
-          </FieldCard>
-        );
-      }) : (
-        <FieldCard tone="paper" pad={16}><PixelText size="small" color={palette.windowTextDim} align="center">No snacks or smoothies packed right now.</PixelText></FieldCard>
+  const renderFood = () => {
+    const id = chosenFoodId;
+    const item = id ? getItem(id) : null;
+    return <>
+      <BackpackSectionTitle compact={shortLandscape} title="Smoothies & Snacks" subtitle="Food, drinks, and recovery for the journey." />
+      {inventoryPanes(
+        slotGrid(ownedFood, (entryId) => {
+          const entry = getItem(entryId);
+          return <InventorySlot compact label={entry.name} spriteKey={entry.sprite} spritePalette={entry.palette}
+            quantity={state.bag[entryId]} selected={entryId === id} onPress={() => showDetails(() => setSelectedFoodId(entryId))} />;
+        }, { title: 'PACKED ITEMS', note: `${ownedFood.length} kinds` }),
+        item ? <ItemDetail title={item.name} kind="FOOD + RECOVERY" spriteKey={item.sprite} spritePalette={item.palette}
+          quantity={state.bag[id]} description={item.description} wide={splitInventory && !shortLandscape}>
+          {companion ? <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ marginTop: 10 }}>For your active companion, {companion.creature.name}.</PixelText> : null}
+          {item.effect ? <PixelButton label="Use" tone="gold" size="small" style={{ marginTop: 12 }} onPress={() => consumeItem(id)} /> : null}
+        </ItemDetail> : <FieldCard tone="paper" pad={16}>
+          <PixelText size="heading" color={tokens.textOnPaper} style={{ fontSize: 21 }}>Ready for provisions</PixelText>
+          <PixelText size="small" color={tokens.textOnPaperDim} style={{ marginTop: 10 }}>No snacks or smoothies packed right now. Visit the smoothie bar when you're ready to stock up.</PixelText>
+        </FieldCard>
       )}
-    </>
-  );
+    </>;
+  };
 
   const renderKnots = () => {
     const count = state.bag.knot || 0;
-    return (
-      <FieldCard tone="paper" pad={18}>
-        <View style={{ alignItems: 'center' }}>
-          <PixelSprite spriteKey="item_knot" palette="art_item_knot" size={92} accessibilityLabel="Kinship Knot" />
-          <PixelText size="heading" color={palette.windowText} style={{ marginTop: space.sm }}>Kinship Knots</PixelText>
-          <PixelText size="body" color={palette.accentDark} style={{ marginTop: 6 }}>{`x ${count}`}</PixelText>
-          <PixelText size="small" color={palette.windowTextDim} align="center" style={{ marginTop: space.md, lineHeight: 16 }}>
-            Two journeys, tied together. Offer one to a wild companion during an encounter; it decides whether to complete the bond.
-          </PixelText>
-          <PixelText size="tiny" color={palette.windowTextDim} align="center" style={{ marginTop: space.sm }}>
-            Knots cannot be used directly from the backpack.
-          </PixelText>
-        </View>
-      </FieldCard>
-    );
+    return <>
+      <BackpackSectionTitle compact={shortLandscape} title="Kinship Knots" subtitle="Two journeys, tied together." />
+      {inventoryPanes(
+        slotGrid(count ? ['knot'] : [], () => <InventorySlot compact label="Kinship Knot" spriteKey="item_knot" spritePalette="art_item_knot"
+          quantity={count} selected onPress={() => showDetails(() => {})} />, { title: 'BONDING RESOURCE' }),
+        <ItemDetail title="Kinship Knot" kind="TRAIL COMPANIONSHIP" spriteKey="item_knot" spritePalette="art_item_knot" quantity={count} wide={splitInventory && !shortLandscape}
+          description="Offer one to a wild companion during an encounter; it decides whether to complete the bond.">
+          <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ marginTop: 12 }}>Knots cannot be used directly from the backpack.</PixelText>
+        </ItemDetail>
+      )}
+    </>;
   };
 
-  const renderPersonal = () => (
-    <FieldCard tone="paper" pad={18}>
-      <PixelText size="body" color={palette.windowText}>Personal Items</PixelText>
-      <PixelText size="small" color={palette.windowTextDim} style={{ marginTop: space.sm, lineHeight: 16 }}>
-        This pocket is ready for future phone accessories, story keepsakes, photos, keys, cosmetics, event items, and other personal collectibles.
-      </PixelText>
-      <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: space.md }}>EMPTY FOR NOW</PixelText>
-    </FieldCard>
-  );
+  const renderPersonal = () => {
+    const manuals = TRAIL_MANUALS.filter(({ itemId, move }) =>
+      state.bag[itemId] > 0 || party.members.some((member) => member.taughtMoves?.includes(move.id)));
+    const manual = manuals.find(({ itemId }) => itemId === selectedManualId) || manuals[0];
+    const count = manual ? state.bag[manual.itemId] || 0 : 0;
+    const recipient = party.members[manualRecipient];
+    return <>
+      <BackpackSectionTitle compact={shortLandscape} title="Personal Items" subtitle="Trail Manuals and keepsakes." />
+      {inventoryPanes(
+        slotGrid(manuals.map(({ itemId }) => itemId), (itemId) => {
+          const entry = manuals.find((candidate) => candidate.itemId === itemId);
+          return <InventorySlot compact label={entry.name} icon="book"
+            quantity={state.bag[itemId] || 0} selected={manual === entry}
+            onPress={() => showDetails(() => { setSelectedManualId(itemId); setManualRecipient(null); })} />;
+        },
+        { title: 'PERSONAL POCKET' }),
+        manual ? <ItemDetail title={manual.name} kind="TRAIL MANUAL" art={<TrailManualMark size={54} />}
+          quantity={count} wide={splitInventory && !shortLandscape}
+          description={`Teaches ${manual.move.name} (${manual.move.exercise}). Each copy teaches one companion permanently.`}>
+          <View style={{ marginTop: 10, gap: 6 }}>
+            {party.members.map((member, index) => {
+              const duplicate = party.members.some((other, i) => i !== index && other.id === member.id);
+              const name = member.creature.name + (duplicate ? ` (slot ${index + 1})` : '');
+              const learned = member.taughtMoves?.includes(manual.move.id);
+              if (learned) return <PixelText key={index} size="tiny" color={tokens.successOnPaper}>{name} knows this move.</PixelText>;
+              if (!count) return null;
+              return <PixelButton key={index} size="small" tone={manualRecipient === index ? 'gold' : 'plain'}
+                label={`Select ${name}`} onPress={() => setManualRecipient(index)} />;
+            })}
+            {count > 0 && recipient && !recipient.taughtMoves?.includes(manual.move.id) ? <PixelButton size="small" tone="gold"
+              label={`Teach ${manual.move.name} to ${recipient.creature.name}`}
+              onPress={() => {
+                dispatch({ type: 'TEACH_TRAIL_MOVE', payload: { itemId: manual.itemId, memberIndex: manualRecipient, memberId: recipient.id } });
+                setToast(`${recipient.creature.name} learned ${manual.move.name}.`);
+                setManualRecipient(null);
+              }} /> : null}
+          </View>
+        </ItemDetail> : <FieldCard tone="paper" pad={16}>
+          <PixelText size="small" color={tokens.textOnPaper}>Trail Manuals and keepsakes you collect will appear here.</PixelText>
+        </FieldCard>
+      )}
+    </>;
+  };
 
   const renderPocket = () => {
     if (pocket === 'phone') return renderPhone();
@@ -413,39 +480,67 @@ export default function BagScreen() {
     return null;
   };
 
-  return (
-    <Screen style={{ padding: space.md }}>
-      <PixelText size="heading" color={palette.secondary} align="center" style={{ marginVertical: space.sm }}>
-        Backpack
-      </PixelText>
+  const switchPocket = (next) => {
+    if (next.id === pocket) return;
+    playSfx('cursor');
+    setPocket(next.id);
+    setManualRecipient(null);
+    setToast(next.id === 'phone' ? 'Your records come from the work you have logged.' : 'Select an item to take a closer look.');
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  };
 
-      <FieldCard tone="ink" pad={10} style={{ marginBottom: space.sm }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <PixelText size="tiny" color={palette.windowFill}>{companion ? `Traveling with ${companion.creature.name}` : 'Your personal pack'}</PixelText>
-          <PixelText size="tiny" color={palette.secondary}>{`${state.credits || 0} Quest Credits`}</PixelText>
+  return <Screen maxWidth={1240} style={{ paddingHorizontal: shortLandscape ? 12 : width < 540 ? 6 : 18, paddingTop: shortLandscape ? 3 : 6, paddingBottom: shortLandscape ? 3 : width < 540 ? 6 : 14 }}>
+    <BackpackFrame wide={wide} compact={shortLandscape} railWidth={railWidth}
+      header={<View style={{ marginBottom: shortLandscape ? 6 : wide ? 14 : 9, paddingHorizontal: wide ? 6 : 2,
+        paddingTop: shortLandscape ? 0 : 2, paddingBottom: shortLandscape ? 0 : 9,
+        height: shortLandscape ? 44 : undefined, flexShrink: 0,
+        borderBottomWidth: shortLandscape ? 1 : 2, borderBottomColor: packColors.edge, flexDirection: 'row', alignItems: 'center', gap: wide ? 12 : 9 }}>
+        <View style={{ width: shortLandscape ? 32 : wide ? 46 : 36, height: shortLandscape ? 32 : wide ? 46 : 40, backgroundColor: packColors.leatherDark, borderWidth: 2, borderColor: packColors.brassDark,
+          alignItems: 'center', justifyContent: 'center' }}><InterfaceGlyph name="bag" size={shortLandscape ? 23 : wide ? 29 : 25} color={tokens.accent} /></View>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <PixelText size="heading" color={tokens.textOnDark} style={{ fontSize: shortLandscape ? 20 : wide ? 28 : 23, lineHeight: shortLandscape ? 25 : wide ? 34 : 28 }}>Backpack</PixelText>
+          <PixelText size="tiny" color={tokens.textOnDark} numberOfLines={1}>{companion ? `Traveling with ${companion.creature.name}` : 'Everything has a place.'}</PixelText>
         </View>
-      </FieldCard>
-
-      <FieldCard tone="paper" pad={8} style={{ marginBottom: space.sm }}>
-        <PixelText size="tiny" color={palette.windowTextDim}>{toast}</PixelText>
-      </FieldCard>
-
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 72 }}>
-        {!pocket ? (
-          POCKETS.map((p) => (
-            <FieldCard key={p.id} tone="paper" pad={10} style={{ marginBottom: space.sm }}>
-              <PixelButton label={p.label} tone="plain" onPress={() => { playSfx('confirm'); setPocket(p.id); setToast(p.sub); }} />
-              <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 4, textAlign: 'center' }}>{p.sub}</PixelText>
-            </FieldCard>
-          ))
-        ) : renderPocket()}
+        <View style={{ alignItems: shortLandscape ? 'center' : 'flex-end', flexDirection: shortLandscape ? 'row' : 'column', gap: shortLandscape ? 7 : 0,
+          backgroundColor: packColors.leatherDark, borderWidth: 1, borderColor: packColors.brassDark,
+          paddingHorizontal: wide ? 12 : 7, paddingVertical: 5 }}>
+          <PixelText size="body" color={tokens.accent} style={{ fontWeight: '800' }}>{state.credits || 0}</PixelText>
+          <PixelText size="tiny" color={tokens.textOnDark} style={{ fontSize: wide ? 12 : 10 }}>Quest Credits</PixelText>
+        </View>
+      </View>}
+      navigation={<View style={{ width: wide ? railWidth : '100%', flexShrink: 0 }}>
+        {wide && !shortLandscape ? <PixelText size="tiny" color={tokens.textOnDark} style={{ marginBottom: 7, letterSpacing: 1, fontWeight: '800' }}>YOUR POCKETS</PixelText> : null}
+        <View style={{ flexDirection: wide && !shortLandscape ? 'column' : 'row', flexWrap: wide && !shortLandscape ? 'nowrap' : 'wrap', margin: -2 }}>
+          {POCKETS.map((entry) => <View key={entry.id} style={{ width: wide && !shortLandscape ? '100%' : `${100 / pocketColumns}%`, padding: 2 }}>
+            <BackpackPocket label={entry.label} shortLabel={shortLandscape ? entry.railLabel : entry.shortLabel} sublabel={entry.sub} icon={entry.icon} spriteKey={entry.sprite}
+              compact={!wide || shortLandscape} stacked={shortLandscape} selected={entry.id === pocket} onPress={() => switchPocket(entry)} />
+          </View>)}
+        </View>
+        {wide && !shortLandscape && companion ? <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: packColors.brassDark, paddingTop: 10 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={52} />
+            <View style={{ flex: 1 }}><PixelText size="small" color={tokens.textOnDark} style={{ fontWeight: '800' }}>{companion.creature.name}</PixelText>
+              <PixelText size="tiny" color={tokens.textOnDarkDim}>{`Level ${companion.level} · Bond ${companion.bond}`}</PixelText></View>
+          </View>
+          {!onClose ? <PixelButton label="Your Team" tone="dark" size="small" icon="party"
+            style={{ marginTop: 7 }} onPress={() => navigate('party')} /> : null}
+        </View> : null}
+      </View>}
+      footer={<View style={{ paddingTop: shortLandscape ? 6 : 8, flexDirection: shortLandscape ? 'row' : 'column', alignItems: shortLandscape ? 'center' : undefined,
+        height: shortLandscape ? 50 : undefined, flexShrink: 0, gap: shortLandscape ? 12 : 0 }}>
+        <View accessibilityLiveRegion="polite" style={{ minHeight: 20, marginBottom: shortLandscape ? 0 : 5, flex: shortLandscape ? 1 : undefined }}>
+          <PixelText size="tiny" color={tokens.textOnDark} numberOfLines={shortLandscape ? 2 : undefined}>{toast}</PixelText>
+        </View>
+        <View style={{ flexDirection: 'row', gap: 8, width: shortLandscape ? 280 : undefined }}>
+          <PixelButton label={onClose ? 'Back to trail' : back.label} tone="dark" sound="cancel" size="small"
+            onPress={onClose || goBack} style={{ flex: 1 }} />
+          {!onClose && (!wide || shortLandscape) && companion ? <PixelButton label="Team" tone="dark"
+            size="small" icon="party" onPress={() => navigate('party')} /> : null}
+        </View>
+      </View>}>
+      <ScrollView ref={scrollRef} key={pocket} showsVerticalScrollIndicator contentContainerStyle={{ padding: shortLandscape ? 10 : wide ? 16 : 10, paddingBottom: shortLandscape ? 10 : 16 }} style={{ flex: 1 }}>
+        {renderPocket()}
       </ScrollView>
-
-      {pocket ? (
-        <PixelButton label="Back to Backpack" tone="plain" sound="cancel" onPress={() => { setPocket(null); setToast('Your backpack. Everything you carry has a place.'); }} style={{ marginTop: space.sm }} />
-      ) : (
-        <PixelButton label={back.label} tone="plain" sound="cancel" onPress={goBack} style={{ marginTop: space.sm }} />
-      )}
-    </Screen>
-  );
+    </BackpackFrame>
+  </Screen>;
 }

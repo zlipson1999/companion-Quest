@@ -1,23 +1,34 @@
-import React, { useState } from 'react';
-import { Pressable, View } from 'react-native';
-import { Screen, PixelText, PixelSprite, PixelButton, FieldCard } from '../components';
-import { palette, space } from '../theme';
+import React, { useEffect, useRef, useState } from 'react';
+import { ScrollView, useWindowDimensions, View } from 'react-native';
+import { Screen, PixelText, PixelSprite, PixelButton, FieldCard, TrailAction } from '../components';
+import SelectionTile from '../components/SelectionTile';
+import { palette, space, tokens } from '../theme';
 import { useGame } from '../state';
 import { useNav } from './navContext';
 import { forgetSpot } from './placeMemory';
 import { OUTFITS, outfitPalette } from '../data/outfits';
-import { CHARACTERS, playerPortrait, playerSprite } from '../data/characters';
+import { CHARACTERS, playerSprite } from '../data/characters';
 
-// Same type as the first character card: three faces in a row, pick one,
-// then the gear. Companion creation on the goal screen uses this layout.
+const FACINGS = ['down', 'left', 'up', 'right'];
 
 export default function OutfitSelectScreen() {
   const { dispatch } = useGame();
   const { navigate } = useNav();
+  const { width, height } = useWindowDimensions();
+  const short = height < 640;
+  const scroll = useRef(null);
   const [selected, setSelected] = useState(OUTFITS[0].id);
   const [gender, setGender] = useState(CHARACTERS[0].id);
+  const [facing, setFacing] = useState(0);
   const outfit = OUTFITS.find((item) => item.id === selected);
   const character = CHARACTERS.find((item) => item.id === gender);
+  const figureSize = Math.max(52, Math.min(short ? 72 : 94, (Math.min(width, 760) - 104) / 3));
+
+  // An orientation change should reopen the choices at their full silhouettes,
+  // while the selection itself remains in this screen's state.
+  useEffect(() => {
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }, [width, height]);
 
   const confirm = () => {
     dispatch({ type: 'SET_PLAYER_CHARACTER', payload: { outfitId: selected, gender } });
@@ -27,74 +38,59 @@ export default function OutfitSelectScreen() {
     navigate('homeIntro');
   };
 
-  return (
-    <Screen style={{ padding: space.lg }}>
-      <PixelText size="heading" color={palette.secondary} align="center">Create Your Character</PixelText>
-      <PixelText size="tiny" color={palette.windowFill} align="center" style={{ marginTop: space.sm, lineHeight: 15 }}>
-        Three faces on one plate. Pick who you are on the trail.
+  const heading = (
+    <View style={{ flexShrink: 0 }}>
+      <PixelText size="tiny" color={tokens.accent} align="center" style={{ letterSpacing: 2 }}>A NEW ADVENTURE</PixelText>
+      <PixelText size="heading" color={tokens.textOnDark} align="center" style={{ marginTop: 4, ...(short ? { fontSize: 22, lineHeight: 28 } : {}) }}>Your Trailkeeper</PixelText>
+      <PixelText size="small" color={tokens.textOnDarkDim} align="center" style={{ marginTop: 6 }}>
+        Choose your character and the gear they will travel in.
       </PixelText>
+    </View>
+  );
+  const action = <PixelButton label="This Is My Character" tone="primary" icon="check" onPress={confirm} style={{ marginTop: space.sm, flexShrink: 0 }} />;
 
-      <FieldCard tone="ink" pad={14} style={{ marginTop: space.md }}>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-around' }}>
+  return (
+    <Screen maxWidth={760} style={{ padding: short ? space.md : space.lg }}>
+      {!short ? heading : null}
+      {/* Small phones and landscape screens scroll the whole composition so
+          a fixed heading and action cannot squeeze the character viewport. */}
+      <ScrollView key={short ? 'whole-screen' : 'choices'} ref={scroll} style={{ flex: 1, minHeight: 0 }}
+        showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.md }}>
+        {short ? heading : null}
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: short ? 12 : 20 }}>
           {CHARACTERS.map((item) => {
-            const isSel = gender === item.id;
+            const key = playerSprite(item.id, FACINGS[facing]);
             return (
-              <Pressable
-                key={item.id}
-                onPress={() => setGender(item.id)}
-                style={{ alignItems: 'center', minWidth: 44, paddingHorizontal: 4 }}
-              >
-                <View style={{
-                  borderWidth: isSel ? 2 : 0,
-                  borderColor: palette.accent,
-                  padding: 4,
-                }}>
-                  <PixelSprite spriteKey={playerPortrait(item.id)} size={isSel ? 72 : 56} />
+              <SelectionTile key={item.id} label={item.name} selected={gender === item.id} onPress={() => setGender(item.id)}>
+                <View style={{ height: figureSize * 1.5, alignItems: 'center', justifyContent: 'flex-end' }}>
+                  <View pointerEvents="none" style={{ position: 'absolute', bottom: 0, width: figureSize * 0.8, height: 9, borderRadius: 30, backgroundColor: '#17364B22' }} />
+                  <PixelSprite spriteKey={key} outfit={selected} palette={outfitPalette(selected, item.id, key)} size={figureSize} />
                 </View>
-                <PixelText
-                  size="tiny"
-                  color={isSel ? palette.secondary : palette.windowFill}
-                  style={{ marginTop: 6 }}
-                >
-                  {item.name}
-                </PixelText>
-              </Pressable>
+              </SelectionTile>
             );
           })}
         </View>
-
-        <View style={{ alignItems: 'center', marginTop: space.md }}>
-          <PixelSprite
-            spriteKey={playerSprite(gender)}
-            palette={outfitPalette(selected, gender, playerSprite(gender))}
-            size={36}
-            bob
-          />
-          <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4 }}>on the trail</PixelText>
+        <View style={{ alignSelf: 'center', marginTop: 12, minWidth: 170 }}>
+          <TrailAction label="Turn preview" tone="quiet" onPress={() => setFacing((value) => (value + 1) % FACINGS.length)} />
         </View>
 
-        <PixelText size="small" color={palette.secondary} align="center" style={{ marginTop: space.sm }}>
+        <FieldCard tone="paper" title="Choose your outfit" caption="Your identity, your colors." style={{ marginTop: 18 }}>
+          {OUTFITS.map((item, index) => (
+            <View key={item.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: index ? 8 : 0 }}>
+              <View style={{ width: 20, height: 20, borderRadius: 6, borderWidth: 2, borderColor: item.dark, backgroundColor: item.light }} />
+              <TrailAction label={item.name} sublabel={item.blurb}
+                tone={selected === item.id ? 'primary' : 'paper'} selected={selected === item.id}
+                onPress={() => setSelected(item.id)} style={{ flex: 1 }} />
+            </View>
+          ))}
+        </FieldCard>
+
+        <PixelText size="small" color={palette.secondary} align="center" style={{ marginTop: 16 }}>
           {character ? character.name : ''} · {outfit.name}
         </PixelText>
-        <PixelText size="tiny" color={palette.windowFill} align="center" style={{ marginTop: 5 }}>
-          {outfit.blurb}
-        </PixelText>
-      </FieldCard>
-
-      <PixelText size="small" color={palette.secondary} style={{ marginTop: space.md }}>Gym Outfit</PixelText>
-      <View style={{ marginTop: space.sm }}>
-        {OUTFITS.map((item) => (
-          <PixelButton
-            key={item.id}
-            label={item.name}
-            tone={selected === item.id ? 'gold' : 'dark'}
-            onPress={() => setSelected(item.id)}
-            style={{ marginTop: space.sm }}
-          />
-        ))}
-      </View>
-
-      <PixelButton label="This Is My Character" tone="primary" onPress={confirm} style={{ marginTop: space.lg }} />
+        {short ? action : null}
+      </ScrollView>
+      {!short ? action : null}
     </Screen>
   );
 }

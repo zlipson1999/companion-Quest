@@ -19,6 +19,8 @@
 
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
+import { parseSync } from '@babel/core';
 
 let pass = 0;
 let fail = 0;
@@ -102,7 +104,58 @@ for (const f of [
 // The idle breath runs on every companion on every screen at once, which is
 // exactly the case the setting exists for, and it was added without one.
 ok('the idle breath stops under reduced motion',
-  /if \(!bob \|\| reduce\)/.test(ps), 'both the drawn frame and the translate');
+  (ps.match(/if \(!bob \|\| walking \|\| reduce\)/g) || []).length === 2,
+  'both idle clocks stop during walking and under reduced motion');
+// Execute the real walk effect instead of requiring one exact spelling of its
+// guard. An externally supplied trail gait legitimately adds another stop
+// condition, but must never weaken the stopped/reduced-motion conditions.
+const parsedSprite = parseSync(ps, { babelrc: false, configFile: false, parserOpts: { plugins: ['jsx'] } });
+const spriteNodes = [];
+function collectNodes(node) {
+  if (!node || typeof node !== 'object') return;
+  if (node.type) spriteNodes.push(node);
+  for (const value of Object.values(node)) {
+    if (Array.isArray(value)) value.forEach(collectNodes);
+    else if (value && typeof value === 'object') collectNodes(value);
+  }
+}
+collectNodes(parsedSprite.program);
+const gaitEffect = spriteNodes.find((node) => node.type === 'CallExpression' && node.callee.name === 'useEffect'
+  && ps.slice(node.arguments[0].start, node.arguments[0].end).includes('setWalkCycle'));
+const gaitDeclaration = spriteNodes.find((node) => node.type === 'VariableDeclaration'
+  && node.declarations.some((declaration) => declaration.id.name === 'sceneGait'));
+ok('the actual illustrated gait effect is available to exercise', Boolean(gaitEffect && gaitDeclaration));
+if (gaitEffect && gaitDeclaration) {
+  const source = ps.slice(gaitDeclaration.start, gaitDeclaration.end) + '\n('
+    + ps.slice(gaitEffect.arguments[0].start, gaitEffect.arguments[0].end) + ')()';
+  for (const walking of [false, true]) {
+    for (const reduce of [false, true]) {
+      for (const gaitCycle of [undefined, 2]) {
+        let phase = 3;
+        const timers = [];
+        const cleanup = runInNewContext(source, {
+          walking, reduce, gaitCycle,
+          setWalkCycle: (next) => { phase = typeof next === 'function' ? next(phase) : next; },
+          setInterval: (callback, ms) => { const timer = { callback, ms, cleared: false }; timers.push(timer); return timer; },
+          clearInterval: (timer) => { timer.cleared = true; },
+        });
+        const label = `walking=${walking}, reduced=${reduce}, external=${gaitCycle !== undefined}`;
+        if (!walking || reduce || gaitCycle !== undefined) {
+          ok(`gait is neutral without an independent timer (${label})`, phase === 0 && timers.length === 0 && cleanup === undefined);
+        } else {
+          ok('independent walking starts exactly one gait timer', timers.length === 1 && typeof cleanup === 'function');
+          if (timers.length === 1 && typeof cleanup === 'function') {
+            const observed = [];
+            for (let step = 0; step < 4; step += 1) { timers[0].callback(); observed.push(phase); }
+            ok('the active gait cycles both feet and passing poses', observed.join(',') === '0,1,2,3');
+            cleanup();
+            ok('stopping the active gait clears its timer', timers[0].cleared);
+          }
+        }
+      }
+    }
+  }
+}
 
 // ---- the hook itself is defensive ----------------------------------------
 

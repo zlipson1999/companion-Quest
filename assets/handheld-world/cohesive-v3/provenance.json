@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "project": "Companion Quest",
+  "assets": [
+    {
+      "file": "lane-plantings.png",
+      "original_output": "exec-6b78608e-4cf8-4ba8-ac2a-65b62cd86568.png",
+      "sha256": "6944d57d2446362617002590f73dd6fd1443224d629f3a77286191d6b42e7dde",
+      "bytes": 1811372,
+      "dimensions": [1536, 1024],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. The earlier Sunkist Lane pond and garden guided six new woodland and wetland planting sprites."
+    },
+    {
+      "file": "lane-buildings-soft-detail.png",
+      "original_output": "exec-9ea6f2b9-d1e5-4a0b-8ff7-0fbd7e51ee0a.png",
+      "sha256": "4200cf2e5685f17160c2dee4b12e1ae983394208f31076199eff765dff2d4b39",
+      "bytes": 1910605,
+      "dimensions": [2172, 724],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. The daylight buildings supplied the three-quarter geometry, while larger shaded groups reduced roof, masonry and trim detail at town scale."
+    },
+    {
+      "file": "lane-buildings-daylight.png",
+      "original_output": "exec-c28d52cb-bcd4-4e75-a319-6ab6556963ef.png",
+      "sha256": "3f4c3269aee98432fb4ba19d71f384c1b5217d0cadeedf149cc393c718663f7c",
+      "bytes": 2062920,
+      "dimensions": [2172, 724],
+      "mode": "RGBA",
+      "pipeline": "Original transparent ImageGen edit, unchanged. The three separate redrawn facades keep their geometry with less concentrated texture and shared daylight."
+    },
+    {
+      "file": "lane-fixtures-daylight.png",
+      "original_output": "exec-c21f474e-54c1-44d9-ab46-ad61f1c5fb90.png",
+      "sha256": "24802519dce53ae4a80c90d34af3be1c80fbdd41c04e13d21063396b94294599",
+      "bytes": 1377158,
+      "dimensions": [1254, 1254],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen edit, unchanged. A common walnut, limestone and foliage palette unifies the sixteen outdoor fixtures."
+    },
+    {
+      "file": "lane-garden-daylight.png",
+      "original_output": "exec-b79d44aa-cf3e-484e-ad34-d88754b080d9.png",
+      "sha256": "8db40d0cc618ed9e0caf7bca17d6ac885a77f370725abab45dd0531d9c590612",
+      "bytes": 1374967,
+      "dimensions": [1254, 1254],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen edit, unchanged. Garden foliage, timber and stepping stones use the same daylight treatment."
+    },
+    {
+      "file": "lane-materials-daylight.png",
+      "original_output": "exec-64d5857b-1512-47c0-93e6-e0ad83d5cfaf.png",
+      "sha256": "57ce57cd9c862a34870b6ef152a4940813c248f6dc4d3011d5f96be4ea98167e",
+      "bytes": 1999483,
+      "dimensions": [1254, 1254],
+      "mode": "RGB",
+      "pipeline": "Original ImageGen edit, unchanged. Brighter meadow and water, finer pedestrian paving and quieter loam."
+    },
+    {
+      "file": "lane-home-depth.png",
+      "original_output": "exec-b53c6c93-497e-4f3f-94fe-418ffc0c8d70.png",
+      "sha256": "30144cf6e98f6cc94c7df790d5224624010fff319e3f4b2de6b5820faa8e5906",
+      "bytes": 2102819,
+      "dimensions": [1254, 1254],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. The original Home facade and Garden Cottage supplied identity and three-quarter perspective references."
+    },
+    {
+      "file": "lane-fitness-depth.png",
+      "original_output": "exec-f4d44a0c-4666-4638-86a3-cd03880e28cd.png",
+      "sha256": "ded42a0360e08b62676d25ee3a98c85f481944fbb566e17f3dfe4b7596370f57",
+      "bytes": 2328867,
+      "dimensions": [1561, 1008],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. The original Quest Fitness facade and Garden Cottage supplied identity and three-quarter perspective references."
+    },
+    {
+      "file": "lane-fixtures.png",
+      "original_output": "exec-70ce68d1-5fe5-4026-b346-334a5a52cdbf.png",
+      "sha256": "28ccc0123cb5ca022a71c5b529f0b1125693d43bfa566d63da899a05e3224aaa",
+      "bytes": 1508487,
+      "dimensions": [1254, 1254],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. Home and Quest Fitness supplied the timber, limestone, foliage, light and texture reference."
+    },
+    {
+      "file": "lane-garden.png",
+      "original_output": "exec-d0dd7f5b-22ee-4964-9321-36f1d8f17ddb.png",
+      "sha256": "5d43a85328be6851e69404055f0fec715f7b30f42a64e9f493e6d0007075874c",
+      "bytes": 1478993,
+      "dimensions": [1254, 1254],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output, unchanged. The house window boxes, railings and threshold supplied the material reference."
+    },
+    {
+      "file": "lane-cottage.png",
+      "original_output": "exec-871e4dfe-fcd7-46ad-bc2b-29c3ccc4f5cc.png",
+      "sha256": "212aec7b45f8f473ce35341b54a80b4023e1f17bf73fcd8cc7488d5ae8bb6b74",
+      "bytes": 2430334,
+      "dimensions": [1536, 1024],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen edit, unchanged. The Garden Cottage facade and entrance were retained while matching the existing town buildings' palette and texture."
+    },
+    {
+      "file": "lane-materials.png",
+      "original_output": "exec-b42fe1aa-855b-47a5-9127-8a2d608a71be.png",
+      "sha256": "a3faade02e2b68009608c330d3971de4e93bf2bc754d8ed132bc8cd3ae69a17d",
+      "bytes": 2273316,
+      "dimensions": [1254, 1254],
+      "mode": "RGB",
+      "pipeline": "Original ImageGen output, unchanged. Grass, paving, loam and water use the existing buildings' palette and pixel texture."
+    },
+    {
+      "file": "gym-wall-boards.png",
+      "original_output": "exec-a34f2c51-69fb-4860-861e-41bcc61093d8.png",
+      "sha256": "1408ce1cc36005a13f02322bc4f8aa0933a31f09d314c5768cc961fbc14f6172",
+      "bytes": 697196,
+      "dimensions": [2172, 724],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. The Quest Fitness interior supplied the palette and material reference.",
+      "brief": "Walnut wall mounts for a chalk training grid, a pinned friends noticeboard, and the brass-trimmed gym name plaque."
+    },
+    {
+      "file": "garden-cottage.png",
+      "original_output": "exec-cc36fa1e-921a-428b-a123-be6407ae0d81.png",
+      "sha256": "6041e1dc9fa18ebf7e4105c223dea615a1b39edd6bb0b482f0553113d583d9ab",
+      "bytes": 1721825,
+      "dimensions": [
+        1402,
+        1122
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. The existing buildings.png supplied style direction."
+    },
+    {
+      "file": "home.png",
+      "original_output": "exec-70617d45-66c4-4b32-a01a-f4429452f5cf.png",
+      "sha256": "91d17e653ab547e148f9ac77e49b526b99b89709293711c58b0780292d327ec0",
+      "bytes": 1204801,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "home-detail.png",
+      "original_output": "exec-fc1ca142-45a8-4fcd-abd1-f631504c0081.png",
+      "sha256": "a7ff13fa471c23536f8395a8f89de2d0a9e7d7ae571da66e69bcf18e16351032",
+      "bytes": 1079620,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "gym.png",
+      "original_output": "exec-1b6e9793-d6d0-49c3-a862-9282d70915ac.png",
+      "sha256": "ed6ecdd58d20239e69008f8dedc75d43df3f00dc85f514021f2b8f02e5dfba94",
+      "bytes": 1490639,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "buildings.png",
+      "original_output": "exec-fd122278-2c14-4cfa-b030-0e58c1e8f3d3.png",
+      "sha256": "b43a0e57364b764ee1e9bb1c9838a0390e5afd0c5b2e89332211c94abf0cbf6a",
+      "bytes": 1796532,
+      "dimensions": [
+        1774,
+        887
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "environment.png",
+      "original_output": "exec-d2080f60-cc9a-4f84-bb4b-11dc2b23075a.png",
+      "sha256": "fef1e47cdefd31f1071e0b8ff6e8a03b8b3c98e3d25b21249f6412b4f7611d7e",
+      "bytes": 1659712,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "materials.png",
+      "original_output": "exec-89a596a9-bd56-421e-82a6-e887d9fe970d.png",
+      "sha256": "36cfd071a042bc500ccacf8031a9bb28f933260612361491ba8e706182cebc46",
+      "bytes": 3075908,
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "mode": "RGB",
+      "pipeline": "Original image generation; source PNG installed without raster resizing or recoloring."
+    },
+    {
+      "file": "town-wellness.png",
+      "original_output": "exec-4418ab65-2b54-445d-8ac9-7d81622a7eb5.png",
+      "sha256": "3c5bb926ee8435d1b7348c34ac76ff4c5667b11d6370f79137c4581514271e10",
+      "bytes": 1336735,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. Existing Companion Quest world artwork supplied style and identity references.",
+      "prompt": "Redraw the wellness noticeboard, drinking tap and stretch rail with visible side planes, tops, sturdy stone feet, deep recesses and consistent overhead woodland pixel style."
+    },
+    {
+      "file": "garden-cottage-depth.png",
+      "original_output": "exec-7f53f330-efa8-46f3-ba16-489538c03fb4.png",
+      "sha256": "6ab833daaf64ce58f0b84f51c9b4f841478e40f4af7d1fa8888f57abd1a4063c",
+      "bytes": 2556714,
+      "dimensions": [
+        1536,
+        1024
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. Existing Companion Quest world artwork supplied style and identity references.",
+      "prompt": "Preserve the moss-green roof and warm timber cottage. Add a visible right elevation, distinct roof planes, deep eaves, solid stone foundation and a stepped porch aligned to the entrance."
+    },
+    {
+      "file": "garden-planting.png",
+      "original_output": "exec-c2e914ea-6b46-4075-b1c8-190cc766dcb9.png",
+      "sha256": "775eaefbf9beb0b210d0820cb264a0f919505ab09fd2fb3627f754e34132da7a",
+      "bytes": 1855922,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. Existing Companion Quest world sprites supplied style and identity references.",
+      "prompt": "Hand-clustered woodland artwork for herbs and pollinator flowers, emergent planting with irregular mossy stones, and an established flowering cedar trellis."
+    },
+    {
+      "file": "town-directional.png",
+      "original_output": "exec-c48e6221-580e-44b8-a8eb-78de0b1035a3.png",
+      "sha256": "a20d4a7c269a74f91bbba2ec7ab9ea2270aad75c9f6209ce437998fbd4afca60",
+      "bytes": 1133320,
+      "dimensions": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "pipeline": "Original ImageGen output installed unchanged. Existing Companion Quest world sprites supplied style and identity references.",
+      "prompt": "Overhead woodland pixel artwork for a bench facing west, a bench facing north with its back toward the viewer, and the open side of a stone and brass drinking tap facing east."
+    }
+  ],
+  "transparency_edits": {
+    "files": [
+      "home.png",
+      "home-detail.png",
+      "environment.png"
+    ],
+    "method": "Image-generation edits removed unwanted backdrop panels and restored transparent space around each complete prop; furniture and foliage designs were preserved. The edit outputs were installed unchanged."
+  },
+  "references": [
+    {
+      "file": "style-references/image(20261203-162752).webp",
+      "sha256": "8a3f5f54465f376fc63bd47988f65f1f97ba5be1379f95da2b37d38940318c8e",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-162738).webp",
+      "sha256": "1d872ddf92faf94e6759390cb3536f87ce13d0aaa911a5e5a665e013222ad0ae",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-163325).webp",
+      "sha256": "e8d8b69bcf10c66eb81b8ba3432d91a1504295f6ab5281d078fc741242fb9830",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-163214).webp",
+      "sha256": "6a931fa846449594d81c774c55c67925495dce129c67111253d7d12e0082287a",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-162333).webp",
+      "sha256": "eb58b3846f73924367007d5d30a6cfba1f871a6d81b9a8c74aa674311386cea9",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-162818).webp",
+      "sha256": "1db1b1532ed354d039b518e078e509cbbc64d0fa4257dc4a902b48c5dae6ef28",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-162601).webp",
+      "sha256": "9376a0aa596e1e7b8dd52f0af5be1dc3f85d39311bfdc57c0f26705c717002b6",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    },
+    {
+      "file": "style-references/image(20261203-164052).webp",
+      "sha256": "6e83a970dd71621086e98707130dc00904de23f24b3dc44b92f9d77bda421045",
+      "usage": "User-supplied visual direction only; no source pixels included in runtime artwork."
+    }
+  ],
+  "crop_metadata": "../object-layouts.json; measured alpha bounds only, no pixel rewriting",
+  "mechanics": "Visual refresh only; identity, save schema, fitness economy and progression are unchanged."
+}

@@ -37,7 +37,7 @@ function haversineMeters(a, b) {
   return 2 * R * Math.asin(Math.sqrt(h));
 }
 
-export function useDistance() {
+export function useDistance({ enabled = true } = {}) {
   const [pedAvailable, setPedAvailable] = useState(null);
   // Why the pedometer is unavailable, when it is. The first version threw the
   // exception away and set a boolean, so a dead sensor on a real phone was
@@ -73,6 +73,7 @@ export function useDistance() {
   };
 
   useEffect(() => {
+    if (!enabled) return undefined;
     let mounted = true;
     (async () => {
       let ok = false;
@@ -200,9 +201,10 @@ export function useDistance() {
       if (pedSubRef.current && pedSubRef.current.remove) pedSubRef.current.remove();
       if (motionSubRef.current && motionSubRef.current.remove) motionSubRef.current.remove();
     };
-  }, []);
+  }, [enabled]);
 
   const startRun = useCallback(async () => {
+    if (!enabled) return false;
     try {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== 'granted') {
@@ -229,7 +231,7 @@ export function useDistance() {
       setGpsError('GPS is unavailable on this device.');
       return false;
     }
-  }, []);
+  }, [enabled]);
 
   const stopRun = useCallback(() => {
     runningRef.current = false;

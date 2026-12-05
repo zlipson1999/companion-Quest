@@ -2,12 +2,16 @@
 // backend at COACH_API_URL, which holds the key.
 
 import { COACH_API_URL } from '../config';
+import { isPracticeMode } from '../state/practice';
 
 export function isCoachConfigured() {
-  return !!COACH_API_URL;
+  return !isPracticeMode() && !!COACH_API_URL;
 }
 
 export async function sendCoachMessage({ messages, companionName, goalName, context }) {
+  if (isPracticeMode()) {
+    return { ok: false, reply: 'In practice, I answer from this sample journey. Your real records and online services stay separate.' };
+  }
   if (!COACH_API_URL) {
     return {
       ok: false,

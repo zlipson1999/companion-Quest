@@ -1,0 +1,27 @@
+{
+  "id": "00",
+  "provider": "built-in image_gen",
+  "generated_at": "2026-12-03",
+  "reference": "assets/illustrated/companions-v2/sheet-00.png",
+  "identities": [
+    "sproutle",
+    "bloomtail",
+    "groveheart",
+    "emberkit",
+    "pyrelynx",
+    "cindermane",
+    "dewbble",
+    "tidewade",
+    "maelstride"
+  ],
+  "rows": 9,
+  "columns": 3,
+  "orientation": "up: back faces viewer",
+  "poseOrder": [
+    "rear idle",
+    "left step",
+    "right step"
+  ],
+  "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. sproutle; 2. bloomtail; 3. groveheart; 4. emberkit; 5. pyrelynx; 6. cindermane; 7. dewbble; 8. tidewade; 9. maelstride."
+}
+

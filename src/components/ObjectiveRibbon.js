@@ -1,52 +1,26 @@
-// Objective Ribbon — one line naming where you are and the single next action.
-//
-// The immediate objective was only ever communicated through hint text buried
-// in a lower pane, so a new player standing on Sunkist Lane had no way to know
-// that "meet Coach Maple inside Quest Fitness" was the next thing. This
-// carries exactly one instruction; when there is nothing to do it says so
-// rather than inventing filler.
-
+// A compact location plaque with the current objective immediately below.
 import React from 'react';
 import { View } from 'react-native';
 import PixelText from './PixelText';
-import Triangle from './Triangle';
+import InterfaceGlyph from './InterfaceGlyph';
+import PanelFinish from './PanelFinish';
 import { tokens, scale } from '../theme';
 
 export default function ObjectiveRibbon({ place, objective, tone = 'grove', style }) {
-  const stripe = tone === 'ember' ? tokens.resolve : tone === 'sky' ? tokens.growth : tokens.growthDeep;
-
+  const accent = tone === 'ember' ? tokens.resolve : tone === 'sky' ? tokens.info : tokens.growth;
   return (
-    <View
-      accessibilityRole="header"
-      accessibilityLabel={objective ? `${place}. Next: ${objective}` : place}
-      style={[
-        {
-          flexDirection: 'row',
-          alignItems: 'center',
-          backgroundColor: tokens.surfaceRaised,
-          borderColor: tokens.line,
-          borderWidth: 2,
-          borderRadius: scale.radius.small,
-          paddingVertical: scale.gap.sm,
-          paddingHorizontal: scale.gap.md,
-        },
-        style,
-      ]}
-    >
-      <View style={{ width: scale.unit, alignSelf: 'stretch', backgroundColor: stripe, marginRight: scale.gap.md }} />
+    <View accessibilityRole="header" accessibilityLabel={objective ? `${place}. Next: ${objective}` : place}
+      style={[{ flexDirection: 'row', alignItems: 'center', backgroundColor: tokens.surfaceRaised,
+        borderColor: tokens.frame, borderWidth: 2, borderRadius: scale.radius.panel,
+        paddingVertical: 10, paddingHorizontal: 12,
+        shadowColor: tokens.shadow, shadowOpacity: 0.4, shadowRadius: 0, shadowOffset: { width: 0, height: 3 } }, style]}>
+      <PanelFinish material="wood" />
+      <View style={{ width: 32, height: 32, borderRadius: 1, backgroundColor: tokens.surfaceSunken, borderWidth: 1, borderColor: tokens.frameLight, alignItems: 'center', justifyContent: 'center', marginRight: 10 }}>
+        <InterfaceGlyph name="compass" size={23} color={accent} />
+      </View>
       <View style={{ flex: 1 }}>
-        <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ letterSpacing: 1 }}>
-          {String(place || '').toUpperCase()}
-        </PixelText>
-        {objective ? (
-          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: scale.gap.xs }}>
-            {/* the font has no arrow glyph, so the marker is a drawn triangle */}
-            <Triangle size={5} color={tokens.accent} direction="right" />
-            <PixelText size="tiny" color={tokens.textOnDark} style={{ marginLeft: scale.gap.sm, lineHeight: 14, flex: 1 }}>
-              {objective}
-            </PixelText>
-          </View>
-        ) : null}
+        <PixelText size="small" color={tokens.textOnDark} style={{ fontWeight: '800', letterSpacing: 0.25 }}>{place}</PixelText>
+        {objective ? <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 2 }}>{objective}</PixelText> : null}
       </View>
     </View>
   );

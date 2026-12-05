@@ -1,8 +1,8 @@
 // Workouts module: pick a real routine, do it, and log it for XP + bond.
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { ScrollView, View } from 'react-native';
-import { Screen, DialogueBox, PixelText, PixelButton, PixelSprite, FieldCard } from '../components';
+import { Screen, DialogueBox, PixelText, PixelButton, PixelSprite, FieldCard, TrailAction } from '../components';
 import { palette, space } from '../theme';
 import { useGame, useCompanion } from '../state';
 import { levelFromXp } from '../state/leveling';
@@ -28,10 +28,15 @@ export default function WorkoutScreen({ params = {} }) {
   const [phase, setPhase] = useState(pinned ? 'detail' : 'list');
   const [selected, setSelected] = useState(pinned);
   const [resultLines, setResultLines] = useState([]);
+  const [stepsDone, setStepsDone] = useState([]);
+  const completionStarted = useRef(false);
 
   const workout = selected ? WORKOUTS.find((w) => w.id === selected) : null;
+  const readyToLog = workout && (!workout.checklist || stepsDone.length === workout.steps.length);
 
   const complete = () => {
+    if (!readyToLog || completionStarted.current) return;
+    completionStarted.current = true;
     const mult = pacingForGoal(state.goalId).workoutXpMult || 1;
     const gainedXp = Math.round((workout.reward.xp || 0) * mult);
     // The iron is reachable before pairing. The session still happened —
@@ -104,7 +109,14 @@ export default function WorkoutScreen({ params = {} }) {
                 ~{workout.minutes} min
               </PixelText>
             </View>
-            {workout.steps.map((s, i) => (
+            {workout.checklist ? <PixelText size="tiny" color={palette.windowTextDim} style={{ marginBottom: 10 }}>
+              Do each movement, then check it off.
+            </PixelText> : null}
+            {workout.steps.map((s, i) => workout.checklist ? (
+              <TrailAction key={s} label={s} tone="paper" selected={stepsDone.includes(i)}
+                sublabel={stepsDone.includes(i) ? 'Done' : undefined} style={{ marginBottom: 7 }}
+                onPress={() => setStepsDone((done) => done.includes(i) ? done.filter((step) => step !== i) : [...done, i])} />
+            ) : (
               <View key={i} style={{ flexDirection: 'row', marginBottom: 8 }}>
                 <PixelText size="small" color={palette.accent}>
                   {i + 1}.{' '}
@@ -129,7 +141,8 @@ export default function WorkoutScreen({ params = {} }) {
             style={{ flex: 1, marginRight: 6 }}
             onPress={() => (pinned ? goBack() : setPhase('list'))}
           />
-          <PixelButton label="I Did It!" tone="gold" style={{ flex: 1, marginLeft: 6 }} onPress={complete} />
+          <PixelButton label={workout.checklist ? 'Log Warm-Up' : 'I Did It!'}
+            disabled={!readyToLog} tone="gold" style={{ flex: 1, marginLeft: 6 }} onPress={complete} />
         </View>
       </Screen>
     );
@@ -147,7 +160,7 @@ export default function WorkoutScreen({ params = {} }) {
         {WORKOUTS.filter((w) => !w.guided).map((w) => (
           <View key={w.id} style={{ marginBottom: space.sm }}>
             <FieldCard tone="paper" pad={12}>
-              <View onTouchEnd={() => { playSfx('confirm'); setSelected(w.id); setPhase('detail'); }}>
+              <View onTouchEnd={() => { playSfx('confirm'); setSelected(w.id); setStepsDone([]); setPhase('detail'); }}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                   <PixelText size="body" color={palette.windowText}>
                     {w.name}

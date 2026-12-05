@@ -51,9 +51,9 @@ export const HORIZON_COMPANION_IDS = [
 ];
 
 export const HORIZON_CREATURES = {
-  // Brineling → Shoregleam → Tidecrown  (Tideglass Coast / Saltglass Strand)
+  // Nori → Kelp → Wrack  (Tideglass Coast / Saltglass Strand)
   brineling: {
-    id: "brineling", stage: 1, name: "Brineling", sprite: "brineling", palette: "dew",
+    id: "brineling", stage: 1, name: "Nori", sprite: "brineling", palette: "dew",
     species: 'Sea-Glass Hermit Companion', kind: "horizon", type: "tide",
     baseHp: 58, catchable: true, catchRate: 0.55,
     flavor: 'Sea-glass hermit spirit. translucent sea-glass shell, tiny coral feet, pearl eyes.',
@@ -67,7 +67,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "hydrations", "amount": 6, "hint": "Share 6 honest drinks on the trail."}},
   },
   shoregleam: {
-    id: "shoregleam", stage: 2, name: "Shoregleam", sprite: "shoregleam", palette: "dew",
+    id: "shoregleam", stage: 2, name: "Kelp", sprite: "shoregleam", palette: "dew",
     species: 'Faceted Tidal Hermit Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Larger faceted shell with tidal ribbons and coral limbs.',
@@ -81,7 +81,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "hydrations", "amount": 24, "hint": "Keep the bottle close for 24 drinks together."}},
   },
   tidecrown: {
-    id: "tidecrown", stage: 3, name: "Tidecrown", sprite: "tidecrown", palette: "dew",
+    id: "tidecrown", stage: 3, name: "Wrack", sprite: "tidecrown", palette: "dew",
     species: 'Sea-Glass Surf Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Towering sea-glass guardian with a crown of surf and luminous coral.',
@@ -94,7 +94,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "quiet, curious, tide-timed", "idle": ["tucks into its shell", "clicks pearl eyes at your bottle", "listens to distant surf"], "likes": ["water, morning coast, slow miles"], "dislikes": ["skipped drinks, rushed heat"], "encourage": ["The shell hums. Drink. Then we walk.", "Salt on the air. You remembered the bottle.", "Tide in, tide out. Same as showing up."], "milestones": {"10": "It peeks from the shell when you unscrew a cap.", "25": "The pearl eyes follow your water the whole walk.", "50": "It knocks the bottle toward you before you think of it.", "100": "The surf-crown opens whenever you drink together."}},
   },
 
-  // Dusthorn → Mesaquill → Suncerast  (Red Mesa / Suncrack Trail)
+  // Dusthorn → Quill → Sirocco  (Red Mesa / Suncrack Trail)
   dusthorn: {
     id: "dusthorn", stage: 1, name: "Dusthorn", sprite: "dusthorn", palette: "rock",
     species: 'Sandstone Lizard Companion', kind: "horizon", type: "stone",
@@ -110,7 +110,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "workouts", "amount": 5, "hint": "Finish 5 strength sessions together."}},
   },
   mesaquill: {
-    id: "mesaquill", stage: 2, name: "Mesaquill", sprite: "mesaquill", palette: "rock",
+    id: "mesaquill", stage: 2, name: "Quill", sprite: "mesaquill", palette: "rock",
     species: 'Layered Stone Runner Companion', kind: "evolution", type: "stone", scale: 1.18,
     baseHp: 105, catchable: false,
     flavor: 'Lean runner with layered stone scales and sunlit quills.',
@@ -124,7 +124,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 18, "hint": "Eighteen honest sessions under the mesa sun."}},
   },
   suncerast: {
-    id: "suncerast", stage: 3, name: "Suncerast", sprite: "suncerast", palette: "rock",
+    id: "suncerast", stage: 3, name: "Sirocco", sprite: "suncerast", palette: "rock",
     species: 'Radiant Mesa Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
     baseHp: 158, catchable: false,
     flavor: 'Broad desert guardian with radiant horn-crown and mesa-like armor.',
@@ -137,9 +137,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "sturdy, uncomplaining, heat-patient", "idle": ["basks on warm stone", "fans its tail after a set", "naps in a crack of shade"], "likes": ["lifting, heat, finished sets"], "dislikes": ["skipped sessions, all talk"], "encourage": ["The hornlets tick. One more set.", "Sun on the plates. You did the work.", "The mesa does not rush. Neither do we."], "milestones": {"10": "It bumps your shin after a set.", "25": "Quills catch the light when you hit a PR.", "50": "It waits on the last plate until you rack.", "100": "The horn-crown flares at a finished session."}},
   },
 
-  // Mireblink → Lunareed → Fenoracle  (Moonfen / Silver Reed Walk)
+  // Blink → Sedge → Heron  (Moonfen / Silver Reed Walk)
   mireblink: {
-    id: "mireblink", stage: 1, name: "Mireblink", sprite: "mireblink", palette: "moss",
+    id: "mireblink", stage: 1, name: "Blink", sprite: "mireblink", palette: "moss",
     species: 'Marsh Firefly Frog Companion', kind: "horizon", type: "rest",
     baseHp: 56, catchable: true, catchRate: 0.5,
     flavor: 'Marsh firefly-frog spirit. soft frog body, glowing throat bead, reed toes.',
@@ -153,7 +153,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 5, "hint": "Five honest nights together."}},
   },
   lunareed: {
-    id: "lunareed", stage: 2, name: "Lunareed", sprite: "lunareed", palette: "moss",
+    id: "lunareed", stage: 2, name: "Sedge", sprite: "lunareed", palette: "moss",
     species: 'Luminous Reed Jumper Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Long-legged marsh jumper with luminous reed frills.',
@@ -167,7 +167,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 20, "hint": "Twenty nights the bead stayed lit."}},
   },
   fenoracle: {
-    id: "fenoracle", stage: 3, name: "Fenoracle", sprite: "fenoracle", palette: "moss",
+    id: "fenoracle", stage: 3, name: "Heron", sprite: "fenoracle", palette: "moss",
     species: 'Moonlit Reed Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Serene amphibian guardian with moonlit reed mantle and floating lights.',
@@ -180,9 +180,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "soft, nocturnal, unhurried", "idle": ["blinks the throat bead", "sits in silver reeds", "hums a two-note marsh song"], "likes": ["sleep, dusk walks, stillness"], "dislikes": ["all-nighters, buzzing screens"], "encourage": ["The bead dims when you stay up.", "Night did the work. You let it.", "The fen keeps time. So can you."], "milestones": {"10": "The bead glows when you set a bedtime.", "25": "It waits at the reeds until you lie down.", "50": "Frills open at a full night.", "100": "Floating lights keep watch while you sleep."}},
   },
 
-  // Pinepuff → Rimecone → Frostbough  (Frostpine Reach / Needle-Snow Pass)
+  // Cone → Frost → Larch  (Frostpine Reach / Needle-Snow Pass)
   pinepuff: {
-    id: "pinepuff", stage: 1, name: "Pinepuff", sprite: "pinepuff", palette: "sprout",
+    id: "pinepuff", stage: 1, name: "Cone", sprite: "pinepuff", palette: "sprout",
     species: 'Pinecone Snow Spirit Companion', kind: "horizon", type: "rest",
     baseHp: 60, catchable: true, catchRate: 0.52,
     flavor: 'Pinecone snow spirit. fuzzy cone body, snowcap, twig feet.',
@@ -196,7 +196,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 6, "hint": "Six cold, honest nights."}},
   },
   rimecone: {
-    id: "rimecone", stage: 2, name: "Rimecone", sprite: "rimecone", palette: "sprout",
+    id: "rimecone", stage: 2, name: "Frost", sprite: "rimecone", palette: "sprout",
     species: 'Frosted Cone Walker Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 102, catchable: false,
     flavor: 'Upright cone creature with frosted branch arms.',
@@ -210,7 +210,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 22, "hint": "Twenty-two nights under the boughs."}},
   },
   frostbough: {
-    id: "frostbough", stage: 3, name: "Frostbough", sprite: "frostbough", palette: "sprout",
+    id: "frostbough", stage: 3, name: "Larch", sprite: "frostbough", palette: "sprout",
     species: 'Evergreen Snow Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 153, catchable: false,
     flavor: 'Massive evergreen guardian with cone-plated chest and snow-laden bough antlers.',
@@ -223,7 +223,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "cozy, stubborn about bedtime", "idle": ["shakes needles off", "nests in a cuff", "breathes little snow puffs"], "likes": ["sleep, quiet evenings, warm layers"], "dislikes": ["late caffeine, skipped nights"], "encourage": ["The snowcap tilts. Bed.", "Needles still. You slept.", "Winter does not argue with night."], "milestones": {"10": "It snores in time with you.", "25": "Frosted arms tuck the blanket.", "50": "It waits at the pillow.", "100": "Bough-antlers shed a quiet snow when you sleep."}},
   },
 
-  // Clinket → Bellstride → Canyonchime  (Copper Canyon / Echo Rail)
+  // Clinket → Knell → Gong  (Copper Canyon / Echo Rail)
   clinket: {
     id: "clinket", stage: 1, name: "Clinket", sprite: "clinket", palette: "chock",
     species: 'Copper Bell Armadillo Companion', kind: "horizon", type: "stone",
@@ -239,7 +239,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 5, "hint": "A 5-day streak with this companion."}},
   },
   bellstride: {
-    id: "bellstride", stage: 2, name: "Bellstride", sprite: "bellstride", palette: "chock",
+    id: "bellstride", stage: 2, name: "Knell", sprite: "bellstride", palette: "chock",
     species: 'Copper-Plate Strider Companion', kind: "evolution", type: "stone", scale: 1.18,
     baseHp: 109, catchable: false,
     flavor: 'Longer copper plates and resonant tail rings.',
@@ -253,7 +253,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 14, "hint": "Fourteen days the bells kept time."}},
   },
   canyonchime: {
-    id: "canyonchime", stage: 3, name: "Canyonchime", sprite: "canyonchime", palette: "chock",
+    id: "canyonchime", stage: 3, name: "Gong", sprite: "canyonchime", palette: "chock",
     species: 'Canyon Bell Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
     baseHp: 163, catchable: false,
     flavor: 'Powerful plated guardian whose overlapping copper armor rings like canyon bells.',
@@ -266,9 +266,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "rhythmic, loyal, a little loud", "idle": ["taps plates in time", "rolls into a bell", "listens for your footsteps"], "likes": ["streaks, routine, echoey places"], "dislikes": ["chaos-days with no plan"], "encourage": ["One ring. You showed up.", "The rail remembers yesterday.", "Keep the beat. That is all."], "milestones": {"10": "A tiny ding when you open the app.", "25": "Tail-rings mark each logged day.", "50": "It waits at the same hour.", "100": "The canyon answers when you arrive."}},
   },
 
-  // Glintfoal → Astramare → Cometmane  (Starfall Prairie / Cometgrass Run)
+  // Vega → Nova → Lodestar  (Starfall Prairie / Cometgrass Run)
   glintfoal: {
-    id: "glintfoal", stage: 1, name: "Glintfoal", sprite: "glintfoal", palette: "air",
+    id: "glintfoal", stage: 1, name: "Vega", sprite: "glintfoal", palette: "air",
     species: 'Starlight Foal Companion', kind: "horizon", type: "wind",
     baseHp: 54, catchable: true, catchRate: 0.52,
     flavor: 'Starlight prairie foal. tiny foal with speckled luminous coat and comet tuft.',
@@ -282,7 +282,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "miles", "amount": 12, "hint": "Walk 12 miles together, preferably at dawn."}},
   },
   astramare: {
-    id: "astramare", stage: 2, name: "Astramare", sprite: "astramare", palette: "air",
+    id: "astramare", stage: 2, name: "Nova", sprite: "astramare", palette: "air",
     species: 'Constellation Horse Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Sleek young horse with constellation markings.',
@@ -296,7 +296,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "miles", "amount": 50, "hint": "Fifty miles of shared prairie."}},
   },
   cometmane: {
-    id: "cometmane", stage: 3, name: "Cometmane", sprite: "cometmane", palette: "air",
+    id: "cometmane", stage: 3, name: "Lodestar", sprite: "cometmane", palette: "air",
     species: 'Comet Mane Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Majestic celestial horse with flowing comet mane and star-dust hooves.',
@@ -309,9 +309,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "bright, dawn-loyal, impatient at noon", "idle": ["stamps at first light", "noses the door", "traces stars with a hoof"], "likes": ["morning walks, open grass, early starts"], "dislikes": ["sleeping in past the good light"], "encourage": ["The tuft sparks. Outside.", "Dew still on the grass. Perfect.", "The prairie keeps the hours we keep."], "milestones": {"10": "It wakes you by breathing on your wrist.", "25": "Mane-sparks at the first mile.", "50": "It waits by the shoes.", "100": "The comet mane writes your route on the sky."}},
   },
 
-  // Propfin → Mangrusk → Rootback  (Mangrove Maze / Rootwater Boardwalk)
+  // Puddle → Tangler → Mangrove  (Mangrove Maze / Rootwater Boardwalk)
   propfin: {
-    id: "propfin", stage: 1, name: "Propfin", sprite: "propfin", palette: "tide",
+    id: "propfin", stage: 1, name: "Puddle", sprite: "propfin", palette: "tide",
     species: 'Mangrove Mudskipper Companion', kind: "horizon", type: "tide",
     baseHp: 58, catchable: true, catchRate: 0.5,
     flavor: 'Mangrove mudskipper spirit. round fish-amphibian with prop-root fins.',
@@ -325,7 +325,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 4, "hint": "Four recovery days practiced without guilt."}},
   },
   mangrusk: {
-    id: "mangrusk", stage: 2, name: "Mangrusk", sprite: "mangrusk", palette: "tide",
+    id: "mangrusk", stage: 2, name: "Tangler", sprite: "mangrusk", palette: "tide",
     species: 'Root-Fin Climber Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Long-bodied climber with branching root fins.',
@@ -339,7 +339,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 14, "hint": "Fourteen days you let the roots hold you."}},
   },
   rootback: {
-    id: "rootback", stage: 3, name: "Rootback", sprite: "rootback", palette: "tide",
+    id: "rootback", stage: 3, name: "Mangrove", sprite: "rootback", palette: "tide",
     species: 'Mangrove Grove Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Broad amphibious guardian carrying a miniature mangrove grove across its back.',
@@ -352,9 +352,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "slow, kind, tidal", "idle": ["blinks both ways", "hangs from a root", "makes a small mud seat"], "likes": ["recovery, shade, unhurried miles"], "dislikes": ["grinding through soreness"], "encourage": ["The roots hold. You can stop.", "Still water. Good.", "A maze is kinder when you rest in it."], "milestones": {"10": "It sits when you sit.", "25": "Fins fan on a recovery log.", "50": "It blocks the next workout until you rest.", "100": "The grove on its back blooms on rest days."}},
   },
 
-  // Zapram → Voltibex → Stormhorn  (Thunderstep Highlands / Static Ridge)
+  // Zig → Jolt → Thunder  (Thunderstep Highlands / Static Ridge)
   zapram: {
-    id: "zapram", stage: 1, name: "Zapram", sprite: "zapram", palette: "ember",
+    id: "zapram", stage: 1, name: "Zig", sprite: "zapram", palette: "ember",
     species: 'Static Goat Kid Companion', kind: "horizon", type: "wind",
     baseHp: 62, catchable: true, catchRate: 0.48,
     flavor: 'Electric mountain goat spirit. woolly kid with tiny glowing horns.',
@@ -368,7 +368,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "cardio", "amount": 6, "hint": "Six cardio sessions on the ridge."}},
   },
   voltibex: {
-    id: "voltibex", stage: 2, name: "Voltibex", sprite: "voltibex", palette: "ember",
+    id: "voltibex", stage: 2, name: "Jolt", sprite: "voltibex", palette: "ember",
     species: 'Zigzag Ibex Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 105, catchable: false,
     flavor: 'Nimble ibex with zigzag horn growth.',
@@ -382,7 +382,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "cardio", "amount": 20, "hint": "Twenty charged sessions."}},
   },
   stormhorn: {
-    id: "stormhorn", stage: 3, name: "Stormhorn", sprite: "stormhorn", palette: "ember",
+    id: "stormhorn", stage: 3, name: "Thunder", sprite: "stormhorn", palette: "ember",
     species: 'Lightning Horn Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 158, catchable: false,
     flavor: 'Massive highland guardian with branching lightning horns and storm-cloud wool.',
@@ -395,9 +395,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "electric, eager, altitude-brave", "idle": ["hair stands on end", "taps horns together", "races a few steps ahead"], "likes": ["cardio, climbs, cold wind"], "dislikes": ["purely indoor days with no heart"], "encourage": ["Horns tick. Pick up the pace.", "The ridge likes your breathing.", "Storms are just weather you trained in."], "milestones": {"10": "A static spark at the first interval.", "25": "It matches your cadence.", "50": "Horns fork after a long climb.", "100": "The storm-wool parts for you alone."}},
   },
 
-  // Nectlet → Combwing → Apiarch  (Amber Orchard / Honeyfall Lane)
+  // Pollen → Clover → Bumble  (Amber Orchard / Honeyfall Lane)
   nectlet: {
-    id: "nectlet", stage: 1, name: "Nectlet", sprite: "nectlet", palette: "lantern",
+    id: "nectlet", stage: 1, name: "Pollen", sprite: "nectlet", palette: "lantern",
     species: 'Honeycomb Fawn Companion', kind: "horizon", type: "grove",
     baseHp: 56, catchable: true, catchRate: 0.54,
     flavor: 'Honeybee-deer spirit. tiny fawn with honeycomb ear patches and bee-like tail.',
@@ -411,7 +411,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "meals", "amount": 8, "hint": "Eight meals eaten like you meant them."}},
   },
   combwing: {
-    id: "combwing", stage: 2, name: "Combwing", sprite: "combwing", palette: "lantern",
+    id: "combwing", stage: 2, name: "Clover", sprite: "combwing", palette: "lantern",
     species: 'Comb-Wing Deer Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Slender deer with translucent comb-patterned shoulder wings.',
@@ -425,7 +425,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "meals", "amount": 28, "hint": "Twenty-eight meals shared with the orchard."}},
   },
   apiarch: {
-    id: "apiarch", stage: 3, name: "Apiarch", sprite: "apiarch", palette: "lantern",
+    id: "apiarch", stage: 3, name: "Bumble", sprite: "apiarch", palette: "lantern",
     species: 'Orchard Pollinator Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Regal orchard guardian with branching wax antlers, amber comb mantle and pollinator wings.',
@@ -438,9 +438,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "sweet, practical, snack-serious", "idle": ["sniffs a lunchbox", "hums a bee-note", "noses fallen fruit"], "likes": ["real meals, fruit, not skipping lunch"], "dislikes": ["coffee-only days"], "encourage": ["Eat. Then the lane.", "Honey in the ears. You fed the work.", "The orchard does not run on air."], "milestones": {"10": "It sits by the plate.", "25": "Wings buzz at a balanced meal.", "50": "It refuses to start a long walk hungry.", "100": "The wax antlers drip a little gold when you eat well."}},
   },
 
-  // Chipmagma → Shardscale → Obsidrake  (Obsidian Hollow / Glassfire Descent)
+  // Singe → Char → Obsidian  (Obsidian Hollow / Glassfire Descent)
   chipmagma: {
-    id: "chipmagma", stage: 1, name: "Chipmagma", sprite: "chipmagma", palette: "cinder",
+    id: "chipmagma", stage: 1, name: "Singe", sprite: "chipmagma", palette: "cinder",
     species: 'Glassfire Salamander Companion', kind: "horizon", type: "ember",
     baseHp: 64, catchable: true, catchRate: 0.4,
     flavor: 'Volcanic glass salamander. small black-glass salamander with ember seams.',
@@ -454,7 +454,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "workouts", "amount": 6, "hint": "Six hard sessions, at least one PR along the way."}},
   },
   shardscale: {
-    id: "shardscale", stage: 2, name: "Shardscale", sprite: "shardscale", palette: "cinder",
+    id: "shardscale", stage: 2, name: "Char", sprite: "shardscale", palette: "cinder",
     species: 'Obsidian Fin Salamander Companion', kind: "evolution", type: "ember", scale: 1.18,
     baseHp: 109, catchable: false,
     flavor: 'Longer reptile with blade-like obsidian fins.',
@@ -468,7 +468,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 22, "hint": "Twenty-two sessions in the hollow."}},
   },
   obsidrake: {
-    id: "obsidrake", stage: 3, name: "Obsidrake", sprite: "obsidrake", palette: "cinder",
+    id: "obsidrake", stage: 3, name: "Obsidian", sprite: "obsidrake", palette: "cinder",
     species: 'Volcanic Glass Guardian Companion', kind: "evolution", type: "ember", scale: 1.32,
     baseHp: 163, catchable: false,
     flavor: 'Powerful low-slung guardian of volcanic glass with molten light beneath fractured armor.',
@@ -481,7 +481,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "intense, loyal, heat-honest", "idle": ["seams pulse after a lift", "coils on warm rock", "watches the last rep"], "likes": ["PRs, heavy days, earned heat"], "dislikes": ["fake intensity, ego lifting"], "encourage": ["The seam brightens. That was real.", "Glass remembers the load.", "Do not grind. Do the one that counts."], "milestones": {"10": "A spark at a finished set.", "25": "Fins raise on a PR.", "50": "It waits through the rest timer.", "100": "The hollow glows when you beat yourself kindly."}},
   },
 
-  // Bellbun → Chimehare → Bloomrunner  (Bluebell Downs / Petalwind Path)
+  // Bellbun → Bluebell → Foxglove  (Bluebell Downs / Petalwind Path)
   bellbun: {
     id: "bellbun", stage: 1, name: "Bellbun", sprite: "bellbun", palette: "bloom",
     species: 'Bluebell Rabbit Companion', kind: "horizon", type: "wind",
@@ -497,7 +497,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "cardio", "amount": 5, "hint": "Five light, honest cardio days."}},
   },
   chimehare: {
-    id: "chimehare", stage: 2, name: "Chimehare", sprite: "chimehare", palette: "bloom",
+    id: "chimehare", stage: 2, name: "Bluebell", sprite: "chimehare", palette: "bloom",
     species: 'Flowering Hare Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Long-legged hare with flowering ear stalks.',
@@ -511,7 +511,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "cardio", "amount": 18, "hint": "Eighteen petal-paced sessions."}},
   },
   bloomrunner: {
-    id: "bloomrunner", stage: 3, name: "Bloomrunner", sprite: "bloomrunner", palette: "bloom",
+    id: "bloomrunner", stage: 3, name: "Foxglove", sprite: "bloomrunner", palette: "bloom",
     species: 'Petalwind Hare Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Graceful guardian hare with sweeping floral ears and petal-stream tail.',
@@ -524,52 +524,52 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "playful, springy, anti-grind", "idle": ["rings an ear-bell", "binkies in the grass", "noses your ankle"], "likes": ["easy runs, play, morning downs"], "dislikes": ["punishing sprints on tired legs"], "encourage": ["The bells like an easy pace.", "You do not have to suffer to be here.", "Petals keep up with kindness."], "milestones": {"10": "A hop when you start.", "25": "Ear-bells keep your cadence.", "50": "It slows you down if you redline.", "100": "The petal-stream writes the path ahead."}},
   },
 
-  // Nailnut → Ferracorn → Ironstag  (Ironwood Wilds / Forgeleaf Trail)
+  // Nub → Husk → Burl  (Ironwood Wilds / Forgeleaf Trail)
   nailnut: {
-    id: "nailnut", stage: 1, name: "Nailnut", sprite: "nailnut", palette: "rock",
-    species: 'Ironwood Acorn Calf Companion', kind: "horizon", type: "grove",
+    id: "nailnut", stage: 1, name: "Nub", sprite: "nailnut", palette: "rock",
+    species: 'Acorn Companion', kind: "horizon", type: "grove",
     baseHp: 62, catchable: true, catchRate: 0.46,
-    flavor: 'Ironwood acorn stag spirit. acorn-bodied calf with metallic cap.',
+    flavor: 'A round acorn with little feet, a shallow cap, and a short wooden stem.',
     evolvesTo: "ferracorn", evolveLevel: 5, evolvePoints: 30,
     horizon: true, rarity: "uncommon", trait: "strength",
-    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn stag spirit",
+    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn spirit",
     region: "copper",
     passive: {"id": "ironwood", "name": "Ironwood", "text": "Strength sessions slightly raise max HP for the day."},
     encounter: {"when": "workout", "hint": "Steps from the ironwood after a lift.", "time": "any", "miles": 0.3},
-    personality: {"tendency": "earnest, load-loving, patient", "idle": ["knocks the cap on a bar", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["Cap ticks. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "The antlers ring like a struck anvil."}},
+    personality: {"tendency": "earnest, load-loving, patient", "idle": ["taps its wooden cap", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["It taps its cap. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "It lowers its broad cap and settles beside you."}},
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "workouts", "amount": 6, "hint": "Six sessions in the wilds."}},
   },
   ferracorn: {
-    id: "ferracorn", stage: 2, name: "Ferracorn", sprite: "ferracorn", palette: "rock",
-    species: 'Ironwood Stag Companion', kind: "evolution", type: "grove", scale: 1.18,
+    id: "ferracorn", stage: 2, name: "Husk", sprite: "ferracorn", palette: "rock",
+    species: 'Scaled Acorn Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 105, catchable: false,
-    flavor: 'Young stag with ironwood bark and budding metal antlers.',
+    flavor: 'Its cap grows into a thick brow as woody scales spread along its back.',
     evolvesTo: "ironstag", evolveLevel: 14, evolvePoints: 110,
     horizon: true, rarity: "uncommon", trait: "strength",
-    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn stag spirit",
+    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn spirit",
     region: "copper",
     passive: {"id": "ironwood", "name": "Ironwood", "text": "Strength sessions slightly raise max HP for the day."},
     encounter: {"when": "workout", "hint": "Steps from the ironwood after a lift.", "time": "any", "miles": 0.3},
-    personality: {"tendency": "earnest, load-loving, patient", "idle": ["knocks the cap on a bar", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["Cap ticks. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "The antlers ring like a struck anvil."}},
-    evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 20, "hint": "Twenty sessions. The antlers remember."}},
+    personality: {"tendency": "earnest, load-loving, patient", "idle": ["taps its wooden cap", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["It taps its cap. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "It lowers its broad cap and settles beside you."}},
+    evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 20, "hint": "Train together for twenty sessions."}},
   },
   ironstag: {
-    id: "ironstag", stage: 3, name: "Ironstag", sprite: "ironstag", palette: "rock",
-    species: 'Ironwood Stag Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
+    id: "ironstag", stage: 3, name: "Burl", sprite: "ironstag", palette: "rock",
+    species: 'Ironwood Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 158, catchable: false,
-    flavor: 'Towering stag with forged-looking ironwood antlers and deep bark armor.',
+    flavor: 'A sturdy woodland guardian with a broad muzzle and layers of hard, overlapping acorn scales.',
     evolvesTo: null,
     horizon: true, rarity: "uncommon", trait: "strength",
-    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn stag spirit",
+    routeName: "Ironwood Wilds", trail: "Forgeleaf Trail", core: "ironwood acorn spirit",
     region: "copper",
     passive: {"id": "ironwood", "name": "Ironwood", "text": "Strength sessions slightly raise max HP for the day."},
     encounter: {"when": "workout", "hint": "Steps from the ironwood after a lift.", "time": "any", "miles": 0.3},
-    personality: {"tendency": "earnest, load-loving, patient", "idle": ["knocks the cap on a bar", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["Cap ticks. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "The antlers ring like a struck anvil."}},
+    personality: {"tendency": "earnest, load-loving, patient", "idle": ["taps its wooden cap", "stands like a tree", "counts under its breath"], "likes": ["lifting, forests, progressive overload"], "dislikes": ["skipped warmups"], "encourage": ["It taps its cap. Warm up.", "The wilds like honest weight.", "Ironwood bends. It does not snap."], "milestones": {"10": "A nod after the last rep.", "25": "Bark darkens on a heavy day.", "50": "It spots you by standing still.", "100": "It lowers its broad cap and settles beside you."}},
   },
 
-  // Pipolyp → Reeframble → Coralith  (Coral Stair / Anemone Steps)
+  // Bloop → Polyp → Coral  (Coral Stair / Anemone Steps)
   pipolyp: {
-    id: "pipolyp", stage: 1, name: "Pipolyp", sprite: "pipolyp", palette: "dew",
+    id: "pipolyp", stage: 1, name: "Bloop", sprite: "pipolyp", palette: "dew",
     species: 'Coral Polyp Companion', kind: "horizon", type: "tide",
     baseHp: 52, catchable: true, catchRate: 0.52,
     flavor: 'Coral polyp octopus spirit. tiny round polyp with eight soft nubs.',
@@ -583,7 +583,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 5, "hint": "Five days you stretched instead of grinding."}},
   },
   reeframble: {
-    id: "reeframble", stage: 2, name: "Reeframble", sprite: "reeframble", palette: "dew",
+    id: "reeframble", stage: 2, name: "Polyp", sprite: "reeframble", palette: "dew",
     species: 'Branching Reef Walker Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 88, catchable: false,
     flavor: 'Mobile reef creature with branching coral arms.',
@@ -597,7 +597,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 16, "hint": "Sixteen days the reef opened."}},
   },
   coralith: {
-    id: "coralith", stage: 3, name: "Coralith", sprite: "coralith", palette: "dew",
+    id: "coralith", stage: 3, name: "Coral", sprite: "coralith", palette: "dew",
     species: 'Cathedral Reef Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 133, catchable: false,
     flavor: 'Grand reef guardian with cathedral-like coral crown and gentle octopus core.',
@@ -610,9 +610,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "gentle, stretchy, reef-patient", "idle": ["nubs wave in current", "sits in a tide pool", "changes color when you rest"], "likes": ["mobility, recovery, warm water"], "dislikes": ["forcing range"], "encourage": ["Open slowly.", "The reef does not yank.", "A cathedral is built, not snatched."], "milestones": {"10": "A color-flush at a stretch.", "25": "Arms braid when you rest.", "50": "It sits on sore joints like a warm stone.", "100": "The coral crown opens a path on rest days."}},
   },
 
-  // Veilisk → Duneshade → Mirajinn  (Saffron Dunes / Mirage Track)
+  // Veil → Dune → Mirage  (Saffron Dunes / Mirage Track)
   veilisk: {
-    id: "veilisk", stage: 1, name: "Veilisk", sprite: "veilisk", palette: "quartz",
+    id: "veilisk", stage: 1, name: "Veil", sprite: "veilisk", palette: "quartz",
     species: 'Veil Gecko Companion', kind: "horizon", type: "ember",
     baseHp: 54, catchable: true, catchRate: 0.5,
     flavor: 'Desert veil gecko spirit. tiny gecko with translucent sail crest.',
@@ -626,7 +626,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "hydrations", "amount": 8, "hint": "Eight drinks in the dunes."}},
   },
   duneshade: {
-    id: "duneshade", stage: 2, name: "Duneshade", sprite: "duneshade", palette: "quartz",
+    id: "duneshade", stage: 2, name: "Dune", sprite: "duneshade", palette: "quartz",
     species: 'Heat-Haze Gecko Companion', kind: "evolution", type: "ember", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Lean gecko with broad heat-haze membranes.',
@@ -640,7 +640,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "hydrations", "amount": 26, "hint": "Twenty-six drinks. The haze parts."}},
   },
   mirajinn: {
-    id: "mirajinn", stage: 3, name: "Mirajinn", sprite: "mirajinn", palette: "quartz",
+    id: "mirajinn", stage: 3, name: "Mirage", sprite: "mirajinn", palette: "quartz",
     species: 'Mirage Sail Guardian Companion', kind: "evolution", type: "ember", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Elegant desert guardian whose translucent sails bend light into mirage patterns.',
@@ -653,7 +653,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "elegant, heat-wise, a little sly", "idle": ["sail flicks", "sits in a sliver of shade", "licks a drop from your bottle"], "likes": ["water in the heat, slow noon miles"], "dislikes": ["dry heroics"], "encourage": ["Drink. The track is a liar until you do.", "Haze lifts.", "The dunes like a wet mouth."], "milestones": {"10": "Sail tilts toward the bottle.", "25": "Haze-membranes cool your wrist.", "50": "It will not start a noon walk dry.", "100": "The mirage opens a true road after you drink."}},
   },
 
-  // Plinkbat → Cavernwing → Rainvault  (Rainshadow Forest / Dripstone Trail)
+  // Plinkbat → Echo → Grotto  (Rainshadow Forest / Dripstone Trail)
   plinkbat: {
     id: "plinkbat", stage: 1, name: "Plinkbat", sprite: "plinkbat", palette: "air",
     species: 'Dripstone Bat Companion', kind: "horizon", type: "rest",
@@ -669,7 +669,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 7, "hint": "A week of drip-timed nights."}},
   },
   cavernwing: {
-    id: "cavernwing", stage: 2, name: "Cavernwing", sprite: "cavernwing", palette: "air",
+    id: "cavernwing", stage: 2, name: "Echo", sprite: "cavernwing", palette: "air",
     species: 'Mineral-Wing Bat Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 88, catchable: false,
     flavor: 'Larger bat with mineral-veined wings.',
@@ -683,7 +683,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 24, "hint": "Twenty-four nights the vault stayed closed for you."}},
   },
   rainvault: {
-    id: "rainvault", stage: 3, name: "Rainvault", sprite: "rainvault", palette: "air",
+    id: "rainvault", stage: 3, name: "Grotto", sprite: "rainvault", palette: "air",
     species: 'Cavern Ceiling Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 133, catchable: false,
     flavor: 'Huge gentle bat guardian whose wings resemble a dripping cavern ceiling.',
@@ -696,7 +696,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "shy, nocturnal, drip-patient", "idle": ["hangs from a lamp", "counts drops", "folds up like a stone"], "likes": ["sleep, dark, quiet rooms"], "dislikes": ["lights left on"], "encourage": ["Plink. Bed.", "The vault likes a dark room.", "A ceiling holds because it is allowed to."], "milestones": {"10": "It hangs near the pillow.", "25": "Wings veil the screen at bedtime.", "50": "It will not unfold until you sleep.", "100": "The vault-wings make a private night."}},
   },
 
-  // Burrcalf → Thistlebuck → Prairieguard  (Golden Steppe / Thistlehoof Way)
+  // Burrcalf → Thistle → Bristle  (Golden Steppe / Thistlehoof Way)
   burrcalf: {
     id: "burrcalf", stage: 1, name: "Burrcalf", sprite: "burrcalf", palette: "bramble",
     species: 'Thistle Calf Companion', kind: "horizon", type: "grove",
@@ -712,7 +712,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 4, "hint": "Four days in a row, any honest action."}},
   },
   thistlebuck: {
-    id: "thistlebuck", stage: 2, name: "Thistlebuck", sprite: "thistlebuck", palette: "bramble",
+    id: "thistlebuck", stage: 2, name: "Thistle", sprite: "thistlebuck", palette: "bramble",
     species: 'Flowering Bison Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 112, catchable: false,
     flavor: 'Stocky young bison with flowering shoulder burrs.',
@@ -726,7 +726,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 12, "hint": "Twelve days the herd did not scatter."}},
   },
   prairieguard: {
-    id: "prairieguard", stage: 3, name: "Prairieguard", sprite: "prairieguard", palette: "bramble",
+    id: "prairieguard", stage: 3, name: "Bristle", sprite: "prairieguard", palette: "bramble",
     species: 'Prairie Thistle Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 168, catchable: false,
     flavor: 'Enormous bison guardian with wind-swept thistle mane and seed-down beard.',
@@ -739,7 +739,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "steady, herd-minded, unfancy", "idle": ["grazes in place", "leans on your hip", "shakes seed-down"], "likes": ["daily showing up, easy consistency"], "dislikes": ["all-or-nothing weeks"], "encourage": ["A day is a day.", "The herd moves because it moved yesterday.", "Gold is just many yellows."], "milestones": {"10": "It walks a little closer.", "25": "Burrs catch on your sleeve.", "50": "It waits at the same mile marker.", "100": "The mane seeds the path for tomorrow."}},
   },
 
-  // Prismink → Aurorermine → Polarveil  (Crystal Tundra / Aurora Shelf)
+  // Prismink → Opal → Aurora  (Crystal Tundra / Aurora Shelf)
   prismink: {
     id: "prismink", stage: 1, name: "Prismink", sprite: "prismink", palette: "kite",
     species: 'Aurora Mink Companion', kind: "horizon", type: "rest",
@@ -755,7 +755,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 6, "hint": "Six polar nights."}},
   },
   aurorermine: {
-    id: "aurorermine", stage: 2, name: "Aurorermine", sprite: "aurorermine", palette: "kite",
+    id: "aurorermine", stage: 2, name: "Opal", sprite: "aurorermine", palette: "kite",
     species: 'Aurora Mustelid Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 88, catchable: false,
     flavor: 'Longer mustelid with shifting aurora stripe.',
@@ -769,7 +769,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 21, "hint": "Twenty-one nights the ribbon stayed kind."}},
   },
   polarveil: {
-    id: "polarveil", stage: 3, name: "Polarveil", sprite: "polarveil", palette: "kite",
+    id: "polarveil", stage: 3, name: "Aurora", sprite: "polarveil", palette: "kite",
     species: 'Polar Light Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 133, catchable: false,
     flavor: 'Large polar guardian with flowing light-ribbon mantle and glassy ice claws.',
@@ -782,9 +782,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "sleek, night-colored, particular", "idle": ["ribbon writes on snow", "curls into a comma", "watches the window"], "likes": ["sleep, night walks, cold air"], "dislikes": ["harsh indoor light at 1am"], "encourage": ["The stripe waits for dark.", "You slept. The sky noticed.", "Color is for people who close their eyes."], "milestones": {"10": "Ribbon flicks at bedtime.", "25": "Stripe shifts to your mood.", "50": "It veils the bright screen.", "100": "The mantle puts the aurora in the room."}},
   },
 
-  // Kneebit → Swampstride → Cypressage  (Cypress Basin / Kneeroot Loop)
+  // Knot → Bog → Cypress  (Cypress Basin / Kneeroot Loop)
   kneebit: {
-    id: "kneebit", stage: 1, name: "Kneebit", sprite: "kneebit", palette: "moss",
+    id: "kneebit", stage: 1, name: "Knot", sprite: "kneebit", palette: "moss",
     species: 'Cypress-Knee Turtle Companion', kind: "horizon", type: "rest",
     baseHp: 60, catchable: true, catchRate: 0.5,
     flavor: 'Cypress-knee turtle spirit. tiny turtle with cypress-knee shell spikes.',
@@ -798,7 +798,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 4, "hint": "Four basin-still days."}},
   },
   swampstride: {
-    id: "swampstride", stage: 2, name: "Swampstride", sprite: "swampstride", palette: "moss",
+    id: "swampstride", stage: 2, name: "Bog", sprite: "swampstride", palette: "moss",
     species: 'Woody Marsh Turtle Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 102, catchable: false,
     flavor: 'Long-legged marsh turtle with woody shell.',
@@ -812,7 +812,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 15, "hint": "Fifteen days the knees held the water."}},
   },
   cypressage: {
-    id: "cypressage", stage: 3, name: "Cypressage", sprite: "cypressage", palette: "moss",
+    id: "cypressage", stage: 3, name: "Cypress", sprite: "cypressage", palette: "moss",
     species: 'Cypress Basin Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 153, catchable: false,
     flavor: 'Ancient guardian tortoise carrying cypress knees, moss and shallow water on its shell.',
@@ -825,9 +825,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "ancient-young, unhurried, mossy", "idle": ["bubbles in the shell pool", "plants a foot like a post", "listens to frogs"], "likes": ["recovery, slow loops, shade"], "dislikes": ["racing the basin"], "encourage": ["The knees have stood longer than your plan.", "Sit. The loop will wait.", "Age in a shell is just rest, stacked."], "milestones": {"10": "It stops when you stop.", "25": "Moss spreads on rest days.", "50": "It blocks a grind with a planted foot.", "100": "The pool on its back holds a little sky."}},
   },
 
-  // Mumblewool → Heatheram → Moorwarden  (Lavender Moor / Hushheather Trail)
+  // Mallow → Heather → Merino  (Lavender Moor / Hushheather Trail)
   mumblewool: {
-    id: "mumblewool", stage: 1, name: "Mumblewool", sprite: "mumblewool", palette: "moss",
+    id: "mumblewool", stage: 1, name: "Mallow", sprite: "mumblewool", palette: "moss",
     species: 'Heather Lamb Companion', kind: "horizon", type: "rest",
     baseHp: 58, catchable: true, catchRate: 0.54,
     flavor: 'Heather sheep spirit. round lamb with lavender wool curls.',
@@ -841,7 +841,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 5, "hint": "Five hushed nights."}},
   },
   heatheram: {
-    id: "heatheram", stage: 2, name: "Heatheram", sprite: "heatheram", palette: "moss",
+    id: "heatheram", stage: 2, name: "Heather", sprite: "heatheram", palette: "moss",
     species: 'Heather Ram Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Young ram with heather sprigs and curled horns.',
@@ -855,7 +855,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 20, "hint": "Twenty nights the fleece stayed kind."}},
   },
   moorwarden: {
-    id: "moorwarden", stage: 3, name: "Moorwarden", sprite: "moorwarden", palette: "moss",
+    id: "moorwarden", stage: 3, name: "Merino", sprite: "moorwarden", palette: "moss",
     species: 'Moorland Fleece Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Broad gentle guardian ram with flowering moorland fleece and sweeping horns.',
@@ -868,7 +868,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "soft-voiced, hush-loyal", "idle": ["mumbles into wool", "grazes in circles", "leans like a pillow"], "likes": ["sleep, quiet, evening moors"], "dislikes": ["loud late nights"], "encourage": ["Shh.", "The heather already went to bed.", "A warden's first job is rest."], "milestones": {"10": "Wool smells like sleep.", "25": "It muffles notifications.", "50": "Horns curl around a bedtime.", "100": "The fleece is a portable moor at night."}},
   },
 
-  // Skiprock → Basalisk → Breakwater  (Basalt Coast / Blackwave Traverse)
+  // Skiprock → Slate → Breaker  (Basalt Coast / Blackwave Traverse)
   skiprock: {
     id: "skiprock", stage: 1, name: "Skiprock", sprite: "skiprock", palette: "tide",
     species: 'Skipping-Stone Seal Companion', kind: "horizon", type: "tide",
@@ -884,7 +884,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "cardio", "amount": 6, "hint": "Six sessions that made you breathe like surf."}},
   },
   basalisk: {
-    id: "basalisk", stage: 2, name: "Basalisk", sprite: "basalisk", palette: "tide",
+    id: "basalisk", stage: 2, name: "Slate", sprite: "basalisk", palette: "tide",
     species: 'Basalt-Back Seal Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 102, catchable: false,
     flavor: 'Sleek seal with layered volcanic-stone back.',
@@ -898,8 +898,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "cardio", "amount": 20, "hint": "Twenty sessions against the breakwater."}},
   },
   breakwater: {
-    id: "breakwater", stage: 3, name: "Breakwater", sprite: "breakwater", palette: "tide",
-    species: 'Breakwater Seal Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
+    id: "breakwater", stage: 3, name: "Breaker", sprite: "breakwater", palette: "tide",
+    species: 'Surf Seal Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 153, catchable: false,
     flavor: 'Massive coastal guardian seal with breakwater-like basalt armor and foam mane.',
     evolvesTo: null,
@@ -911,9 +911,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "playful, wave-timed, sturdy", "idle": ["skips a pebble", "barks a small foghorn", "slides on plates"], "likes": ["intervals, coasts, repeatable efforts"], "dislikes": ["one-and-done heroics"], "encourage": ["Again. Kindly.", "The wave comes back. So do we.", "A breakwater is just many skips."], "milestones": {"10": "A bark at the first interval.", "25": "Plates slap in time.", "50": "It waits in the foam for the next set.", "100": "The mane breaks a hard session into skips."}},
   },
 
-  // Glimrice → Paddyglow → Terracelume  (Firefly Terrace / Lantern Rice Path)
+  // Riceball → Mote → Paddy  (Firefly Terrace / Lantern Rice Path)
   glimrice: {
-    id: "glimrice", stage: 1, name: "Glimrice", sprite: "glimrice", palette: "lantern",
+    id: "glimrice", stage: 1, name: "Riceball", sprite: "glimrice", palette: "lantern",
     species: 'Rice-Paddy Crane Companion', kind: "horizon", type: "grove",
     baseHp: 54, catchable: true, catchRate: 0.5,
     flavor: 'Rice-paddy firefly crane spirit. tiny chick with glowing grain crest.',
@@ -927,7 +927,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "miles", "amount": 10, "hint": "Ten miles, many of them after dusk."}},
   },
   paddyglow: {
-    id: "paddyglow", stage: 2, name: "Paddyglow", sprite: "paddyglow", palette: "lantern",
+    id: "paddyglow", stage: 2, name: "Mote", sprite: "paddyglow", palette: "lantern",
     species: 'Firefly Crane Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Slender crane with rice-stalk feathers and firefly lights.',
@@ -941,7 +941,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "miles", "amount": 40, "hint": "Forty miles of lanterned path."}},
   },
   terracelume: {
-    id: "terracelume", stage: 3, name: "Terracelume", sprite: "terracelume", palette: "lantern",
+    id: "terracelume", stage: 3, name: "Paddy", sprite: "terracelume", palette: "lantern",
     species: 'Terrace Crane Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Elegant guardian crane with terraced wing patterns and a halo of golden insects.',
@@ -954,7 +954,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "graceful, dusk-faithful", "idle": ["crest ticks on at sundown", "steps like a careful farmer", "follows lanterns"], "likes": ["evening walks, terraces, slow dusk"], "dislikes": ["skipping the last light"], "encourage": ["The grain-crest knows the hour.", "Dusk is still a trail.", "A terrace is a mile you can see."], "milestones": {"10": "Crest glows at your usual hour.", "25": "Fireflies match your steps.", "50": "It waits at the first lantern.", "100": "The halo writes the path home."}},
   },
 
-  // Roseling → Facetram → Quartzibex  (Rose Quartz Vale / Heartstone Walk)
+  // Roseling → Spinel → Rosette  (Rose Quartz Vale / Heartstone Walk)
   roseling: {
     id: "roseling", stage: 1, name: "Roseling", sprite: "roseling", palette: "quartz",
     species: 'Rose-Quartz Lamb Companion', kind: "horizon", type: "stone",
@@ -970,7 +970,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 6, "hint": "Six days of showing care, not just grinding."}},
   },
   facetram: {
-    id: "facetram", stage: 2, name: "Facetram", sprite: "facetram", palette: "quartz",
+    id: "facetram", stage: 2, name: "Spinel", sprite: "facetram", palette: "quartz",
     species: 'Faceted Quartz Ram Companion', kind: "evolution", type: "stone", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Agile ram with faceted translucent horns.',
@@ -984,7 +984,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 16, "hint": "Sixteen days the vale stayed kind."}},
   },
   quartzibex: {
-    id: "quartzibex", stage: 3, name: "Quartzibex", sprite: "quartzibex", palette: "quartz",
+    id: "quartzibex", stage: 3, name: "Rosette", sprite: "quartzibex", palette: "quartz",
     species: 'Rose-Quartz Ibex Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Majestic guardian ibex with enormous rose-quartz horn spirals and crystalline shoulder plates.',
@@ -997,7 +997,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "tender, proud, unhurried", "idle": ["curls gleam", "leans a horn against you", "stands on the pretty rock"], "likes": ["care, gentle consistency, not self-erasure"], "dislikes": ["treating yourself as a machine"], "encourage": ["You are also the trail.", "The vale likes a kind day.", "Hardness without kindness is just rock."], "milestones": {"10": "A curl brightens when you rest.", "25": "Horns catch your laugh.", "50": "It refuses a punishment workout.", "100": "The spirals ring when you treat yourself as a teammate."}},
   },
 
-  // Wicklet → Willowisp → Mereweaver  (Willowmere / Drooping Branch Trail)
+  // Wicklet → Willow → Wicker  (Willowmere / Drooping Branch Trail)
   wicklet: {
     id: "wicklet", stage: 1, name: "Wicklet", sprite: "wicklet", palette: "fern",
     species: 'Willow Dragonfly Companion', kind: "horizon", type: "rest",
@@ -1013,7 +1013,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 5, "hint": "Five mere-still days."}},
   },
   willowisp: {
-    id: "willowisp", stage: 2, name: "Willowisp", sprite: "willowisp", palette: "fern",
+    id: "willowisp", stage: 2, name: "Willow", sprite: "willowisp", palette: "fern",
     species: 'Willow-Frond Flyer Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 85, catchable: false,
     flavor: 'Long-bodied flyer with trailing willow-frond wings.',
@@ -1027,7 +1027,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 16, "hint": "Sixteen days the branches drooped in peace."}},
   },
   mereweaver: {
-    id: "mereweaver", stage: 3, name: "Mereweaver", sprite: "mereweaver", palette: "fern",
+    id: "mereweaver", stage: 3, name: "Wicker", sprite: "mereweaver", palette: "fern",
     species: 'Willowmere Skimmer Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 127, catchable: false,
     flavor: 'Large serene guardian insect with sweeping willow wings that skim the water.',
@@ -1040,7 +1040,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "light, hovering, unforced", "idle": ["skims in figures of eight", "lands on a knuckle", "mirrors on water"], "likes": ["easy recovery, shade, water"], "dislikes": ["forcing a rest day into a workout"], "encourage": ["Hover. That is allowed.", "The mere does not clock miles.", "A weaver's work looks like stillness."], "milestones": {"10": "Lands when you sit.", "25": "Wings droop in sympathy with tiredness.", "50": "It leads you to shade.", "100": "The mere-wings write a rest-shaped path."}},
   },
 
-  // Sootfinch → Ashlark → Emberchorus  (Ashen Fields / Cindergrass Route)
+  // Sootfinch → Sable → Bonfire  (Ashen Fields / Cindergrass Route)
   sootfinch: {
     id: "sootfinch", stage: 1, name: "Sootfinch", sprite: "sootfinch", palette: "ember",
     species: 'Ash Songbird Companion', kind: "horizon", type: "ember",
@@ -1056,7 +1056,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "cardio", "amount": 5, "hint": "Five sessions that respected yesterday's rest."}},
   },
   ashlark: {
-    id: "ashlark", stage: 2, name: "Ashlark", sprite: "ashlark", palette: "ember",
+    id: "ashlark", stage: 2, name: "Sable", sprite: "ashlark", palette: "ember",
     species: 'Ash-Edged Lark Companion', kind: "evolution", type: "ember", scale: 1.18,
     baseHp: 88, catchable: false,
     flavor: 'Lean lark with glowing ash-edged wings.',
@@ -1070,7 +1070,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "cardio", "amount": 16, "hint": "Sixteen songs after rest."}},
   },
   emberchorus: {
-    id: "emberchorus", stage: 3, name: "Emberchorus", sprite: "emberchorus", palette: "ember",
+    id: "emberchorus", stage: 3, name: "Bonfire", sprite: "emberchorus", palette: "ember",
     species: 'Ember Chorus Guardian Companion', kind: "evolution", type: "ember", scale: 1.32,
     baseHp: 133, catchable: false,
     flavor: 'Noble songbird guardian with broad ash plume and ember-lit flight feathers.',
@@ -1083,9 +1083,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "wry, timing-obsessed, warm", "idle": ["preens the ember feather", "sings two notes", "hops the ashen grass"], "likes": ["cardio after rest, earned heat"], "dislikes": ["stacking hard days"], "encourage": ["Not today if yesterday was fire.", "Now. The field is ready.", "A chorus needs rests between notes."], "milestones": {"10": "A chirp after a rest day.", "25": "Ember-feather flares on well-timed cardio.", "50": "It goes quiet if you grind.", "100": "The chorus opens the ashen field."}},
   },
 
-  // Budice → Petalfloe → Glacibloom  (Glacier Garden / Iceflower Circuit)
+  // Snowbud → Flurry → Hail  (Glacier Garden / Iceflower Circuit)
   budice: {
-    id: "budice", stage: 1, name: "Budice", sprite: "budice", palette: "dew",
+    id: "budice", stage: 1, name: "Snowbud", sprite: "budice", palette: "dew",
     species: 'Ice-Flower Penguin Companion', kind: "horizon", type: "rest",
     baseHp: 58, catchable: true, catchRate: 0.4,
     flavor: 'Ice-flower penguin spirit. small penguin with frozen bud crest.',
@@ -1099,7 +1099,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "sleeps", "amount": 6, "hint": "Six glacial nights."}},
   },
   petalfloe: {
-    id: "petalfloe", stage: 2, name: "Petalfloe", sprite: "petalfloe", palette: "dew",
+    id: "petalfloe", stage: 2, name: "Flurry", sprite: "petalfloe", palette: "dew",
     species: 'Petal-Ice Penguin Companion', kind: "evolution", type: "rest", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Sleek penguin with petal-like ice flippers.',
@@ -1113,7 +1113,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "sleeps", "amount": 22, "hint": "Twenty-two nights the blossom held."}},
   },
   glacibloom: {
-    id: "glacibloom", stage: 3, name: "Glacibloom", sprite: "glacibloom", palette: "dew",
+    id: "glacibloom", stage: 3, name: "Hail", sprite: "glacibloom", palette: "dew",
     species: 'Ice-Blossom Penguin Guardian Companion', kind: "evolution", type: "rest", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Powerful guardian penguin crowned with a crystalline ice blossom and drifting snow petals.',
@@ -1126,7 +1126,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "serene, cold-kind, ceremonial", "idle": ["crest frosts", "toboggans a step", "breathes pink vapor"], "likes": ["sleep, recovery, winter quiet"], "dislikes": ["treating winter as a grind"], "encourage": ["The bud knows night.", "Ice is just water that rested.", "A garden on a glacier is a choice to be gentle."], "milestones": {"10": "Crest closes at bedtime.", "25": "Petal-flippers tuck you in.", "50": "It will not slide until you have slept.", "100": "Snow petals fall when you rest well."}},
   },
 
-  // Niblet → Cacaocrest → Canopycacao  (Cocoa Highlands / Podshade Track)
+  // Niblet → Truffle → Cacao  (Cocoa Highlands / Podshade Track)
   niblet: {
     id: "niblet", stage: 1, name: "Niblet", sprite: "niblet", palette: "bramble",
     species: 'Cacao Pod Monkey Companion', kind: "horizon", type: "grove",
@@ -1142,7 +1142,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "meals", "amount": 8, "hint": "Eight highland meals."}},
   },
   cacaocrest: {
-    id: "cacaocrest", stage: 2, name: "Cacaocrest", sprite: "cacaocrest", palette: "bramble",
+    id: "cacaocrest", stage: 2, name: "Truffle", sprite: "cacaocrest", palette: "bramble",
     species: 'Cacao Climber Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Nimble climber with pod-shaped forearm guards.',
@@ -1156,7 +1156,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "meals", "amount": 26, "hint": "Twenty-six meals in the shade."}},
   },
   canopycacao: {
-    id: "canopycacao", stage: 3, name: "Canopycacao", sprite: "canopycacao", palette: "bramble",
+    id: "canopycacao", stage: 3, name: "Cacao", sprite: "canopycacao", palette: "bramble",
     species: 'Cacao Canopy Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Broad canopy guardian primate with cacao bark mantle, pod ornaments and leafy crown.',
@@ -1169,7 +1169,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "mischievous, practical, snackish", "idle": ["pockets a nut", "caps its own head", "hangs by a tail"], "likes": ["meals, fruit, not training hungry"], "dislikes": ["fasted heroics"], "encourage": ["Eat the thing.", "The pod is not a metaphor.", "A canopy that feeds you is a good canopy."], "milestones": {"10": "It steals a look at your lunch.", "25": "Leaf-cap nods at a real meal.", "50": "It blocks a hungry workout.", "100": "Pod ornaments rattle like a dinner bell."}},
   },
 
-  // Siltip → Marshcoil → Estuaryn  (Saltmarsh Flats / Eelgrass Causeway)
+  // Siltip → Ribbon → Rush  (Saltmarsh Flats / Eelgrass Causeway)
   siltip: {
     id: "siltip", stage: 1, name: "Siltip", sprite: "siltip", palette: "tide",
     species: 'Eelgrass Otter Companion', kind: "horizon", type: "tide",
@@ -1185,7 +1185,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "hydrations", "amount": 8, "hint": "Eight marsh drinks."}},
   },
   marshcoil: {
-    id: "marshcoil", stage: 2, name: "Marshcoil", sprite: "marshcoil", palette: "tide",
+    id: "marshcoil", stage: 2, name: "Ribbon", sprite: "marshcoil", palette: "tide",
     species: 'Ribbon-Grass Otter Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Long swimmer with ribbon-grass mane.',
@@ -1199,7 +1199,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "hydrations", "amount": 28, "hint": "Twenty-eight drinks. The cloak stays wet."}},
   },
   estuaryn: {
-    id: "estuaryn", stage: 3, name: "Estuaryn", sprite: "estuaryn", palette: "tide",
+    id: "estuaryn", stage: 3, name: "Rush", sprite: "estuaryn", palette: "tide",
     species: 'Estuary Otter Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Sleek estuary guardian with flowing eelgrass cloak and tidal-patterned fur.',
@@ -1212,7 +1212,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "slippery, cheerful, water-insistent", "idle": ["whiskers drip", "rolls in a puddle", "offers you a drop"], "likes": ["water, marshes, swimming-adjacent walks"], "dislikes": ["dry mouths"], "encourage": ["Sip.", "The flats are salt. You are not.", "An estuary is a meeting. Drink to it."], "milestones": {"10": "A whisker-drip at the bottle.", "25": "Mane braids when you drink.", "50": "It tows you toward water.", "100": "The cloak parts a fresh channel."}},
   },
 
-  // Mistyak → Cloudyak → Skyburden  (Cloudbreak Peaks / Sunabove Trail)
+  // Mistyak → Cirrus → Nimbus  (Cloudbreak Peaks / Sunabove Trail)
   mistyak: {
     id: "mistyak", stage: 1, name: "Mistyak", sprite: "mistyak", palette: "puff",
     species: 'Cloud Yak Calf Companion', kind: "horizon", type: "wind",
@@ -1228,7 +1228,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "miles", "amount": 16, "hint": "Sixteen shared mountain miles."}},
   },
   cloudyak: {
-    id: "cloudyak", stage: 2, name: "Cloudyak", sprite: "cloudyak", palette: "puff",
+    id: "cloudyak", stage: 2, name: "Cirrus", sprite: "cloudyak", palette: "puff",
     species: 'Cloud-Fleece Yak Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 109, catchable: false,
     flavor: 'Larger yak with cloud fleece and blue horn tips.',
@@ -1242,7 +1242,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "miles", "amount": 60, "hint": "Sixty miles under a private cloudbank."}},
   },
   skyburden: {
-    id: "skyburden", stage: 3, name: "Skyburden", sprite: "skyburden", palette: "puff",
+    id: "skyburden", stage: 3, name: "Nimbus", sprite: "skyburden", palette: "puff",
     species: 'Cloudbank Yak Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 163, catchable: false,
     flavor: 'Colossal gentle guardian yak carrying a rolling cloudbank across its shoulders.',
@@ -1255,9 +1255,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "enduring, uncomplaining, high-minded", "idle": ["bangs drip mist", "plants all four", "breathes a small cloud"], "likes": ["long walks, altitude, patience"], "dislikes": ["tiny rushed outings"], "encourage": ["Keep going. Kindly.", "The peak is a lot of steps, not one jump.", "I will carry the weather."], "milestones": {"10": "It matches your slowest mile.", "25": "Fleece thickens on long days.", "50": "It will not turn around early.", "100": "The cloudbank shades the whole climb."}},
   },
 
-  // Twigglypt → Ringback → Chronotree  (Petrified Grove / Ringwood Path)
+  // Twig → Tiller → Timber  (Petrified Grove / Ringwood Path)
   twigglypt: {
-    id: "twigglypt", stage: 1, name: "Twigglypt", sprite: "twigglypt", palette: "grove",
+    id: "twigglypt", stage: 1, name: "Twig", sprite: "twigglypt", palette: "grove",
     species: 'Ringed Twig Spirit Companion', kind: "horizon", type: "grove",
     baseHp: 58, catchable: true, catchRate: 0.44,
     flavor: 'Tree-ring pangolin spirit. tiny pangolin with wooden overlapping scales.',
@@ -1271,7 +1271,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 7, "hint": "A week of rings."}},
   },
   ringback: {
-    id: "ringback", stage: 2, name: "Ringback", sprite: "ringback", palette: "grove",
+    id: "ringback", stage: 2, name: "Tiller", sprite: "ringback", palette: "grove",
     species: 'Ringed-Bark Walker Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Longer armored creature with visible growth rings.',
@@ -1285,8 +1285,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 21, "hint": "Twenty-one rings. A small season."}},
   },
   chronotree: {
-    id: "chronotree", stage: 3, name: "Chronotree", sprite: "chronotree", palette: "grove",
-    species: 'Chronotree Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
+    id: "chronotree", stage: 3, name: "Timber", sprite: "chronotree", palette: "grove",
+    species: 'Timber Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Ancient guardian pangolin with massive petrified-wood scales recording seasons in rings.',
     evolvesTo: null,
@@ -1298,9 +1298,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "archival, slow, exact", "idle": ["counts rings with a claw", "rolls into a year", "smells of old wood"], "likes": ["streaks, seasons, patience"], "dislikes": ["erasing a day because it was small"], "encourage": ["A ring is a ring.", "The grove does not skip winters.", "Keep the count. That is the magic."], "milestones": {"10": "A new pale ring.", "25": "It unrolls at your usual hour.", "50": "Rings darken on kept weeks.", "100": "The petrified plates show your whole season."}},
   },
 
-  // Glyphish → Runefin → Tideglyph  (Sunken Ruins / Bubble Archway)
+  // Rune → Ink → Sigil  (Sunken Ruins / Bubble Archway)
   glyphish: {
-    id: "glyphish", stage: 1, name: "Glyphish", sprite: "glyphish", palette: "dew",
+    id: "glyphish", stage: 1, name: "Rune", sprite: "glyphish", palette: "dew",
     species: 'Rune Fish Companion', kind: "horizon", type: "tide",
     baseHp: 54, catchable: true, catchRate: 0.32,
     flavor: 'Rune-marked nautilus spirit. small nautilus with softly glowing shell symbols.',
@@ -1314,7 +1314,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 8, "hint": "Eight days, and a trail pin somewhere in them."}},
   },
   runefin: {
-    id: "runefin", stage: 2, name: "Runefin", sprite: "runefin", palette: "dew",
+    id: "runefin", stage: 2, name: "Ink", sprite: "runefin", palette: "dew",
     species: 'Rune-Fin Swimmer Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Larger swimmer with articulated fins and rotating rune shell.',
@@ -1328,8 +1328,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 21, "hint": "A season of inscribed days."}},
   },
   tideglyph: {
-    id: "tideglyph", stage: 3, name: "Tideglyph", sprite: "tideglyph", palette: "dew",
-    species: 'Tideglyph Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
+    id: "tideglyph", stage: 3, name: "Sigil", sprite: "tideglyph", palette: "dew",
+    species: 'Sigil Guardian Companion', kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Regal ocean guardian with monumental spiral shell covered in luminous tidal glyphs.',
     evolvesTo: null,
@@ -1341,7 +1341,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "solemn, precise, tide-literate", "idle": ["glyphs tick", "rotates a quarter-turn", "bubbles in letters"], "likes": ["deep consistency, finished trails, ritual"], "dislikes": ["scattershot days"], "encourage": ["Write the day on the shell.", "Ruins are just kept promises.", "A glyph is a habit that learned to shine."], "milestones": {"10": "A new mark at a kept day.", "25": "The shell turns toward finished pins.", "50": "It refuses to surface for sloppy weeks.", "100": "The spiral names every trail you have kept."}},
   },
 
-  // Knockit → Bamboar → Canebrute  (Bamboo Ravine / Hollowstem Way)
+  // Knockit → Cane → Bamboo  (Bamboo Ravine / Hollowstem Way)
   knockit: {
     id: "knockit", stage: 1, name: "Knockit", sprite: "knockit", palette: "samara",
     species: 'Bamboo Boar Piglet Companion', kind: "horizon", type: "grove",
@@ -1357,7 +1357,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "workouts", "amount": 6, "hint": "Six hollowstem sessions."}},
   },
   bamboar: {
-    id: "bamboar", stage: 2, name: "Bamboar", sprite: "bamboar", palette: "samara",
+    id: "bamboar", stage: 2, name: "Cane", sprite: "bamboar", palette: "samara",
     species: 'Bamboo Boar Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 105, catchable: false,
     flavor: 'Lean boar with segmented cane armor.',
@@ -1371,7 +1371,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 20, "hint": "Twenty sessions. The tusks remember."}},
   },
   canebrute: {
-    id: "canebrute", stage: 3, name: "Canebrute", sprite: "canebrute", palette: "samara",
+    id: "canebrute", stage: 3, name: "Bamboo", sprite: "canebrute", palette: "samara",
     species: 'Bamboo Brute Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 158, catchable: false,
     flavor: 'Massive guardian boar with towering bamboo tusks and rustling stalks along its spine.',
@@ -1384,9 +1384,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "boisterous, loyal, knock-happy", "idle": ["knocks a cane", "roots a little", "charges a short, safe burst"], "likes": ["lifting, ravines, noisy effort"], "dislikes": ["silent skipping"], "encourage": ["Knock. We begin.", "Hollow does not mean weak.", "A brute is just a piglet that kept showing up."], "milestones": {"10": "A knock when you rack.", "25": "Armor segments click in time.", "50": "It charges beside the last set.", "100": "The tusks drum the ravine like a welcome."}},
   },
 
-  // Pepkit → Capsiclaw → Scovlion  (Peppergrass Savanna / Spicewind Track)
+  // Paprika → Cayenne → Scorch  (Peppergrass Savanna / Spicewind Track)
   pepkit: {
-    id: "pepkit", stage: 1, name: "Pepkit", sprite: "pepkit", palette: "scorch",
+    id: "pepkit", stage: 1, name: "Paprika", sprite: "pepkit", palette: "scorch",
     species: 'Pepper Cat Companion', kind: "horizon", type: "ember",
     baseHp: 56, catchable: true, catchRate: 0.46,
     flavor: 'Pepper-maned lion spirit. tiny cat with red pepper tuft tail.',
@@ -1400,7 +1400,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "workouts", "amount": 6, "hint": "Six sessions with some heat."}},
   },
   capsiclaw: {
-    id: "capsiclaw", stage: 2, name: "Capsiclaw", sprite: "capsiclaw", palette: "scorch",
+    id: "capsiclaw", stage: 2, name: "Cayenne", sprite: "capsiclaw", palette: "scorch",
     species: 'Pepper Lynx Companion', kind: "evolution", type: "ember", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Young lion with layered pepper-petal ruff.',
@@ -1414,7 +1414,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "workouts", "amount": 20, "hint": "Twenty sessions. The mane learned fire without burning."}},
   },
   scovlion: {
-    id: "scovlion", stage: 3, name: "Scovlion", sprite: "scovlion", palette: "scorch",
+    id: "scovlion", stage: 3, name: "Scorch", sprite: "scovlion", palette: "scorch",
     species: 'Scorch Lion Guardian Companion', kind: "evolution", type: "ember", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Powerful guardian lion with blazing red-and-gold botanical mane made of pepper forms, energetic rather than fiery.',
@@ -1427,9 +1427,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "bold, playful, spice-positive", "idle": ["tuft flicks", "sneezes a spark", "pounces a shadow"], "likes": ["hard sessions, play, heat you chose"], "dislikes": ["mean self-talk"], "encourage": ["Make it spicy, not miserable.", "The savanna likes a grin.", "A lion that burns the handler is a bad crop."], "milestones": {"10": "A sneeze after a hard set.", "25": "Ruff flares with effort.", "50": "It headbutts you out of a punishment set.", "100": "The mane is a weather you trained, not a fire that trained you."}},
   },
 
-  // Pebbloom → Selencore → Moonvault  (Moonstone Caverns / Echo Gem Route)
+  // Moonbud → Selene → Geode  (Moonstone Caverns / Echo Gem Route)
   pebbloom: {
-    id: "pebbloom", stage: 1, name: "Pebbloom", sprite: "pebbloom", palette: "rock",
+    id: "pebbloom", stage: 1, name: "Moonbud", sprite: "pebbloom", palette: "rock",
     species: 'Moon-Pebble Bloom Companion', kind: "horizon", type: "stone",
     baseHp: 58, catchable: true, catchRate: 0.46,
     flavor: 'Moonstone mole spirit. tiny mole with luminous gem nose.',
@@ -1437,13 +1437,13 @@ export const HORIZON_CREATURES = {
     horizon: true, rarity: "uncommon", trait: "recovery",
     routeName: "Moonstone Caverns", trail: "Echo Gem Route", core: "moonstone mole spirit",
     region: "deephorizon",
-    passive: {"id": "moonvault-quiet", "name": "Moonvault Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
+    passive: {"id": "moonvault-quiet", "name": "Moon Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
     encounter: {"when": "recovery", "hint": "Digs up after a quiet recovery in dim light.", "time": "evening", "miles": 0.2},
     personality: {"tendency": "shy, subterranean, map-minded", "idle": ["nose-gem pings", "piles a little dirt", "listens to stone"], "likes": ["quiet recovery, dim rooms, maps"], "dislikes": ["performing rest in public"], "encourage": ["The tunnel is this way.", "Quiet is how gems grow.", "A vault opens from the inside."], "milestones": {"10": "Gem-nose pings at rest.", "25": "It digs a seat for you.", "50": "Claws map tomorrow's easier path.", "100": "The vault-armor shows every rest you took."}},
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 5, "hint": "Five cavern-quiet days."}},
   },
   selencore: {
-    id: "selencore", stage: 2, name: "Selencore", sprite: "selencore", palette: "rock",
+    id: "selencore", stage: 2, name: "Selene", sprite: "selencore", palette: "rock",
     species: 'Moon-Stone Bloom Companion', kind: "evolution", type: "stone", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Burrowing adolescent with moonstone claws and shoulder crystals.',
@@ -1451,28 +1451,28 @@ export const HORIZON_CREATURES = {
     horizon: true, rarity: "uncommon", trait: "recovery",
     routeName: "Moonstone Caverns", trail: "Echo Gem Route", core: "moonstone mole spirit",
     region: "deephorizon",
-    passive: {"id": "moonvault-quiet", "name": "Moonvault Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
+    passive: {"id": "moonvault-quiet", "name": "Moon Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
     encounter: {"when": "recovery", "hint": "Digs up after a quiet recovery in dim light.", "time": "evening", "miles": 0.2},
     personality: {"tendency": "shy, subterranean, map-minded", "idle": ["nose-gem pings", "piles a little dirt", "listens to stone"], "likes": ["quiet recovery, dim rooms, maps"], "dislikes": ["performing rest in public"], "encourage": ["The tunnel is this way.", "Quiet is how gems grow.", "A vault opens from the inside."], "milestones": {"10": "Gem-nose pings at rest.", "25": "It digs a seat for you.", "50": "Claws map tomorrow's easier path.", "100": "The vault-armor shows every rest you took."}},
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 16, "hint": "Sixteen days the vault stayed open."}},
   },
   moonvault: {
-    id: "moonvault", stage: 3, name: "Moonvault", sprite: "moonvault", palette: "rock",
-    species: 'Moonvault Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
+    id: "moonvault", stage: 3, name: "Geode", sprite: "moonvault", palette: "rock",
+    species: 'Geode Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Broad subterranean guardian with arched moonstone armor and glowing tunnel-map markings.',
     evolvesTo: null,
     horizon: true, rarity: "uncommon", trait: "recovery",
     routeName: "Moonstone Caverns", trail: "Echo Gem Route", core: "moonstone mole spirit",
     region: "deephorizon",
-    passive: {"id": "moonvault-quiet", "name": "Moonvault Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
+    passive: {"id": "moonvault-quiet", "name": "Moon Quiet", "text": "Recovery in the evening slightly boosts next morning's first encounter luck."},
     encounter: {"when": "recovery", "hint": "Digs up after a quiet recovery in dim light.", "time": "evening", "miles": 0.2},
     personality: {"tendency": "shy, subterranean, map-minded", "idle": ["nose-gem pings", "piles a little dirt", "listens to stone"], "likes": ["quiet recovery, dim rooms, maps"], "dislikes": ["performing rest in public"], "encourage": ["The tunnel is this way.", "Quiet is how gems grow.", "A vault opens from the inside."], "milestones": {"10": "Gem-nose pings at rest.", "25": "It digs a seat for you.", "50": "Claws map tomorrow's easier path.", "100": "The vault-armor shows every rest you took."}},
   },
 
-  // Lotadpole → Bloomnewt → Lotosaur  (Lotus Delta / Petalwater Trail)
+  // Pad → Petal → Waterlily  (Lotus Delta / Petalwater Trail)
   lotadpole: {
-    id: "lotadpole", stage: 1, name: "Lotadpole", sprite: "lotadpole", palette: "dew",
+    id: "lotadpole", stage: 1, name: "Pad", sprite: "lotadpole", palette: "dew",
     species: 'Lotus Tadpole Companion', kind: "horizon", type: "tide",
     baseHp: 54, catchable: true, catchRate: 0.4,
     flavor: 'Lotus newt spirit. tiny newt with lotus bud on head.',
@@ -1486,7 +1486,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "recoveries", "amount": 6, "hint": "Six floating days."}},
   },
   bloomnewt: {
-    id: "bloomnewt", stage: 2, name: "Bloomnewt", sprite: "bloomnewt", palette: "dew",
+    id: "bloomnewt", stage: 2, name: "Petal", sprite: "bloomnewt", palette: "dew",
     species: 'Lotus Newt Companion', kind: "evolution", type: "tide", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Longer amphibian with open lotus crest and petal gills.',
@@ -1500,7 +1500,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "recoveries", "amount": 18, "hint": "Eighteen days the pond stayed on its back."}},
   },
   lotosaur: {
-    id: "lotosaur", stage: 3, name: "Lotosaur", sprite: "lotosaur", palette: "dew",
+    id: "lotosaur", stage: 3, name: "Waterlily", sprite: "lotosaur", palette: "dew",
     species: "Lotus-Pond Guardian Companion", kind: "evolution", type: "tide", scale: 1.32,
     baseHp: 156, catchable: false,
     flavor: "A blooming lotus pond along the back. Recovery as landscape.",
@@ -1513,9 +1513,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "peaceful, water-level, unforced", "idle": ["bud nods", "floats in a glass", "opens one petal"], "likes": ["recovery, water, unforced weeks"], "dislikes": ["filling rest with chores"], "encourage": ["Float.", "The delta does not hustle.", "A pond on a back is a life that made room."], "milestones": {"10": "Bud nods at rest.", "25": "A petal opens per recovery.", "50": "It floats you out of a grind.", "100": "The pond blooms a path across the delta."}},
   },
 
-  // Kernelit → Millwing → Harvestail  (Windmill Plains / Grainwheel Road)
+  // Kernel → Chaff → Barley  (Windmill Plains / Grainwheel Road)
   kernelit: {
-    id: "kernelit", stage: 1, name: "Kernelit", sprite: "kernelit", palette: "samara",
+    id: "kernelit", stage: 1, name: "Kernel", sprite: "kernelit", palette: "samara",
     species: 'Grain Kernel Spirit Companion', kind: "horizon", type: "wind",
     baseHp: 56, catchable: true, catchRate: 0.4,
     flavor: 'Grain moth and windmill spirit. tiny grain-kernel moth with pinwheel wings.',
@@ -1529,7 +1529,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "meals", "amount": 10, "hint": "Ten plains meals."}},
   },
   millwing: {
-    id: "millwing", stage: 2, name: "Millwing", sprite: "millwing", palette: "samara",
+    id: "millwing", stage: 2, name: "Chaff", sprite: "millwing", palette: "samara",
     species: 'Mill-Wing Grain Spirit Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Larger moth with four broad grain-veined wings.',
@@ -1543,8 +1543,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "meals", "amount": 30, "hint": "Thirty meals. The mill kept turning."}},
   },
   harvestail: {
-    id: "harvestail", stage: 3, name: "Harvestail", sprite: "harvestail", palette: "samara",
-    species: 'Harvestail Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
+    id: "harvestail", stage: 3, name: "Barley", sprite: "harvestail", palette: "samara",
+    species: 'Barley Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Grand harvest guardian with windmill-like wings and long wheat-tail streamers.',
     evolvesTo: null,
@@ -1556,7 +1556,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "industrious, seasonal, unfussy", "idle": ["wings tick like a mill", "lands on bread", "rides a breeze"], "likes": ["meals, grain, routine breakfasts"], "dislikes": ["forgetting to eat until dizzy"], "encourage": ["Turn the mill.", "A harvest is many breakfasts.", "Wings work because you ate."], "milestones": {"10": "A tick at breakfast.", "25": "Wings catch a meal-streak wind.", "50": "It herds you toward lunch.", "100": "The mill-wings grind a golden road."}},
   },
 
-  // Conecko → Barkglide → Redwoodrake  (Redwood Crown / Giant Step Trail)
+  // Conecko → Latch → Redwood  (Redwood Crown / Giant Step Trail)
   conecko: {
     id: "conecko", stage: 1, name: "Conecko", sprite: "conecko", palette: "grove",
     species: 'Bark Gecko Companion', kind: "horizon", type: "grove",
@@ -1572,7 +1572,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "miles", "amount": 14, "hint": "Fourteen miles under giants."}},
   },
   barkglide: {
-    id: "barkglide", stage: 2, name: "Barkglide", sprite: "barkglide", palette: "grove",
+    id: "barkglide", stage: 2, name: "Latch", sprite: "barkglide", palette: "grove",
     species: 'Bark Glider Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 92, catchable: false,
     flavor: 'Adolescent glider with redwood-bark membranes.',
@@ -1586,7 +1586,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "miles", "amount": 55, "hint": "Fifty-five miles. The sails learned your stride."}},
   },
   redwoodrake: {
-    id: "redwoodrake", stage: 3, name: "Redwoodrake", sprite: "redwoodrake", palette: "grove",
+    id: "redwoodrake", stage: 3, name: "Redwood", sprite: "redwoodrake", palette: "grove",
     species: 'Redwood Drake Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 138, catchable: false,
     flavor: 'Large arboreal guardian with immense bark-red gliding sails and fern-fringed tail.',
@@ -1599,9 +1599,9 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "upward, patient, tree-loyal", "idle": ["toes stick to a flask", "glides a foot", "watches the canopy"], "likes": ["distance, tall trails, unhurried miles"], "dislikes": ["never looking up"], "encourage": ["One giant step is many small ones.", "The crown is a long walk.", "Sails catch the mile you already took."], "milestones": {"10": "A glide at the first mile.", "25": "Membranes open on long walks.", "50": "It rides your shoulder the last mile.", "100": "The sails shade the Giant Step."}},
   },
 
-  // Bloopot → Vaportoise → Geyshell  (Geyser Basin / Steamstone Walk)
+  // Bubble → Kettle → Geyser  (Geyser Basin / Steamstone Walk)
   bloopot: {
-    id: "bloopot", stage: 1, name: "Bloopot", sprite: "bloopot", palette: "cinder",
+    id: "bloopot", stage: 1, name: "Bubble", sprite: "bloopot", palette: "cinder",
     species: 'Geyser Tortoise Companion', kind: "horizon", type: "ember",
     baseHp: 60, catchable: true, catchRate: 0.4,
     flavor: 'Geyser tortoise spirit. small round tortoise with warm-water bubble vents.',
@@ -1615,7 +1615,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "hydrations", "amount": 8, "hint": "Eight basin drinks, some after work."}},
   },
   vaportoise: {
-    id: "vaportoise", stage: 2, name: "Vaportoise", sprite: "vaportoise", palette: "cinder",
+    id: "vaportoise", stage: 2, name: "Kettle", sprite: "vaportoise", palette: "cinder",
     species: 'Vapor Tortoise Companion', kind: "evolution", type: "ember", scale: 1.18,
     baseHp: 102, catchable: false,
     flavor: 'Sturdy adolescent with mineral terraces on shell.',
@@ -1629,7 +1629,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "hydrations", "amount": 26, "hint": "Twenty-six drinks. The plumes stay kind."}},
   },
   geyshell: {
-    id: "geyshell", stage: 3, name: "Geyshell", sprite: "geyshell", palette: "cinder",
+    id: "geyshell", stage: 3, name: "Geyser", sprite: "geyshell", palette: "cinder",
     species: 'Geyser Shell Guardian Companion', kind: "evolution", type: "ember", scale: 1.32,
     baseHp: 153, catchable: false,
     flavor: 'Massive guardian tortoise whose shell is a miniature geyser basin with steam plumes.',
@@ -1642,7 +1642,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "bubbly, heat-wise, ceremonial", "idle": ["vents a polite bloop", "steams after a set", "sits in a warm puddle"], "likes": ["water after work, heat, mineral baths"], "dislikes": ["finishing hard and staying dry"], "encourage": ["Bloop. Drink.", "Steam means the work happened. Water means you get to keep it.", "A geyser that never fills is just a hole."], "milestones": {"10": "A bloop at the bottle.", "25": "Terraces fill when you drink.", "50": "It vents if you skip water after a set.", "100": "The basin-shell offers a warm, wet rest."}},
   },
 
-  // Figbat → Orchardusk → Noctifera  (Night Orchard / Starlit Fig Path)
+  // Figbat → Vesper → Umbra  (Night Orchard / Starlit Fig Path)
   figbat: {
     id: "figbat", stage: 1, name: "Figbat", sprite: "figbat", palette: "air",
     species: 'Orchard Fig Bat Companion', kind: "horizon", type: "grove",
@@ -1658,7 +1658,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "meals", "amount": 8, "hint": "Eight orchard meals, some at dusk."}},
   },
   orchardusk: {
-    id: "orchardusk", stage: 2, name: "Orchardusk", sprite: "orchardusk", palette: "air",
+    id: "orchardusk", stage: 2, name: "Vesper", sprite: "orchardusk", palette: "air",
     species: 'Orchard Dusk Bat Companion', kind: "evolution", type: "grove", scale: 1.18,
     baseHp: 88, catchable: false,
     flavor: 'Sleek fruit bat with purple wing membranes and seed-speckled chest.',
@@ -1672,8 +1672,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "meals", "amount": 24, "hint": "Twenty-four meals under star-figs."}},
   },
   noctifera: {
-    id: "noctifera", stage: 3, name: "Noctifera", sprite: "noctifera", palette: "air",
-    species: 'Noctifera Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
+    id: "noctifera", stage: 3, name: "Umbra", sprite: "noctifera", palette: "air",
+    species: 'Umbra Guardian Companion', kind: "evolution", type: "grove", scale: 1.32,
     baseHp: 133, catchable: false,
     flavor: 'Majestic nocturnal guardian bat with fig-leaf mantle and star-speckled wings.',
     evolvesTo: null,
@@ -1685,7 +1685,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "nocturnal, orchard-loyal, gentle", "idle": ["hangs from a strap", "licks a fig", "ears track moths"], "likes": ["evening meals, dusk walks, fruit"], "dislikes": ["skipping dinner for more work"], "encourage": ["Eat. Then the path.", "The orchard keeps night hours.", "Stars are just seeds that learned to wait."], "milestones": {"10": "Hangs near the fruit bowl.", "25": "Wings speck when you eat at dusk.", "50": "It will not fly hungry.", "100": "The star-wings map the orchard after supper."}},
   },
 
-  // Ammonip → Spiralisk → Aeoncoil  (Shellwind Desert / Fossil Current)
+  // Ammonip → Gyre → Nautilus  (Shellwind Desert / Fossil Current)
   ammonip: {
     id: "ammonip", stage: 1, name: "Ammonip", sprite: "ammonip", palette: "quartz",
     species: 'Spiral Shell Spirit Companion', kind: "horizon", type: "stone",
@@ -1701,7 +1701,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "streak", "amount": 10, "hint": "Ten days of current."}},
   },
   spiralisk: {
-    id: "spiralisk", stage: 2, name: "Spiralisk", sprite: "spiralisk", palette: "quartz",
+    id: "spiralisk", stage: 2, name: "Gyre", sprite: "spiralisk", palette: "quartz",
     species: 'Spiral Fossil Walker Companion', kind: "evolution", type: "stone", scale: 1.18,
     baseHp: 99, catchable: false,
     flavor: 'Upright adolescent with segmented spiral armor.',
@@ -1715,8 +1715,8 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "streak", "amount": 28, "hint": "Twenty-eight days. A small fossil of a month."}},
   },
   aeoncoil: {
-    id: "aeoncoil", stage: 3, name: "Aeoncoil", sprite: "aeoncoil", palette: "quartz",
-    species: 'Aeoncoil Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
+    id: "aeoncoil", stage: 3, name: "Nautilus", sprite: "aeoncoil", palette: "quartz",
+    species: 'Nautilus Guardian Companion', kind: "evolution", type: "stone", scale: 1.32,
     baseHp: 148, catchable: false,
     flavor: 'Towering ancient guardian with enormous ammonite coil, sand-sail fins and fossil ridges.',
     evolvesTo: null,
@@ -1728,7 +1728,7 @@ export const HORIZON_CREATURES = {
     personality: {"tendency": "ancient, unswerving, desert-patient", "idle": ["rotates one chamber", "plants a coil", "hums a low age"], "likes": ["long streaks, deep time, unfancy days"], "dislikes": ["starting over as a personality"], "encourage": ["Keep the current.", "Fossils are just habits that finished.", "A coil is many small turns."], "milestones": {"10": "A chamber fills.", "25": "It turns toward your usual hour.", "50": "Sails catch a two-week wind.", "100": "The coil names the month you kept."}},
   },
 
-  // Tinkid → Alpengait → Summitbell  (Alpine Meadow / Bellflower Ascent)
+  // Tinkid → Chime → Carillon  (Alpine Meadow / Bellflower Ascent)
   tinkid: {
     id: "tinkid", stage: 1, name: "Tinkid", sprite: "tinkid", palette: "lantern",
     species: 'Alpine Bell Kid Companion', kind: "horizon", type: "wind",
@@ -1744,7 +1744,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 5, "points": 30, "behavior": {"kind": "miles", "amount": 14, "hint": "Fourteen alpine miles, many of them morning."}},
   },
   alpengait: {
-    id: "alpengait", stage: 2, name: "Alpengait", sprite: "alpengait", palette: "lantern",
+    id: "alpengait", stage: 2, name: "Chime", sprite: "alpengait", palette: "lantern",
     species: 'Floral-Bell Antelope Companion', kind: "evolution", type: "wind", scale: 1.18,
     baseHp: 95, catchable: false,
     flavor: 'Nimble adolescent with floral ankle bells and curved horns.',
@@ -1758,7 +1758,7 @@ export const HORIZON_CREATURES = {
     evolveNeed: {"level": 14, "points": 110, "behavior": {"kind": "miles", "amount": 52, "hint": "Fifty-two miles. The bells learned the summit."}},
   },
   summitbell: {
-    id: "summitbell", stage: 3, name: "Summitbell", sprite: "summitbell", palette: "lantern",
+    id: "summitbell", stage: 3, name: "Carillon", sprite: "summitbell", palette: "lantern",
     species: 'Summit Bell Guardian Companion', kind: "evolution", type: "wind", scale: 1.32,
     baseHp: 143, catchable: false,
     flavor: 'Elegant guardian antelope with sweeping horn arcs draped in alpine bellflowers.',

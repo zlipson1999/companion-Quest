@@ -1,0 +1,32 @@
+{
+  "id": "05",
+  "provider": "built-in image_gen",
+  "generated_at": "2026-12-03",
+  "reference": "assets/illustrated/companions-v2/sheet-05.png",
+  "identities": [
+    "fernap",
+    "fiddlefrond",
+    "frondrest",
+    "dapple",
+    "glimmoth",
+    "leaflight",
+    "stillcup",
+    "dewbasin",
+    "rainhold"
+  ],
+  "rows": 9,
+  "columns": 3,
+  "orientation": "up: back faces viewer",
+  "poseOrder": [
+    "rear idle",
+    "left step",
+    "right step"
+  ],
+  "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. fernap; 2. fiddlefrond; 3. frondrest; 4. dapple; 5. glimmoth; 6. leaflight; 7. stillcup; 8. dewbasin; 9. rainhold.",
+  "cleanup": {
+    "reason": "repair alpha or overlapping cell figures",
+    "source_sha256": "b11a46590ffdce7cf28445365999f107b8ed5fa849bddfddef92c62db6e1b43f",
+    "prompt": "Use case: precise-object-edit. Repair spacing and transparency of this exact rear-facing game sprite atlas, preserving ALL27 rear-facing creatures, their original identities, colors, anatomy and exact poses in the existing3-column9-row order. Each figure must fit a separate equal-sized cell. Reduce figures uniformly within their own cell by approximately20%, retaining one fixed scale across each row's three poses, so no bird feet, wing tips or fronds touch or overlap the following row. Recenter each full figure inside its same cell. Leave at least20px fully empty transparent gutters vertically and horizontally. Remove every backdrop, gradient, glow outside silhouettes, ground shadow or floor; pure alpha=0 empty space everywhere outside creature silhouettes. Canvas1024x1536 transparent RGBA. No labels, no grid, no text. Keep backs facing the viewer and feet pointing toward top of canvas.",
+    "provider": "built-in image_gen"
+  }
+}

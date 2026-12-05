@@ -1,0 +1,328 @@
+{
+  "created_on": "2026-12-02",
+  "tool": "built-in image_gen.imagegen",
+  "scope": "New pixel-world artwork based on explicit user references; all game maps, interactions, collisions, progression and activity gates preserved.",
+  "source_preservation": "Original pre-rebuild asset masters retained outside the runtime graph. Rejected smooth cel intermediate art replaced.",
+  "style": "Detailed clustered pixel art. Primary mountain-hike image sets layered forest depth, sunlit foliage, cool shadows and texture; town references guide compact buildings, ground edges and rooms.",
+  "primary_reference": "docs/visual-references/primary-mountain-hike.png",
+  "coverage": {
+    "object_atlases": 6,
+    "objects": 96,
+    "biome_props": 32,
+    "woodland_props": 16,
+    "ground_materials": 3,
+    "scene_sheets": 5,
+    "scenes": 20,
+    "primary_vistas": 1,
+    "trail_biomes": 16,
+    "trail_routes": 26
+  },
+  "crop_analysis": {
+    "alpha_solid_threshold": 24,
+    "minimum_clear_prop_padding_px": 10,
+    "object_registration": "Measured contentBounds preserve natural aspect; bottom registration aligns solid object bases.",
+    "scene_crop_inset_px": 4,
+    "material_crop_inset_px": 2,
+    "raster_edits": "none; exact generated PNG bytes; crop/placement metadata only"
+  },
+  "prompt_file": "assets/handheld-world/generation-prompts.json",
+  "object_metadata": "assets/handheld-world/object-layouts.json",
+  "scene_metadata": "assets/handheld-world/scene-layouts.json",
+  "total_runtime_world_bytes": 34106088,
+  "assets": [
+    {
+      "id": "environment",
+      "file": "assets/handheld-world/environment.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-b5c4310a-479e-4dc8-85fd-ff5c55f021cc.png",
+      "bytes": 1248210,
+      "sha256": "e8f2c105fe7daac1bfd33470430aabae0810879ecc5790aeb0afadde76e82b61",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "environment",
+      "references": [
+        {
+          "file": "docs/visual-references/pixel-town.webp",
+          "sha256": "2ecfd9cdbf10214417eb81918d68d7a473c6a0241d7810a5ef59838887eabe07"
+        },
+        {
+          "file": "docs/visual-references/pixel-ground-detail.webp",
+          "sha256": "b5d726204b0de0ef8774f563eed13265771de02979fa52abb2b6b0c43bad93ae"
+        },
+        {
+          "file": "docs/visual-references/timber-village.webp",
+          "sha256": "7f8adee328b5fa6550f638bb54f02997b6af60f30c34c923050bb0a91ba20711"
+        },
+        {
+          "file": "docs/visual-references/forest-layout.webp",
+          "sha256": "053f7feeb4b078d2f2abbaa05296b630ab9b68241f684c05ffac3ba996c634cc"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "nature",
+      "file": "assets/handheld-world/nature.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-7f3583d4-47fd-473b-ad8d-ebec96722138.png",
+      "bytes": 1509851,
+      "sha256": "bf45fdd67a2f7d8af1bfaeb624307037a31fab03dc86f3976aaa6a076e6e649a",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "nature",
+      "references": [
+        {
+          "file": "docs/visual-references/pixel-town.webp",
+          "sha256": "2ecfd9cdbf10214417eb81918d68d7a473c6a0241d7810a5ef59838887eabe07"
+        },
+        {
+          "file": "docs/visual-references/pixel-ground-detail.webp",
+          "sha256": "b5d726204b0de0ef8774f563eed13265771de02979fa52abb2b6b0c43bad93ae"
+        },
+        {
+          "file": "docs/visual-references/timber-village.webp",
+          "sha256": "7f8adee328b5fa6550f638bb54f02997b6af60f30c34c923050bb0a91ba20711"
+        },
+        {
+          "file": "docs/visual-references/forest-layout.webp",
+          "sha256": "053f7feeb4b078d2f2abbaa05296b630ab9b68241f684c05ffac3ba996c634cc"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "trail-vista",
+      "file": "assets/handheld-world/trail-vista.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-f1dd5f6c-8585-4f9d-b23f-582e3ecc7f4b.png",
+      "bytes": 3508445,
+      "sha256": "9773f4fea622c33ba170364c6308cd244513c7cc9df15015a5be127e54455373",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "trail-vista",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "biomes-a",
+      "file": "assets/handheld-world/biomes-a.png",
+      "generation_output": "PNG bytes returned directly by built-in image generation",
+      "bytes": 1752569,
+      "sha256": "244bb1941db00e734175f2dc7526bba833adb5292871af13342565d7a2afe495",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "biomes-a",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        },
+        {
+          "file": "assets/handheld-world/environment.png",
+          "sha256": "e8f2c105fe7daac1bfd33470430aabae0810879ecc5790aeb0afadde76e82b61"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "biomes-b",
+      "file": "assets/handheld-world/biomes-b.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-8e7f9178-dd72-4d19-a2ee-3815012dfc98.png",
+      "bytes": 1865546,
+      "sha256": "f60021ad3f536c9b0ca43837e20597402c717db223914664257e56e0e90ac099",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "biomes-b",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        },
+        {
+          "file": "assets/handheld-world/environment.png",
+          "sha256": "e8f2c105fe7daac1bfd33470430aabae0810879ecc5790aeb0afadde76e82b61"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "materials",
+      "file": "assets/handheld-world/materials.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-c3226ffd-9e82-45c1-97a2-dbee628d36ef.png",
+      "bytes": 1587126,
+      "sha256": "e60cd651587aa17916c1d3cbd4bf5dcdc9539cd5ba6214659ed4455ad0e47f06",
+      "width": 2172,
+      "height": 724,
+      "mode": "RGB",
+      "prompt_id": "materials",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        },
+        {
+          "file": "docs/visual-references/pixel-ground-detail.webp",
+          "sha256": "b5d726204b0de0ef8774f563eed13265771de02979fa52abb2b6b0c43bad93ae"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-a",
+      "file": "assets/handheld-world/scenes-a.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-9a36eb70-e2e2-4f2f-a4ad-402fa08fff50.png",
+      "bytes": 3975744,
+      "sha256": "e2ce635d40fbb77119634620836d0d7a8490b674447840a188f674dce86ae441",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "scenes-a",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-b",
+      "file": "assets/handheld-world/scenes-b.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-ce393b3e-fd82-4efb-aa99-f2072bf17569.png",
+      "bytes": 3951341,
+      "sha256": "ba2d6acb2069f3b09b31690348a4d26edf671d4768333d7e88a3262cb3c1f62c",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "scenes-b",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-c",
+      "file": "assets/handheld-world/scenes-c.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-8c188770-f28c-4554-b4e9-5b6245eae1b1.png",
+      "bytes": 4084645,
+      "sha256": "8dcc7709b05613df57a7341e61e548add506d548790fe648bb0119859022fb31",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "scenes-c",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-d",
+      "file": "assets/handheld-world/scenes-d.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-6fbad538-181b-4d58-b691-95e4f5251cce.png",
+      "bytes": 4285556,
+      "sha256": "1b1015ec0f694802e9e638e6712bda86987a20dea9d4fdb8bedb1311cb0cb6fc",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "scenes-d",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-e",
+      "file": "assets/handheld-world/scenes-e.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-45cfcaf1-8adc-48a7-9e62-22ce7ccea462.png",
+      "bytes": 4028807,
+      "sha256": "4d405890db927a6526958ab8e0cbb71a611834f3dc5d7b70cbdb6241b2b3f620",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "prompt_id": "scenes-e",
+      "references": [
+        {
+          "file": "docs/visual-references/primary-mountain-hike.png",
+          "sha256": "d50a02a0079fdf7d2b41f9a7f3de22934e0712ee536ace836af6a52af96af3f3"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "home",
+      "file": "assets/handheld-world/home.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-47a2ec70-ee07-4930-bebc-2057447448e2.png",
+      "bytes": 1117931,
+      "sha256": "02b3e32cf9f841e0354f1cc431c65175f516a684096f444fbcfaaa1f294d8197",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "home",
+      "references": [
+        {
+          "file": "docs/visual-references/timber-village.webp",
+          "sha256": "7f8adee328b5fa6550f638bb54f02997b6af60f30c34c923050bb0a91ba20711"
+        },
+        {
+          "file": "docs/visual-references/forest-layout.webp",
+          "sha256": "053f7feeb4b078d2f2abbaa05296b630ab9b68241f684c05ffac3ba996c634cc"
+        },
+        {
+          "file": "docs/visual-references/pixel-town.webp",
+          "sha256": "2ecfd9cdbf10214417eb81918d68d7a473c6a0241d7810a5ef59838887eabe07"
+        },
+        {
+          "file": "docs/visual-references/compact-town.webp",
+          "sha256": "147c3c41624232e294001a91eace6b25bfd227a2e4d511b8ee56ace73e9582c2"
+        }
+      ],
+      "pixels_preserved": true
+    },
+    {
+      "id": "gym",
+      "file": "assets/handheld-world/gym.png",
+      "generation_output": "/workspace/scratch/7e277a448596/generated_images/exec-0f8feab4-d846-4fc5-9d0a-e134f523416d.png",
+      "bytes": 1190317,
+      "sha256": "c69a98e2bb12cf134b609acb476be90bfeaaa35548f8d336a029e91a1c67706e",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "prompt_id": "gym",
+      "references": [
+        {
+          "file": "docs/visual-references/timber-village.webp",
+          "sha256": "7f8adee328b5fa6550f638bb54f02997b6af60f30c34c923050bb0a91ba20711"
+        },
+        {
+          "file": "docs/visual-references/forest-layout.webp",
+          "sha256": "053f7feeb4b078d2f2abbaa05296b630ab9b68241f684c05ffac3ba996c634cc"
+        },
+        {
+          "file": "docs/visual-references/pixel-town.webp",
+          "sha256": "2ecfd9cdbf10214417eb81918d68d7a473c6a0241d7810a5ef59838887eabe07"
+        },
+        {
+          "file": "docs/visual-references/compact-town.webp",
+          "sha256": "147c3c41624232e294001a91eace6b25bfd227a2e4d511b8ee56ace73e9582c2"
+        }
+      ],
+      "pixels_preserved": true
+    }
+  ]
+}

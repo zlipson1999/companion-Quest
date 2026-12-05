@@ -8,7 +8,7 @@
     "scheme": "companionquest",
     "newArchEnabled": true,
     "splash": {
-      "backgroundColor": "#0f0f1b"
+      "backgroundColor": "#102D41"
     },
     "assetBundlePatterns": [
       "**/*"

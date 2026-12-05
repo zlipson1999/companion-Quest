@@ -1,26 +1,25 @@
-// Companion Quest — app entry. Loads the pixel font, boots the audio system,
-// and mounts the game state provider + screen router.
+// Companion Quest — app entry. Boots the audio system and mounts the game.
+// Readable system fonts render immediately, without a blocking asset download.
 
 import React, { useEffect } from 'react';
 import { View } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
-import { useFonts, PressStart2P_400Regular } from '@expo-google-fonts/press-start-2p';
 
 import { GameProvider } from './src/state';
-import { Router, LoadingScreen } from './src/screens';
+import { Router } from './src/screens';
 import { initAudio } from './src/audio';
 import { palette } from './src/theme';
+import PixelDepthLabScreen from './src/screens/PixelDepthLabScreen';
+
+const pixelDepthLab = typeof window !== 'undefined' && typeof document !== 'undefined'
+  && new URLSearchParams(window.location.search).get('pixelDepth') === '1';
 
 export default function App() {
-  const [fontsLoaded] = useFonts({ PressStart2P_400Regular });
-
   useEffect(() => {
-    initAudio();
+    if (!pixelDepthLab) initAudio();
   }, []);
 
-  if (!fontsLoaded) {
-    return <LoadingScreen />;
-  }
+  if (pixelDepthLab) return <PixelDepthLabScreen />;
 
   return (
     <GameProvider>

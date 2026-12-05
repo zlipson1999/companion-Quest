@@ -1,0 +1,196 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "intent": "User-directed pixel-world replacement; no rejected smooth cel artwork remains in these runtime files.",
+  "primary_reference": "docs/visual-references/primary-mountain-hike.png",
+  "user_decision": "This is the closest to my vision",
+  "jobs": [
+    {
+      "id": "environment",
+      "target": "assets/handheld-world/environment.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/pixel-town.webp",
+        "docs/visual-references/pixel-ground-detail.webp",
+        "docs/visual-references/timber-village.webp",
+        "docs/visual-references/forest-layout.webp"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: original runtime game-sprite sheet for Companion Quest.\nThe supplied images are STRICT VISUAL REFERENCES for pixel rendering, color, environment detail and top-down camera. Closely match their actual pixel-art aesthetic, especially the first two town/grass close-ups and the cozy timber village. Do not copy their people, creatures, logos, buildings or text. Create new objects of the specified types.\nStyle: authentic late 1990s/2000s 16-bit and DS top-down pixel RPG sprites, visible square pixel clusters and stair-stepped contours, compact restrained one-pixel dark edges, carefully hand-placed pixels, small clusters of foliage highlight/shadow and woodgrain. Limited colors, muted moss/olive/sage greens and deep forest green shadows, warm russet timber, ochre, subdued cream and slate. No vector look, no smooth cartoon cel forms, no anti-alias blur, no soft gradients, no glossy 3D, no thick blue-black strokes, no bright lime or candy turquoise. All objects share one 3/4 top-down game camera with front faces visible, parallel verticals, no isometric diamond ground. Upper-left light.\nEXACTLY 16 separate complete sprites on a genuinely transparent background, arranged in exactly 4 columns and 4 rows, equal square cells, row-major ordering below. Square 1024x1024 sheet; each sprite should read as a native approximately 48\u201364-pixel sprite cleanly enlarged with nearest-neighbor block pixels. Keep every silhouette within central 75% of its cell with substantial clear alpha space on ALL FOUR sides. Nothing touches another cell. No grid lines, letters, frames, characters, baked scenery or ground plates. Tiny integral root/foot shadows only. Full object visible and natural proportions.\nRow 1: a full leafy oak tree with layered irregular olive canopies and russet branching trunk; a full dark-green tiered conifer with visible trunk; a low dense sage shrub with tiny muted pink blossoms; three moss-topped weathered gray boulders grouped naturally.\nRow 2: a complete small cozy timber cottage with cream plaster, weathered moss-green pitched roof, small chimney, door and two windows; a complete larger original timber fitness hall with ochre tiled gable roof, cream walls, central double doors and high windows, no writing or symbols; a short weathered wood park bench; a slender rustic wood post with a small lantern.\nRow 3: a rustic three-arrow wooden signpost, blank; a short timber rail fence with stout round posts; a simple weathered green mailbox on wood post; a very small scattered cluster of wildflowers and grass.\nRow 4: a low irregular tall-grass clump; a low tuft of cattail reeds with brown seedheads; a rustic timber trail entrance arch with sparse ivy and stone feet; four worn gray stone steps.\nThe village and ground close-ups are the pixel-grid and texture standard. These are usable top-down game assets, not decorative inventory icons. Entire cottage and hall including roof and feet inside their cells.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-b5c4310a-479e-4dc8-85fd-ff5c55f021cc.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "nature",
+      "target": "assets/handheld-world/nature.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/pixel-town.webp",
+        "docs/visual-references/pixel-ground-detail.webp",
+        "docs/visual-references/timber-village.webp",
+        "docs/visual-references/forest-layout.webp"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: original runtime game-sprite sheet for Companion Quest.\nThe supplied images are STRICT VISUAL REFERENCES for pixel rendering, color, environment detail and top-down camera. Closely match their actual pixel-art aesthetic, especially the first two town/grass close-ups and the cozy timber village. Do not copy their people, creatures, logos, buildings or text. Create new objects of the specified types.\nStyle: authentic late 1990s/2000s 16-bit and DS top-down pixel RPG sprites, visible square pixel clusters and stair-stepped contours, compact restrained one-pixel dark edges, carefully hand-placed pixels, small clusters of foliage highlight/shadow and woodgrain. Limited colors, muted moss/olive/sage greens and deep forest green shadows, warm russet timber, ochre, subdued cream and slate. No vector look, no smooth cartoon cel forms, no anti-alias blur, no soft gradients, no glossy 3D, no thick blue-black strokes, no bright lime or candy turquoise. All objects share one 3/4 top-down game camera with front faces visible, parallel verticals, no isometric diamond ground. Upper-left light.\nEXACTLY 16 separate complete sprites on a genuinely transparent background, arranged in exactly 4 columns and 4 rows, equal square cells, row-major ordering below. Square 1024x1024 sheet; each sprite should read as a native approximately 48\u201364-pixel sprite cleanly enlarged with nearest-neighbor block pixels. Keep every silhouette within central 75% of its cell with substantial clear alpha space on ALL FOUR sides. Nothing touches another cell. No grid lines, letters, frames, characters, baked scenery or ground plates. Tiny integral root/foot shadows only. Full object visible and natural proportions.\nThese are dense natural woodland dressing pieces for connected clearings, carefully based on the forest screenshot. Tree sprites must have many layered leafy pixel clusters and textured russet bark, not smooth round blobs. All include natural coherent ground contact.\nRow 1: a broad joined canopy group of two overlapping mature oak trees, irregular moss-green crowns and two trunks; a joined group of three dark evergreen trees with staggered heights and russet trunks; a joined irregular woodland group with one oak, one conifer and a low bush; a natural group of three mossy gray boulders with a fern at the base.\nRow 2: a long fallen horizontal hollow log, ridged dark russet bark and moss; a fallen log at a slight natural diagonal, broken branch and moss; a low cut stump with visible rings and roots; a small group of unfurling ferns.\nRow 3: a small red/brown mushroom cluster in tiny grass; a low slender cattail reed patch for pond banks; a few tiny grassy tufts; a small irregular patch of muted white/yellow/pink wildflowers.\nRow 4: a low naturally arching exposed tree root with moss; a short irregular low stone wall of mossy piled boulders; three small young conifers of different heights; a weathered pale driftwood log with a couple of small shore stones.\nNo floor squares or scene vignettes. No text. Preserve large clear transparent gutters. Tree-group sprites still fit fully inside each cell.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-7f3583d4-47fd-473b-ad8d-ebec96722138.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "trail-vista",
+      "target": "assets/handheld-world/trail-vista.png",
+      "transparent": false,
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: style-transfer.\nAsset type: finished original pixel-art hiking trail background for the playable Companion Quest game.\nEDIT THE EXACT SUPPLIED IMAGE. The user selected this specific mountain hiking image as closest to their vision. Keep its richly detailed pixel technique, dramatic layered forest depth, sunlight, shadow colors, snowy mountain, sky/cloud forms, timber trail railings, and sense of adventure. This image is the primary visual standard, not a loose mood.\nRemove both human hikers and their backpacks completely. Reconstruct the trail naturally where they stood. There must be no people, creatures, text, logos, watermarks or UI. Expand the picture to a full-bleed 3:2 landscape canvas with more usable foreground trail at the lower center; extend the existing foliage at sides, remove any decorative navy/blue edge framing. Preserve the same mountain location and strong depth composition.\nThe near trail is broad enough for two compact game actors, textured with weathered ochre earth and a few embedded gray stones, leading up to the distant bright mountain valley. Keep the center of the lower 35% open and readable for live sprites. Frame it with detailed fern and moss undergrowth, russet trunks, layered forest-green and sunlit yellow-green needles/leaves, and simple weathered timber railings at the far edges.\nRender true detailed pixel art with visible deliberate square clusters, stepped contours, selective dithering and coherent pixel size, like the source. No smooth painting, flat vector shapes, giant round cartoon trees, blurring or polished 3D. The output should be immediately recognizable as the same visual world as this exact reference.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-f1dd5f6c-8585-4f9d-b23f-582e3ecc7f4b.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "biomes-a",
+      "target": "assets/handheld-world/biomes-a.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png",
+        "assets/handheld-world/environment.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: original transparent 4 by 4 game environment sprite sheet for Companion Quest.\nImage 1 is the user's PRIMARY style target: rich textured pixel-art hiking forest, dramatic cool shadows, sunlit highlights, detailed natural clusters. Image 2 is the newly matched sprite sheet; match its top-down 3/4 camera, proportions, pixel clusters and clean transparent separation. New original objects, preserving the specified categories.\nTrue high-quality 16-bit/DS pixel art, carefully clustered square pixels, stepped contours and selective dithering, fine bark/stone/foliage detail. Upper-left light, deep cool shadows, natural olive/sage/moss greens and warm russet timber, weathered rock. Restrained thin edges, no heavy cartoon outlines, no smooth cel/vector forms, blur or 3D gloss.\nExactly 16 complete isolated sprites, one centered in each equal cell of a strict 4-column by 4-row square atlas. Row-major order below. Genuinely transparent alpha background. Keep ALL objects inside central 75% of their cell, generous fully transparent gutters on every side. No frames, grid, labels, text, people, creatures, ground squares or backdrop. Natural integral roots/feet only. Full silhouette and natural proportions.\nRow 1: a dark pine heavily laden with snow; three snow-topped slate boulders; a low blue-green shrub with snow; an irregular pale-blue ice crystal spire.\nRow 2: a low windswept coastal shrub with tiny pale flowers; a stacked dark basalt sea rock; a small tuft of coastal dune grass with sparse seed heads; a rounded tidal rock with a few small shells.\nRow 3: a layered ochre mesa rock group; one branching green desert cactus; dry golden sagebrush; a dark purple-black obsidian boulder.\nRow 4: a weathered volcanic basalt formation; a dark rock with subtle warm ember cracks; a low ash-gray scrub plant; a small mineral vent in layered rusty/cream stone with a modest wisp of steam.\nMake four regions distinct while all belong to one finely textured pixel game.",
+      "generated_path": null,
+      "pixels_preserved": true
+    },
+    {
+      "id": "biomes-b",
+      "target": "assets/handheld-world/biomes-b.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png",
+        "assets/handheld-world/environment.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: original transparent 4 by 4 game environment sprite sheet for Companion Quest.\nImage 1 is the user's PRIMARY style target: rich textured pixel-art hiking forest, dramatic cool shadows, sunlit highlights, detailed natural clusters. Image 2 is the newly matched sprite sheet; match its top-down 3/4 camera, proportions, pixel clusters and clean transparent separation. New original objects, preserving the specified categories.\nTrue high-quality 16-bit/DS pixel art, carefully clustered square pixels, stepped contours and selective dithering, fine bark/stone/foliage detail. Upper-left light, deep cool shadows, natural olive/sage/moss greens and warm russet timber, weathered rock. Restrained thin edges, no heavy cartoon outlines, no smooth cel/vector forms, blur or 3D gloss.\nExactly 16 complete isolated sprites, one centered in each equal cell of a strict 4-column by 4-row square atlas. Row-major order below. Genuinely transparent alpha background. Keep ALL objects inside central 75% of their cell, generous fully transparent gutters on every side. No frames, grid, labels, text, people, creatures, ground squares or backdrop. Natural integral roots/feet only. Full silhouette and natural proportions.\nRow 1: a mangrove tree with raised arching russet roots and layered deep-green foliage; a slender dark cypress tree; a small lotus-and-reed patch; a group of soft gray boulders thick with moss.\nRow 2: a group of pale angular quartz rocks; a windswept mountain pine with an asymmetric layered crown; a low purple heather clump; a jagged slate mountain crag.\nRow 3: a small full apple tree with a few red apples; a full amber-leaved autumn tree; an irregular low flowering hedge; a small orchard shrub.\nRow 4: a weathered blue-gray moonstone standing pillar with subtle simple spiral carving; a small luminous pale-blue crystal cluster, restrained light; a fossilized pale stone tree stump with branching trunk; a weathered arched natural stone formation.\nMake four regions distinct while all belong to one finely textured pixel game.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-8e7f9178-dd72-4d19-a2ee-3815012dfc98.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "materials",
+      "target": "assets/handheld-world/materials.png",
+      "transparent": false,
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png",
+        "docs/visual-references/pixel-ground-detail.webp"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: three fine-scale pixel-art terrain materials for a 16-bit/DS top-down hiking game.\nUse the exact attached hiking forest as primary lighting and texture reference; the town close-up shows the small pixel density required. Create a horizontal 3:1 rectangular atlas divided into EXACTLY THREE equal square full-bleed texture cells, left to right. No borders or gutters. Opaque image, top-down flat material swatches, no perspective.\nLEFT: varied forest grass in natural sage/olive/moss greens with subtle pale sunlit blades and sparse deep green clustered shadow. Tiny grass marks, carefully clustered pixels, quiet texture without big plants.\nMIDDLE: warm ochre/sandy hiking earth with little embedded warm-gray gravel, small dusty patches and tiny dark specks. Quiet natural worn ground, no huge stones or distinct landmark.\nRIGHT: clear blue/blue-teal pond water with very fine restrained pale ripples and muted deep-blue variation. No shore, foam piles or objects.\nThese are seamless-style repeating game materials. Motifs must be much smaller than a game character: subtle small pixel flecks across the entire swatch, not giant curving brush strokes. Authentic visible square pixels and selective dithering. No smooth vector gradients, cartoon outlines, sweeping waves, diagonal bands, labels, text, icons, plants, people, animals, panels or perspective.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-c3226ffd-9e82-45c1-97a2-dbee628d36ef.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-a",
+      "target": "assets/handheld-world/scenes-a.png",
+      "transparent": false,
+      "groups": [
+        "forest",
+        "meadow",
+        "coast",
+        "arid"
+      ],
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production pixel-art scenery atlas for Companion Quest hiking trails and encounters.\nThe exact attached mountain hiking image is the USER'S PRIMARY visual target. Closely match its richness: deliberate fine square pixel clusters, stepped edges, textured trunks/rocks, layered foliage, dramatic deep cool shadows and sunlit highlights, selective dithering, convincing landscape depth. It should immediately read as the same visual world. Original environments below, no copied people, characters, logos, writing or UI. Do not simplify into flat cel/vector blobs or glossy/airbrushed illustration.\nCreate a landscape 3:2 atlas of EXACTLY FOUR independent scenes in a strict 2-column by 2-row grid. All cells equal, divisions exactly at half width/height, each cell full bleed, no gutters/borders/panels/labels. Each scene has a clear foreground walking clearing across lower35%, detail layered toward sides and background, with a far vista in upper half. The live game actors will stand in lower foreground, so no large objects blocking center. Consistent bright outdoor daylight unless stated. No people or creatures anywhere.\nTop-left FOREST: the source's sunlit hiking trail, rustic wood railings, huge textured russet pines and dense layered moss/olive/forest-green foliage framing a distant snowy mountain and blue valley, warm stone-studded trail.\nTop-right MEADOW: golden-green highland meadow trail, tiny wildflowers, distant layered forest and blue mountains, cloud-filled sky, soft summer sunlight.\nBottom-left COAST: worn sandy path beside a visibly expansive blue sea with pale surf, dark basalt stacks, dune grass, weathered driftwood, distant rugged shoreline, fine pixel-water texture.\nBottom-right ARID: warm red-ochre canyon trail, layered mesa cliffs, sandy gravel, sparse sagebrush and cactus at far sides, pale sky, rich cool purple shaded stone.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-9a36eb70-e2e2-4f2f-a4ad-402fa08fff50.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-b",
+      "target": "assets/handheld-world/scenes-b.png",
+      "transparent": false,
+      "groups": [
+        "volcanic",
+        "snow",
+        "wetland",
+        "deep-forest"
+      ],
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production pixel-art scenery atlas for Companion Quest hiking trails and encounters.\nThe exact attached mountain hiking image is the USER'S PRIMARY visual target. Closely match its richness: deliberate fine square pixel clusters, stepped edges, textured trunks/rocks, layered foliage, dramatic deep cool shadows and sunlit highlights, selective dithering, convincing landscape depth. It should immediately read as the same visual world. Original environments below, no copied people, characters, logos, writing or UI. Do not simplify into flat cel/vector blobs or glossy/airbrushed illustration.\nCreate a landscape 3:2 atlas of EXACTLY FOUR independent scenes in a strict 2-column by 2-row grid. All cells equal, divisions exactly at half width/height, each cell full bleed, no gutters/borders/panels/labels. Each scene has a clear foreground walking clearing across lower35%, detail layered toward sides and background, with a far vista in upper half. The live game actors will stand in lower foreground, so no large objects blocking center. Consistent bright outdoor daylight unless stated. No people or creatures anywhere.\nTop-left VOLCANIC: ancient dark basalt mountain trail, rocky ground and layered volcanic crags, restrained orange ember seams at far sides, smoky blue distant mountains, no lava covering walk area.\nTop-right SNOW: quiet snowy woodland path with tall snow-laden firs, blue shadows, cream-white snow, distant snowy mountain, pale crisp sky.\nBottom-left WETLAND: firm narrow earth trail through emerald marsh, broad visible blue ponds at sides, fine reeds and cattails, willows/cypress, distant misty hills with pale sunlight.\nBottom-right DEEP FOREST: winding rich brown earth clearing enclosed by towering textured russet trunks and dense deep-green foliage, ferns and moss-covered logs at edges, shafts of warm light, many layered trees and a small bright opening deep behind.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-ce393b3e-fd82-4efb-aa99-f2072bf17569.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-c",
+      "target": "assets/handheld-world/scenes-c.png",
+      "transparent": false,
+      "groups": [
+        "rocky",
+        "ice-cavern",
+        "geothermal",
+        "orchard"
+      ],
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production pixel-art scenery atlas for Companion Quest hiking trails and encounters.\nThe exact attached mountain hiking image is the USER'S PRIMARY visual target. Closely match its richness: deliberate fine square pixel clusters, stepped edges, textured trunks/rocks, layered foliage, dramatic deep cool shadows and sunlit highlights, selective dithering, convincing landscape depth. It should immediately read as the same visual world. Original environments below, no copied people, characters, logos, writing or UI. Do not simplify into flat cel/vector blobs or glossy/airbrushed illustration.\nCreate a landscape 3:2 atlas of EXACTLY FOUR independent scenes in a strict 2-column by 2-row grid. All cells equal, divisions exactly at half width/height, each cell full bleed, no gutters/borders/panels/labels. Each scene has a clear foreground walking clearing across lower35%, detail layered toward sides and background, with a far vista in upper half. The live game actors will stand in lower foreground, so no large objects blocking center. Consistent bright outdoor daylight unless stated. No people or creatures anywhere.\nTop-left ROCKY: slate and pale quartz mountain pass clearing, rugged detailed crags and low heather, massive layered mountain vista, clear pale-blue sky.\nTop-right ICE CAVERN: open pale-blue frozen ground under a vaulted blue ice cavern, intricate angular ice formations along sides, light entering through distant opening, readable blue-white shadows.\nBottom-left GEOTHERMAL: cream-and-copper rocky highland clearing, terraced mineral pools at far sides, restrained pale steam, moss and rust-orange stone, blue-gray distant mountains.\nBottom-right ORCHARD: warm ochre path through full mature apple and golden autumn trees, irregular grassy banks with tiny fallen leaves, layered distant hills and bright sky, rustic fence at far edges.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-8c188770-f28c-4554-b4e9-5b6245eae1b1.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-d",
+      "target": "assets/handheld-world/scenes-d.png",
+      "transparent": false,
+      "groups": [
+        "alpine",
+        "mangrove",
+        "petrified",
+        "moonstone"
+      ],
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production pixel-art scenery atlas for Companion Quest hiking trails and encounters.\nThe exact attached mountain hiking image is the USER'S PRIMARY visual target. Closely match its richness: deliberate fine square pixel clusters, stepped edges, textured trunks/rocks, layered foliage, dramatic deep cool shadows and sunlit highlights, selective dithering, convincing landscape depth. It should immediately read as the same visual world. Original environments below, no copied people, characters, logos, writing or UI. Do not simplify into flat cel/vector blobs or glossy/airbrushed illustration.\nCreate a landscape 3:2 atlas of EXACTLY FOUR independent scenes in a strict 2-column by 2-row grid. All cells equal, divisions exactly at half width/height, each cell full bleed, no gutters/borders/panels/labels. Each scene has a clear foreground walking clearing across lower35%, detail layered toward sides and background, with a far vista in upper half. The live game actors will stand in lower foreground, so no large objects blocking center. Consistent bright outdoor daylight unless stated. No people or creatures anywhere.\nTop-left ALPINE: green-and-slate high mountain trail, wind-shaped pines, heather, weathered timber rail at far edge and vast snowy mountains with cloud valleys exactly in the source's pixel-rich spirit.\nTop-right MANGROVE: firm ochre path above visible shallow blue channels, dense mangrove trees on intricate russet roots, fern and reed banks, humid hazy light.\nBottom-left PETRIFIED: pale ochre and sage clearing among fossil tree stumps with concentric stone rings, bare branching stone trunks, weathered layered ridges under soft ivory-blue sky.\nBottom-right MOONSTONE: calm twilight mountain trail, weathered standing stones, a few small pale-blue crystals, indigo hills and a subtle ivory moon, detailed pixel texture with restrained light, no heavy glow.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-6fbad538-181b-4d58-b691-95e4f5251cce.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "scenes-e",
+      "target": "assets/handheld-world/scenes-e.png",
+      "transparent": false,
+      "groups": [
+        "gym",
+        "title",
+        "home",
+        "town"
+      ],
+      "references": [
+        "docs/visual-references/primary-mountain-hike.png"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production pixel-art scenery atlas for Companion Quest hiking trails and encounters.\nThe exact attached mountain hiking image is the USER'S PRIMARY visual target. Closely match its richness: deliberate fine square pixel clusters, stepped edges, textured trunks/rocks, layered foliage, dramatic deep cool shadows and sunlit highlights, selective dithering, convincing landscape depth. It should immediately read as the same visual world. Original environments below, no copied people, characters, logos, writing or UI. Do not simplify into flat cel/vector blobs or glossy/airbrushed illustration.\nCreate a landscape 3:2 atlas of EXACTLY FOUR independent scenes in a strict 2-column by 2-row grid. All cells equal, divisions exactly at half width/height, each cell full bleed, no gutters/borders/panels/labels. Each scene has a clear foreground walking clearing across lower35%, detail layered toward sides and background, with a far vista in upper half. The live game actors will stand in lower foreground, so no large objects blocking center. Consistent bright outdoor daylight unless stated. No people or creatures anywhere.\nTop-left GYM: cozy complete timber-and-plaster fitness hall interior in the same finely textured pixel art, broad open pale wood training floor foreground, compact dark iron/forest-green exercise equipment at back and side walls, windows looking into trees, no lettering.\nTop-right TITLE: a mountain hiking vista closely based on the selected reference: sunlit russet pines, richly layered green foliage, warm worn path with rustic timber railing, deep blue valley and distant snowy mountain, no hikers.\nBottom-left HOME: complete cozy timber/plaster room, open worn honeywood floor, compact sage sofa, bed, bookcase, shelves, table and leafy plant arranged naturally at walls, bright small window, clear center.\nBottom-right TOWN: cozy original timber village lane, complete moss-roof cream cottages and one ochre-roof fitness hall, layered trees, shrub and flower beds, visible pond, irregular sandy path, detailed textured pixel art and compact top-down proportions. No signs or writing.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-45cfcaf1-8adc-48a7-9e62-22ce7ccea462.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "home",
+      "target": "assets/handheld-world/home.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/timber-village.webp",
+        "docs/visual-references/forest-layout.webp",
+        "docs/visual-references/pixel-town.webp",
+        "docs/visual-references/compact-town.webp"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production transparent 4-by-4 top-down RPG sprite atlas for the original game Companion Quest.\nStyle references: image 1 is the user's timber village, image 2 their forest, image 3 their detailed pixel town, image 4 their compact pixel town. Images 3 and 4 define the CRISP ACTUAL PIXEL ART treatment and small-scale readability; image 1 guides warm timber, muted olive/sage/cream colors and grounded proportions; image 2 guides restrained deep greens and natural material detail. Use the visual grammar only, never reproduce a referenced franchise's buildings, symbols, lettering, characters or logos.\nThe requested correction is genuinely crisp DS/16-bit game PIXEL ART, not smooth cel art. Deliberate fine square pixel clusters, sharply stepped diagonals, restrained roughly one-logical-pixel dark brown/green edges, small clusters for texture and highlights, limited coordinated material palettes. All contours must read as hand-placed pixels. Practical furniture/equipment with natural proportions, not inflated toy objects. Think detailed 48\u201380-pixel game props cleanly enlarged with nearest-neighbour presentation. No smooth vector-like curves, thick cartoon strokes, airbrushed shading, gradients, painterly softness, glossy mobile-game finish, fake speckled pixel filters, or photorealism.\nComposition: exactly FOUR columns by FOUR rows on a square atlas, exactly sixteen complete separated objects in the stated row-major order. Equal cells. Each complete object, including every foot, rail and handle, remains inside the central 72% of its cell with at least 14% fully transparent gutter on ALL four sides. No touching cells. Front of every object faces down toward the viewer in a consistent orthographic elevated top-down game view, showing tops and fronts. Parallel axes, no rotated isometric camera or extreme foreshortening. Simple upper-left lighting. Object shape and believable proportions are more important than filling each cell.\nBackground: genuinely transparent alpha everywhere outside the objects, including all gutters; no colored matte, checkerboard illustration, floor square, ground patch, cast shadow, backdrop, people, labels, numbers, grid lines or frame. No extra decorative objects outside the sixteen assigned cells.\nHome palette: muted walnut and warm honey timber, deep olive and sage fabric, cream enamel, restrained aged brass. Small readable material details like a few wood-grain pixels, stitch clusters and book spines, without noisy texture. Preserve the exact sixteen identities and positions below.\nROW 1 left to right: (1) single wooden bed with a cream pillow and sage blanket, head at the back/top and feet toward the bottom; (2) modest two-seat deep sage sofa with two pale cushions; (3) round wooden dining table with one small fruit bowl; (4) tall wooden bookcase with colorful muted book spines and a small plant on top.\nROW 2: (5) wooden kitchen base counter with cream top and one utensil jar; (6) cream freestanding oven with four visible stovetop rings and a tiny muted-green kettle; (7) plain cream two-door refrigerator; (8) wooden two-door wardrobe with small aged-brass handles.\nROW 3: (9) small wooden writing desk with a closed journal and mug; (10) simple wooden chair with a cream cushion; (11) slender aged-brass floor lamp with a cream shade; (12) terracotta pot containing broad deep-green leaves.\nROW 4: (13) short flight of four wooden steps with a muted sage center runner and simple rails, rising away toward the top; (14) small wooden nightstand with a little cream lamp; (15) small dark television on a low wooden cabinet; (16) wooden sink cabinet with cream basin and a small curved brass faucet.\nThe chairs, lamps and cabinets must have thin believable structural parts and usable scale; avoid giant rounded knobs, huge leaves, puffed-up cushions and heavy ink borders. Every sprite must belong visually beside the user's detailed pixel-town references. Deliver only the clean transparent sprite sheet.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-47a2ec70-ee07-4930-bebc-2057447448e2.png",
+      "pixels_preserved": true
+    },
+    {
+      "id": "gym",
+      "target": "assets/handheld-world/gym.png",
+      "transparent": true,
+      "references": [
+        "docs/visual-references/timber-village.webp",
+        "docs/visual-references/forest-layout.webp",
+        "docs/visual-references/pixel-town.webp",
+        "docs/visual-references/compact-town.webp"
+      ],
+      "prompt": "Use case: stylized-concept.\nAsset type: production transparent 4-by-4 top-down RPG sprite atlas for the original game Companion Quest.\nStyle references: image 1 is the user's timber village, image 2 their forest, image 3 their detailed pixel town, image 4 their compact pixel town. Images 3 and 4 define the CRISP ACTUAL PIXEL ART treatment and small-scale readability; image 1 guides warm timber, muted olive/sage/cream colors and grounded proportions; image 2 guides restrained deep greens and natural material detail. Use the visual grammar only, never reproduce a referenced franchise's buildings, symbols, lettering, characters or logos.\nThe requested correction is genuinely crisp DS/16-bit game PIXEL ART, not smooth cel art. Deliberate fine square pixel clusters, sharply stepped diagonals, restrained roughly one-logical-pixel dark brown/green edges, small clusters for texture and highlights, limited coordinated material palettes. All contours must read as hand-placed pixels. Practical furniture/equipment with natural proportions, not inflated toy objects. Think detailed 48\u201380-pixel game props cleanly enlarged with nearest-neighbour presentation. No smooth vector-like curves, thick cartoon strokes, airbrushed shading, gradients, painterly softness, glossy mobile-game finish, fake speckled pixel filters, or photorealism.\nComposition: exactly FOUR columns by FOUR rows on a square atlas, exactly sixteen complete separated objects in the stated row-major order. Equal cells. Each complete object, including every foot, rail and handle, remains inside the central 72% of its cell with at least 14% fully transparent gutter on ALL four sides. No touching cells. Front of every object faces down toward the viewer in a consistent orthographic elevated top-down game view, showing tops and fronts. Parallel axes, no rotated isometric camera or extreme foreshortening. Simple upper-left lighting. Object shape and believable proportions are more important than filling each cell.\nBackground: genuinely transparent alpha everywhere outside the objects, including all gutters; no colored matte, checkerboard illustration, floor square, ground patch, cast shadow, backdrop, people, labels, numbers, grid lines or frame. No extra decorative objects outside the sixteen assigned cells.\nGym palette: charcoal and subdued grey steel, muted deep-green and sage pads, cream enamel, warm timber service desks and small dull brass fittings. Equipment should be mechanically recognizable at small size, with thin functional frames, readable cables/rails, and modest pixel shading. Preserve the exact sixteen identities and positions below.\nROW 1 left to right: (1) barbell squat power rack with plates and safety bars; (2) three-tier dumbbell rack with distinct pairs of dark hexagonal weights; (3) flat sage-padded weight bench on a simple narrow metal frame; (4) seated cable weight machine with high pulley, handle and weight stack.\nROW 2: (5) treadmill with upright small console and broad charcoal running belt; (6) stationary exercise bike with saddle, pedals, flywheel and handlebars; (7) rowing ergometer with a flywheel, long rail, sliding sage seat and foot rests; (8) elliptical trainer with two tall moving handles and two separate foot platforms.\nROW 3: (9) stair-climbing machine with three visible steps, slim handrails and small console; (10) a group of three dark kettlebells of different sizes; (11) freestanding pull-up rig with two uprights and a horizontal overhead bar; (12) three-tier rack holding muted olive and sage medicine balls.\nROW 4: (13) warm wooden reception desk with a small dark monitor and one modest plant; (14) small wooden smoothie counter with muted-green front panels, a blender and fruit bowl; (15) bank of three narrow muted-green metal lockers with simple silver handles; (16) cream water dispenser with a small blue water bottle above it, beside a narrow wooden towel shelf.\nNo giant gold bumpers, oversized handles, bright teal cartoon plastic, inflated rounded machines, or heavy strokes. Compact but believable functional equipment suited to an original pixel-art village gym. Deliver only the clean transparent sprite sheet.",
+      "generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-0f8feab4-d846-4fc5-9d0a-e134f523416d.png",
+      "pixels_preserved": true
+    }
+  ]
+}

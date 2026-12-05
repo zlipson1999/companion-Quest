@@ -1,0 +1,107 @@
+{
+  "style": "Bright clean-outline rounded original JRPG",
+  "jobs": [
+    {
+      "id": "trail-props-a",
+      "destination": "assets/illustrated/trail-props-a.png",
+      "source": "assets/illustrated/environment-atlas.png",
+      "rows": [
+        [
+          "snowPine",
+          "snowRock",
+          "snowShrub",
+          "iceSpire"
+        ],
+        [
+          "coastShrub",
+          "basaltStack",
+          "coastReeds",
+          "shellRock"
+        ],
+        [
+          "mesaRock",
+          "cactus",
+          "dryScrub",
+          "obsidianRock"
+        ],
+        [
+          "volcanicBasalt",
+          "emberRock",
+          "ashShrub",
+          "mineralVent"
+        ]
+      ],
+      "detail": "ROW1 snow, left to right: (1) full small evergreen pine with rounded layered snow caps; (2) chunky blue-gray boulder with white snow cap; (3) low snow-dusted blue-green shrub; (4) faceted pale-cyan ice spire cluster. ROW2 coast: (1) low lush salt-tolerant coastal shrub with tiny cream flowers; (2) three dark blue-gray columnar basalt rocks forming a compact stack; (3) teal coastal reed tuft with sandy-gold tips; (4) rounded pale coastal rock with two small spiral sea shells. ROW3 arid: (1) layered red-ochre mesa boulder with a flat eroded top; (2) friendly rounded green branching cactus with one tiny coral blossom and no face; (3) compact straw-gold dry scrub bush; (4) angular glossy violet-black obsidian rock cluster. ROW4 volcanic: (1) charcoal volcanic basalt cluster with subtle warm cracks; (2) rounded dark ember rock with a few orange-red glowing seams, no spreading flames; (3) low ash-gray shrub with rusty-red tips; (4) short cream/copper mineral vent mound with a tiny contained soft steam puff. All16 silhouettes must remain distinct.",
+      "prompt": "Create a production sprite atlas for an original top-down 2D creature-companion JRPG. Use the supplied environment atlas ONLY as a rendering/camera/style reference. Match its vibrant, rounded, high-definition 2.5D cel-shaded forms, clean coherent dark outlines, softly modeled three-tone surfaces, vivid warm greens/blues and attractive readable silhouettes. No painterly noise, no pixel blocks, no photorealism. Elevated three-quarter orthographic game view looking slightly down, consistent top-left light. These are separate world props that will scroll past a walking character. TRUE TRANSPARENT RGBA background. Square canvas, exactly4 equal columns by4 equal rows,16 separate object sprites, one centered in each cell. Give every object generous real transparent margins, at least6% of a cell on each side, with complete silhouettes, no cropping or overlap across cell boundaries. Keep each object firmly centered near the bottom of its own cell. Do not draw a visible grid, labels, letters, text, UI, people, creatures, scene, broad ground, floor, square base or background. Small attached roots/leaves/pebbles essential to the prop are fine; avoid broad shadow mats. Follow the following row-major object order EXACTLY; do not repeat one prop in another slot.\n\nROW1 snow, left to right: (1) full small evergreen pine with rounded layered snow caps; (2) chunky blue-gray boulder with white snow cap; (3) low snow-dusted blue-green shrub; (4) faceted pale-cyan ice spire cluster. ROW2 coast: (1) low lush salt-tolerant coastal shrub with tiny cream flowers; (2) three dark blue-gray columnar basalt rocks forming a compact stack; (3) teal coastal reed tuft with sandy-gold tips; (4) rounded pale coastal rock with two small spiral sea shells. ROW3 arid: (1) layered red-ochre mesa boulder with a flat eroded top; (2) friendly rounded green branching cactus with one tiny coral blossom and no face; (3) compact straw-gold dry scrub bush; (4) angular glossy violet-black obsidian rock cluster. ROW4 volcanic: (1) charcoal volcanic basalt cluster with subtle warm cracks; (2) rounded dark ember rock with a few orange-red glowing seams, no spreading flames; (3) low ash-gray shrub with rusty-red tips; (4) short cream/copper mineral vent mound with a tiny contained soft steam puff. All16 silhouettes must remain distinct.",
+      "status": "integrated",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "5a18a79c8a573273bb48f7cc14b2c3f0c82b42292d669daeb0ffcf8a97f76ba3",
+      "dimensions": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "trail-props-b",
+      "destination": "assets/illustrated/trail-props-b.png",
+      "source": "assets/illustrated/environment-atlas.png",
+      "rows": [
+        [
+          "mangroveRoots",
+          "cypress",
+          "lotusReeds",
+          "mossRock"
+        ],
+        [
+          "quartzRock",
+          "windPine",
+          "heather",
+          "mountainCrag"
+        ],
+        [
+          "appleTree",
+          "amberTree",
+          "flowerHedge",
+          "orchardShrub"
+        ],
+        [
+          "moonstonePillar",
+          "glowCrystal",
+          "petrifiedTree",
+          "stoneArch"
+        ]
+      ],
+      "detail": "ROW1 wetland, left to right: (1) compact mangrove tree with a rounded leafy crown and clearly visible arched prop roots; (2) complete slim cypress tree with layered green crown and knobby exposed roots; (3) lotus flowers and tall reed leaves as a single compact clump without a water puddle; (4) rounded blue-gray mossy boulder. ROW2 alpine: (1) pale quartz-faceted mountain rock cluster; (2) small wind-bent alpine pine with a readable swept silhouette; (3) compact purple heather bush; (4) angular slate-gray miniature mountain crag with a few pale facets. ROW3 orchard: (1) full rounded apple tree with visible small red apples and warm brown trunk; (2) full golden-amber fruit tree, noticeably different from the apple tree; (3) low rounded flowering hedge with pink and cream blossoms; (4) compact lush orchard shrub with small green fruit and pale blossoms. ROW4 cavern: (1) weathered pearly blue-gray moonstone pillar with a subtle spiral carving but no writing; (2) violet-cyan glowing crystal cluster; (3) compact petrified stone tree stump with branching remnant limbs and visible growth rings; (4) small complete ancient stone arch with open transparent space inside and subtle moss on the feet. All16 silhouettes must remain distinct.",
+      "prompt": "Create a production sprite atlas for an original top-down 2D creature-companion JRPG. Use the supplied environment atlas ONLY as a rendering/camera/style reference. Match its vibrant, rounded, high-definition 2.5D cel-shaded forms, clean coherent dark outlines, softly modeled three-tone surfaces, vivid warm greens/blues and attractive readable silhouettes. No painterly noise, no pixel blocks, no photorealism. Elevated three-quarter orthographic game view looking slightly down, consistent top-left light. These are separate world props that will scroll past a walking character. TRUE TRANSPARENT RGBA background. Square canvas, exactly4 equal columns by4 equal rows,16 separate object sprites, one centered in each cell. Give every object generous real transparent margins, at least6% of a cell on each side, with complete silhouettes, no cropping or overlap across cell boundaries. Keep each object firmly centered near the bottom of its own cell. Do not draw a visible grid, labels, letters, text, UI, people, creatures, scene, broad ground, floor, square base or background. Small attached roots/leaves/pebbles essential to the prop are fine; avoid broad shadow mats. Follow the following row-major object order EXACTLY; do not repeat one prop in another slot.\n\nROW1 wetland, left to right: (1) compact mangrove tree with a rounded leafy crown and clearly visible arched prop roots; (2) complete slim cypress tree with layered green crown and knobby exposed roots; (3) lotus flowers and tall reed leaves as a single compact clump without a water puddle; (4) rounded blue-gray mossy boulder. ROW2 alpine: (1) pale quartz-faceted mountain rock cluster; (2) small wind-bent alpine pine with a readable swept silhouette; (3) compact purple heather bush; (4) angular slate-gray miniature mountain crag with a few pale facets. ROW3 orchard: (1) full rounded apple tree with visible small red apples and warm brown trunk; (2) full golden-amber fruit tree, noticeably different from the apple tree; (3) low rounded flowering hedge with pink and cream blossoms; (4) compact lush orchard shrub with small green fruit and pale blossoms. ROW4 cavern: (1) weathered pearly blue-gray moonstone pillar with a subtle spiral carving but no writing; (2) violet-cyan glowing crystal cluster; (3) compact petrified stone tree stump with branching remnant limbs and visible growth rings; (4) small complete ancient stone arch with open transparent space inside and subtle moss on the feet. All16 silhouettes must remain distinct.",
+      "status": "integrated",
+      "grid": [
+        4,
+        4
+      ],
+      "sha256": "3a781cb2a77f9846ad867f7529e093f8e24e60fead5cba4af46fa37e3e63c79c",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "crop_columns": [
+        0,
+        313,
+        627,
+        941,
+        1254
+      ],
+      "crop_rows": [
+        0,
+        334,
+        627,
+        941,
+        1254
+      ]
+    }
+  ],
+  "generated_at": "2026-12-02",
+  "method": "Built-in image generation; original transparent output pixels preserved."
+}

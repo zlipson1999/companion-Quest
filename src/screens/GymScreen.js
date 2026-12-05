@@ -24,7 +24,7 @@ import { CARDIO_LOGGABLE_SEC } from '../state/cardioHistory';
 import { useNav } from './navContext';
 import { SPAR_PARAMS } from './SparIntroScreen';
 import { playSfx } from '../audio';
-import { GYM, mapWithout, isWalkable, tileAt, triggerForCode, interactionForCode } from '../data/maps';
+import { GYM, GYM_STATIONS, HUB, furnishingAt, mapWithout, isWalkable, tileAt, triggerForCode, interactionForCode } from '../data/maps';
 import { recallSpot, rememberSpot } from './placeMemory';
 import { useKeepAwake } from 'expo-keep-awake';
 import useCardio, {
@@ -33,6 +33,9 @@ import useCardio, {
 import { DEFAULT_BODY_WEIGHT_LB } from '../state/cardioMaths';
 import { breakdownSince, formatBreakdown } from '../data/exercises';
 import { getWorkout } from '../data/workouts';
+import { isPracticeMode } from '../state/practice';
+import PracticeCardioControls from '../components/PracticeCardioControls';
+import useWorldTransition from '../state/useWorldTransition';
 
 // Scoped to the session by being a component: expo's hook cannot be called
 // conditionally, and a phone that sleeps halfway through a run on the deck is
@@ -56,52 +59,52 @@ const MENU = [
 // The route between stops is found at runtime over the real grid, so a future
 // floor re-plan cannot silently walk her through a rack.
 const TOUR_STOPS = [
-  { at: { x: 6, y: 16 }, face: 'down', covers: ['N', 'C', 'A', 'X'], lines: [
+  { at: GYM.tourStops.reception, face: 'down', covers: ['N', 'C', 'A', 'X'], lines: [
     { speaker: 'Coach Maple', text: 'Welcome to Quest Fitness. Walk into equipment to use it and walk up to a person to talk. After the tour, come back to me for coaching; Rowan will explain his challenge when you approach him.' },
     { speaker: 'Coach Maple', text: 'Reception first. Walk into this desk when you arrive and it records today’s date and your first check-in time — attendance only, once a day, no reward attached. Your check-in streak, total days and visit history live in the Phone’s Personal section.' },
     { speaker: 'Coach Maple', text: 'The desk also holds the Quest Ledger: optional healthy-habit quests bought with Quest Credits — five to fifteen, priced by effort and reward, three at a time at most. Live one out for real, watch its progress in the Phone’s Quest Log, then walk back to this desk to turn it in for its Token and reward.' },
     { speaker: 'Coach Maple', text: 'Tokens are proof of completion and are not currency. They cannot be spent or sold — the case on your Phone is where they live, and the habit itself is the real prize.' },
     { speaker: 'Coach Maple', text: 'The front door behind you works the same way as every doorway: walk through it to return to Sunkist Lane. It never logs a check-in by itself—you must come to this desk.' },
   ] },
-  { at: { x: 7, y: 16 }, face: 'down', covers: ['r'], lines: [
+  { at: GYM.tourStops.board, face: 'down', covers: ['r'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into the cork noticeboard to open its five tabs. Sign in, share your trail code with someone you actually train near, and once you BOTH accept, their checked results can appear beside yours.' },
     { speaker: 'Coach Maple', text: 'Miles, Bike, Days and Sessions show this week and reset every Monday; Bests keeps each person’s strongest set until it is beaten. The local card still works signed out, and only accepted friends appear.' },
   ] },
-  { at: { x: 11, y: 16 }, face: 'down', covers: ['J', 'I'], lines: [
+  { at: GYM.tourStops.smoothies, face: 'down', covers: ['J', 'I'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into any part of the smoothie counter to open the shelves. Pick an item, read its exact Quest Credits price and effect, then buy it; if your balance is short, nothing is taken. Purchases go straight into your bag.' },
     { speaker: 'Coach Maple', text: 'Blends heal, deepen bond or fuel a session and log the meal choice they really represent. Water and apples are trail supplies; Kinship Knots let you bond with wild companions. The bar spends Quest Credits—it does not track mileage.' },
   ] },
-  { at: { x: 2, y: 16 }, face: 'down', covers: ['L'], lines: [
+  { at: GYM.tourStops.lockers, face: 'down', covers: ['L'], lines: [
     { speaker: 'Coach Maple', text: 'Lockers - your bag. Everything you buy or find on the trail lives here. Walk in to use an item: an apple heals a little, a blend heals more, a charm deepens bond. Same bag whether you open it here, at home, or mid-battle.' },
   ] },
-  { at: { x: 1, y: 2 }, face: 'left', covers: ['M'], lines: [
+  { at: GYM.tourStops.mirror, face: 'left', covers: ['M'], lines: [
     { speaker: 'Coach Maple', text: 'The mirror. Walk into it and your camera becomes a form check: you watch yourself while the movement cues tick past - knees out, back flat, whatever that lift needs. Nothing is recorded or sent anywhere. It is a mirror that talks.' },
   ] },
-  { at: { x: 2, y: 4 }, face: 'left', covers: ['j'], lines: [
+  { at: GYM.tourStops.kettlebells, face: 'up', covers: ['j'], lines: [
     { speaker: 'Coach Maple', text: 'Kettlebells. Swings, carries, get-ups. Walking into ANY iron in this room opens the Forge - the one place you write a session - so pick the piece you mean to use and it is waiting inside.' },
   ] },
-  { at: { x: 2, y: 6 }, face: 'left', covers: ['b'], lines: [
+  { at: GYM.tourStops.dumbbells, face: 'up', covers: ['b'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into the dumbbell run to open the Forge. Build a plan, pick movements, set your sets, reps and weight, then run it and check off what you really did. Finishing saves the work and pays the normal session rewards.' },
   ] },
-  { at: { x: 4, y: 5 }, face: 'left', covers: ['B'], lines: [
+  { at: GYM.tourStops.bench, face: 'right', covers: ['B'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into a flat bench to open the Forge with bench work in mind. Build or run the plan, record the weight and completed reps, and your strongest single set becomes that movement’s personal record. Records do not reset.' },
   ] },
-  { at: { x: 4, y: 8 }, face: 'left', covers: ['z'], lines: [
+  { at: GYM.tourStops.ezbar, face: 'up', covers: ['z'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into the EZ-bar cradle to open the same Forge for curls, skull-crushers or your own plan. Choose the movement, enter the sets, reps and weight you actually complete, then finish the session to save it.' },
   ] },
-  { at: { x: 5, y: 2 }, face: 'up', covers: ['R'], lines: [
+  { at: GYM.tourStops.racks, face: 'up', covers: ['R'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into any power rack to open the Forge for squats, presses, pulls or a custom plan. Enter what you really complete; finishing saves the sets, reps and weight so the Phone and Coach can show what you train or neglect.' },
   ] },
-  { at: { x: 14, y: 2 }, face: 'up', covers: ['U'], lines: [
+  { at: GYM.tourStops.pullups, face: 'up', covers: ['U'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into the pull-up bar to open the Forge, choose pull-ups or another bodyweight movement, and log each set you actually finish. Your strongest set becomes a personal record just like a weighted lift.' },
   ] },
-  { at: { x: 13, y: 1 }, face: 'up', covers: ['Z'], lines: [
+  { at: GYM.tourStops.whiteboard, face: 'up', covers: ['Z'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into my whiteboard to open your Week view. It shows this week against the same days last week—distance, Bike Rides, sessions and work—then gives you an honest verdict sentence, not merely a flattering one.' },
   ] },
-  { at: { x: 6, y: 6 }, face: 'right', covers: ['K'], lines: [
+  { at: GYM.tourStops.machines, face: 'up', covers: ['K'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into any guided machine to open the Forge. Choose the movement that matches the machine, enter the real sets, reps and weight, and finish to save it. These are useful when you want to work hard without a spotter.' },
   ] },
-  { at: { x: 14, y: 4 }, face: 'right', covers: ['w'], lines: [
+  { at: GYM.tourStops.water, face: 'up', covers: ['w'], lines: [
     { speaker: 'Coach Maple', text: 'Walk into the water station to open Daily Habits. Choose water, food, sleep, stillness or recovery, then log only what happened; each module shows today’s count and goal, and a completed goal pays its reward once.' },
   ] },
   // ONE stop for the whole cardio wall. Five machines each getting their own
@@ -109,7 +112,7 @@ const TOUR_STOPS = [
   // one place, so Maple stands in the middle of it and explains the rules
   // that apply to all five, then what each one measures. The coverage test
   // accepts a grouped stop for every machine it names.
-  { at: { x: 14, y: 8 }, face: 'right', covers: ['t', 'c', 'q', 'x', 'm'], lines: [
+  { at: GYM.tourStops.cardio, face: 'up', covers: ['t', 'c', 'q', 'x', 'm'], lines: [
     { speaker: 'Coach Maple', text: 'The cardio wall — five machines, one rule. Walk into any of them to get on, and the console opens over the room so you can still see yourself working. Your person moves while you move and stops when you stop.' },
     { speaker: 'Coach Maple', text: 'The treadmill tracks real walking or running from your phone steps. The bikes connect a real bicycle to that in-game one: start parked, secure the phone, and GPS measures the ride while your person pedals here.' },
     { speaker: 'Coach Maple', text: 'The rower tracks your time, plus strokes you log and the distance the machine itself shows. The stair climber tracks time and real steps, plus floors and level. The elliptical tracks time and strides, plus its own distance and resistance.' },
@@ -117,20 +120,20 @@ const TOUR_STOPS = [
     { speaker: 'Coach Maple', text: 'All five pay Quest Credits the same way: by detected active time, at one shared rate, five minutes minimum. Stop moving, pause the console or background the app and the paid clock stops. Every session lands in your Phone cardio history and can push an accepted gym or cardio quest toward its Stride Token.' },
     { speaker: 'Coach Maple', text: 'And none of it touches a trail. No trail quota, no milestone, no encounter, no Warden, no pin, no charm, no trail Token — not even the bike, GPS or not. Trail work starts when you choose a trail outside. That is the line, and it does not move.' },
   ] },
-  { at: { x: 14, y: 12 }, face: 'right', covers: ['Q'], lines: [
+  { at: GYM.tourStops.mats, face: 'right', covers: ['Q'], lines: [
     { speaker: 'Coach Maple', text: 'The mat floor. Walk on and a guided circuit runs - dead bugs, push-ups, holds, rest, repeat. You do the reps for real and confirm when they are done. Your word is the equipment here, and your companion grows exactly as much as your word is good.' },
   ] },
   // The tour ENDS on the turf, on purpose: warming up is where a session
   // starts, so it is the last thing she teaches and the first thing you do -
   // and it is where Rowan finds you afterwards.
-  { at: { x: 2, y: 13 }, face: 'left', covers: ['S'], lines: [
+  { at: GYM.tourStops.turf, face: 'left', covers: ['S'], lines: [
     { speaker: 'Coach Maple', text: 'Last stop, and the most important: the turf. Every session STARTS here, with dynamic stretches - leg swings, walking lunges, arm circles, high knees. Movement that warms you, not holds that put you to sleep.' },
     { speaker: 'Coach Maple', text: 'Warm muscles move better and get hurt less. Walk onto the turf before the iron, every time - it runs the warm-up routine and guides you through each stretch.' },
     { speaker: 'Coach Maple', text: 'So - the real question, right here on the grass. What are you here to become? Answer honestly, because a companion is about to recognize you by it.' },
   ] },
 ];
 
-// Shortest path over the walkable grid. The gym is 17x19; breadth-first is
+// Shortest path over the walkable grid. The gym is 21x19; breadth-first is
 // instant and cannot be fooled by furniture the way a hand-authored path can.
 function pathBetween(map, from, to) {
   const key = (x, y) => `${x},${y}`;
@@ -157,16 +160,19 @@ function pathBetween(map, from, to) {
 
 export default function GymScreen() {
   const { state, dispatch } = useGame();
+  const practice = isPracticeMode();
   // Rowan is here for his challenge and then he has done his session and
   // gone. Coach stays — she keeps the place.
   const map = state.meta.sparDone ? mapWithout(GYM, ['A']) : GYM;
   const companion = useCompanion();
   const { navigate, toBattle } = useNav();
+  const transition = useWorldTransition(GYM.visualId);
 
   // Walk into a rack, write a session, come back — and you were at the door
   // again, halfway across the room from the thing you had just used.
   const [player, setPlayer] = useState(() =>
-    recallSpot('gym', { x: GYM.spawn.x, y: GYM.spawn.y, facing: 'up' }, (s) => isWalkable(map, s.x, s.y))
+    recallSpot('gym', { ...GYM.spawn, facing: 'up' }, ({ x, y }) =>
+      isWalkable(map, x, y) && tileAt(map, x, y) !== 'X')
   );
   const [facingStation, setFacingStation] = useState(null);
   // Standing on a machine. Cardio used to be a whole separate screen that took
@@ -179,6 +185,8 @@ export default function GymScreen() {
   // back beside the machine rather than teleporting them to the door.
   const [from, setFrom] = useState(null);
   const [note, setNote] = useState(null);
+  const [practiceActive, setPracticeActive] = useState(false);
+  const practicePulseRef = useRef(null);
   const playerRef = useRef(player);
   const recoveryMap = useRef(map);
   const [draftReady, setDraftReady] = useState(false);
@@ -196,11 +204,19 @@ export default function GymScreen() {
         setCardio(draft.cardio);
         setDone(draft.done);
         const restoreMap = recoveryMap.current;
-        const safeFrom = draft.from && isWalkable(restoreMap, draft.from.x, draft.from.y) ? draft.from : null;
-        const safePlayer = safeFrom && draft.player
-          && draft.player.x >= 0 && draft.player.x < restoreMap.cols
-          && draft.player.y >= 0 && draft.player.y < restoreMap.rows
-          ? draft.player : null;
+        const safeFrom = draft.from && isWalkable(restoreMap, draft.from.x, draft.from.y)
+          ? draft.from : { ...restoreMap.spawn, facing: 'up' };
+        const machineId = (draft.cardio || draft.done || {}).machineId;
+        const fixture = (restoreMap.furnishings || []).find((item) => {
+          const station = interactionForCode(item.code, restoreMap);
+          return station && station.cardio === machineId;
+        });
+        // A saved console can survive a floor redesign. Keep its session, but
+        // place the person on the current machine rather than an old wall.
+        const recoveredMachine = getCardioMachine(machineId);
+        const safePlayer = fixture && fixture.mount
+          ? { ...fixture.mount, facing: recoveredMachine.pose.facing === 'left' ? 'left' : 'up' }
+          : safeFrom;
         setFrom(safeFrom);
         if (safePlayer) {
           playerRef.current = safePlayer;
@@ -309,9 +325,11 @@ export default function GymScreen() {
   useEffect(() => {
     if (!companion || state.meta.sparDone) return undefined;
     const t = setTimeout(() => {
-      const from = { x: 11, y: 15 };        // his spot on the floor
+      const from = GYM.anchors.rowan;
       const target = playerRef.current;
-      const route = pathBetween(mapWithout(GYM, ['C', 'A']), from, { x: target.x, y: target.y });
+      // Coach stays on her tile while Rowan approaches. His path must use
+      // the same NPC collision mask as the room that is actually rendered.
+      const route = pathBetween(mapWithout(GYM, ['A']), from, { x: target.x, y: target.y });
       const path = route.slice(0, -1);      // stop beside you, not on you
       const last = path.length ? path[path.length - 1] : from;
       const face = target.x > last.x ? 'right' : target.x < last.x ? 'left' : target.y > last.y ? 'down' : 'up';
@@ -421,7 +439,9 @@ export default function GymScreen() {
     if (!m) return;
     playSfx('confirm');
     setNote(
-      m.tracking === 'gps'
+      practice
+        ? 'Sample activity stays in your practice journey. Use the sample controls to try this machine.'
+        : m.tracking === 'gps'
         ? 'The in-game bike starts a Bike Ride. GPS begins only when you press Start.'
         : m.tracking === 'timer'
         ? 'Log strokes as you pull — tapped strokes are what the paid clock runs on. Row without tapping and the session still saves, from the metres you enter after; it just pays nothing.'
@@ -429,14 +449,17 @@ export default function GymScreen() {
         ? 'A browser cannot count steps on this machine. Use a phone — there are no walk buttons.'
         : null
     );
-    setCardio(newSession(kind, {
+    const session = newSession(kind, {
       miles: state.stats.distanceMi,
       steps: state.stats.totalSteps,
       sets: state.stats.sets,
       exercises: state.stats.exercises,
       reps: state.stats.reps,
       holdSec: state.stats.holdSec,
-    }));
+    });
+    setCardio(practice && m.tracking === 'gps'
+      ? { ...session, phase: 'running', gpsStarted: true }
+      : session);
     // Where they were standing, captured BEFORE the step onto the machine:
     // apply() moves playerRef synchronously, so reading it afterwards would
     // record the equipment tile itself — a tile nobody can stand on — and
@@ -445,12 +468,19 @@ export default function GymScreen() {
     // Walking onto the machine IS the animation: the same tween every other
     // step in this room uses, so the character steps up rather than cutting to
     // a screen where they are already running.
-    apply({ x: at.x, y: at.y, facing: m.pose.facing === 'left' ? 'left' : 'up' });
+    const fixture = furnishingAt(map, at.x, at.y);
+    const mount = fixture && fixture.mount ? fixture.mount : at;
+    apply({ ...mount, facing: m.pose.facing === 'left' ? 'left' : 'up' });
   };
 
 
   const startBikeRide = async () => {
     if (!cardio || !machine || machine.tracking !== 'gps' || cardio.gpsStarted) return;
+    if (practice) {
+      setCardio((cur) => cur ? { ...cur, phase: 'running', gpsStarted: true } : cur);
+      setNote('Sample ride ready. Use Start sample activity to test the bike.');
+      return;
+    }
     setNote('Requesting GPS — stay parked until the ride says LIVE.');
     const ok = await dist.startRun();
     if (!ok) {
@@ -474,6 +504,22 @@ export default function GymScreen() {
     confirmDetectedActivity(STROKE_CONFIRM_GAP_MS);
     setCardio((cur) => tapSession(cur));
   };
+
+  // Practice supplies explicit sample signals, not direct rewards. The same
+  // session clock, pause rules, summary, and single-save pipeline still run.
+  // A phase change disarms simulation, and a native/real journey never sets
+  // this interval. Sample distance reaches only useCardio's isolated input.
+  practicePulseRef.current = () => {
+    if (!practice || !cardio || cardio.phase !== 'running' || !machine) return;
+    if (machine.tracking === 'timer') logStroke();
+    else dist.advancePractice(machine.tracking === 'gps' ? 8 : 2);
+  };
+  useEffect(() => { setPracticeActive(false); }, [sessionKey, sessionPhase]);
+  useEffect(() => {
+    if (!practice || !practiceActive || sessionPhase !== 'running') return undefined;
+    const timer = setInterval(() => practicePulseRef.current && practicePulseRef.current(), 800);
+    return () => clearInterval(timer);
+  }, [practice, practiceActive, sessionKey, sessionPhase]);
 
   // Finish: stop the sensors, hold the completed session in `done`, and show
   // the summary. NOTHING is written yet — Save is what writes it.
@@ -539,7 +585,7 @@ export default function GymScreen() {
     // On the deck you are on the deck. Getting off is the button, the way it is
     // the bar on a real one. While Maple is showing you her floor, the floor
     // is hers — and when Rowan is marching over, you hold your ground.
-    if (!draftReady || cardio || done || tour || rush) return;
+    if (!draftReady || cardio || done || tour || rush || transition.isBlocked()) return false;
     const { x, y } = playerRef.current;
     const nx = dir === 'left' ? x - 1 : dir === 'right' ? x + 1 : x;
     const ny = dir === 'up' ? y - 1 : dir === 'down' ? y + 1 : y;
@@ -553,16 +599,16 @@ export default function GymScreen() {
       setFacingStation(station);
       if (station && station.cardio) {
         stepOn(code, { x: nx, y: ny }, station.cardio);
-        return;
+        return false;
       }
       if (station && station.screen) {
-        if (code === 'A' && !companion) return;
+        if (code === 'A' && !companion) return false;
         playSfx('confirm');
         // Rowan challenges in the room, with his companion — not a lecture
         // screen that fires the fight by itself.
         if (code === 'A') {
-          setTimeout(() => toBattle({ ...SPAR_PARAMS }), 140);
-          return;
+          transition.schedule(() => toBattle({ ...SPAR_PARAMS }), 140);
+          return false;
         }
         // Coach is the walking tour until you have a companion — she leads
         // you around her own floor, station by station, then straight into
@@ -571,28 +617,30 @@ export default function GymScreen() {
         // START_GAME and replace the party, so the guard is the party itself.
         if (code === 'C' && !companion) {
           playSfx('confirm');
-          beginStop(0, { x: 10, y: 15 });
-          return;
+          beginStop(0, GYM.anchors.coach);
+          return false;
         }
         // The morning after the home lesson she is not the chat yet: she
         // called you back for your first guided session, so walking up to
         // her IS that session until it is in the book.
         if (code === 'C' && state.meta.homeTourDone && !state.meta.mapleSessionDone) {
-          setTimeout(() => navigate('mapleSession'), 140);
-          return;
+          transition.schedule(() => navigate('mapleSession'), 140);
+          return false;
         }
         const target = station.screen;
-        setTimeout(() => navigate(target, station.params || {}), 140);
+        transition.schedule(() => navigate(target, station.params || {}), 140);
       }
-      return;
+      return false;
     }
 
     apply({ x: nx, y: ny, facing: dir });
     setFacingStation(null);
     const trigger = triggerForCode(code);
     if (trigger) {
+      if (trigger === 'hub') rememberSpot('hub', HUB.anchors.fromGym);
       playSfx('confirm');
-      setTimeout(() => navigate(trigger), 130);
+      transition.schedule(() => navigate(trigger), 130);
+      return false;
     }
   };
 
@@ -621,7 +669,9 @@ export default function GymScreen() {
           : rush
             ? 'Rowan is coming over'
             : cardio
-            ? cardio.phase === 'paused'
+            ? practice
+              ? `${machine.name} practice — sample activity is saved separately`
+              : cardio.phase === 'paused'
               ? `${machine.name} paused — paused time earns nothing`
               : machine.tracking === 'gps'
                 ? (cardio.gpsStarted ? 'Bike Ride live — GPS movement turns the pedals' : 'Bike ready — start GPS while your real bicycle is parked')
@@ -638,10 +688,14 @@ export default function GymScreen() {
                     ? 'Head home — how you eat, sleep and live counts too'
                     : state.meta.homeTourDone && !state.meta.mapleSessionDone
                       ? 'Maple called you in — walk up to her for your first guided session'
-                      : 'Walk into any equipment to use it'
+                      : 'Find a station in the guide, or walk up to equipment to use it'
       }
       menu={!draftReady || cardio || done || tour || rush ? [] : MENU}
-      onSelect={(item) => navigate(item.value)}
+      stationGuide={GYM_STATIONS}
+      onSelect={(item) => {
+        if (item.value === 'hub') rememberSpot('hub', HUB.anchors.fromGym);
+        navigate(item.value);
+      }}
       showControl={draftReady && !cardio && !done && !tour && !rush}
       dialogue={
         tour && tour.talking ? (
@@ -655,6 +709,7 @@ export default function GymScreen() {
       }
       playerActivity={cardio ? {
         type: cardio.machineId,
+        companionSpot: furnishingAt(GYM, player.x, player.y)?.companionSpot,
         // Real measured movement is the ONLY thing that animates the
         // character: GPS deltas for the bike, sensor steps for the deck,
         // climber and elliptical, logged strokes for the rower. A paused
@@ -662,12 +717,14 @@ export default function GymScreen() {
         active: machine.tracking === 'gps'
           ? !!(cardio.gpsStarted && cardio.phase === 'running' && moving)
           : sessionLive,
-      } : done ? { type: done.machineId, active: false } : null}
+      } : done ? { type: done.machineId, active: false,
+        companionSpot: furnishingAt(GYM, player.x, player.y)?.companionSpot } : null}
       worldOverlay={cardio ? (
         <>
           <KeepAwakeOnDeck />
           <CardioConsole
             compact
+            sample={practice}
             station={cardio.machineId}
             phase={cardio.phase}
             seconds={cardio.activeSeconds}
@@ -680,7 +737,7 @@ export default function GymScreen() {
             breakdown={breakdown}
             bodyWeightLb={bodyWeight}
             moving={machineMoving}
-            gpsActive={!!(cardio.gpsStarted && dist.running)}
+            gpsActive={!!(cardio.gpsStarted && (dist.running || practice))}
             gpsError={machine.tracking === 'gps' ? dist.gpsError : null}
             note={note}
             onStartGps={machine.tracking === 'gps' ? startBikeRide : null}
@@ -690,6 +747,14 @@ export default function GymScreen() {
             onInject={machine.tracking === 'steps' && dist.showInjector ? dist.injectSteps : null}
             onStop={cardio.phase === 'ready' ? abandonUnstarted : finishSession}
           />
+          {practice ? (
+            <PracticeCardioControls
+              machine={machine}
+              active={practiceActive}
+              disabled={cardio.phase !== 'running'}
+              onToggle={() => setPracticeActive((value) => !value)}
+            />
+          ) : null}
         </>
       ) : done ? (
         <CardioSummary

@@ -1,83 +1,33 @@
-// Field Card — the one way information is presented.
-//
-// Screens had each grown their own bordered box, so a stat block, a plan and a
-// habit row all looked like different kinds of thing for no reason. A Field
-// Card is a titled panel on journal paper or field ink, with one hard offset
-// shadow rather than a diffuse web blur, and stepped corners rather than the
-// rounded-rectangle look of a generic mobile app.
-
+// Double-keyline adventure panels, shared across menus, journals and dialogs.
 import React from 'react';
 import { View } from 'react-native';
 import PixelText from './PixelText';
+import PanelFinish from './PanelFinish';
 import { tokens, scale } from '../theme';
+import TextSurfaceContext from '../theme/TextSurfaceContext';
 
-export default function FieldCard({
-  title,
-  caption,
-  tone = 'ink',        // 'ink' (in the world) | 'paper' (a journal page)
-  accent,              // optional left rule colour: use it to type the card
-  // Inset around the content. The default is the token gap and is what almost
-  // every card wants; it is a prop because the Window this replaced carried one
-  // and the call sites meant it — a status strip at 3 and a summary at 18 are
-  // different objects, and collapsing both to 12 loses that on purpose.
-  pad,
-  children,
-  style,
-  ...rest
-}) {
+export default function FieldCard({ title, caption, tone = 'ink', accent, pad, children, style, ...rest }) {
   const onPaper = tone === 'paper';
-  const surface = onPaper ? tokens.sheet : tokens.surfaceRaised;
-  const edge = onPaper ? tokens.sheetEdge : tokens.line;
   const titleColor = onPaper ? tokens.textOnPaper : tokens.textOnDark;
   const captionColor = onPaper ? tokens.textOnPaperDim : tokens.textOnDarkDim;
-
   return (
-    <View style={[{ paddingBottom: scale.shadowOffset, paddingRight: scale.shadowOffset }, style]} {...rest}>
-      {/* the offset shadow is a solid block behind the card, not a blur */}
-      <View
-        style={{
-          position: 'absolute',
-          left: scale.shadowOffset,
-          top: scale.shadowOffset,
-          right: 0,
-          bottom: 0,
-          backgroundColor: tokens.lineStrong,
-          borderRadius: scale.radius.panel,
-        }}
-      />
-      <View
-        style={{
-          backgroundColor: surface,
-          borderColor: edge,
-          borderWidth: 2,
-          borderRadius: scale.radius.panel,
-          padding: pad === undefined ? scale.gap.md : pad,
-        }}
-      >
-        {accent ? (
-          <View
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              bottom: 0,
-              width: scale.unit,
-              backgroundColor: accent,
-            }}
-          />
-        ) : null}
-        {title ? (
-          <PixelText size="tiny" color={titleColor} style={{ letterSpacing: 1 }}>
-            {String(title).toUpperCase()}
-          </PixelText>
-        ) : null}
-        {caption ? (
-          <PixelText size="tiny" color={captionColor} style={{ marginTop: scale.gap.xs, lineHeight: 14 }}>
-            {caption}
-          </PixelText>
-        ) : null}
+    <TextSurfaceContext.Provider value={onPaper ? 'paper' : 'ink'}>
+      <View style={[{
+        backgroundColor: onPaper ? tokens.sheet : tokens.surfaceRaised,
+        borderColor: tokens.frame, borderWidth: 2,
+        borderRadius: scale.radius.panel, padding: pad === undefined ? 16 : pad,
+        shadowColor: tokens.shadow, shadowOpacity: 0.45, shadowRadius: 0,
+        shadowOffset: { width: 0, height: scale.shadowOffset }, elevation: 2,
+      }, style]} {...rest}>
+        <PanelFinish paper={onPaper} />
+        {accent ? <View pointerEvents="none" style={{ position: 'absolute', left: 4, top: 12, bottom: 12, width: 3, borderRadius: 1, backgroundColor: accent }} /> : null}
+        {title ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+          <View style={{ width: 5, height: 5, backgroundColor: accent || (onPaper ? tokens.selectionEdge : tokens.accent), transform: [{ rotate: '45deg' }] }} />
+          <PixelText size="small" color={titleColor} style={{ flex: 1, fontWeight: '800', letterSpacing: 0.3 }}>{title}</PixelText>
+        </View> : null}
+        {caption ? <PixelText size="tiny" color={captionColor} style={{ marginTop: scale.gap.xs }}>{caption}</PixelText> : null}
         {children ? <View style={{ marginTop: title || caption ? scale.gap.sm : 0 }}>{children}</View> : null}
       </View>
-    </View>
+    </TextSurfaceContext.Provider>
   );
 }

@@ -10,22 +10,25 @@
 // Neither is a cursor. Menus and dialogue are still touched directly — the menu
 // button is a finger tap, and a conversation advances by tapping the screen.
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Pressable, View } from 'react-native';
 import PixelText from './PixelText';
 import { palette, tokens } from '../theme';
 import { playSfx } from '../audio';
+import TextSurfaceContext from '../theme/TextSurfaceContext';
 
 function Btn({ label, onPress, tone }) {
   const enabled = !!onPress;
+  const [focused, setFocused] = useState(false);
   // B used to wear the panel's own background and disappeared into the band.
   // Both buttons get a face that exists against bgAlt: A is the gold every
   // "do the thing" control wears, B is a raised slate with light text.
   const rest = tone === 'a' ? palette.secondary : tokens.surfaceRaised;
-  const down = tone === 'a' ? '#c79a2e' : tokens.surface;
+  const down = tone === 'a' ? '#E8B55C' : tokens.surfaceTop;
   const text = tone === 'a' ? palette.ink : tokens.textOnDark;
   return (
     <Pressable
+      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
       disabled={!enabled}
       accessibilityRole="button"
       accessibilityLabel={tone === 'a' ? 'A — confirm' : 'B — back'}
@@ -40,13 +43,16 @@ function Btn({ label, onPress, tone }) {
         borderRadius: 27,
         backgroundColor: pressed ? down : rest,
         opacity: enabled ? 1 : 0.55,
-        borderWidth: 3,
-        borderColor: tokens.line,
+        borderWidth: 2, borderBottomWidth: 5,
+        borderColor: focused ? tokens.focus : tone === 'a' ? tokens.accentDeep : tokens.surfaceSunken,
         alignItems: 'center',
         justifyContent: 'center',
       })}
     >
-      <PixelText size="small" color={text}>{label}</PixelText>
+      <View pointerEvents="none" style={{ position: 'absolute', left: 9, right: 9, top: 4, height: 2, borderRadius: 2, backgroundColor: tone === 'a' ? '#FFF0BF' : tokens.frameLight }} />
+      <TextSurfaceContext.Provider value={tone === 'a' ? 'paper' : 'ink'}>
+        <PixelText size="label" color={text} style={{ fontWeight: '800' }}>{label}</PixelText>
+      </TextSurfaceContext.Provider>
     </Pressable>
   );
 }

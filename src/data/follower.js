@@ -15,13 +15,16 @@ import { isWalkable } from './maps';
 // One tile back along the way you are facing.
 const BEHIND = { up: [0, 1], down: [0, -1], left: [1, 0], right: [-1, 0] };
 
-// Falls back to the player's own tile when the space behind is a wall — which
-// happens the moment you walk into a room and turn to face back out of it.
-// Overlapping for a step is worse-looking than it is wrong; standing inside a
-// wall is both.
+// At an entrance, the space behind can be a wall. Check adjacent walkable
+// ground before sharing the player's tile so arrival never stacks two bodies
+// when there is room beside them. Every candidate remains one step away.
 export function restingSpot(map, px, py, facing) {
   const d = BEHIND[facing || 'down'] || BEHIND.down;
-  const x = px + d[0];
-  const y = py + d[1];
-  return isWalkable(map, x, y) ? { x, y } : { x: px, y: py };
+  const candidates = [d, [d[1], -d[0]], [-d[1], d[0]], [-d[0], -d[1]]];
+  for (const [dx, dy] of candidates) {
+    const x = px + dx;
+    const y = py + dy;
+    if (isWalkable(map, x, y)) return { x, y };
+  }
+  return { x: px, y: py };
 }

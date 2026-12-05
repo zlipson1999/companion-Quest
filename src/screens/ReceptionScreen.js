@@ -6,24 +6,21 @@
 // under Personal.
 
 import React, { useEffect, useState } from 'react';
-import { Image, ScrollView, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Screen, PixelText, PixelButton, FieldCard } from '../components';
 import { palette, space } from '../theme';
 import { useGame, useCompanion, gymLocalDayKey, gymCheckInStats } from '../state';
 import { useNav } from './navContext';
 import { playSfx } from '../audio';
 import { QUESTS, TOKENS, TOKEN_BY_ID, getQuest, questProgress, MAX_ACTIVE_QUESTS } from '../data/quests';
-import { TOKEN_IMAGES } from '../data/tokenImages';
+import TokenSprite from '../components/TokenSprite';
 import { todayKey } from '../modules';
 
 function TokenBadge({ tokenId, size = 44, dim = false }) {
   return (
-    <Image
-      source={TOKEN_IMAGES[tokenId]}
-      resizeMode="contain"
-      fadeDuration={0}
-      style={{ width: size, height: size, opacity: dim ? 0.22 : 1 }}
-    />
+    <TokenSprite tokenId={tokenId} size={size}
+      accessibilityLabel={TOKEN_BY_ID[tokenId] ? TOKEN_BY_ID[tokenId].name : 'Quest token'}
+      style={{ opacity: dim ? 0.22 : 1 }} />
   );
 }
 

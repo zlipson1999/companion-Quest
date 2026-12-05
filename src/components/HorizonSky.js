@@ -7,8 +7,7 @@
 // that sit ON the join — half in the air, half over the first ground pixels.
 
 import React, { useMemo } from 'react';
-import { Image, View } from 'react-native';
-import { SKY_VEIL } from '../data/tileAtlas';
+import { View } from 'react-native';
 import { hazeBands, skyBands } from '../data/sceneSky';
 import { useSceneTone } from '../state/useDaylight';
 
@@ -37,19 +36,14 @@ export default function HorizonSky({
         {sky.map((band, i) => (
           <View key={i} style={{ flex: band.weight, backgroundColor: band.color }} />
         ))}
-        {/* One achromatic overlay gives all thirty skies their texture: cloud
-            where it catches the light, a cool dark underneath, and an ordered
-            dither that breaks the joins between the bands. Bands alone are a
-            stripe, and eight stripes read as a gradient tool rather than air.
-            Painting thirty skies to fix that is the wrong trade; this takes
-            whatever tone it is laid over. */}
-        <Image
-          source={SKY_VEIL}
-          resizeMode="stretch"
-          fadeDuration={0}
-          pointerEvents="none"
-          style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0 }}
-        />
+        {/* Rounded native cloud shapes inherit the time-of-day palette. */}
+        {[{ left: '8%', top: '22%', width: '23%' }, { left: '48%', top: '9%', width: '18%' }, { left: '76%', top: '39%', width: '29%' }].map((cloud, index) => (
+          <View key={index} style={{ position: 'absolute', ...cloud, height: '24%', opacity: 0.48 }}>
+            <View style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '45%', borderRadius: 50, backgroundColor: t.haze }} />
+            <View style={{ position: 'absolute', left: '17%', top: 0, width: '42%', height: '88%', borderRadius: 70, backgroundColor: t.haze }} />
+            <View style={{ position: 'absolute', right: '12%', top: '18%', width: '36%', height: '75%', borderRadius: 70, backgroundColor: t.haze }} />
+          </View>
+        ))}
       </View>
       <View
         style={{

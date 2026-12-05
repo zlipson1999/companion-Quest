@@ -13,6 +13,7 @@ export default function ProgressBar({
   trackColor = palette.barTrack,
   height = 16,
   label,
+  accessibilityLabel,
   showText = true,
   style,
 }) {
@@ -24,15 +25,17 @@ export default function ProgressBar({
   }, [ratio, anim]);
 
   return (
-    <View style={style}>
+    <View style={style} accessibilityRole={accessibilityLabel ? 'progressbar' : undefined}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityValue={accessibilityLabel ? { min: 0, max, now: Math.round(ratio * max) } : undefined}>
       {label ? (
-        <PixelText size="tiny" color={palette.windowFill} style={{ marginBottom: 4 }}>
+        <PixelText size="tiny" color={palette.windowText} style={{ marginBottom: 4 }}>
           {label}
         </PixelText>
       ) : null}
       <BarFill ratioAnim={anim} color={color} trackColor={trackColor} height={height} />
       {showText ? (
-        <PixelText size="tiny" color={palette.windowFill} align="right" style={{ marginTop: 4 }}>
+        <PixelText size="tiny" color={palette.windowText} align="right" style={{ marginTop: 4 }}>
           {Math.floor(value)} / {max}
         </PixelText>
       ) : null}

@@ -13,6 +13,7 @@
 // inflate anybody.
 
 import { isActive } from '../state/history';
+import { canSyncState } from '../state/practice';
 
 // A day the server has no use for is a day not worth uploading. Sending empty
 // rows would tell your friends which days you opened the app and did nothing,
@@ -81,6 +82,7 @@ export function recordsToSync(forgeState, kindOf) {
 // Everything the phone would upload, in one place, so a screen can show it
 // before anyone agrees to send it.
 export function syncPayload(state, { since, kindOf } = {}) {
+  if (!canSyncState(state)) return { days: [], records: [] };
   const forge = ((state.modules || {}).forge) || {};
   return {
     days: daysToSync(state.history, { since }),

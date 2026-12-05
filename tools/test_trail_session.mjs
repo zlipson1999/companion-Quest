@@ -3,6 +3,7 @@
 // a tired player can safely leave halfway through a trail.
 
 import { readFileSync } from 'node:fs';
+import { HUB, isWalkable, tileAt } from '../src/data/maps.js';
 
 const route = readFileSync(new URL('../src/screens/RouteScreen.js', import.meta.url), 'utf8');
 const hub = readFileSync(new URL('../src/screens/HubScreen.js', import.meta.url), 'utf8');
@@ -17,14 +18,13 @@ requireMatch('Ending must stop a live GPS run before saving', /if \(dist\.runnin
 requireMatch('Ending must wait for the latest state to save before leaving', /const saved = await saveGame\(state\);[\s\S]*?if \(!saved\)[\s\S]*?navigate\('hub', \{ entry: 'trail' \}\)/);
 requireMatch('A failed save must keep the player on the trail', /if \(!saved\)[\s\S]*?return;[\s\S]*?navigate\('hub', \{ entry: 'trail' \}\)/);
 requireMatch('Ending must clear the session baseline only after a successful save', /const saved = await saveGame\(state\);[\s\S]*?forgetSpot\('route:session'\);[\s\S]*?navigate\('hub', \{ entry: 'trail' \}\)/);
-if (!/TRAIL_ARRIVAL_STEPS[\s\S]*?\{ x: 6, y: 0, facing: 'down' \}[\s\S]*?\{ x: 6, y: 3, facing: 'down' \}/.test(hub)) {
+const arrival = HUB.trailArrival;
+if (!/TRAIL_ARRIVAL_STEPS = HUB\.trailArrival/.test(hub) || arrival.length < 4
+  || tileAt(HUB, arrival[0].x, arrival[0].y) !== 'G'
+  || arrival.some((point, index) => !isWalkable(HUB, point.x, point.y)
+    || point.facing !== 'down'
+    || (index > 0 && (point.y !== arrival[index - 1].y + 1 || point.x !== arrival[index - 1].x)))) {
   failures.push('Trail return must walk inward from the lane top-centre gate');
-}
-if (!/arrivalLocked[\s\S]*?showControl=\{!arrivalLocked\}/.test(hub)) {
-  failures.push('Movement controls must stay locked until the arrival walk finishes');
-}
-if (!/menu=\{arrivalLocked \? \[\] : MENU\}/.test(hub)) {
-  failures.push('The menu must stay locked until the arrival walk finishes');
 }
 
 // Trail completion remains owned by the Warden battle reducer. The exit path

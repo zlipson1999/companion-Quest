@@ -2,6 +2,8 @@
 // Route battles) to grow your companion. Completing one logs real effort and
 // grants XP + bond. Built to be expanded later.
 
+export const LANE_WARMUP_ID = 'lane-warmup';
+
 export const WORKOUTS = [
   {
     id: 'mobility',
@@ -10,6 +12,21 @@ export const WORKOUTS = [
     minutes: 5,
     description: 'A gentle wake-up for your body.',
     steps: ['Neck rolls — 5 each way', 'Arm circles — 20 seconds', 'Standing toe touches — 10', 'Hip circles — 10 each way'],
+    reward: { xp: 20, bond: 6 },
+  },
+  {
+    id: LANE_WARMUP_ID,
+    name: 'Green Warm-Up',
+    intensity: 'Easy',
+    minutes: 3,
+    checklist: true,
+    description: 'A few easy moves before the trail. Move at your own pace.',
+    steps: [
+      'March in place — 60 seconds',
+      'Shoulder rolls — 5 forward and 5 back',
+      'Heel raises — 10 reps, holding a sturdy support if you need it',
+      'Easy calf stretch — 20 seconds on each side',
+    ],
     reward: { xp: 20, bond: 6 },
   },
   {

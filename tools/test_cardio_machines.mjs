@@ -9,7 +9,9 @@
 //
 //   node --import ./tools/register-esm.mjs tools/test_cardio_machines.mjs
 
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 import { splitPer500 } from '../src/state/cardioMaths.js';
 import {
   CARDIO_MACHINES, CARDIO_MACHINE_IDS, getCardioMachine, hasLoggableManualWork,
@@ -33,6 +35,7 @@ import { QUESTS, getQuest, questProgress, questSnapshot } from '../src/data/ques
 import { reqAcceptsScope, distanceScope } from '../src/data/activityScopes.js';
 import { hydrateSave } from '../src/state/hydrate.js';
 import { blankDay, isActive, isTraining, TRAINING_CARDIO_MIN } from '../src/state/history.js';
+import { GYM, furnishingAt, interactionForCode, isWalkable } from '../src/data/maps.js';
 
 const src = (rel) => readFileSync(new URL(`../${rel}`, import.meta.url), 'utf8');
 // One function body out of GymScreen, for order-of-operations checks.
@@ -60,12 +63,15 @@ CARDIO_MACHINES.forEach((m) => {
   check(`${m.id} has a map code`, typeof m.code === 'string' && m.code.length === 1);
 });
 
-// The render-side pose table must agree with the registry, or a machine
-// animates in a pose it never puts anybody in.
+// The renderer reads the shared mount directions and cadence, then adds
+// visual offsets belonging to the drawn equipment.
 const tileMapSrc = src('src/components/TileMap.js');
+const poseSource = tileMapSrc.match(/const CARDIO_STANCE = \{[\s\S]*?\nconst CARDIO_POSE = [^\n]+/)?.[0];
+assert.ok(poseSource, 'TileMap defines a visual stance for each registered machine');
+const drawPoses = runInNewContext(poseSource + '\nCARDIO_POSE;', { CARDIO_MACHINES });
 CARDIO_MACHINES.forEach((m) => {
-  const row = `${m.id}: { facing: '${m.pose.facing}', ms: ${m.pose.ms} }`;
-  check(`TileMap poses ${m.id} the way the registry says (${row})`, tileMapSrc.includes(row));
+  assert.equal(drawPoses[m.id].facing, m.pose.facing, m.id + ' faces its mount direction');
+  assert.equal(drawPoses[m.id].ms, m.pose.ms, m.id + ' animates with its registered cadence');
 });
 
 // ---- One shared duration formula ----
@@ -325,9 +331,75 @@ check('an empty day is still neither', !isActive(blankDay('2026-08-25')) && !isT
 
 // Stepping onto a machine must remember the FLOOR tile, not the equipment:
 // apply() moves playerRef synchronously, so the capture has to come first.
-const stepOnBody = gymSrcFor('stepOn');
-check('the floor tile is captured before stepping onto the machine',
-  stepOnBody.indexOf('setFrom({ ...playerRef.current })') < stepOnBody.indexOf('apply({ x: at.x'));
+// Execute the real handlers. A multi-cell machine now supplies a canonical
+// mount, so spelling the final apply as "x: at.x" is no longer the contract.
+let mountReturns = 0;
+try {
+  const handlers = ['apply', 'stepOn', 'leaveMachine'].map((name) => {
+    const body = gymSrcFor(name);
+    assert.ok(body, 'Gym still defines ' + name);
+    return body + '\n  };';
+  }).join('\n') + '\n({ stepOn, leaveMachine });';
+  for (const m of CARDIO_MACHINES) {
+    const fixture = GYM.furnishings.find((item) => interactionForCode(item.code, GYM)?.cardio === m.id);
+    assert.ok(fixture?.mount, m.id + ' has an authored mount');
+    let approaches = 0;
+    for (let y = fixture.y; y < fixture.y + fixture.height; y += 1) {
+      for (let x = fixture.x; x < fixture.x + fixture.width; x += 1) {
+        for (const [dx, dy, facing] of [[0, 1, 'up'], [0, -1, 'down'], [1, 0, 'left'], [-1, 0, 'right']]) {
+          if (!isWalkable(GYM, x + dx, y + dy)) continue;
+          approaches += 1;
+          for (const practice of [false, true]) {
+            const floor = { x: x + dx, y: y + dy, facing };
+            const events = [];
+            const saved = new Map();
+            const context = {
+              map: GYM, practice, Platform: { OS: 'web' }, getCardioMachine, furnishingAt, newSession,
+              state: { stats: { distanceMi: 2, totalSteps: 4000, sets: 0, exercises: {}, reps: 0, holdSec: 0 } },
+              playerRef: { current: floor }, from: null, cardio: null, done: null, note: null, player: floor,
+              playSfx() {},
+              setFrom: (value) => {
+                events.push({ type: 'from', before: { ...context.playerRef.current } });
+                context.from = value;
+              },
+              setPlayer: (value) => { events.push({ type: 'move' }); context.player = value; },
+              setCardio: (value) => { context.cardio = value; },
+              setDone: (value) => { context.done = value; },
+              setNote: (value) => { context.note = value; },
+              rememberSpot: (place, value) => saved.set(place, value),
+            };
+            const { stepOn, leaveMachine } = runInNewContext(handlers, context);
+            stepOn(fixture.code, { x, y }, m.id);
+            assert.deepEqual({ ...context.from }, floor, m.id + ': capture the exact floor tile and facing');
+            assert.notEqual(context.from, floor, m.id + ': preserve a separate return-position snapshot');
+            const capture = events.findIndex((event) => event.type === 'from');
+            const movement = events.findIndex((event) => event.type === 'move');
+            assert.ok(capture >= 0 && movement > capture, m.id + ': capture occurs before moving onto equipment');
+            assert.deepEqual(events[capture].before, floor, m.id + ': playerRef still points to floor at capture');
+            assert.deepEqual({ ...context.playerRef.current }, {
+              ...fixture.mount, facing: m.pose.facing === 'left' ? 'left' : 'up',
+            }, m.id + ': every usable edge leads to the canonical mounted pose');
+            assert.equal(context.player, context.playerRef.current, m.id + ': rendered and logical positions agree');
+            assert.equal(context.cardio.machineId, m.id);
+            context.done = { ...context.cardio, phase: 'summary' };
+            leaveMachine();
+            assert.deepEqual({ ...context.playerRef.current }, floor, m.id + ': dismount restores the approach tile');
+            assert.deepEqual({ ...saved.get('gym') }, floor, m.id + ': returning to the gym preserves that floor tile');
+            assert.ok(isWalkable(GYM, context.player.x, context.player.y), m.id + ': dismount never leaves a player on equipment');
+            assert.equal(context.from, null);
+            assert.equal(context.cardio, null);
+            assert.equal(context.done, null);
+            assert.equal(context.note, null);
+            mountReturns += 1;
+          }
+        }
+      }
+    }
+    assert.ok(approaches > 0, m.id + ': test reached at least one usable edge');
+  }
+} catch (error) {
+  failures.push('floor capture and machine return behavior: ' + error.message);
+}
 
 // Backgrounding the app pauses the session for real, not just in principle.
 check('AppState pauses a running session', /AppState\.addEventListener\('change'/.test(src('src/screens/GymScreen.js')));
@@ -580,3 +652,4 @@ if (failures.length) {
   process.exit(1);
 }
 console.log('ok     five machines, one pipeline: shared credits, honest metrics, no trail leakage');
+console.log('ok     ' + mountReturns + ' actual machine mounts capture the floor before moving and restore it on dismount');

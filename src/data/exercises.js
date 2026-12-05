@@ -5,6 +5,8 @@
 //       'hold'  -> hold for `target` seconds (battle shows a live timer)
 // power: base damage dealt on confirm (scaled a little by companion level)
 
+import { getMovement } from './movements';
+
 export const EXERCISES = {
   pushups: { id: 'pushups', name: 'Push-Up Press', exercise: 'Push-ups', kind: 'reps', target: 10, power: 18, blurb: 'Drop and give your obstacle ten!' },
   squats: { id: 'squats', name: 'Squat Quake', exercise: 'Squats', kind: 'reps', target: 15, power: 20, blurb: 'Sink low and rise strong — 15 squats.' },
@@ -15,14 +17,6 @@ export const EXERCISES = {
   burpees: { id: 'burpees', name: 'Burpee Blast', exercise: 'Burpees', kind: 'reps', target: 8, power: 28, blurb: 'The big one — 8 full burpees.' },
   situps: { id: 'situps', name: 'Core Crunch', exercise: 'Sit-ups', kind: 'reps', target: 15, power: 18, blurb: 'Engage the core — 15 sit-ups.' },
 };
-
-// The 4 moves shown in the battle's 2x2 action menu (legacy fallback — the
-// menu is built by battleMovesFor now, which knows about levels and stages).
-export const BATTLE_MOVES = ['pushups', 'squats', 'jacks', 'plank'];
-
-export function getExercise(id) {
-  return EXERCISES[id] || null;
-}
 
 // ---------------------------------------------------------------- learnset
 // Moves unlock as the companion levels, and UPGRADE as it evolves. Both halves
@@ -48,10 +42,10 @@ const TIER_SUFFIX = ['', ' II', ' III'];
 const TIER_TARGET = [1, 1.5, 2];
 const TIER_POWER = [0, 8, 18];
 
-export function decorateMove(base, stage) {
+export function decorateMove(base, stage, extraReps = 0) {
   const t = Math.max(0, Math.min(2, (stage || 1) - 1));
   if (!base) return null;
-  const target = Math.round(base.target * TIER_TARGET[t]);
+  const target = Math.round(base.target * TIER_TARGET[t]) + extraReps * (base.kind === 'hold' ? 2 : 1);
   return {
     ...base,
     name: base.name + TIER_SUFFIX[t],
@@ -62,15 +56,6 @@ export function decorateMove(base, stage) {
       ? `Hold a steady ${base.exercise.toLowerCase()} for ${target} seconds.`
       : `${base.blurb.replace(/\d+/, String(target))}`,
   };
-}
-
-// The 2x2 battle menu: the three strongest unlocked rep moves plus the best
-// hold, so variety of KIND survives even when burpees out-damage everything.
-export function battleMovesFor(level, stage) {
-  const unlocked = LEARNSET.filter((m) => level >= m.atLevel).map((m) => EXERCISES[m.id]);
-  const reps = unlocked.filter((m) => m.kind === 'reps').sort((a, b) => b.power - a.power).slice(0, 3);
-  const hold = unlocked.filter((m) => m.kind === 'hold').sort((a, b) => b.power - a.power)[0];
-  return [...reps, hold].filter(Boolean).slice(0, 4).map((m) => decorateMove(m, stage));
 }
 
 // Which moves a level-up just unlocked, for the "learned X!" beat.
@@ -107,6 +92,10 @@ export function breakdownSince(now = {}, base = {}, workoutName) {
       return { ...e, kind: ex ? ex.kind : 'reps', name: ex ? ex.exercise : e.id };
     })
     .sort((a, b) => b.amount - a.amount);
+}
+
+export function exerciseName(id) {
+  return EXERCISES[id]?.exercise || getMovement(id)?.name || id;
 }
 
 export function formatBreakdown(list) {

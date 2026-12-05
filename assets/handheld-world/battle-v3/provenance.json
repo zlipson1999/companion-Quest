@@ -1,0 +1,61 @@
+{
+  "version": 3,
+  "created": "2026-12-03",
+  "tool": "built-in image_gen",
+  "purpose": "Original pixel-art battle backgrounds for all sixteen outdoor scene families plus the training hall.",
+  "sources": "Generated from original prompts informed by user-provided style references. No reference image pixels, logos, marks or watermarks are included.",
+  "pixelHandling": "Original PNG files are byte-identical copies of generated output. Panels are selected by runtime atlas metadata; no resampling, quantization, cropping or painting was performed.",
+  "promptFile": "generation-prompts.json",
+  "assets": [
+    {
+      "id": "battle-a",
+      "file": "battle-a.png",
+      "sourceFile": "exec-77f6696a-e3e4-4658-8e99-674129844179.png",
+      "sha256": "b88c185f8f4ccddb108643b0dbb4329c6ca994880de7429d713682fcf35387e8",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1976571,
+      "preservedOriginalBytes": true
+    },
+    {
+      "id": "battle-b",
+      "file": "battle-b.png",
+      "sourceFile": "exec-4419c25b-f81a-4f8b-be3f-dc10650007e7.png",
+      "sha256": "2eeea29de6f7444a3e03b50e668fce24b268b2c37892e746802c372e511f5d62",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2057048,
+      "preservedOriginalBytes": true
+    },
+    {
+      "id": "battle-c",
+      "file": "battle-c.png",
+      "sourceFile": "exec-c6710163-49a5-4939-8908-732163799456.png",
+      "sha256": "ac2b40efbe79ce50ded08c3a15d1dc3c191ccede8bc9011eb896f00cabcdba8e",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 2147788,
+      "preservedOriginalBytes": true
+    },
+    {
+      "id": "battle-d",
+      "file": "battle-d.png",
+      "sourceFile": "exec-ccdeda87-8c49-4ae5-9f77-8e9777850e7e.png",
+      "sha256": "cc4e64a4e85c82e0527de34fc7d16a0cd1559b7c28bce4abcb8317e7e258ec38",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1976724,
+      "preservedOriginalBytes": true
+    },
+    {
+      "id": "battle-hall",
+      "file": "battle-hall.png",
+      "sourceFile": "exec-c3ad2ca4-66c7-4ced-9735-2d8b54fa59b6.png",
+      "sha256": "246b1cb18a9a3ad0cc31f16a0a0565eaa524fa633f2b831f83108a84e69e75a8",
+      "width": 1536,
+      "height": 1024,
+      "bytes": 1453540,
+      "preservedOriginalBytes": true
+    }
+  ]
+}

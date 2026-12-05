@@ -90,6 +90,29 @@ def build_checks():
          first(r"itemId: 'knot', price: MILES\(([\d.]+)\)", read('src/data/shop.js'), 'knot price')),
     ]
 
+    # The walk is a physical distance through authored ground. These numbers
+    # explain its visual pace and road clearance, so keep the prose attached
+    # to the actual presentation constants rather than a previous release.
+    trail_motion = read('src/data/trailMotion.js')
+    wardrobe = read('src/data/wardrobe.js')
+    garment_count = len(re.findall(r"^  \{ id: '", wardrobe, re.M))
+    training_count = len(re.findall(r"'[^']+'", first(
+        r'TRAINING_OUTFIT_IDS = \[([^\]]+)\]', wardrobe, 'training outfits')))
+    checks += [
+        ('trail world pixels per mile', r'\*\*(\d+) world pixels per\nmile\*\*',
+         first(r'TRAIL_WORLD_PIXELS_PER_MILE = (\d+)',
+               read('src/data/trailSections.js'), 'trail distance scale')),
+        ('trail maximum world speed', r'\*\*(\d+)-world-pixels-per-second ceiling\*\*',
+         first(r'TRAIL_MAX_WORLD_SPEED = (\d+)', trail_motion, 'trail speed')),
+        ('trail minimum tween milliseconds', r'\*\*(\d+)-millisecond minimum tween\*\*',
+         first(r'TRAIL_MIN_TWEEN_MS = (\d+)', trail_motion, 'trail minimum tween')),
+        ('trail smoothing clearance', r'\*\*(\d+)-pixel centerline deviation\*\*',
+         first(r'TRAIL_CORNER_CLEARANCE = (\d+)',
+               read('src/data/trailPath.js'), 'trail corner clearance')),
+        ('closet choices', r'\*\*(\d+) closet choices\*\*',
+         str(garment_count + training_count)),
+    ]
+
     charms_src = read('src/data/charms.js')
     charm_battle = read('src/state/charmBattle.js')
     checks += [

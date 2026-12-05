@@ -7,8 +7,11 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "test": "npm run lint && python3 tools/check_docs.py && python3 tools/check_art.py && node --import ./tools/register-esm.mjs tools/test_hydrate.mjs && node --import ./tools/register-esm.mjs tools/test_cardio.mjs && node --import ./tools/register-esm.mjs tools/test_gym_checkins.mjs && node --import ./tools/register-esm.mjs tools/test_gym_tour.mjs && node --import ./tools/register-esm.mjs tools/test_gym_cardio_ui.mjs && node --import ./tools/register-esm.mjs tools/test_trail_session.mjs && node --import ./tools/register-esm.mjs tools/test_quest_ledger.mjs && node --import ./tools/register-esm.mjs tools/test_cardio_machines.mjs && node --import ./tools/register-esm.mjs tools/test_daylight.mjs && node --import ./tools/register-esm.mjs tools/test_panels.mjs && node --import ./tools/register-esm.mjs tools/test_idle.mjs && node --import ./tools/register-esm.mjs tools/test_follower.mjs && node --import ./tools/register-esm.mjs tools/test_palette.mjs && node --import ./tools/register-esm.mjs tools/test_motion.mjs && node --import ./tools/register-esm.mjs tools/test_lod.mjs && node --check server/index.js && npm --prefix server run test:auth && node tools/run_friends_test.js",
-    "lint": "eslint src tools server --ext .js,.mjs --max-warnings 20"
+    "test": "npm run lint && python3 tools/check_docs.py && python3 tools/check_art.py && python3 tools/check_handheld_world.py && node --import ./tools/register-esm.mjs tools/test_hydrate.mjs && node --import ./tools/register-esm.mjs tools/test_battle_moves.mjs && node --import ./tools/register-esm.mjs tools/test_cardio.mjs && node --import ./tools/register-esm.mjs tools/test_gym_checkins.mjs && node --import ./tools/register-esm.mjs tools/test_gym_tour.mjs && node --import ./tools/register-esm.mjs tools/test_gym_cardio_ui.mjs && node --import ./tools/register-esm.mjs tools/test_trail_session.mjs && node --import ./tools/register-esm.mjs tools/test_quest_ledger.mjs && node --import ./tools/register-esm.mjs tools/test_cardio_machines.mjs && node --import ./tools/register-esm.mjs tools/test_daylight.mjs && node --import ./tools/register-esm.mjs tools/test_panels.mjs && node --import ./tools/register-esm.mjs tools/test_idle.mjs && node --import ./tools/register-esm.mjs tools/test_follower.mjs && node --import ./tools/register-esm.mjs tools/test_palette.mjs && node --import ./tools/register-esm.mjs tools/test_motion.mjs && node --import ./tools/register-esm.mjs tools/test_lod.mjs && node --check server/index.js && npm --prefix server run test:auth && node tools/run_friends_test.js && node --import ./tools/register-esm.mjs tools/test_companion_images.mjs && node --import ./tools/register-esm.mjs tools/test_practice.mjs && node --import ./tools/register-esm.mjs tools/test_world_navigation.mjs && node --import ./tools/register-esm.mjs tools/test_world_frame.mjs && node --import ./tools/register-esm.mjs tools/test_illustrated_world.mjs && node --import ./tools/register-esm.mjs tools/test_portrait_images.mjs && node tools/test_character_art.mjs && node --import ./tools/register-esm.mjs tools/test_handheld_icons.mjs && node tools/test_runtime_art.mjs && node --import ./tools/register-esm.mjs tools/test_world_scene_art.mjs && node --import ./tools/register-esm.mjs tools/test_trail_landscape.mjs && node --import ./tools/register-esm.mjs tools/test_trail_world.mjs && node --import ./tools/register-esm.mjs tools/test_finite_trail.mjs && node --import ./tools/register-esm.mjs tools/test_trail_destination.mjs && node --import ./tools/register-esm.mjs tools/test_route_journey.mjs && node --import ./tools/register-esm.mjs tools/test_trail_motion.mjs && node --import ./tools/register-esm.mjs tools/test_battle_layout.mjs && node --import ./tools/register-esm.mjs tools/test_room_layouts.mjs && node --import ./tools/register-esm.mjs tools/test_pixel_items.mjs && node --import ./tools/register-esm.mjs tools/test_battle_scene_art.mjs && node --import ./tools/register-esm.mjs tools/test_theme_contrast.mjs && node --import ./tools/register-esm.mjs tools/test_world_navigation_lifecycle.mjs && node --import ./tools/register-esm.mjs tools/test_trail_clearing_frame.mjs && node --import ./tools/register-esm.mjs tools/test_backpack_ui.mjs && node --import ./tools/register-esm.mjs tools/test_wardrobe.mjs",
+    "lint": "eslint src tools server --ext .js,.mjs --max-warnings 20",
+    "dev": "node tools/start-preview.mjs",
+    "build:web": "expo export --platform web --output-dir dist",
+    "build": "node tools/build-hosted-web.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/press-start-2p": "^0.2.3",
@@ -32,6 +35,7 @@
     "react": "18.3.1",
     "react-dom": "^18.3.1",
     "react-native": "0.76.9",
+    "react-native-svg": "15.8.0",
     "react-native-web": "^0.19.13",
     "three": "^0.170.0"
   },
@@ -39,7 +43,8 @@
     "@babel/core": "^7.25.2",
     "babel-preset-expo": "~12.0.0",
     "eslint": "^8.57.1",
-    "eslint-plugin-react-hooks": "^4.6.2"
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "sharp": "0.35.5"
   },
   "private": true
 }

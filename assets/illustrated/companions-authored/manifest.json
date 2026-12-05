@@ -1,0 +1,5171 @@
+{
+  "families": [
+    [
+      "sproutle",
+      "bloomtail",
+      "groveheart"
+    ],
+    [
+      "emberkit",
+      "pyrelynx",
+      "cindermane"
+    ],
+    [
+      "dewbble",
+      "tidewade",
+      "maelstride"
+    ],
+    [
+      "spinseed",
+      "whirlkey",
+      "samaraile"
+    ],
+    [
+      "bramblet",
+      "briarthicket",
+      "hedgeroot"
+    ],
+    [
+      "lanternbud",
+      "gleambud",
+      "grovelamp"
+    ],
+    [
+      "pebblepup",
+      "cairnhound",
+      "monolithound"
+    ],
+    [
+      "wispurr",
+      "galegait",
+      "skywhorl"
+    ],
+    [
+      "sporelet",
+      "mycobloom",
+      "canopore"
+    ],
+    [
+      "fernap",
+      "fiddlefrond",
+      "frondrest"
+    ],
+    [
+      "dapple",
+      "glimmoth",
+      "leaflight"
+    ],
+    [
+      "stillcup",
+      "dewbasin",
+      "rainhold"
+    ],
+    [
+      "pinepuff",
+      "rimecone",
+      "frostbough"
+    ],
+    [
+      "clinket",
+      "bellstride",
+      "canyonchime"
+    ],
+    [
+      "glintfoal",
+      "astramare",
+      "cometmane"
+    ],
+    [
+      "propfin",
+      "mangrusk",
+      "rootback"
+    ],
+    [
+      "zapram",
+      "voltibex",
+      "stormhorn"
+    ],
+    [
+      "nectlet",
+      "combwing",
+      "apiarch"
+    ],
+    [
+      "pipolyp",
+      "reeframble",
+      "coralith"
+    ],
+    [
+      "veilisk",
+      "duneshade",
+      "mirajinn"
+    ],
+    [
+      "plinkbat",
+      "cavernwing",
+      "rainvault"
+    ],
+    [
+      "burrcalf",
+      "thistlebuck",
+      "prairieguard"
+    ],
+    [
+      "prismink",
+      "aurorermine",
+      "polarveil"
+    ],
+    [
+      "kneebit",
+      "swampstride",
+      "cypressage"
+    ],
+    [
+      "roseling",
+      "facetram",
+      "quartzibex"
+    ],
+    [
+      "wicklet",
+      "willowisp",
+      "mereweaver"
+    ],
+    [
+      "sootfinch",
+      "ashlark",
+      "emberchorus"
+    ],
+    [
+      "budice",
+      "petalfloe",
+      "glacibloom"
+    ],
+    [
+      "niblet",
+      "cacaocrest",
+      "canopycacao"
+    ],
+    [
+      "siltip",
+      "marshcoil",
+      "estuaryn"
+    ],
+    [
+      "mistyak",
+      "cloudyak",
+      "skyburden"
+    ],
+    [
+      "twigglypt",
+      "ringback",
+      "chronotree"
+    ],
+    [
+      "glyphish",
+      "runefin",
+      "tideglyph"
+    ],
+    [
+      "knockit",
+      "bamboar",
+      "canebrute"
+    ],
+    [
+      "pepkit",
+      "capsiclaw",
+      "scovlion"
+    ],
+    [
+      "pebbloom",
+      "selencore",
+      "moonvault"
+    ],
+    [
+      "lotadpole",
+      "bloomnewt",
+      "lotosaur"
+    ],
+    [
+      "kernelit",
+      "millwing",
+      "harvestail"
+    ],
+    [
+      "conecko",
+      "barkglide",
+      "redwoodrake"
+    ],
+    [
+      "bloopot",
+      "vaportoise",
+      "geyshell"
+    ],
+    [
+      "figbat",
+      "orchardusk",
+      "noctifera"
+    ],
+    [
+      "ammonip",
+      "spiralisk",
+      "aeoncoil"
+    ],
+    [
+      "tinkid",
+      "alpengait",
+      "summitbell"
+    ],
+    [
+      "brineling",
+      "shoregleam",
+      "tidecrown"
+    ],
+    [
+      "dusthorn",
+      "mesaquill",
+      "suncerast"
+    ],
+    [
+      "mireblink",
+      "lunareed",
+      "fenoracle"
+    ],
+    [
+      "mumblewool",
+      "heatheram",
+      "moorwarden"
+    ],
+    [
+      "skiprock",
+      "basalisk",
+      "breakwater"
+    ],
+    [
+      "glimrice",
+      "paddyglow",
+      "terracelume"
+    ],
+    [
+      "rubblet",
+      "cairnstack",
+      "dolmenhold"
+    ],
+    [
+      "chockit",
+      "crackwedge",
+      "cliffchock"
+    ],
+    [
+      "facetel",
+      "prismore",
+      "quartzspire"
+    ],
+    [
+      "whistlet",
+      "reedgale",
+      "stormflute"
+    ],
+    [
+      "kitefin",
+      "ribbonsail",
+      "skysheet"
+    ],
+    [
+      "loftburr",
+      "driftpuff",
+      "cloudburr"
+    ],
+    [
+      "chipmagma",
+      "shardscale",
+      "obsidrake"
+    ],
+    [
+      "bellbun",
+      "chimehare",
+      "bloomrunner"
+    ],
+    [
+      "nailnut",
+      "ferracorn",
+      "ironstag"
+    ]
+  ],
+  "stationary_opponents": [
+    "sludgewad",
+    "nightsnooze",
+    "voidglyph",
+    "snoozeghoul",
+    "achefang",
+    "couchlurk",
+    "brinegnash",
+    "cindergrind",
+    "saltcramp",
+    "heatgrind",
+    "mirelurk",
+    "muterail",
+    "stillhoof",
+    "skipcomb",
+    "flathorn",
+    "rootrush"
+  ],
+  "sheets": [
+    {
+      "file": "starter-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-00.png",
+        "assets/illustrated/characters/coach-maple-default.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "The selected original front drawings of the three starters. Pixel clusters and local colors match Coach Maple.",
+      "sha256": "18acfc86a6fe850267de6db06176814f7955b86df42a7dbd7c078d333fa3db7f"
+    },
+    {
+      "file": "evolved-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-00.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn portraits sheets with measured idle and opposite-limb steps.",
+      "sha256": "228ad2eae6c0d9375e2a7acae8c66709aa7229151b30c70bbf024acb293f1fd2"
+    },
+    {
+      "file": "adult-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        422,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-00.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn portraits sheets with measured idle and opposite-limb steps.",
+      "sha256": "6ac7537655a2bcc1457a9b4487a451c51a2bebd21ebd2b3c95b4a6ccc5518226"
+    },
+    {
+      "file": "keeper-opponents.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "sludgewad",
+          "nightsnooze",
+          "voidglyph"
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn Sludgewad, Nightsnooze and Voidglyph at rest, used both beside the Keeper and across the battle floor.",
+      "sha256": "5cf8ac91e7fee0152b7c802bb3713a991d788701f35d876d99643c5e8b62974e"
+    },
+    {
+      "file": "starter-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ],
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ],
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn walks sheets with measured idle and opposite-limb steps.",
+      "sha256": "7330b19091511e4fb1e4298e2d963db7f052ef9d33b48741a55152d3e322c5b2"
+    },
+    {
+      "file": "starter-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ],
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ],
+        [
+          "sproutle",
+          "emberkit",
+          "dewbble"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn rear sheets with measured idle and opposite-limb steps.",
+      "sha256": "f931fb81fff65f274dc77370d48914f12ce4b6436efd6713d5f680dd0da40970"
+    },
+    {
+      "file": "evolved-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ],
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ],
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn walks sheets with measured idle and opposite-limb steps.",
+      "sha256": "228ad2eae6c0d9375e2a7acae8c66709aa7229151b30c70bbf024acb293f1fd2"
+    },
+    {
+      "file": "evolved-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ],
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ],
+        [
+          "bloomtail",
+          "pyrelynx",
+          "tidewade"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn rear sheets with measured idle and opposite-limb steps.",
+      "sha256": "4bf6e8b00c10cad77909470455e1ca1d6f1b19ac745167aff32b0ba19a48c64f"
+    },
+    {
+      "file": "adult-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ],
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ],
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        422,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn walks sheets with measured idle and opposite-limb steps.",
+      "sha256": "6ac7537655a2bcc1457a9b4487a451c51a2bebd21ebd2b3c95b4a6ccc5518226"
+    },
+    {
+      "file": "adult-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ],
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ],
+        [
+          "groveheart",
+          "cindermane",
+          "maelstride"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        831,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Drawn rear sheets with measured idle and opposite-limb steps.",
+      "sha256": "06ba0b7356c971d0789ae206edac323d8d1c4e27bd1bfc70be382df6448c833a"
+    },
+    {
+      "file": "roster-02-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "spinseed",
+          "whirlkey",
+          "samaraile"
+        ],
+        [
+          "bramblet",
+          "briarthicket",
+          "hedgeroot"
+        ],
+        [
+          "lanternbud",
+          "gleambud",
+          "grovelamp"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        835,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-02.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "b6f27415e747dbc0c8859a04f8224768127ac9f6ca471418197089c9e5604d85"
+    },
+    {
+      "file": "roster-02-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "spinseed",
+          "spinseed",
+          "spinseed"
+        ],
+        [
+          "whirlkey",
+          "whirlkey",
+          "whirlkey"
+        ],
+        [
+          "samaraile",
+          "samaraile",
+          "samaraile"
+        ],
+        [
+          "bramblet",
+          "bramblet",
+          "bramblet"
+        ],
+        [
+          "briarthicket",
+          "briarthicket",
+          "briarthicket"
+        ],
+        [
+          "hedgeroot",
+          "hedgeroot",
+          "hedgeroot"
+        ],
+        [
+          "lanternbud",
+          "lanternbud",
+          "lanternbud"
+        ],
+        [
+          "gleambud",
+          "gleambud",
+          "gleambud"
+        ],
+        [
+          "grovelamp",
+          "grovelamp",
+          "grovelamp"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        168,
+        331,
+        488,
+        664,
+        838,
+        1024,
+        1175,
+        1347,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-02.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "8b6fd6f13cd4a0f02c1b530034f0666f542af4ac15b9292cf2a1cabfd12af39e"
+    },
+    {
+      "file": "roster-02-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "spinseed",
+          "spinseed",
+          "spinseed"
+        ],
+        [
+          "whirlkey",
+          "whirlkey",
+          "whirlkey"
+        ],
+        [
+          "samaraile",
+          "samaraile",
+          "samaraile"
+        ],
+        [
+          "bramblet",
+          "bramblet",
+          "bramblet"
+        ],
+        [
+          "briarthicket",
+          "briarthicket",
+          "briarthicket"
+        ],
+        [
+          "hedgeroot",
+          "hedgeroot",
+          "hedgeroot"
+        ],
+        [
+          "lanternbud",
+          "lanternbud",
+          "lanternbud"
+        ],
+        [
+          "gleambud",
+          "gleambud",
+          "gleambud"
+        ],
+        [
+          "grovelamp",
+          "grovelamp",
+          "grovelamp"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        190,
+        356,
+        516,
+        683,
+        842,
+        1024,
+        1183,
+        1351,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-02.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "4b50883fd6232ae10f3d43dc75b61ae9e3c7d5675e20231361224ec8fb59b122"
+    },
+    {
+      "file": "grove-opponents.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "snoozeghoul",
+          "achefang",
+          "couchlurk"
+        ],
+        [
+          "brinegnash",
+          "cindergrind",
+          "saltcramp"
+        ]
+      ],
+      "x_edges": [
+        0,
+        512,
+        1024,
+        1536
+      ],
+      "y_edges": [
+        0,
+        512,
+        1024
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-19.png",
+        "assets/illustrated/companions-v2/sheet-20.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "09e5dc64b738530961e8d0703d9374f73b60dfcc3bac648049781f77b7af35a1"
+    },
+    {
+      "file": "horizon-opponents-a.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "heatgrind",
+          "mirelurk",
+          "muterail"
+        ],
+        [
+          "stillhoof",
+          "skipcomb",
+          "flathorn"
+        ]
+      ],
+      "x_edges": [
+        0,
+        512,
+        1024,
+        1536
+      ],
+      "y_edges": [
+        0,
+        512,
+        1024
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-19.png",
+        "assets/illustrated/companions-v2/sheet-20.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "94c012aa2b64a5f41f23ae590223b7106cfd4ad9ce56a7a8f08935e5351e4cd4"
+    },
+    {
+      "file": "horizon-opponent-rootrush.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "rootrush"
+        ]
+      ],
+      "x_edges": [
+        0,
+        1254
+      ],
+      "y_edges": [
+        0,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-19.png",
+        "assets/illustrated/companions-v2/sheet-20.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "233bfe0430bb0388ef0ae19762f34dbc59e8e2bc08f5c102f969fea1b1c27e0c"
+    },
+    {
+      "file": "roster-01-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "pebblepup",
+          "cairnhound",
+          "monolithound"
+        ],
+        [
+          "wispurr",
+          "galegait",
+          "skywhorl"
+        ],
+        [
+          "sporelet",
+          "mycobloom",
+          "canopore"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        825,
+        1254
+      ],
+      "y_edges": [
+        0,
+        412,
+        788,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-01.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "30811dd325dcdd564fbb7bf1ff7c00ec936494f4b68ccb2d9ea92a8dfad6fa9e"
+    },
+    {
+      "file": "roster-01-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "pebblepup",
+          "pebblepup",
+          "pebblepup"
+        ],
+        [
+          "cairnhound",
+          "cairnhound",
+          "cairnhound"
+        ],
+        [
+          "monolithound",
+          "monolithound",
+          "monolithound"
+        ],
+        [
+          "wispurr",
+          "wispurr",
+          "wispurr"
+        ],
+        [
+          "galegait",
+          "galegait",
+          "galegait"
+        ],
+        [
+          "skywhorl",
+          "skywhorl",
+          "skywhorl"
+        ],
+        [
+          "sporelet",
+          "sporelet",
+          "sporelet"
+        ],
+        [
+          "mycobloom",
+          "mycobloom",
+          "mycobloom"
+        ],
+        [
+          "canopore",
+          "canopore",
+          "canopore"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        681,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        512,
+        680,
+        820,
+        980,
+        1134,
+        1324,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-01.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "a9d799c4cf96abcf5587d6b67e0ecda38a0bd126454ccda8279c7d44a8ca3d90"
+    },
+    {
+      "file": "roster-01-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "pebblepup",
+          "pebblepup",
+          "pebblepup"
+        ],
+        [
+          "cairnhound",
+          "cairnhound",
+          "cairnhound"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          "wispurr",
+          "wispurr",
+          "wispurr"
+        ],
+        [
+          "galegait",
+          "galegait",
+          "galegait"
+        ],
+        [
+          "skywhorl",
+          "skywhorl",
+          "skywhorl"
+        ],
+        [
+          "sporelet",
+          "sporelet",
+          "sporelet"
+        ],
+        [
+          "mycobloom",
+          "mycobloom",
+          "mycobloom"
+        ],
+        [
+          "canopore",
+          "canopore",
+          "canopore"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        342,
+        513,
+        683,
+        834,
+        986,
+        1139,
+        1314,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-01.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "e4ceebcba4721e3c43705e4df4768c1bd4b8fbddec6dee3d864606b31f668aa6"
+    },
+    {
+      "file": "roster-05-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "fernap",
+          "fiddlefrond",
+          "frondrest"
+        ],
+        [
+          "dapple",
+          "glimmoth",
+          "leaflight"
+        ],
+        [
+          "stillcup",
+          "dewbasin",
+          "rainhold"
+        ]
+      ],
+      "x_edges": [
+        0,
+        412,
+        791,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        806,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-05.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "e033988d3930e6627f95b5ec6ffe7850c6bfde76187d5078453164b323a25bad"
+    },
+    {
+      "file": "roster-05-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "fernap",
+          "fernap",
+          "fernap"
+        ],
+        [
+          "fiddlefrond",
+          "fiddlefrond",
+          "fiddlefrond"
+        ],
+        [
+          "frondrest",
+          "frondrest",
+          "frondrest"
+        ],
+        [
+          "dapple",
+          "dapple",
+          "dapple"
+        ],
+        [
+          "glimmoth",
+          "glimmoth",
+          "glimmoth"
+        ],
+        [
+          "leaflight",
+          "leaflight",
+          "leaflight"
+        ],
+        [
+          "stillcup",
+          "stillcup",
+          "stillcup"
+        ],
+        [
+          "dewbasin",
+          "dewbasin",
+          "dewbasin"
+        ],
+        [
+          "rainhold",
+          "rainhold",
+          "rainhold"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        519,
+        678,
+        838,
+        1012,
+        1152,
+        1325,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-05.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "f3d196151079dd89a2bcc8d5cae5491f19c67b4a29d6ec85192679b1c45d4995"
+    },
+    {
+      "file": "roster-05-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "fernap",
+          "fernap",
+          "fernap"
+        ],
+        [
+          "fiddlefrond",
+          "fiddlefrond",
+          "fiddlefrond"
+        ],
+        [
+          "frondrest",
+          "frondrest",
+          "frondrest"
+        ],
+        [
+          "dapple",
+          "dapple",
+          "dapple"
+        ],
+        [
+          "glimmoth",
+          "glimmoth",
+          "glimmoth"
+        ],
+        [
+          "leaflight",
+          "leaflight",
+          "leaflight"
+        ],
+        [
+          "stillcup",
+          "stillcup",
+          "stillcup"
+        ],
+        [
+          "dewbasin",
+          "dewbasin",
+          "dewbasin"
+        ],
+        [
+          "rainhold",
+          "rainhold",
+          "rainhold"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        354,
+        543,
+        696,
+        853,
+        1014,
+        1159,
+        1332,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-05.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "4f9d7caf1c958bda697de7a7b999daa9db994339bc5c22e2571b4a1ee8266340"
+    },
+    {
+      "file": "roster-07-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "pinepuff",
+          null,
+          null
+        ],
+        [
+          "rimecone",
+          null,
+          null
+        ],
+        [
+          "frostbough",
+          null,
+          null
+        ],
+        [
+          "clinket",
+          null,
+          null
+        ],
+        [
+          "bellstride",
+          null,
+          null
+        ],
+        [
+          "canyonchime",
+          null,
+          null
+        ],
+        [
+          "glintfoal",
+          null,
+          null
+        ],
+        [
+          "astramare",
+          null,
+          null
+        ],
+        [
+          "cometmane",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        345,
+        521,
+        686,
+        853,
+        1024,
+        1183,
+        1350,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-07.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "2c6d06b225fef1d1b006818127aed72a1fe63e5572116ea3b1078783525fb58c"
+    },
+    {
+      "file": "roster-07-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "pinepuff",
+          "pinepuff",
+          "pinepuff"
+        ],
+        [
+          "rimecone",
+          "rimecone",
+          "rimecone"
+        ],
+        [
+          "frostbough",
+          "frostbough",
+          "frostbough"
+        ],
+        [
+          "clinket",
+          "clinket",
+          "clinket"
+        ],
+        [
+          "bellstride",
+          "bellstride",
+          "bellstride"
+        ],
+        [
+          "canyonchime",
+          "canyonchime",
+          "canyonchime"
+        ],
+        [
+          "glintfoal",
+          "glintfoal",
+          "glintfoal"
+        ],
+        [
+          "astramare",
+          "astramare",
+          "astramare"
+        ],
+        [
+          "cometmane",
+          "cometmane",
+          "cometmane"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        345,
+        521,
+        686,
+        853,
+        1024,
+        1183,
+        1350,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-07.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "2c6d06b225fef1d1b006818127aed72a1fe63e5572116ea3b1078783525fb58c"
+    },
+    {
+      "file": "roster-07-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "pinepuff",
+          "pinepuff",
+          "pinepuff"
+        ],
+        [
+          "rimecone",
+          "rimecone",
+          "rimecone"
+        ],
+        [
+          "frostbough",
+          "frostbough",
+          "frostbough"
+        ],
+        [
+          "clinket",
+          "clinket",
+          "clinket"
+        ],
+        [
+          "bellstride",
+          "bellstride",
+          "bellstride"
+        ],
+        [
+          "canyonchime",
+          "canyonchime",
+          "canyonchime"
+        ],
+        [
+          "glintfoal",
+          "glintfoal",
+          "glintfoal"
+        ],
+        [
+          "astramare",
+          "astramare",
+          "astramare"
+        ],
+        [
+          "cometmane",
+          "cometmane",
+          "cometmane"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        344,
+        520,
+        694,
+        853,
+        1017,
+        1172,
+        1341,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-07.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "789284e03695a5b191d57a1db53f1265ce784eb353de030d7972b3a3c63cd6b7"
+    },
+    {
+      "file": "roster-08-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "propfin",
+          null,
+          null
+        ],
+        [
+          "mangrusk",
+          null,
+          null
+        ],
+        [
+          "rootback",
+          null,
+          null
+        ],
+        [
+          "zapram",
+          null,
+          null
+        ],
+        [
+          "voltibex",
+          null,
+          null
+        ],
+        [
+          "stormhorn",
+          null,
+          null
+        ],
+        [
+          "nectlet",
+          null,
+          null
+        ],
+        [
+          "combwing",
+          null,
+          null
+        ],
+        [
+          "apiarch",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        680,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        336,
+        508,
+        670,
+        847,
+        1020,
+        1177,
+        1343,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-08.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "9ec1acb012d28665f64b9ec4af877c4dad3295d24f01e024d27fc0d1a38854e2"
+    },
+    {
+      "file": "roster-08-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "propfin",
+          "propfin",
+          "propfin"
+        ],
+        [
+          "mangrusk",
+          "mangrusk",
+          "mangrusk"
+        ],
+        [
+          "rootback",
+          "rootback",
+          "rootback"
+        ],
+        [
+          "zapram",
+          "zapram",
+          "zapram"
+        ],
+        [
+          "voltibex",
+          "voltibex",
+          "voltibex"
+        ],
+        [
+          "stormhorn",
+          "stormhorn",
+          "stormhorn"
+        ],
+        [
+          "nectlet",
+          "nectlet",
+          "nectlet"
+        ],
+        [
+          "combwing",
+          "combwing",
+          "combwing"
+        ],
+        [
+          "apiarch",
+          "apiarch",
+          "apiarch"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        680,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        336,
+        508,
+        670,
+        847,
+        1020,
+        1177,
+        1343,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-08.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "9ec1acb012d28665f64b9ec4af877c4dad3295d24f01e024d27fc0d1a38854e2"
+    },
+    {
+      "file": "roster-08-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "propfin",
+          "propfin",
+          "propfin"
+        ],
+        [
+          "mangrusk",
+          "mangrusk",
+          "mangrusk"
+        ],
+        [
+          "rootback",
+          "rootback",
+          "rootback"
+        ],
+        [
+          "zapram",
+          "zapram",
+          "zapram"
+        ],
+        [
+          "voltibex",
+          "voltibex",
+          "voltibex"
+        ],
+        [
+          "stormhorn",
+          "stormhorn",
+          "stormhorn"
+        ],
+        [
+          "nectlet",
+          "nectlet",
+          "nectlet"
+        ],
+        [
+          "combwing",
+          "combwing",
+          "combwing"
+        ],
+        [
+          "apiarch",
+          "apiarch",
+          "apiarch"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "column_y_edges": [
+        [
+          0,
+          171,
+          348,
+          522,
+          701,
+          883,
+          1059,
+          1225,
+          1365,
+          1536
+        ],
+        [
+          0,
+          172,
+          350,
+          524,
+          701,
+          883,
+          1059,
+          1225,
+          1365,
+          1536
+        ],
+        [
+          0,
+          172,
+          348,
+          528,
+          701,
+          883,
+          1059,
+          1225,
+          1365,
+          1536
+        ]
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-08.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "ac1d77027712e29c4565022eb5893cfdc9c9225c7d8e9b7bf790db1a1fe156aa"
+    },
+    {
+      "file": "roster-10-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "pipolyp",
+          null,
+          null
+        ],
+        [
+          "reeframble",
+          null,
+          null
+        ],
+        [
+          "coralith",
+          null,
+          null
+        ],
+        [
+          "veilisk",
+          null,
+          null
+        ],
+        [
+          "duneshade",
+          null,
+          null
+        ],
+        [
+          "mirajinn",
+          null,
+          null
+        ],
+        [
+          "plinkbat",
+          null,
+          null
+        ],
+        [
+          "cavernwing",
+          null,
+          null
+        ],
+        [
+          "rainvault",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        512,
+        683,
+        815,
+        1011,
+        1164,
+        1302,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-10.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "e67fb6f6b36535157fc07f1b6f7591f5962d9d4a7bc5a2aa7bdbcfd51f0497b8"
+    },
+    {
+      "file": "roster-10-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "pipolyp",
+          "pipolyp",
+          "pipolyp"
+        ],
+        [
+          "reeframble",
+          "reeframble",
+          "reeframble"
+        ],
+        [
+          "coralith",
+          "coralith",
+          "coralith"
+        ],
+        [
+          "veilisk",
+          "veilisk",
+          "veilisk"
+        ],
+        [
+          "duneshade",
+          "duneshade",
+          "duneshade"
+        ],
+        [
+          "mirajinn",
+          "mirajinn",
+          "mirajinn"
+        ],
+        [
+          "plinkbat",
+          "plinkbat",
+          "plinkbat"
+        ],
+        [
+          "cavernwing",
+          "cavernwing",
+          "cavernwing"
+        ],
+        [
+          "rainvault",
+          "rainvault",
+          "rainvault"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        512,
+        683,
+        815,
+        1011,
+        1164,
+        1302,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-10.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "e67fb6f6b36535157fc07f1b6f7591f5962d9d4a7bc5a2aa7bdbcfd51f0497b8"
+    },
+    {
+      "file": "roster-10-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "pipolyp",
+          "pipolyp",
+          "pipolyp"
+        ],
+        [
+          "reeframble",
+          "reeframble",
+          "reeframble"
+        ],
+        [
+          "coralith",
+          "coralith",
+          "coralith"
+        ],
+        [
+          "veilisk",
+          "veilisk",
+          "veilisk"
+        ],
+        [
+          "duneshade",
+          "duneshade",
+          "duneshade"
+        ],
+        [
+          "mirajinn",
+          "mirajinn",
+          "mirajinn"
+        ],
+        [
+          "plinkbat",
+          "plinkbat",
+          "plinkbat"
+        ],
+        [
+          "cavernwing",
+          "cavernwing",
+          "cavernwing"
+        ],
+        [
+          "rainvault",
+          "rainvault",
+          "rainvault"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        183,
+        357,
+        549,
+        707,
+        881,
+        1039,
+        1189,
+        1339,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-10.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "319fa9aeb2d85da88604917b73270c5f7d9d733ed448c5c533d820cc5ee7deed"
+    },
+    {
+      "file": "roster-11-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "burrcalf",
+          null,
+          null
+        ],
+        [
+          "thistlebuck",
+          null,
+          null
+        ],
+        [
+          "prairieguard",
+          null,
+          null
+        ],
+        [
+          "prismink",
+          null,
+          null
+        ],
+        [
+          "aurorermine",
+          null,
+          null
+        ],
+        [
+          "polarveil",
+          null,
+          null
+        ],
+        [
+          "kneebit",
+          null,
+          null
+        ],
+        [
+          "swampstride",
+          null,
+          null
+        ],
+        [
+          "cypressage",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        180,
+        384,
+        553,
+        706,
+        853,
+        1039,
+        1195,
+        1353,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-11.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "a8a2fe09a87b007a14308047217063682613a471d7b4d0509e6508d69bf1c215"
+    },
+    {
+      "file": "roster-11-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "burrcalf",
+          "burrcalf",
+          "burrcalf"
+        ],
+        [
+          "thistlebuck",
+          "thistlebuck",
+          "thistlebuck"
+        ],
+        [
+          "prairieguard",
+          "prairieguard",
+          "prairieguard"
+        ],
+        [
+          "prismink",
+          "prismink",
+          "prismink"
+        ],
+        [
+          "aurorermine",
+          "aurorermine",
+          "aurorermine"
+        ],
+        [
+          "polarveil",
+          "polarveil",
+          "polarveil"
+        ],
+        [
+          "kneebit",
+          "kneebit",
+          "kneebit"
+        ],
+        [
+          "swampstride",
+          "swampstride",
+          "swampstride"
+        ],
+        [
+          "cypressage",
+          "cypressage",
+          "cypressage"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        180,
+        384,
+        553,
+        706,
+        853,
+        1039,
+        1195,
+        1353,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-11.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "a8a2fe09a87b007a14308047217063682613a471d7b4d0509e6508d69bf1c215"
+    },
+    {
+      "file": "roster-11-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "burrcalf",
+          "burrcalf",
+          "burrcalf"
+        ],
+        [
+          "thistlebuck",
+          "thistlebuck",
+          "thistlebuck"
+        ],
+        [
+          "prairieguard",
+          "prairieguard",
+          "prairieguard"
+        ],
+        [
+          "prismink",
+          "prismink",
+          "prismink"
+        ],
+        [
+          "aurorermine",
+          "aurorermine",
+          "aurorermine"
+        ],
+        [
+          "polarveil",
+          "polarveil",
+          "polarveil"
+        ],
+        [
+          "kneebit",
+          "kneebit",
+          "kneebit"
+        ],
+        [
+          "swampstride",
+          "swampstride",
+          "swampstride"
+        ],
+        [
+          "cypressage",
+          "cypressage",
+          "cypressage"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        173,
+        354,
+        530,
+        698,
+        861,
+        1027,
+        1180,
+        1353,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-11.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "0c82b414acb33ef4190ce1ddfdc7f33eaf20f670d50a66c617e00984deb646d7"
+    },
+    {
+      "file": "roster-13-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "roseling",
+          null,
+          null
+        ],
+        [
+          "facetram",
+          null,
+          null
+        ],
+        [
+          "quartzibex",
+          null,
+          null
+        ],
+        [
+          "wicklet",
+          null,
+          null
+        ],
+        [
+          "willowisp",
+          null,
+          null
+        ],
+        [
+          "mereweaver",
+          null,
+          null
+        ],
+        [
+          "sootfinch",
+          null,
+          null
+        ],
+        [
+          "ashlark",
+          null,
+          null
+        ],
+        [
+          "emberchorus",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        177,
+        358,
+        542,
+        706,
+        872,
+        1022,
+        1181,
+        1348,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-13.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "29af75bf741a45c09bec2769ec06853d4fef8ed37e091bcfbfcd031b73d571c0"
+    },
+    {
+      "file": "roster-13-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "roseling",
+          "roseling",
+          "roseling"
+        ],
+        [
+          "facetram",
+          "facetram",
+          "facetram"
+        ],
+        [
+          "quartzibex",
+          "quartzibex",
+          "quartzibex"
+        ],
+        [
+          "wicklet",
+          "wicklet",
+          "wicklet"
+        ],
+        [
+          "willowisp",
+          "willowisp",
+          "willowisp"
+        ],
+        [
+          "mereweaver",
+          "mereweaver",
+          "mereweaver"
+        ],
+        [
+          "sootfinch",
+          "sootfinch",
+          "sootfinch"
+        ],
+        [
+          "ashlark",
+          "ashlark",
+          "ashlark"
+        ],
+        [
+          "emberchorus",
+          "emberchorus",
+          "emberchorus"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        177,
+        358,
+        542,
+        706,
+        872,
+        1022,
+        1181,
+        1348,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-13.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "29af75bf741a45c09bec2769ec06853d4fef8ed37e091bcfbfcd031b73d571c0"
+    },
+    {
+      "file": "roster-13-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "roseling",
+          "roseling",
+          "roseling"
+        ],
+        [
+          "facetram",
+          "facetram",
+          "facetram"
+        ],
+        [
+          "quartzibex",
+          "quartzibex",
+          "quartzibex"
+        ],
+        [
+          "wicklet",
+          "wicklet",
+          "wicklet"
+        ],
+        [
+          "willowisp",
+          "willowisp",
+          "willowisp"
+        ],
+        [
+          "mereweaver",
+          "mereweaver",
+          "mereweaver"
+        ],
+        [
+          "sootfinch",
+          "sootfinch",
+          "sootfinch"
+        ],
+        [
+          "ashlark",
+          "ashlark",
+          "ashlark"
+        ],
+        [
+          "emberchorus",
+          "emberchorus",
+          "emberchorus"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        190,
+        375,
+        561,
+        720,
+        880,
+        1040,
+        1195,
+        1358,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-13.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "9f8791e50534820c40858390ce0d5969570624ab48cd8b20eb58414bea3325e5"
+    },
+    {
+      "file": "roster-14-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "budice",
+          null,
+          null
+        ],
+        [
+          "petalfloe",
+          null,
+          null
+        ],
+        [
+          "glacibloom",
+          null,
+          null
+        ],
+        [
+          "niblet",
+          null,
+          null
+        ],
+        [
+          "cacaocrest",
+          null,
+          null
+        ],
+        [
+          "canopycacao",
+          null,
+          null
+        ],
+        [
+          "siltip",
+          null,
+          null
+        ],
+        [
+          "marshcoil",
+          null,
+          null
+        ],
+        [
+          "estuaryn",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        667,
+        1024
+      ],
+      "y_edges": [
+        0,
+        170,
+        341,
+        512,
+        683,
+        848,
+        1013,
+        1162,
+        1326,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-14.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "195555bef819867acf7efa5765bd51511d44a9644a70c0d8c034cf5a7f28a9a2"
+    },
+    {
+      "file": "roster-14-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "budice",
+          "budice",
+          "budice"
+        ],
+        [
+          "petalfloe",
+          "petalfloe",
+          "petalfloe"
+        ],
+        [
+          "glacibloom",
+          "glacibloom",
+          "glacibloom"
+        ],
+        [
+          "niblet",
+          "niblet",
+          "niblet"
+        ],
+        [
+          "cacaocrest",
+          "cacaocrest",
+          "cacaocrest"
+        ],
+        [
+          "canopycacao",
+          "canopycacao",
+          "canopycacao"
+        ],
+        [
+          "siltip",
+          "siltip",
+          "siltip"
+        ],
+        [
+          "marshcoil",
+          "marshcoil",
+          "marshcoil"
+        ],
+        [
+          "estuaryn",
+          "estuaryn",
+          "estuaryn"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        667,
+        1024
+      ],
+      "y_edges": [
+        0,
+        170,
+        341,
+        512,
+        683,
+        848,
+        1013,
+        1162,
+        1326,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-14.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "195555bef819867acf7efa5765bd51511d44a9644a70c0d8c034cf5a7f28a9a2"
+    },
+    {
+      "file": "roster-14-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "budice",
+          "budice",
+          "budice"
+        ],
+        [
+          "petalfloe",
+          "petalfloe",
+          "petalfloe"
+        ],
+        [
+          "glacibloom",
+          "glacibloom",
+          "glacibloom"
+        ],
+        [
+          "niblet",
+          "niblet",
+          "niblet"
+        ],
+        [
+          "cacaocrest",
+          "cacaocrest",
+          "cacaocrest"
+        ],
+        [
+          "canopycacao",
+          "canopycacao",
+          "canopycacao"
+        ],
+        [
+          "siltip",
+          "siltip",
+          "siltip"
+        ],
+        [
+          "marshcoil",
+          "marshcoil",
+          "marshcoil"
+        ],
+        [
+          "estuaryn",
+          "estuaryn",
+          "estuaryn"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        349,
+        522,
+        693,
+        860,
+        1027,
+        1194,
+        1365,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-14.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "b39f5a3a59b779d9ab4079d8c7608b39683fb49f481472093d9cc4b36cf70a86"
+    },
+    {
+      "file": "roster-15-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "mistyak",
+          null,
+          null
+        ],
+        [
+          "cloudyak",
+          null,
+          null
+        ],
+        [
+          "skyburden",
+          null,
+          null
+        ],
+        [
+          "twigglypt",
+          null,
+          null
+        ],
+        [
+          "ringback",
+          null,
+          null
+        ],
+        [
+          "chronotree",
+          null,
+          null
+        ],
+        [
+          "glyphish",
+          null,
+          null
+        ],
+        [
+          "runefin",
+          null,
+          null
+        ],
+        [
+          "tideglyph",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        176,
+        341,
+        509,
+        683,
+        828,
+        1021,
+        1168,
+        1335,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-15.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "57024ed57c005e25b165199cd6497073392885642ec1333be3432f90672c4f41"
+    },
+    {
+      "file": "roster-15-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "mistyak",
+          "mistyak",
+          "mistyak"
+        ],
+        [
+          "cloudyak",
+          "cloudyak",
+          "cloudyak"
+        ],
+        [
+          "skyburden",
+          "skyburden",
+          "skyburden"
+        ],
+        [
+          "twigglypt",
+          "twigglypt",
+          "twigglypt"
+        ],
+        [
+          "ringback",
+          "ringback",
+          "ringback"
+        ],
+        [
+          "chronotree",
+          "chronotree",
+          "chronotree"
+        ],
+        [
+          "glyphish",
+          "glyphish",
+          "glyphish"
+        ],
+        [
+          "runefin",
+          "runefin",
+          "runefin"
+        ],
+        [
+          "tideglyph",
+          "tideglyph",
+          "tideglyph"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        176,
+        341,
+        509,
+        683,
+        828,
+        1021,
+        1168,
+        1335,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-15.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "57024ed57c005e25b165199cd6497073392885642ec1333be3432f90672c4f41"
+    },
+    {
+      "file": "roster-15-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "mistyak",
+          "mistyak",
+          "mistyak"
+        ],
+        [
+          "cloudyak",
+          "cloudyak",
+          "cloudyak"
+        ],
+        [
+          "skyburden",
+          "skyburden",
+          "skyburden"
+        ],
+        [
+          "twigglypt",
+          "twigglypt",
+          "twigglypt"
+        ],
+        [
+          "ringback",
+          "ringback",
+          "ringback"
+        ],
+        [
+          "chronotree",
+          "chronotree",
+          "chronotree"
+        ],
+        [
+          "glyphish",
+          "glyphish",
+          "glyphish"
+        ],
+        [
+          "runefin",
+          "runefin",
+          "runefin"
+        ],
+        [
+          "tideglyph",
+          "tideglyph",
+          "tideglyph"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        173,
+        358,
+        532,
+        700,
+        862,
+        1024,
+        1159,
+        1332,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-15.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "fef0c2fb4f09c620d3d3085d3b343e96caa458cc8f14c787699d8f4e1e5c0893"
+    },
+    {
+      "file": "roster-16-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "knockit",
+          null,
+          null
+        ],
+        [
+          "bamboar",
+          null,
+          null
+        ],
+        [
+          "canebrute",
+          null,
+          null
+        ],
+        [
+          "pepkit",
+          null,
+          null
+        ],
+        [
+          "capsiclaw",
+          null,
+          null
+        ],
+        [
+          "scovlion",
+          null,
+          null
+        ],
+        [
+          "pebbloom",
+          null,
+          null
+        ],
+        [
+          "selencore",
+          null,
+          null
+        ],
+        [
+          "moonvault",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        192,
+        368,
+        534,
+        705,
+        863,
+        1030,
+        1195,
+        1353,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-16.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "95bd2479887815d778d02546e6a6a624f268f48851014d011d528c98d597711a"
+    },
+    {
+      "file": "roster-16-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "knockit",
+          "knockit",
+          "knockit"
+        ],
+        [
+          "bamboar",
+          "bamboar",
+          "bamboar"
+        ],
+        [
+          "canebrute",
+          "canebrute",
+          "canebrute"
+        ],
+        [
+          "pepkit",
+          "pepkit",
+          "pepkit"
+        ],
+        [
+          "capsiclaw",
+          "capsiclaw",
+          "capsiclaw"
+        ],
+        [
+          "scovlion",
+          "scovlion",
+          "scovlion"
+        ],
+        [
+          "pebbloom",
+          "pebbloom",
+          "pebbloom"
+        ],
+        [
+          "selencore",
+          "selencore",
+          "selencore"
+        ],
+        [
+          "moonvault",
+          "moonvault",
+          "moonvault"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        192,
+        368,
+        534,
+        705,
+        863,
+        1030,
+        1195,
+        1353,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-16.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "95bd2479887815d778d02546e6a6a624f268f48851014d011d528c98d597711a"
+    },
+    {
+      "file": "roster-16-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "knockit",
+          "knockit",
+          "knockit"
+        ],
+        [
+          "bamboar",
+          "bamboar",
+          "bamboar"
+        ],
+        [
+          "canebrute",
+          "canebrute",
+          "canebrute"
+        ],
+        [
+          "pepkit",
+          "pepkit",
+          "pepkit"
+        ],
+        [
+          "capsiclaw",
+          "capsiclaw",
+          "capsiclaw"
+        ],
+        [
+          "scovlion",
+          "scovlion",
+          "scovlion"
+        ],
+        [
+          "pebbloom",
+          "pebbloom",
+          "pebbloom"
+        ],
+        [
+          "selencore",
+          "selencore",
+          "selencore"
+        ],
+        [
+          "moonvault",
+          "moonvault",
+          "moonvault"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        185,
+        378,
+        563,
+        738,
+        897,
+        1065,
+        1219,
+        1379,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-16.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "e924a235ea6621bbc917abba7e5ec0dbf40afa87e64d6a2a8a073386f3397006"
+    },
+    {
+      "file": "roster-17-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "lotadpole",
+          null,
+          null
+        ],
+        [
+          "bloomnewt",
+          null,
+          null
+        ],
+        [
+          "lotosaur",
+          null,
+          null
+        ],
+        [
+          "kernelit",
+          null,
+          null
+        ],
+        [
+          "millwing",
+          null,
+          null
+        ],
+        [
+          "harvestail",
+          null,
+          null
+        ],
+        [
+          "conecko",
+          null,
+          null
+        ],
+        [
+          "barkglide",
+          null,
+          null
+        ],
+        [
+          "redwoodrake",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        331,
+        531,
+        683,
+        853,
+        1004,
+        1189,
+        1315,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-17.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "48c6d6182b12e3dd4e49b8e11cd74051265160023f2773c2fa041173c38283ed"
+    },
+    {
+      "file": "roster-17-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "lotadpole",
+          "lotadpole",
+          "lotadpole"
+        ],
+        [
+          "bloomnewt",
+          "bloomnewt",
+          "bloomnewt"
+        ],
+        [
+          "lotosaur",
+          "lotosaur",
+          "lotosaur"
+        ],
+        [
+          "kernelit",
+          "kernelit",
+          "kernelit"
+        ],
+        [
+          "millwing",
+          "millwing",
+          "millwing"
+        ],
+        [
+          "harvestail",
+          "harvestail",
+          "harvestail"
+        ],
+        [
+          "conecko",
+          "conecko",
+          "conecko"
+        ],
+        [
+          "barkglide",
+          "barkglide",
+          "barkglide"
+        ],
+        [
+          "redwoodrake",
+          "redwoodrake",
+          "redwoodrake"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        331,
+        531,
+        683,
+        853,
+        1004,
+        1189,
+        1315,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-17.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "48c6d6182b12e3dd4e49b8e11cd74051265160023f2773c2fa041173c38283ed"
+    },
+    {
+      "file": "roster-17-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "lotadpole",
+          "lotadpole",
+          "lotadpole"
+        ],
+        [
+          "bloomnewt",
+          "bloomnewt",
+          "bloomnewt"
+        ],
+        [
+          "lotosaur",
+          "lotosaur",
+          "lotosaur"
+        ],
+        [
+          "kernelit",
+          "kernelit",
+          "kernelit"
+        ],
+        [
+          "millwing",
+          "millwing",
+          "millwing"
+        ],
+        [
+          "harvestail",
+          "harvestail",
+          "harvestail"
+        ],
+        [
+          "conecko",
+          "conecko",
+          "conecko"
+        ],
+        [
+          "barkglide",
+          "barkglide",
+          "barkglide"
+        ],
+        [
+          "redwoodrake",
+          "redwoodrake",
+          "redwoodrake"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        676,
+        1024
+      ],
+      "y_edges": [
+        0,
+        179,
+        356,
+        540,
+        682,
+        830,
+        975,
+        1138,
+        1320,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-17.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "65516bc3e80943955b333be36d135e91135e1a32bbecccc22b9e945bb527216f"
+    },
+    {
+      "file": "roster-18-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "bloopot",
+          null,
+          null
+        ],
+        [
+          "vaportoise",
+          null,
+          null
+        ],
+        [
+          "geyshell",
+          null,
+          null
+        ],
+        [
+          "figbat",
+          null,
+          null
+        ],
+        [
+          "orchardusk",
+          null,
+          null
+        ],
+        [
+          "noctifera",
+          null,
+          null
+        ],
+        [
+          "ammonip",
+          null,
+          null
+        ],
+        [
+          "spiralisk",
+          null,
+          null
+        ],
+        [
+          "aeoncoil",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        193,
+        361,
+        550,
+        689,
+        857,
+        1021,
+        1184,
+        1336,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-18.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "9a10511a9ccc31cb9efd813d55809100f2f2f574c97f0b0c32f476ef90f07b36"
+    },
+    {
+      "file": "roster-18-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "bloopot",
+          "bloopot",
+          "bloopot"
+        ],
+        [
+          "vaportoise",
+          "vaportoise",
+          "vaportoise"
+        ],
+        [
+          "geyshell",
+          "geyshell",
+          "geyshell"
+        ],
+        [
+          "figbat",
+          "figbat",
+          "figbat"
+        ],
+        [
+          "orchardusk",
+          "orchardusk",
+          "orchardusk"
+        ],
+        [
+          "noctifera",
+          "noctifera",
+          "noctifera"
+        ],
+        [
+          "ammonip",
+          "ammonip",
+          "ammonip"
+        ],
+        [
+          "spiralisk",
+          "spiralisk",
+          "spiralisk"
+        ],
+        [
+          "aeoncoil",
+          "aeoncoil",
+          "aeoncoil"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        193,
+        361,
+        550,
+        689,
+        857,
+        1021,
+        1184,
+        1336,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-18.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "9a10511a9ccc31cb9efd813d55809100f2f2f574c97f0b0c32f476ef90f07b36"
+    },
+    {
+      "file": "roster-18-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "bloopot",
+          "bloopot",
+          "bloopot"
+        ],
+        [
+          "vaportoise",
+          "vaportoise",
+          "vaportoise"
+        ],
+        [
+          "geyshell",
+          "geyshell",
+          "geyshell"
+        ],
+        [
+          "figbat",
+          "figbat",
+          "figbat"
+        ],
+        [
+          "orchardusk",
+          "orchardusk",
+          "orchardusk"
+        ],
+        [
+          "noctifera",
+          "noctifera",
+          "noctifera"
+        ],
+        [
+          "ammonip",
+          "ammonip",
+          "ammonip"
+        ],
+        [
+          "spiralisk",
+          "spiralisk",
+          "spiralisk"
+        ],
+        [
+          "aeoncoil",
+          "aeoncoil",
+          "aeoncoil"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        209,
+        367,
+        554,
+        695,
+        866,
+        1018,
+        1175,
+        1345,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-18.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "35fb9f735fbda32032ac87fc2bd40952b065b78d17f214df9404f9c0f59a2524"
+    },
+    {
+      "file": "roster-19-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "tinkid",
+          null,
+          null
+        ],
+        [
+          "alpengait",
+          null,
+          null
+        ],
+        [
+          "summitbell",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-19.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "210866d52eb746c5141e42a63badadcd86e03a3a6864b9f367d1a45be89ce35e"
+    },
+    {
+      "file": "roster-19-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "tinkid",
+          "tinkid",
+          "tinkid"
+        ],
+        [
+          "alpengait",
+          "alpengait",
+          "alpengait"
+        ],
+        [
+          "summitbell",
+          "summitbell",
+          "summitbell"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-19.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "210866d52eb746c5141e42a63badadcd86e03a3a6864b9f367d1a45be89ce35e"
+    },
+    {
+      "file": "roster-19-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "tinkid",
+          "tinkid",
+          "tinkid"
+        ],
+        [
+          "alpengait",
+          "alpengait",
+          "alpengait"
+        ],
+        [
+          "summitbell",
+          "summitbell",
+          "summitbell"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-19.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "99e463bebece08aba2855763843bbfbeab753aae67a8c87565661d87a7ff8177"
+    },
+    {
+      "file": "monolithound-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "monolithound",
+          "monolithound",
+          "monolithound"
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-01.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "The drawn rear sequence shows idle and opposite lifted feet, with measured alpha bounds.",
+      "sha256": "8a102d7ef6c018a4e93fb269222a3c519f80c0847b321ea1d19810d6395b45b5"
+    },
+    {
+      "file": "roster-06-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "brineling",
+          null,
+          null
+        ],
+        [
+          "shoregleam",
+          null,
+          null
+        ],
+        [
+          "tidecrown",
+          null,
+          null
+        ],
+        [
+          "dusthorn",
+          null,
+          null
+        ],
+        [
+          "mesaquill",
+          null,
+          null
+        ],
+        [
+          "suncerast",
+          null,
+          null
+        ],
+        [
+          "mireblink",
+          null,
+          null
+        ],
+        [
+          "lunareed",
+          null,
+          null
+        ],
+        [
+          "fenoracle",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        677,
+        1024
+      ],
+      "y_edges": [
+        0,
+        177,
+        337,
+        522,
+        683,
+        832,
+        995,
+        1153,
+        1326,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-06.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "7bb00a9fb4797f64558c29886bfdc35ae4d075d89fd72079a77fd416c4a02ae7"
+    },
+    {
+      "file": "roster-06-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "brineling",
+          "brineling",
+          "brineling"
+        ],
+        [
+          "shoregleam",
+          "shoregleam",
+          "shoregleam"
+        ],
+        [
+          "tidecrown",
+          "tidecrown",
+          "tidecrown"
+        ],
+        [
+          "dusthorn",
+          "dusthorn",
+          "dusthorn"
+        ],
+        [
+          "mesaquill",
+          "mesaquill",
+          "mesaquill"
+        ],
+        [
+          "suncerast",
+          "suncerast",
+          "suncerast"
+        ],
+        [
+          "mireblink",
+          "mireblink",
+          "mireblink"
+        ],
+        [
+          "lunareed",
+          "lunareed",
+          "lunareed"
+        ],
+        [
+          "fenoracle",
+          "fenoracle",
+          "fenoracle"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        677,
+        1024
+      ],
+      "y_edges": [
+        0,
+        177,
+        337,
+        522,
+        683,
+        832,
+        995,
+        1153,
+        1326,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-06.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "7bb00a9fb4797f64558c29886bfdc35ae4d075d89fd72079a77fd416c4a02ae7"
+    },
+    {
+      "file": "roster-06-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "brineling",
+          "brineling",
+          "brineling"
+        ],
+        [
+          "shoregleam",
+          "shoregleam",
+          "shoregleam"
+        ],
+        [
+          "tidecrown",
+          "tidecrown",
+          "tidecrown"
+        ],
+        [
+          "dusthorn",
+          "dusthorn",
+          "dusthorn"
+        ],
+        [
+          "mesaquill",
+          "mesaquill",
+          "mesaquill"
+        ],
+        [
+          "suncerast",
+          "suncerast",
+          "suncerast"
+        ],
+        [
+          "mireblink",
+          "mireblink",
+          "mireblink"
+        ],
+        [
+          "lunareed",
+          "lunareed",
+          "lunareed"
+        ],
+        [
+          "fenoracle",
+          "fenoracle",
+          "fenoracle"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        172,
+        341,
+        512,
+        681,
+        840,
+        998,
+        1158,
+        1336,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-06.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "49866e001f8ace59574cc867282c1ccab68362f0f9479540db8a76ad4b3ba6be"
+    },
+    {
+      "file": "roster-12-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "mumblewool",
+          null,
+          null
+        ],
+        [
+          "heatheram",
+          null,
+          null
+        ],
+        [
+          "moorwarden",
+          null,
+          null
+        ],
+        [
+          "skiprock",
+          null,
+          null
+        ],
+        [
+          "basalisk",
+          null,
+          null
+        ],
+        [
+          "breakwater",
+          null,
+          null
+        ],
+        [
+          "glimrice",
+          null,
+          null
+        ],
+        [
+          "paddyglow",
+          null,
+          null
+        ],
+        [
+          "terracelume",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        182,
+        365,
+        542,
+        692,
+        832,
+        976,
+        1149,
+        1314,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-12.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "c7c3ae02ac0937023e16167c136eb860dff4145ffcc7754e0a4b961f91173ed7"
+    },
+    {
+      "file": "roster-12-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "mumblewool",
+          "mumblewool",
+          "mumblewool"
+        ],
+        [
+          "heatheram",
+          "heatheram",
+          "heatheram"
+        ],
+        [
+          "moorwarden",
+          "moorwarden",
+          "moorwarden"
+        ],
+        [
+          "skiprock",
+          "skiprock",
+          "skiprock"
+        ],
+        [
+          "basalisk",
+          "basalisk",
+          "basalisk"
+        ],
+        [
+          "breakwater",
+          "breakwater",
+          "breakwater"
+        ],
+        [
+          "glimrice",
+          "glimrice",
+          "glimrice"
+        ],
+        [
+          "paddyglow",
+          "paddyglow",
+          "paddyglow"
+        ],
+        [
+          "terracelume",
+          "terracelume",
+          "terracelume"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        182,
+        365,
+        542,
+        692,
+        832,
+        976,
+        1149,
+        1314,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-12.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "c7c3ae02ac0937023e16167c136eb860dff4145ffcc7754e0a4b961f91173ed7"
+    },
+    {
+      "file": "roster-12-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "mumblewool",
+          "mumblewool",
+          "mumblewool"
+        ],
+        [
+          "heatheram",
+          "heatheram",
+          "heatheram"
+        ],
+        [
+          "moorwarden",
+          "moorwarden",
+          "moorwarden"
+        ],
+        [
+          "skiprock",
+          "skiprock",
+          "skiprock"
+        ],
+        [
+          "basalisk",
+          "basalisk",
+          "basalisk"
+        ],
+        [
+          "breakwater",
+          "breakwater",
+          "breakwater"
+        ],
+        [
+          "glimrice",
+          "glimrice",
+          "glimrice"
+        ],
+        [
+          "paddyglow",
+          "paddyglow",
+          "paddyglow"
+        ],
+        [
+          "terracelume",
+          "terracelume",
+          "terracelume"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        512,
+        683,
+        853,
+        1018,
+        1179,
+        1354,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-12.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "ff255dd8ca42d694e1b73697d68d0d58356e81f33c9ec2847d877a9621b01265"
+    },
+    {
+      "file": "roster-03-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "rubblet",
+          "cairnstack",
+          "dolmenhold"
+        ],
+        [
+          "chockit",
+          "crackwedge",
+          "cliffchock"
+        ],
+        [
+          "facetel",
+          "prismore",
+          "quartzspire"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        823,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-03.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "c439cbf302606500bbd0c2f70cbb33be2859de79c77867e7af17ddbeca669c09"
+    },
+    {
+      "file": "roster-03-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "rubblet",
+          "rubblet",
+          "rubblet"
+        ],
+        [
+          "cairnstack",
+          "cairnstack",
+          "cairnstack"
+        ],
+        [
+          "dolmenhold",
+          "dolmenhold",
+          "dolmenhold"
+        ],
+        [
+          "chockit",
+          "chockit",
+          "chockit"
+        ],
+        [
+          "crackwedge",
+          "crackwedge",
+          "crackwedge"
+        ],
+        [
+          "cliffchock",
+          "cliffchock",
+          "cliffchock"
+        ],
+        [
+          "facetel",
+          "facetel",
+          "facetel"
+        ],
+        [
+          "prismore",
+          "prismore",
+          "prismore"
+        ],
+        [
+          "quartzspire",
+          "quartzspire",
+          "quartzspire"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        169,
+        336,
+        509,
+        666,
+        837,
+        997,
+        1151,
+        1312,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-03.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "8236e061eb471e16d3396ffa12464fec038ba38a86ce94efbf5dc375d4c19be6"
+    },
+    {
+      "file": "roster-03-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "rubblet",
+          "rubblet",
+          "rubblet"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          "chockit",
+          "chockit",
+          "chockit"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          "cliffchock",
+          "cliffchock",
+          "cliffchock"
+        ],
+        [
+          "facetel",
+          "facetel",
+          "facetel"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          "quartzspire",
+          "quartzspire",
+          "quartzspire"
+        ]
+      ],
+      "x_edges": [
+        0,
+        349,
+        672,
+        1024
+      ],
+      "y_edges": [
+        0,
+        169,
+        337,
+        500,
+        654,
+        808,
+        965,
+        1117,
+        1305,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-03.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "0b8b5b6dd2115846cef12c64c54e7552a9bd1823afb2f5636e382623e623d4a6"
+    },
+    {
+      "file": "cairn-corrected-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "cairnstack",
+          "cairnstack",
+          "cairnstack"
+        ],
+        [
+          "dolmenhold",
+          "dolmenhold",
+          "dolmenhold"
+        ],
+        [
+          "crackwedge",
+          "crackwedge",
+          "crackwedge"
+        ],
+        [
+          "prismore",
+          "prismore",
+          "prismore"
+        ]
+      ],
+      "x_edges": [
+        0,
+        362,
+        724,
+        1086
+      ],
+      "y_edges": [
+        0,
+        362,
+        721,
+        1051,
+        1448
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-03.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "The drawn rear sequence shows idle and opposite lifted feet, with measured alpha bounds.",
+      "sha256": "2aca4976909348afc76e06c506c9bb2fd1f3bb68870b70fa5fec5e72eeaf01b0",
+      "frame_mirrors": {
+        "dolmenhold": [
+          false,
+          true,
+          false
+        ]
+      }
+    },
+    {
+      "file": "roster-04-portraits.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "whistlet",
+          "reedgale",
+          "stormflute"
+        ],
+        [
+          "kitefin",
+          "ribbonsail",
+          "skysheet"
+        ],
+        [
+          "loftburr",
+          "driftpuff",
+          "cloudburr"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        834,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-v2/sheet-04.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "d17daf6bbd1af71b40b941140a35373629568643d6a4881cb05d7d0a00ec1142"
+    },
+    {
+      "file": "roster-04-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "whistlet",
+          "whistlet",
+          "whistlet"
+        ],
+        [
+          "reedgale",
+          "reedgale",
+          "reedgale"
+        ],
+        [
+          "stormflute",
+          "stormflute",
+          "stormflute"
+        ],
+        [
+          "kitefin",
+          "kitefin",
+          "kitefin"
+        ],
+        [
+          "ribbonsail",
+          "ribbonsail",
+          "ribbonsail"
+        ],
+        [
+          "skysheet",
+          "skysheet",
+          "skysheet"
+        ],
+        [
+          "loftburr",
+          "loftburr",
+          "loftburr"
+        ],
+        [
+          "driftpuff",
+          "driftpuff",
+          "driftpuff"
+        ],
+        [
+          "cloudburr",
+          "cloudburr",
+          "cloudburr"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        171,
+        341,
+        512,
+        683,
+        843,
+        989,
+        1152,
+        1331,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-04.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "c0f601bdcead7173cc20f7b9ae3656a06ce42327ca3a1adcab121ac2a42a62e5"
+    },
+    {
+      "file": "roster-04-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "whistlet",
+          "whistlet",
+          "whistlet"
+        ],
+        [
+          "reedgale",
+          "reedgale",
+          "reedgale"
+        ],
+        [
+          "stormflute",
+          "stormflute",
+          "stormflute"
+        ],
+        [
+          "kitefin",
+          "kitefin",
+          "kitefin"
+        ],
+        [
+          "ribbonsail",
+          "ribbonsail",
+          "ribbonsail"
+        ],
+        [
+          "skysheet",
+          "skysheet",
+          "skysheet"
+        ],
+        [
+          "loftburr",
+          "loftburr",
+          "loftburr"
+        ],
+        [
+          "driftpuff",
+          "driftpuff",
+          "driftpuff"
+        ],
+        [
+          "cloudburr",
+          "cloudburr",
+          "cloudburr"
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "column_y_edges": [
+        [
+          0,
+          171,
+          353,
+          517,
+          686,
+          839,
+          965,
+          1122,
+          1298,
+          1536
+        ],
+        [
+          0,
+          171,
+          353,
+          519,
+          683,
+          839,
+          962,
+          1116,
+          1297,
+          1536
+        ],
+        [
+          0,
+          171,
+          353,
+          519,
+          688,
+          839,
+          965,
+          1117,
+          1301,
+          1536
+        ]
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-04.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "04bc3f2e583aafc38b57dc7d46180a4e1c36a5706fe9b40848fdc14c7c3cc736"
+    },
+    {
+      "file": "roster-09-walks.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "chipmagma",
+          null,
+          null
+        ],
+        [
+          "shardscale",
+          null,
+          null
+        ],
+        [
+          "obsidrake",
+          null,
+          null
+        ],
+        [
+          "bellbun",
+          null,
+          null
+        ],
+        [
+          "chimehare",
+          null,
+          null
+        ],
+        [
+          "bloomrunner",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        186,
+        348,
+        530,
+        712,
+        870,
+        1037,
+        1207,
+        1359,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "40605add81ac36befba41fbad776c1972eead158bb5ce9d3dbeff96e8d6f69c0"
+    },
+    {
+      "file": "roster-09-walks.png",
+      "view": "walks",
+      "cells": [
+        [
+          "chipmagma",
+          "chipmagma",
+          "chipmagma"
+        ],
+        [
+          "shardscale",
+          "shardscale",
+          "shardscale"
+        ],
+        [
+          "obsidrake",
+          "obsidrake",
+          "obsidrake"
+        ],
+        [
+          "bellbun",
+          "bellbun",
+          "bellbun"
+        ],
+        [
+          "chimehare",
+          "chimehare",
+          "chimehare"
+        ],
+        [
+          "bloomrunner",
+          "bloomrunner",
+          "bloomrunner"
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        341,
+        683,
+        1024
+      ],
+      "y_edges": [
+        0,
+        186,
+        348,
+        530,
+        712,
+        870,
+        1037,
+        1207,
+        1359,
+        1536
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "40605add81ac36befba41fbad776c1972eead158bb5ce9d3dbeff96e8d6f69c0"
+    },
+    {
+      "file": "roster-09-rear-1.png",
+      "view": "rear",
+      "cells": [
+        [
+          "chipmagma",
+          "chipmagma",
+          "chipmagma"
+        ],
+        [
+          "shardscale",
+          "shardscale",
+          "shardscale"
+        ],
+        [
+          "obsidrake",
+          "obsidrake",
+          "obsidrake"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        416,
+        801,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "97907fb150a909d740c824be0968d72d2fa16afd26a8938c995c0ca98b085f56"
+    },
+    {
+      "file": "roster-09-rear-2.png",
+      "view": "rear",
+      "cells": [
+        [
+          "bellbun",
+          "bellbun",
+          "bellbun"
+        ],
+        [
+          "chimehare",
+          "chimehare",
+          "chimehare"
+        ],
+        [
+          "bloomrunner",
+          "bloomrunner",
+          "bloomrunner"
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        801,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original pixel redraw from the visual identity references. The runtime crop retains the unmodified source pixels.",
+      "sha256": "8d7f78b8b54a2be40ae1d9894b027382edfbb663594cfe33c0b5023387e37f43"
+    },
+    {
+      "file": "acorn-profile.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "nailnut",
+          null,
+          null
+        ],
+        [
+          "ferracorn",
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        467,
+        935,
+        1402
+      ],
+      "y_edges": [
+        0,
+        374,
+        748,
+        1122
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original drawn acorn-headed family. Each stage and each pose has a natural cup cap with a woody stem, matching the approved correction in all views.",
+      "sha256": "c3115e636bafb2b35515dd5098459f7545eea0ead6b624e8246117a2b3a7bfb3"
+    },
+    {
+      "file": "acorn-profile.png",
+      "view": "walks",
+      "cells": [
+        [
+          "nailnut",
+          "nailnut",
+          "nailnut"
+        ],
+        [
+          "ferracorn",
+          "ferracorn",
+          "ferracorn"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        467,
+        935,
+        1402
+      ],
+      "y_edges": [
+        0,
+        374,
+        748,
+        1122
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-walk/walk-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original drawn acorn-headed family. Each stage and each pose has a natural cup cap with a woody stem, matching the approved correction in all views.",
+      "sha256": "c3115e636bafb2b35515dd5098459f7545eea0ead6b624e8246117a2b3a7bfb3"
+    },
+    {
+      "file": "roster-09-rear-3.png",
+      "view": "rear",
+      "cells": [
+        [
+          "nailnut",
+          "nailnut",
+          "nailnut"
+        ],
+        [
+          "ferracorn",
+          "ferracorn",
+          "ferracorn"
+        ],
+        [
+          null,
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        418,
+        836,
+        1254
+      ],
+      "y_edges": [
+        0,
+        418,
+        810,
+        1254
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-rear/rear-09.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Original drawn acorn-headed family. Each stage and each pose has a natural cup cap with a woody stem, matching the approved correction in all views.",
+      "sha256": "e13016c4db09ca5d46d495a9ade2c9009be16706fa593fce41bfccae93f76f4b"
+    },
+    {
+      "file": "ironstag-adult-profile.png",
+      "view": "portraits",
+      "cells": [
+        [
+          "ironstag",
+          null,
+          null
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-authored/acorn-profile.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Mature Ironstag with a broader face, heavy brow, and a natural scaled acorn cap. Each pose is separately drawn and retains the original PNG pixels.",
+      "sha256": "6ad9cb810581aa9f5bace494cbedd706d2fb8612639831c5f3ec2e7840494f2c"
+    },
+    {
+      "file": "ironstag-adult-profile.png",
+      "view": "walks",
+      "cells": [
+        [
+          "ironstag",
+          "ironstag",
+          "ironstag"
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-authored/acorn-profile.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Mature Ironstag with a broader face, heavy brow, and a natural scaled acorn cap. Each pose is separately drawn and retains the original PNG pixels.",
+      "sha256": "6ad9cb810581aa9f5bace494cbedd706d2fb8612639831c5f3ec2e7840494f2c"
+    },
+    {
+      "file": "ironstag-adult-rear.png",
+      "view": "rear",
+      "cells": [
+        [
+          "ironstag",
+          "ironstag",
+          "ironstag"
+        ]
+      ],
+      "x_edges": [
+        0,
+        724,
+        1448,
+        2172
+      ],
+      "y_edges": [
+        0,
+        724
+      ],
+      "mirror": [],
+      "source_art": [
+        "assets/illustrated/companions-authored/roster-09-rear-3.png"
+      ],
+      "provider": "built-in ImageGen",
+      "notes": "Mature Ironstag with a broader face, heavy brow, and a natural scaled acorn cap. Each pose is separately drawn and retains the original PNG pixels.",
+      "sha256": "8ab9d37ecf29e8676bf350e6138c1c25bbdedd9cdf82c4ccce8c8174c3a97bb8"
+    }
+  ]
+}

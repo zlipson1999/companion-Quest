@@ -1,0 +1,27 @@
+{
+  "provider": "built-in image_gen",
+  "reference": "assets/illustrated/companions-v2/sheet-16.png",
+  "identities": [
+    "knockit",
+    "bamboar",
+    "canebrute",
+    "pepkit",
+    "capsiclaw",
+    "scovlion",
+    "pebbloom",
+    "selencore",
+    "moonvault"
+  ],
+  "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. knockit (reference identity 1, reading left to right then top to bottom).\n2. bamboar (reference identity 2, reading left to right then top to bottom).\n3. canebrute (reference identity 3, reading left to right then top to bottom).\n4. pepkit (reference identity 4, reading left to right then top to bottom).\n5. capsiclaw (reference identity 5, reading left to right then top to bottom).\n6. scovlion (reference identity 6, reading left to right then top to bottom).\n7. pebbloom (reference identity 7, reading left to right then top to bottom).\n8. selencore (reference identity 8, reading left to right then top to bottom).\n9. moonvault (reference identity 9, reading left to right then top to bottom).",
+  "rows": 9,
+  "columns": 3,
+  "orientation": "rear/up",
+  "generated_at": "2026-12-03",
+  "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-b74b2e73-298e-4601-b241-3fa4b2136b60.png",
+  "cleanup_edit": {
+    "provider": "built-in image_gen",
+    "reference": "/workspace/scratch/7e277a448596/generated_images/exec-b74b2e73-298e-4601-b241-3fa4b2136b60.png",
+    "prompt": "Use case: background-extraction. Asset type: transparent sprite atlas for a game.\nEdit the provided rear-view sprite sheet. KEEP every creature, pose, color, limb, material, detail, position, size and grid layout exactly as it is.\nREMOVE ALL background and ALL diffuse colored halos, ambient glows, shadows, gradients and haze surrounding the creatures. The entire canvas outside the actual solid creature silhouettes must become COMPLETELY TRANSPARENT (alpha=0). This includes every gap between limbs, wings, horns and leaves, every margin, every column gutter, and every row gutter.\nProduce a PNG with true alpha transparency and clean cutout silhouette edges. No white, gray, brown, colored, or checkerboard backdrop; no glow, no shadow, no ambient field. Preserve the artwork itself at original dimensions. Do not add text or redraw. Output exactly the existing 9 rows by3 columns atlas with all figures preserved and isolated on empty transparent canvas. The purpose is seamless overlay on a game world. Any diffuse background inside a cell would appear as a rectangle and is unacceptable.",
+    "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-801ffb32-f777-4f13-94ba-c682023a5470.png"
+  }
+}

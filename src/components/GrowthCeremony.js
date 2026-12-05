@@ -45,7 +45,7 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
   if (!fromCreature || !toCreature) return null;
   const creature = shown === 'to' ? toCreature : fromCreature;
   return (
-    <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 140 }} accessibilityRole="summary">
+    <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 140, padding: 16, borderWidth: 2, borderColor: tokens.frameLight, borderRadius: scale.radius.panel, backgroundColor: tokens.surfaceRaised }} accessibilityRole="summary">
       {checks && checks.length ? (
         <View style={{ marginBottom: scale.gap.sm, alignItems: 'center' }}>
           {checks.map((row) => (

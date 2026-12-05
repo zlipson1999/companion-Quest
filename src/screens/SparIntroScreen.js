@@ -11,7 +11,7 @@ import { View } from 'react-native';
 import { Screen, PixelText } from '../components';
 import { palette, space } from '../theme';
 import { useNav } from './navContext';
-import { rowanSprite } from '../data/characters';
+import { rowanSprite, ROWAN_PARTNER_ID } from '../data/characters';
 
 // No palette here. Rowan's sprite carries its own, and naming one would
 // override it — the same override that was rendering people as flat colour.
@@ -21,7 +21,7 @@ export const SPAR_PARTNER = {
 };
 
 export const SPAR_PARAMS = {
-  targetId: 'pebblepup',
+  targetId: ROWAN_PARTNER_ID,
   trainer: 'Rowan',
   trainerBattle: true,
   isCompanion: false,

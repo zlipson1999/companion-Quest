@@ -15,11 +15,12 @@ import { PanResponder, View } from 'react-native';
 import { GLView } from 'expo-gl';
 import * as THREE from 'three';
 import PixelText from './PixelText';
-import { palette } from '../theme';
+import { palette, tokens, scale as uiScale } from '../theme';
 import { BODY_FRAME, MUSCLES, MUSCLE_IDS } from '../data/muscles';
 
-const FRAME_COLOR = 0x3c3558;
-const RAMP = [0x4aa6d6, 0x5ed46a, 0xffcf4d, 0xff8a3d, 0xff5e5e];
+const hexNumber = (color) => parseInt(color.slice(1), 16);
+const FRAME_COLOR = hexNumber(tokens.frameLight);
+const RAMP = [palette.xp, palette.hpHigh, palette.secondary, '#E88B62', palette.hpLow].map(hexNumber);
 
 // Relative intensity (0..1) -> palette step. Untrained groups stay frame-dim.
 function heatColor(t) {
@@ -30,7 +31,7 @@ function heatColor(t) {
 
 function heatHex(t) {
   const c = heatColor(t);
-  return c == null ? '#3c3558' : '#' + c.toString(16).padStart(6, '0');
+  return c == null ? tokens.frameLight : '#' + c.toString(16).padStart(6, '0');
 }
 
 // Normalize a raw muscle tally into 0..1 against its own peak, so a light plan
@@ -122,7 +123,7 @@ function GLBody({ heat, onFail, spinRef }) {
         antialias: false,
       });
       renderer.setSize(width, height);
-      renderer.setClearColor(0x191a2e, 1);
+      renderer.setClearColor(hexNumber(tokens.surfaceSunken), 1);
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(32, width / height, 0.1, 100);
@@ -195,8 +196,8 @@ export function BodyMapFlat({ heat, height = 210 }) {
   };
   const parts = [];
   BODY_FRAME.forEach((p, i) => {
-    parts.push(box(p.pos, p.size, '#3c3558', `f${i}`, 1));
-    if (p.mirror) parts.push(box(p.pos, p.size, '#3c3558', `f${i}m`, -1));
+    parts.push(box(p.pos, p.size, tokens.frameLight, `f${i}`, 1));
+    if (p.mirror) parts.push(box(p.pos, p.size, tokens.frameLight, `f${i}m`, -1));
   });
   MUSCLE_IDS.forEach((id) => {
     const t = heat[id] || 0;
@@ -205,7 +206,7 @@ export function BodyMapFlat({ heat, height = 210 }) {
     parts.push(box(m.pos, m.size, heatHex(t), id, 1));
     if (m.mirror) parts.push(box(m.pos, m.size, heatHex(t), id + 'm', -1));
   });
-  return <View style={{ height, backgroundColor: palette.bgAlt, overflow: 'hidden' }}>{parts}</View>;
+  return <View style={{ height, backgroundColor: tokens.surfaceSunken, overflow: 'hidden' }}>{parts}</View>;
 }
 
 export default function BodyMap3D({ muscle, height = 210 }) {
@@ -233,26 +234,26 @@ export default function BodyMap3D({ muscle, height = 210 }) {
   const anyHeat = MUSCLE_IDS.some((id) => heat[id] > 0);
 
   return (
-    <View style={{ height, backgroundColor: palette.bgAlt }} {...(failed ? {} : pan.panHandlers)}>
+    <View style={{ height, backgroundColor: tokens.surfaceSunken, borderRadius: uiScale.radius.small, borderWidth: 2, borderColor: tokens.frameLight, overflow: 'hidden' }} {...(failed ? {} : pan.panHandlers)}>
       {failed ? (
         <BodyMapFlat heat={heat} height={height} />
       ) : (
         <GLBody heat={heat} spinRef={spinRef} onFail={() => setFailed(true)} />
       )}
-      <View style={{ position: 'absolute', left: 6, bottom: 5, right: 6, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-        <PixelText size="tiny" color={palette.windowBorderLight}>
+      <View style={{ position: 'absolute', left: 6, bottom: 5, right: 6, paddingHorizontal: 6, paddingVertical: 5, borderRadius: 5, backgroundColor: tokens.surface, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 5 }}>
+        <PixelText size="tiny" color={tokens.textOnDarkDim}>
           {anyHeat ? (failed ? 'front view' : 'drag to turn') : 'nothing trained yet'}
         </PixelText>
         {anyHeat ? (
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <PixelText size="tiny" color={palette.windowBorderLight}>light </PixelText>
+            <PixelText size="tiny" color={tokens.textOnDarkDim}>light </PixelText>
             {RAMP.map((c) => (
               <View
                 key={c}
                 style={{ width: 8, height: 8, marginLeft: 2, backgroundColor: '#' + c.toString(16).padStart(6, '0'), borderWidth: 1, borderColor: palette.ink }}
               />
             ))}
-            <PixelText size="tiny" color={palette.windowBorderLight}> hard</PixelText>
+            <PixelText size="tiny" color={tokens.textOnDarkDim}> hard</PixelText>
           </View>
         ) : null}
       </View>

@@ -88,18 +88,17 @@ Hard rules, never traded away:
 
 Expo SDK 52 / React Native 0.76, runs in Expo Go, as a web SPA, and (pending)
 as an EAS dev build. State is one reducer + AsyncStorage. There is no
-navigation or state library. **Almost no raster image assets**: pixel art is
-stored as generated grid/palette data, including converted traced references
-(§8.4). Two exceptions ship as real PNGs: the tile atlas under `assets/tiles/`,
-and the 23 painted item plates under `assets/items/` (15 Trail Charms, the
-Kinship Knot, 3 smoothie blends, water, apple, energy bar, and Bond Charm) that `PixelSprite` prefers over their 96-cell traces via
-`data/itemImages.js` — a charm or snack in the bag is the actual object, isolated on
-transparency, not a crushed downsample. Audio too: the 16 generated WAV files
-are committed under `assets/sfx/` and loaded by the app.
+navigation or state library. Current raster art is loaded from the compact
+human, companion portrait/walk, and `assets/handheld-world` registries. World
+art follows the user's selected detailed pixel references (§8). `GameIcon`
+supplies current code-native items, charms, tokens, badges, and module icons.
+The older indexed grids, painted item plates, tile atlases, and original
+masters remain source-only provenance; image errors use a quiet new vector
+emblem. Original WAV effects and music remain under `assets/sfx/`.
 
 ```
 src/
-  theme/       colors (palette + shade()), typography (PressStart2P), metrics
+  theme/       shared colors/surfaces, readable body/display typography, metrics
   data/        creatures, goals, exercises(+learnset/tiers/breakdown), items,
                wild, obstacles, workouts(34), maps(4 places + zones),
                movements(214), muscles(14), recipes(74), shop, characters,
@@ -109,10 +108,10 @@ src/
   state/       GameContext (reducer, save), leveling, evolution, history,
                recovery, economy (Quest Credits), cardioMaths (console numbers),
                useDistance, stepDetector, storage
-  screens/     Router + 30 screens (§4), plus useCardio (the one path real
+  screens/     Router + 34 screens (§4), plus useCardio (the one path real
                distance takes into the game) and placeMemory (where you were
                standing in each place)
-  components/  30 building blocks (§9)
+  components/  shared component registry and specialised renderers (§9)
   modules/     the life-module plugin system + 5 modules + forge/ (§7)
   coach/       persona, guardrail, lines, context, local (offline brain), api
   audio/       sfx.js (expo-av wrapper, degrades silently)
@@ -155,7 +154,14 @@ touches `.nojekyll` (Jekyll strips `_expo/`). Live at
 
 Title → Intro → Outfit → the scripted walk through your house → Sunkist Lane
 → walk into Quest Fitness → walk up to Coach Maple (goal) → Pairing → walk
-up to Rowan, who challenges with his companion → free roam.
+up to Rowan, who challenges with his companion → finish Maple’s kitchen, desk,
+and bedtime lesson → wake up to find Rowan and Pebblepup outside Home.
+
+Join Rowan’s town tour from the doorstep. They use the town paths and wait for
+you at the Wellness Board, Pond Bench, Pond Tap, Stretch Green, and Garden
+Fountain. At Garden Cottage, Rowan suggests trying a run through the north
+trail gate, then takes Pebblepup inside. On later visits they make their usual
+pond and garden rounds.
 
 **The room IS the menu, in all three places.** Sunkist Lane has walk-in triggers
 (your front door, the gym door, the trail carrying on north) and a 6-entry menu;
@@ -167,14 +173,16 @@ your bag, reception is your record, the cork noticeboard (`G`) is this week
 among friends, the whiteboard is your week, the bar spends credit. Your house:
 the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
-stillness, the wardrobe is your bag.
+stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 31, registered in `screens/Router.js`)
+## 4. Screens (all 34, registered in `screens/Router.js`)
 
 Router holds the `SCREENS` map, `navigate(name, params)`, `toBattle(params)`
-(which plays the `BattleTransition` flash/wipe first), a `TOWN_BGM` set — every
+(which normally plays the `BattleTransition` flash/wipe first), a `TOWN_BGM` set — every
 non-battle screen plays the town loop (missing an entry here = battle music
 keeps playing; this was a real bug once) — and a **back stack**.
+An arrived Keeper/Warden challenge with a captured trail viewport enters battle
+directly: its terrain, camera and four actors remain on the same ledge.
 
 **Back goes where you came from.** Every screen used to hardcode its exit and
 say "Back to Town", so the Forge sent you to the hub whether you had walked in
@@ -198,12 +206,13 @@ clears it.
 |---|---|---|
 | `title` | TitleScreen | logo, Continue, and (no save, server configured) "Sign in — continue a journey" → `friends`. Deliberately NO start-over here; erasing lives in Options (RESET then `title`, so outfit/character creation runs on Enter the World) |
 | `intro` | IntroScreen | Coach's typewriter welcome |
-| `goal` | GoalSelectScreen | companion creation — the first-rendition plate (Sproutle, Emberkit, Dewbble). Same type as character creation: three faces, pick one. The goal is that companion's temperament. |
+| `goal` | GoalSelectScreen | companion creation — the first-rendition plate (Sproutle, Emberkit, Drip). Same type as character creation: three faces, pick one. The goal is that companion's temperament. |
 | `pairing` | PairingScreen | first-bond ceremony + Coach lines |
 | `outfit` | OutfitSelectScreen | character creation — the three-face player plate, then gym outfit |
+| `wardrobe` | WardrobeScreen | bedroom closet — nine cosmetic choices, four-facing try-on preview, explicit Wear action, and Open backpack |
 | `homeIntro` | HomeIntroScreen | the scripted walk: bedroom → downstairs → Sunkist Lane (`HUB`, not a stub) |
-| `hub` | HubScreen | Sunkist Lane (13×17). Walk-around town, bump-to-use, 6-entry menu — the other destinations are places you WALK to |
-| `gym` | GymScreen | Quest Fitness (17×19). Equipment IS the menu; also runs the in-room cardio session (§5.7) |
+| `hub` | HubScreen | Sunkist Lane (23×29). Walk-around town with a pond, flower beds, three building entrances and a north trail gate |
+| `gym` | GymScreen | Quest Fitness (21×19). Equipment IS the menu; also runs the in-room cardio session (§5.7) |
 | `sparIntro` | SparIntroScreen | safety redirect; live path is bumping Rowan, who sends Pebblepup |
 | `mapleSession` | MapleSessionScreen | Maple's guided first session: 5 interactive movements (real start/pause timers, tap-per-rep counters, left/right alternator), each with an easier version and a skip, no speed scoring. Completes `firstsession` through the normal `COMPLETE_WORKOUT`, then `CLAIM_STARTER_PACK` (once: 5 knots + 1 berryblend, reducer-gated on `meta.mapleSessionDone`). Entered by bumping Coach (`C`) once `homeTourDone` and until `mapleSessionDone` |
 | `cookbook` | CookbookScreen | the kitchen shelf: 74 recipes, 18 categories, search over names/blurbs/tags/ingredients |
@@ -211,10 +220,11 @@ clears it.
 | `route` | RouteScreen | six trails — §5.4 |
 | `world` | WorldMapScreen | region journey journal: the 11 regions, pins and Wardens per trail. Opened from the hub menu's Trails entry |
 | `battle` | BattleScreen | §6 |
-| `workout` | WorkoutScreen | 34 preset routines (data/workouts.js), pay ×`workoutXpMult`; a station can pin one via `params.workoutId`; the `guided: true` routine (`firstsession`) is kept off the shelf list — MapleSessionScreen runs it |
-| `rest` | HomeRestScreen | your house (13×15 downstairs, 11×13 bedroom); the bed sleeps (`HEAL_FULL`) |
-| `summary` | SummaryScreen | Status: companion, stats, daily habits block, recovery |
-| `reception` | ReceptionScreen | the desk (gym `N`): Check In (attendance, once a day), Your Record (opens `summary`), and the Quest Ledger — buy quests with Quest Credits, watch the checklists, turn finished ones in for their Token (§5.6b). Token showcase fills per category |
+| `workout` | WorkoutScreen | 35 preset routines in `data/workouts.js`. Stations can open them by ID. The Green Warm-Up uses a checklist and logs a completed warm-up in the daily history. MapleSessionScreen runs the separate first-session routine. |
+| `townWellness` | TownWellnessScreen | The Sunkist Lane Wellness Board reads today's hydration, Green Warm-Up and stillness logs and points to their town stations. |
+| `rest` | HomeRestScreen | your house (15×17 downstairs, 13×15 bedroom); the bed sleeps (`HEAL_FULL`) |
+| `cottage` | GardenCottageScreen | community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
+| `reception` | ReceptionScreen | the desk (gym `N`): arrival records the day's first check-in; the Quest Ledger buys quests with Quest Credits, shows checklists and turns finished quests in for their Token (§5.6b). The Phone holds the full attendance record |
 | `index` | IndexScreen | Creature Index: owned/seen/silhouetted-unknown |
 | `bag` | BagScreen | items, use effects (heal/xp/bond) |
 | `party` | PartyScreen | team of ≤6, swap active |
@@ -227,11 +237,12 @@ clears it.
 | `board` | BoardScreen | cork noticeboard (gym `G`). This week among people you chose; FieldCards, no rank/race. Same screen Friends opens. |
 | `options` | OptionsScreen | SFX/BGM toggles, lb/kg units, control mode, body weight (§5.7), erase save |
 
+`SummaryScreen.js` is not registered; current records live in the Phone.
 `CoachTutorialScreen.js` is kept as copy only. It is not in `SCREENS`. Reaching
 it used to `navigate('goal')` and skip the lane; the first-run walking beat
 belongs in the rooms.
 
-## 4b. The three places (`data/maps.js`)
+## 4b. Town and interiors (`data/maps.js`)
 
 Every map is a grid of single-char codes plus, since the gym replan, a list of
 **zones**. A zone is a REGION the map declares (`{ field, x0, y0, x1, y1 }`),
@@ -244,28 +255,88 @@ material does.
 
 | place | size | zones | laid out as |
 |---|---|---|---|
-| Sunkist Lane (`HUB`) | 13×17 | — | a lane north to the trail, the two buildings facing each other across it, a green with a pond, bench and fenced plot |
-| Quest Fitness (`GYM`) | 17×19 | platform, turf, mats | the ordinary commercial convention: perimeter for what backs onto a wall, centre for what does not |
-| Downstairs (`DOWNSTAIRS`) | 13×15 | kitchen, rug | counter run on the north wall, dining on the vinyl, living room around the rug |
-| Bedroom (`BEDROOM`) | 11×13 | rug | narrower, because a one-person bedroom as wide as a hall reads as a hall |
+| Sunkist Lane (`HUB`) | 23×29 | plaza, paths, garden | the main street and cross-street connect Home, Quest Fitness, the pond, garden, north trail gate and Garden Cottage's southern forecourt |
+| Quest Fitness (`GYM`) | 21×19 | platform, iron, cardio, turf, mats, entry | five cardio stations in one north-wall row, a clear shared aisle, strength and functional zones, front reception and bar |
+| Downstairs (`DOWNSTAIRS`) | 15×17 | kitchen, dining, rug, entry | kitchen and dining north, low partition and three-cell passage, lounge facing its partition-backed screen, clear door and stair landings |
+| Bedroom (`BEDROOM`) | 13×15 | bedside, study, reading | open floor with the bed by the north window, wardrobe and reading nook along the west side, study along the east wall, and a northeast stairwell |
+| Garden Cottage (`GARDEN_COTTAGE`) | 11×11 | field shelf, almanac, dining, reading | an unobstructed central aisle connects the four stations and the south door |
 
-The gym: **racks along the north wall** on the lifting platform (a power rack is
-bolted to a wall in every gym that owns one), **free weights down the west
-wall** with the whole wall mirrored behind them, **cardio down the east wall**
-in one unbroken line — three treadmills, two stationary bikes and two rowers —
-**selectorised machines in the middle** in two rows with
-an aisle, the **functional end at the south** — turf one side, matting the
-other — and **front of house at the door**.
+Every furnishing declares one `{ code, name, x, y, width, height, facing }`
+rectangle. Those cells are the collision footprint and draw as one object;
+visual height may extend over the floor behind it without blocking that floor.
+The upstairs desk meets the east wall, with a centered chair and connected
+approaches around it. The bookcase belongs to the reading nook. The home's two floors retain the
+`home` interaction family but have distinct
+`visualId` values so following actors reset correctly on stair transitions.
+Both stair flights occupy matching northeast corner bays against the right
+wall. The preserved downstairs flight rises left-to-right. The upstairs view
+has its lit landing on the left and descends into the dark opening by the
+right wall. Their walkable entrances and safe return landings stay to the left,
+with clear space to turn back into each room.
 
-Buildings get their form from their own SHAPE rather than from extra codes: a
-roof with no roof above it takes `prop_ridge`, a wall with a roof above it takes
-`prop_eave`. Roofs are two rows deep; one row of shingle has no apex, so a
-building read as a coloured rectangle with a strip under it.
+The home retains the original `cohesive-v3` furniture, windows, rugs and plant
+art: rich greens, warm timber grain, detailed foliage and teal/rust textiles.
+The 26 placed home furnishings (excluding structural stairs) have usable
+approaches. Joined kitchen counters, a centered dining table/chair group,
+a sofa-side lamp and a southeast reading nook make the downstairs groups explicit.
+Upstairs, the open center connects the stair landing to the wardrobe, study
+and southwest nook. The nook groups the bookcase, armchair, lamp and fern.
+
+Indoor floors, textured walls, timber caps and wainscot retain the accepted
+rich pixel-art treatment from the preceding release. The home and gym continue
+to use their original material imagery and detailed furnishings. The current
+changes improve placement, circulation and stair readability while preserving
+that lush green, medieval woodland character. Window light and wall detail
+provide atmosphere without adding obstacles.
+Town keeps 37 trees, six flower clusters, no rocks, two lamps and two benches,
+concentrated around its boundaries and destinations. Removed scatter becomes
+walkable lawn; the garden, mailbox, signpost and all doors remain connected.
+
+The gym aligns all five cardio types across the north wall with a shared
+front baseline and two clear approach lanes. Racks and pull-up equipment sit
+on the middle-west platform, free weights and the bench southwest, and guided
+machines middle-east. Turf and mats occupy the southern training area; the
+entry has lockers, reception, the friends noticeboard and smoothie bar. Every
+station has a walkable approach. Each cardio furnishing supplies its current
+mount position, so restored sessions can survive a redesigned floor plan.
+
+Doorways, stair landings, guided-tour stops, NPC origins and trail-return steps
+belong to the map data. All walking screens consume those anchors instead of
+keeping independent coordinate copies. The house and gym have distinct
+building footprints, and their entrances align with the visible facades.
 
 **A station may be a LABEL with no screen.** The signpost and the post box put
 their line in the objective ribbon and go nowhere — a signpost that opened a
 menu would be a menu — so every walking screen checks `station.screen` before
 navigating.
+
+### 4c. Clothing closet and carried backpack
+
+The bedroom wardrobe opens `WardrobeScreen`. There are **9 closet choices**:
+the existing Pace, Grove and Spark training outfits, plus Oat Hoodie, Coral
+Raglan, Harbor Stripes, Field Vest, Plum Knit and Trail Jacket. The starter
+rail pairs the shared training outfits with Harbor Stripes and Trail Jacket
+for Man, Coral Raglan and Plum Knit for Woman, and Oat Hoodie and Field Vest
+for Nonbinary. All outfits opens the full rail. A garment the player is already
+wearing appears on the starter rail. Selecting a garment updates the local
+preview. Turn cycles through front, left, back and right. **Wear** dispatches
+`SET_PLAYER_OUTFIT`.
+
+`wardrobe.js` validates the existing and new IDs. The reducer changes only the
+existing persisted `playerOutfit` field and requires a selected player identity;
+invalid IDs are rejected. Clothing does not change gender, fitness records,
+companion state, bag quantities or rewards. Re-entry and normal save hydration
+retain the worn outfit without a save-version change.
+
+Six original garments use 24 directional crops from the unchanged
+`wardrobe-v1/clothing.png` atlas. Each garment resolves to an existing compact
+body kit through `basePlayerOutfit`; `CharacterWearables` aligns it to that
+body's direction and stride. The person carries a visible backpack in normal
+room walking, on trails, in the closet preview and at the final clearing.
+Front straps, side depth and a rear satchel share `packColors.js` with the
+functional leather backpack UI. Companions and generic NPCs do not acquire
+player clothing or a pack. The closet's Open backpack action retains the
+existing six-pocket inventory.
 
 ## 5. Core systems and their numbers
 
@@ -287,7 +358,7 @@ is picking Forge Might. Old saves migrate ids in HYDRATE (`distance→lean`,
 | id | name | starter | milestoneMi | encounter roll | workoutXpMult | mileXpMult | trail |
 |---|---|---|---|---|---|---|---|
 | `muscle` | Forge Might | Emberkit | 0.30 | 0.12–0.24 mi | ×1.3 | ×1.0 | Forge Road |
-| `lean` | Travel Light | Dewbble | 0.20 | 0.08–0.16 mi | ×1.0 | ×1.4 | Swiftwater Run |
+| `lean` | Travel Light | Drip | 0.20 | 0.08–0.16 mi | ×1.0 | ×1.4 | Swiftwater Run |
 | `root` | Take Root | Sproutle | 0.25 | 0.10–0.20 mi | ×1.1 | ×1.15 | Grove Walk |
 
 Goal multipliers apply ONLY to mile XP and workout XP — never to PR or habit
@@ -311,16 +382,17 @@ Evolve points are **per companion** — earned by whoever is active.
 
 **Evolution gate** = level AND points, checked after battle level-ups
 (`canEvolve`): stage 1→2 at Lv 5 + 30 pts; stage 2→3 at Lv 14 + 110 pts.
-Eighteen full lines — the original six (Sproutle→Bloomtail→Groveheart,
-Emberkit→Pyrelynx→Cindermane, Dewbble→Tidewade→Maelstride,
-Pebblepup→Cairnhound→Monolithound, Wispurr→Galegait→Skywhorl,
-Sporelet→Mycobloom→Canopore) plus twelve trail families with the same
-gates (Spinseed→Whirlkey→Samaraile, Bramblet→Briarthicket→Hedgeroot,
-Lanternbud→Gleambud→Grovelamp, Rubblet→Cairnstack→Dolmenhold,
-Chockit→Crackwedge→Cliffchock, Facetel→Prismore→Quartzspire,
-Whistlet→Reedgale→Stormflute, Kitefin→Ribbonsail→Skysheet,
-Loftburr→Driftpuff→Cloudburr, Fernap→Fiddlefrond→Frondrest,
-Dapple→Glimmoth→Leaflight, Stillcup→Dewbasin→Rainhold). Creatures carry
+The roster has 58 complete families. The original six are Sproutle→Sweetpea→Bower,
+Emberkit→Flicker→Wildfire, Drip→Skipper→Riptide,
+Pebblepup→Shale→Cairn, Wispurr→Zephyr→Squall,
+and Button→Russet→Parasol. Twelve early-trail families share those gates:
+Maplekey→Sway→Samara, Bramblet→Briar→Hawthorn,
+Glim→Taper→Lantern, Rubblet→Stack→Dolmen,
+Chip→Wedge→Talus, Glint→Amethyst→Spire,
+Whistlet→Whittle→Piper, Kitefin→Sash→Pennant,
+Pom→Tuft→Dandelion, Curl→Fiddle→Bracken,
+Dapple→Tansy→Luna, and Raincup→Basin→Wellspring. The forty Horizon families
+also have route-specific training requirements. Creatures carry
 explicit `stage: 1|2|3`. Only the stage-1 form is catchable; later stages
 are grown, never knotted.
 
@@ -356,12 +428,12 @@ are grown, never knotted.
 
   | Trail | Miles | Reps | Pool | Warden | Pin |
   |---|---|---|---|---|---|
-  | Maple Trail | 1.5 | 30 | 3 | Sludgewad | Maple Pin |
-  | Cairn Cut | 3 | 60 | 6 | Snoozeghoul | Stone Pin |
-  | Gale Reach | 5 | 100 | 10 | Achefang | Gale Pin |
-  | Canopy Run | 8 | 160 | 15 | Couchlurk | Canopy Pin |
-  | Rill Crossing | 12 | 220 | 20 | Brinegnash | Tide Pin |
-  | Ember Grade | 18 | 320 | 24 | Cindergrind | Ember Pin |
+  | Maple Trail | 1.5 | 30 | 3 | Sludge | Maple Pin |
+  | Cairn Cut | 3 | 60 | 6 | Doze | Stone Pin |
+  | Gale Reach | 5 | 100 | 10 | Grumble | Gale Pin |
+  | Canopy Run | 8 | 160 | 15 | Slump | Canopy Pin |
+  | Rill Crossing | 12 | 220 | 20 | Cramp | Tide Pin |
+  | Ember Grade | 18 | 320 | 24 | Burnout | Ember Pin |
 
   Each trail is a different place: Maple trees and grass; Cairn packed earth
   (`tile_gym_platform`); Gale open sky; Canopy shade on `tile_gym_turf`;
@@ -456,7 +528,7 @@ showing up would have.
 
 ### 5.5b The cardio floor — five machines, one pipeline (`data/cardioMachines.js`)
 
-Quest Fitness has five interactable cardio machines along its east wall:
+Quest Fitness has five interactable cardio machines in one north-wall row:
 **Treadmill**, **Bike Ride**, **Rower**, **Stair Climber** (named to avoid a
 trademark) and **Elliptical**. They are ONE table, not five implementations:
 id, user-facing name, map code, tracking method, MET band, character pose and
@@ -470,7 +542,7 @@ them from there.
 | Bike Ride | `c` | real GPS | side-on, 180ms | time, distance, speed, cadence, kcal, GPS state | cadence (RPM) |
 | Rower | `q` | timer + logged strokes | side-on, 420ms | time, metres, split /500 m, kcal | metres, strokes |
 | Stair Climber | `x` | phone steps | faces away, 260ms | time, steps, floors, SPM, kcal, level | floors, level |
-| Elliptical | `m` | phone steps | faces away, 300ms | time, strides, distance, kcal, resistance | distance, resistance |
+| Elliptical | `m` | phone steps | side-on, 300ms | time, strides, distance, kcal, resistance | distance, resistance |
 
 Each console speaks its own machine's language: a rower is judged by metres
 and the split it would hold over 500 m, a climber by floors and steps per
@@ -500,6 +572,11 @@ rower strokes, but only after a second real signal proves the preceding
 interval. A signal after a longer silence starts a new interval and pays none
 of that silence. This handles sensor batching without ever crediting time after
 movement stops.
+
+The equipment and player share that visual cycle. The treadmill belt and
+climber treads scroll, the bike and elliptical cranks turn, and the rower’s
+seat and handle travel together while the flywheel turns. Pausing returns the
+player and equipment to rest. Reduced motion uses the resting pose.
 
 **There is no discard control once a session is running.** A button beside
 Finish is a way to lose a hard workout to one tired thumb, and there is
@@ -734,15 +811,29 @@ diffs that map against the session baseline exactly the way distance is diffed.
 Encounter (~55% catchable companion / 45% obstacle, obstacle pool gated by
 milestone count) → `toBattle` flash → BattleScreen.
 
-- **Moves are real exercises** (`data/exercises.js`): 8 total. Damage
-  `power + 2·(level−1)`. Wild counter: `4 + floor(targetHp/15) + rand(0..3)`.
-- **Learnset**: pushups/squats/jacks/plank at Lv1, lunges Lv3, situps Lv5,
-  highknees Lv7, burpees Lv10. Level-ups announce new moves in dialogue.
-- **Tiers follow evolution stage** (evolving is the upgrade moment):
-  Tier II = ×1.5 target, +8 power; Tier III = ×2 target, +18 power. A Tier III
-  Burpee Blast is 16 real burpees for 46 power. The menu shows the 3 strongest
-  unlocked rep moves + the best hold (kind variety survives). BattleScreen
-  reads ONLY decorated moves (`battleMovesFor`) so tiers can't desync.
+- **Moves are real exercises** (`data/exercises.js`, `data/battleMoves.js`).
+  Sproutle opens with Root Reach (Bird Dog), Emberkit with Ember Press (Wall
+  Push-Up), and Drip with Ripple Step (Standing Knee Raise). Each family
+  keeps its signature across evolution. The four choices include a signature,
+  a hold, and rotating exercise slots. One rotating slot draws from taught
+  moves if the companion knows any. Choices are set when the battle opens.
+  Rowan's scripted contest uses Push-Up Press.
+- **Shared learnset**: pushups/squats/jacks/plank at Lv1, lunges Lv3, situps
+  Lv5, highknees Lv7, burpees Lv10. Level-ups announce new shared moves.
+  Damage is `power + 2·(level−1)` before charm effects. Evolution Tier II
+  multiplies the target by 1.5 and adds 8 power. Tier III doubles the target
+  and adds 18 power.
+- **Later trail challenges** scale with route order and distance along the
+  current trail. The difficulty ramp adds up to 4 repetitions or 8 seconds
+  to a move, up to 40% to an opponent's authored Resolve, and up to 3 to
+  the usual counter of `4 + floor(targetHp/15) + rand(0..3)`. Route distances
+  and exercise quotas retain their authored values.
+- **Trail Manuals**: the Switchback Manual sits on the bedroom desk after
+  the first home lesson and sleep. Picking it up files it under Backpack →
+  Personal Items. One copy permanently teaches one selected companion
+  Switchback Step (Reverse Lunge). First clears of Cairn Cut and Rill
+  Crossing add the Anchor and Ridge Manuals. Teaching consumes the copy.
+  Each move retains its real movement id in the exercise log.
 - **Befriending costs a Kinship Knot** — a braided cord with two loops, one
   offered and one kept. It replaced the "Bond Token", which was a sphere with an
   equator band and a button in the middle thrown at a weakened creature: somebody
@@ -884,10 +975,93 @@ never learns how progression works.
 
 ## 8. Art — the whole pipeline
 
-**No image files.** `tools/make_sprites.py` emits `src/data/sprites.js`
-(grids of palette-index chars + `SPRITE_PALETTES`); `<PixelArt>` renders
-run-length rows of Views; `<PixelSprite>` adds bob / hit shake+flash / lunge /
-faint.
+### Current reference-led pixel world
+
+Fine pixel clusters, rich foliage, consistent light, layered forests, and
+distant mountain depth define the world art. Compact top-down buildings,
+readable paths, and natural prop scale define town exploration.
+
+Nine transparent object atlases in `assets/handheld-world` contain 115 registered
+props: `environment`, `home`, `homeDetail`, `gym`, `buildings`, `gardenCottage`,
+`trailA`, `trailB` and `nature`. The original `cohesive-v3` home furniture and materials
+remain active, preserving their rich greens, wood grain, detailed plants and
+textiles. Nine material crops and the regional nature/biome props support the
+rooms and landscapes. Ordinary encounters use seventeen
+`battle-v3` backgrounds; each Keeper finale uses the actual route landscape.
+
+The original 13 base-world jobs remain recorded in
+[generation-prompts.json](../assets/handheld-world/generation-prompts.json) and
+[provenance.json](../assets/handheld-world/provenance.json). Current replacement
+and extension sheets have their own manifests, including
+[cohesive-v3 provenance](../assets/handheld-world/cohesive-v3/provenance.json) and the
+[wardrobe manifest](../assets/handheld-world/wardrobe-v1/manifest.json).
+User references are preserved with their provenance. Generated PNG pixels remain
+unchanged; runtime crop,
+foot-contact and placement metadata select the original art.
+
+`TrailScene` uses the sixteen original terminal maps plus sixteen native-size
+middle sections in `assets/handheld-world/trail-sections-v3`. Their 670 traced
+centerline samples and per-biome prompts/hashes record the new authored ground.
+`trailSections.js` extends each route southward at **6000 world pixels per
+mile** (three world pixels per accepted step at the unchanged 2000 steps per
+mile). Longer quotas therefore add scenery and retain a consistent visible
+pace. A 64-pixel low-ground overlap joins sections; only nearby planes render.
+No source image is stretched to make a longer route. The exact-length entrance
+retains 80 additional road pixels behind it for its follower and an 84-pixel
+camera margin. These presentation distances do not alter fitness requirements,
+challenge reps, encounter frequency or rewards. The practice-only Explore
+farther action now accepts 100 steps per press, producing a manageable five-second
+walk instead of a large jump.
+
+The original entrance and terminal contacts remain fixed. `trailPath.js`
+rounds traced road corners with a maximum **4-pixel centerline deviation**;
+both travellers follow that path without lateral foot offsets. `trailMotion.js`
+uses distance-scaled walking with a **60-world-pixels-per-second ceiling** and a
+**500-millisecond minimum tween**. `ScrollingTrail` drives terrain, feet and gait
+from the same displayed accepted distance, preserving stopped, background,
+reduced-motion and re-entry behavior. Native field vegetation stays attached
+to this terrain.
+
+Ordinary discoveries still roll at the accepted distance threshold. The scene
+finishes showing that accepted batch before its 550-millisecond reading pause
+and battle handoff; later real steps remain recorded. Journal/background states
+pause the handoff, while route/session changes and unmount cancel it.
+
+The route's actual Keeper and companion wait at the final battle contacts and
+are revealed by the approaching camera. During the last 80 world pixels, the
+arriving player and companion settle into separate open contacts. The challenge
+requires the existing mileage/reps gate **and visible arrival**. It cannot start
+while the last accepted step batch is still being shown.
+
+`TrailClearingStage` reuses the same `TrailGround`, completed `finiteTrailFrame`,
+route geometry and mirror orientation as walking. `TrailBattlePane` preserves
+the measured trail viewport and camera at entry, including its original
+portrait/landscape arrangement. The player, allied companion, opposing
+companion and Keeper keep their exact floor contacts and shared actor sizes;
+the player's current outfit and pack stay visible. Status and actions sit
+outside the ground. Finales skip the encounter wipe and arrival slide, with
+only bounded attack motion on the existing ledge. Ordinary encounters and gym
+sparring retain their dedicated scenes.
+
+`worldFrame.js` shares full artwork bounds, natural prop aspect, grounded
+placement, fitted room cameras, optional closer-view limits and continuous wall
+runs. These visual layers preserve all doors, station actions, route IDs and
+activity rules. `TRAIL_VISTA` remains the title's scenic artwork.
+
+`PixelSprite` uses the current compact human and companion atlases. The runtime
+art guard excludes older rasters and reference-only directories; a failed
+image never restores an indexed sprite. See [the art record](ILLUSTRATED_ART.md) for the asset manifests and
+verification history. Device sensors and account handshakes require
+physical-device testing.
+
+### Historical indexed pipeline
+
+Sections 8.1–8.4 retain the original indexed-art encoding, generator inventory,
+and engineering history for provenance and regression checks. Their runtime
+descriptions refer to that earlier implementation. The generated grid counts
+remain checked against their source records; these assets are not the current
+runtime or fallback path. `tools/make_sprites.py` still emits the archival
+`src/data/sprites.js` grids and palettes for reproduction checks.
 
 ### 8.1 Encoding
 
@@ -914,7 +1088,7 @@ faint.
 4. `backlight()` (rim opposite the key light) and `spec()` (hotspots) are what
    read as "modern".
 
-### 8.3 Sprite inventory (307 runtime sprites + 422 atlas cells)
+### 8.3 Sprite inventory (307 runtime sprites + 422 atlas cells) — historical indexed pass
 
 The count includes the traced regalia set landed with the Warden/badge/charm
 plates: 10 unique Warden bodies (the Horizon Wardens no longer wear recolored
@@ -1097,19 +1271,18 @@ Kinship Knot.
   it was standing in is in another building, so it appears rather than walks,
   and `restingSpot()` puts it one tile back along the player's facing. On the
   player's own tile it would render as one sprite drawn over another, which
-  reads as a bug rather than as company; where the space behind is a wall it
-  falls back to overlapping, which looks worse than it is wrong, unlike standing
-  inside masonry. Drawn at **1.85** tiles, the same figure as the player.
-  It began at 1.35, reasoning that creature grids are 96×96 with the subject
-  filling about four fifths where a person's 32×52 is filled nearly edge to
-  edge, so the same number is a much bigger creature. That arithmetic is right
-  and the conclusion was wrong: what actually made the companion unreadable was
-  its palette and its pixel density, and shrinking it only removed the rows the
-  face lives in. At parity it reads, and the size difference between a person
-  and a small creature comes from the art rather than from the scale factor.
-  It does not turn: creature sprites are drawn front-facing only, and flipping
-  one to fake a profile is exactly what `walk_set` did to the player and why the
-  player had to be redrawn. `tools/test_follower.mjs` runs the placement rule
+  reads as a bug rather than as company. Where the space behind is a wall,
+  `restingSpot()` checks the other adjacent walkable cells before sharing the
+  player's tile. Drawn at **1.15** tiles in the illustrated renderer, the
+  companion uses tightly cropped high-resolution art and a shared extent for
+  its walking poses. This keeps its face readable without the old indexed
+  sprite's empty margins making the follower unnecessarily large.
+  Three authored poses alternate its gait; stopping selects the standing pose
+  from the same sheet. Horizontal mirroring supports left/right travel. These
+  are not four separately authored creature facings; people have their own
+  four-direction sets. Current image errors use the new vector emblem; the
+  indexed art is retained only as an archival source record.
+  `tools/test_follower.mjs` runs the placement rule
   over every walkable tile of all four hand-built maps at all four facings —
   2,224 placements, none inside a wall, none off the map, none further than one
   tile, and never on top of the player where there is room to step back.
@@ -1120,7 +1293,7 @@ Kinship Knot.
   drawing, which arrives with the colours it was drawn in.
   It has now been the same bug three times: the overworld player as a flat blue
   ghost, every trail keeper in `BattleScreen`, and then **179 of the 190
-  creatures**. Groveheart is drawn on `art_groveheart` — bark brown, olive, a
+  creatures**. Bower is drawn on `art_groveheart` — bark brown, olive, a
   tan heart, black eyes — and every screen passed `grove`, a single-hue ramp
   from before the roster was traced. That ramp climbs in luminance for 94% of
   its steps, because that is what a ramp is; the art's own palette climbs for
@@ -1148,10 +1321,13 @@ Kinship Knot.
   the layout gave some rows two and some one and the creature came out in
   horizontal stripes. Fixing the density without the snapping only trades a blob
   for a barcode.
-  Companion sizes went up to match: the strip draws at **72**, the roster and
-  the trail at 96 and 92, and the overworld follower at 1.85 tiles. The art
-  carries a face in about ten of its 96 rows, and at 44 points that is twenty
-  device pixels.
+  In the indexed-art pass, companion sizes went up to match: the strip draws at **72**,
+  while roster and trail portraits used 96 and 92. The illustrated
+  renderer now sizes its trail party responsively and uses a 1.15-tile
+  overworld follower with tight source crops. The indexed density rule remains
+  covered by the historical-art tests: a face occupies about ten of its 96
+  rows, and at 44 points that is twenty device pixels. It no longer describes
+  an active image-loading fallback.
 - **Creatures breathe, in two drawn frames** (`data/idleFrame.js`). All 194
   creature sprites were a single plate, and `PixelSprite` translated it three
   pixels on a loop and called that an idle. That slides a rigid card: the
@@ -1259,7 +1435,7 @@ a flat field and split with `tools/split_lineup.py`; Gale/Canopy are
 scenic plates and must be re-generated isolated, not split. The converter
 keys a light checkerboard if the PNG is fully opaque, downsamples to 96²,
 quantises to a compact palette. `load_traced()` beats the generated sprite
-of the same name in `build_all`. Palette gotcha: tiny features (Dewbble's
+of the same name in `build_all`. Palette gotcha: tiny features (Drip's
 pink mouth) need a hand-added palette entry or they quantise away.
 **Every new creature goes through this kit.** A missing trail master
 fails the build. Each family is baby / adolescent / adult — three
@@ -1268,32 +1444,61 @@ whose stages are too similar. The `sphere()` + `eye()` recipe is how
 the first trail pass came out as twelve interchangeable blobs and is
 not used again.
 
-## 9. UI components (33)
+## 9. UI components (32)
 
-`src/components/index.js` exports 30. HorizonSky is its own painter so the
-stage and the walk cannot drift; GrowthCeremony is the evolution hold, not a
-flash. Both count.
+`src/components/index.js` contains 32 export declarations, the shared registry
+count checked by `check_docs.py`. Some declarations also expose helpers;
+specialised components can be imported directly by their consumers.
 
-Window (bevelled + corner studs + paper highlight), Menu (selection FILL +
-cursor + sfx), DialogueBox (typewriter, blip every 2 chars, bobbing advance
-arrow, tap-to-complete), PixelText (PressStart2P, sizes tiny→hero), PixelArt /
-PixelSprite, BarFill (tube-shaded meters; border thins ≤8 px) → HPBar /
-ProgressBar / StatusPlate (name/Lv/HP + EXP strip on YOUR plate only),
-BattleStage + Platform + HorizonSky (shared zenith/haze painter; sceneSky.js),
-BattleTransition (flash/wipe), TileMap (+exported
-Tile; fractional cells — rounding once clipped ¼ of every tile), DualPane,
-Dpad, Screen, Triangle (the font has no arrow glyphs — never rely on unicode
-arrows/hearts).
+The current interface retains readable shared controls beside the detailed
+pixel-art world selected in the accepted rebuild brief:
+ink-blue and teal chrome, pale surfaces, gold accents, rounded panels, clear
+keylines, and compact shadows. `Window`, `PixelButton`, `FieldCard`,
+`TrailAction`, and `ObjectiveRibbon` share this system while retaining their
+existing call sites and actions. Controls keep the 44px minimum touch target,
+keyboard focus feedback, and reduced-motion behavior.
 
-Added since: **WorldScreen** (the one walk-around frame — contained map, HUD
-band, hamburger menu; `worldTileFor` sizes the map so the WHOLE place is
-visible), **TileImage** (atlas crop), **CompanionStatus** (the companion's
-condition, on every walkable screen rather than only the one that remembered to
-draw it), **CardioConsole** (§5.7), **Joystick** / **MoveControl** (thumb stick
-by default; crossing a map one deliberate tap per square was the most tiring
-thing about the overworld), **FieldCard** / **TrailAction** / **ObjectiveRibbon**
-(the Trailkeeper primitives), **BodyMap3D**, **GrowthCeremony** (evolution
-held at `motion.ceremony`, with a reduced-motion text path — not a strobe).
+`PixelText` uses readable system body text and a rounded display stack from
+`src/theme/typography.js`: tiny/small/body are 12/14/16px, and headings use the
+display face. Surface context chooses suitable text colors on pale and dark
+panels. `InterfaceGlyph` supplies code-native navigation symbols; `GameIcon`
+and the handheld icon registry supply items, charms, tokens, badges, and
+module illustrations. `Menu` and `DialogueBox` retain selection, sound,
+typewriter, and tap-to-complete behavior within the shared styling.
+
+`PixelSprite` renders the current human and companion atlases. A missing image
+shows a quiet new vector emblem; undiscovered creatures use silhouette tint.
+The unused `PixelArt` barrel export was removed. Older indexed artwork and
+source portraits remain archival records, with no runtime fallback path.
+`test_runtime_art.mjs` guards the reachable raster graph; see
+[ILLUSTRATED_ART.md](ILLUSTRATED_ART.md) for approved asset sets and provenance.
+
+`BarFill`, `HPBar`, `ProgressBar`, `StatusPlate`, and `CompanionStatus` share
+readable meters and labels. Battle status plates show name, level, and HP,
+with an experience strip on the player's plate. `BattleStage`, `Platform`,
+and `HorizonSky` use current pixel scene art and native sky elements; measured card
+heights constrain nearby/distant actor placement and attack travel.
+`BattleTransition` and `GrowthCeremony` retain their feedback, with evolution
+held at `motion.ceremony` and a reduced-motion text path.
+
+`WorldScreen` frames walkable places, their HUD, navigation, and movement
+controls. Its default indoor view includes the full room and artwork overhang.
+Sunkist Lane opens with a broad playable view that follows the player near the
+edges. Its Places list offers the full town map and walks the player to a
+selected destination's entrance or interaction point. The optional closer
+view shares camera bounds and pointer geometry. `TileMap` and the
+illustrated world renderer use `worldFrame.js` for natural prop proportions,
+grounded bases, full artwork bounds, and continuous cutaway walls, retaining
+authored collision and interaction maps. `test_world_frame.mjs` guards those
+relationships; `test_trail_landscape.mjs` guards the connected moving scenery.
+Main rooms were visually checked at 390px phone width for complete framing and
+natural prop sizing. Final browser review also covered forest/coast trails,
+320 × 568 and 740 × 320 trail/encounter views, and a confirmed practice attack;
+all 13 automated battle-layout cases passed. `DualPane`, `Screen`,
+`Dpad`, `Joystick`, and `MoveControl` provide responsive layout and controls.
+`CardioConsole` (§5.7), cardio history/summary, gym check-in lists, and
+`BodyMap3D` retain their functions in the current theme; the anatomy and
+activity rules are unchanged.
 
 ## 10. Coach
 
@@ -1383,6 +1588,7 @@ It uses `companionquest:cardio-draft:v1` and always restores paused; see §5.6a.
   meta: { createdAt, lastPlayedDate,
           coachIntroDone, sparDone,               // gym tour seen; contest lost
           homeTourStep, homeTourDone,             // kitchen→desk→bed homework
+          townTourDone,                           // Rowan's outdoor lesson
           mapleSessionDone },                     // guided first session +
                                                   // starter pack claimed (set
                                                   // ONLY by CLAIM_STARTER_PACK)

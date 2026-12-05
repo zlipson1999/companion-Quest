@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "generated_date": "2026-12-03",
+  "method": "Built-in image_gen",
+  "purpose": "Original compact pixel inventory art for exactly the existing eight consumables/bond objects and fifteen trail charms. No item IDs, equipment, effects or functions added.",
+  "output": "assets/handheld-world/pixel-items/inventory.png",
+  "output_sha256": "3a17188faa27af14f817e3557763a34368b9485e5cf413efa006db6b31211baf",
+  "atlas": {
+    "columns": 6,
+    "rows": 4,
+    "order": "row-major",
+    "last_cell": "empty",
+    "transparent_background": true,
+    "column_boundaries": [
+      0,
+      256,
+      512,
+      768,
+      1000,
+      1280,
+      1536
+    ],
+    "row_boundaries": [
+      0,
+      264,
+      512,
+      768,
+      1024
+    ],
+    "boundary_note": "Measured transparent gutters preserve wide knot/root silhouettes and complete smoothie straws/feet; PNG pixels are unchanged."
+  },
+  "prompt": "Use case: stylized-concept. Asset type: original pixel inventory sprite atlas for a cozy fitness adventure game.\nThe two supplied images are STYLE references only for crisp pixel clusters, readable small food icons, hard silhouettes and warm limited color ramps. Create new original icons with the exact forms specified below; do not copy any reference item.\nTRUE LOW-RESOLUTION PIXEL ART: each object drawn as a compact 28–32 logical pixel icon, enlarged with nearest-neighbor. Dark single-pixel outlines, chunky square clusters, restrained 6–10 shades per icon. No smooth edges, gradients, vector rendering, fuzzy glow or antialiasing. Each item legible at 24–32 screen pixels.\nLAYOUT: SIX equal columns and FOUR equal rows, 3:2 canvas. Exactly 23 isolated icons plus final cell empty. Center every object in its cell, each same visual size, with 20 percent transparent padding on each side. No shadows, labels, words, numbers, dividers, grid, panels or scene. True transparent background.\nExact ROW-MAJOR order:\nROW 1:\n1 red and golden apple, brown stem and green leaf;\n2 rounded clear pale-blue spring water bottle, cork, tied collar and green leaf;\n3 golden wrapped oat bar, exposed oat ends and pale paper band;\n4 pink heart pendant with gold rim and small teal center stone;\n5 two interwoven golden and teal cord loops with a blue central bond spark;\n6 green smoothie in a clear lidded cup with ONE straw.\nROW 2:\n1 berry purple smoothie in a clear lidded cup with TWO straws and small berries;\n2 golden orange sunrise smoothie in a clear lidded cup with ONE straw;\n3 green wrist band with a silver leaf medallion;\n4 rounded blue teardrop charm with silver cap;\n5 round gray medallion with an orange spiral and brown cord loop;\n6 orange feather with round golden attachment.\nROW 3:\n1 pointed aqua teardrop gemstone in a silver frame;\n2 blue coiled shell divided by pale cream ribs;\n3 coiled blue cord bracelet with a linked silver clasp;\n4 golden faceted crystal with angular mounting and a small spark;\n5 interwoven brown root ring around a green faceted stone;\n6 long curled pink ribbon with a folded tail.\nROW 4:\n1 tall purple faceted stone secured by a dark pronged setting;\n2 golden seed with curled husk sections and a pale inner kernel;\n3 bronze bell with a green hanging strap and round clapper;\n4 green leaf pendant with a spiral vein and golden ring;\n5 wooden spool wound with teal and gold braided thread;\n6 EMPTY TRANSPARENT CELL.\nDo not add weapons, characters or extra items. Preserve all listed item identities and order exactly.",
+  "source_paths": [],
+  "source_sha256": {},
+  "cleanup": {
+    "prompt": "Use case: background-extraction. Production inventory sprite atlas cutout.\nRemove the entire colored blurry background and every colored glow or shadow between the 23 icons. Make ALL pixels outside the dark outlines of the actual inventory objects completely TRANSPARENT (alpha 0), including gaps between icons and final empty bottom-right cell. Keep all 23 original icons, their exact order, 6-column by 4-row positions, sizes, colors, pixel details, and dark outlines unchanged. Preserve holes inside rings/cord loops as transparent. Preserve the one small hard-edged spark attached to the gold crystal, but remove its diffuse glow. This is a clean alpha cutout with crisp pixel-staircase edges, no fringe, no matte color, no vignette. Do not add any background, checkerboard pattern, shadow, border, text or label. Output transparent PNG.",
+    "source": "assets/handheld-world/pixel-items/references/initial-atlas.png",
+    "source_sha256": "9db3930b31697638680368a079670947e9c50da6b71487827d4d34cbb156147c",
+    "note": "Built-in image_gen alpha cleanup; output PNG is retained unchanged."
+  },
+  "crop_contract": {
+    "generator": "tools/make_pixel_items.py",
+    "output": "src/data/pixelItems.js",
+    "alpha_bound_threshold": 64,
+    "padding_pixels": 2,
+    "pixels": "Generated RGBA PNG remains byte-for-byte unchanged. Crop and scale are runtime metadata only."
+  },
+  "assets": [
+    {
+      "key": "item_apple",
+      "kind": "item",
+      "preserved_form": "Red and golden apple with brown stem and green leaf.",
+      "identity_reference": "assets/items/item_apple.png",
+      "identity_reference_sha256": "c68df81c940ed5a3ab20640cdd181926139e1a5af285c926fd0a1e1971997c51",
+      "cell": [
+        0,
+        0
+      ]
+    },
+    {
+      "key": "item_water",
+      "kind": "item",
+      "preserved_form": "Rounded clear spring-water bottle, cork, tied collar and leaf.",
+      "identity_reference": "assets/items/item_water.png",
+      "identity_reference_sha256": "31d3fd6b39b903c8a13b87de8439583e2fc93571a3089ee80b8831382df93f3c",
+      "cell": [
+        1,
+        0
+      ]
+    },
+    {
+      "key": "item_energybar",
+      "kind": "item",
+      "preserved_form": "Golden wrapped oat bar with exposed ends and a pale paper band.",
+      "identity_reference": "assets/items/item_energybar.png",
+      "identity_reference_sha256": "388f0339396fd07e66941d600ec79fc2e865795736ca1ed7496b6a7af6437ed8",
+      "cell": [
+        2,
+        0
+      ]
+    },
+    {
+      "key": "item_charm",
+      "kind": "item",
+      "preserved_form": "Pink heart pendant with golden rim and teal center stone.",
+      "identity_reference": "assets/items/item_charm.png",
+      "identity_reference_sha256": "4f08cdca1b44b7b97a706afa4da3803725fc728939caf976f4a2bb764c4c61e7",
+      "cell": [
+        3,
+        0
+      ]
+    },
+    {
+      "key": "item_knot",
+      "kind": "item",
+      "preserved_form": "Two interwoven golden and teal cord loops with a blue central bond spark.",
+      "identity_reference": "assets/items/item_knot.png",
+      "identity_reference_sha256": "2a2ce8027a0e16afba037fb1d54570877f44b33b9a37e73d483c850e6467d080",
+      "cell": [
+        4,
+        0
+      ]
+    },
+    {
+      "key": "item_smoothie_green",
+      "kind": "item",
+      "preserved_form": "Green smoothie in a lidded cup with one straw.",
+      "identity_reference": "assets/items/item_smoothie_green.png",
+      "identity_reference_sha256": "74966f99500215c8494ed1dd5d0366a613bf0aa526c94818f408b7518685fcd9",
+      "cell": [
+        5,
+        0
+      ]
+    },
+    {
+      "key": "item_smoothie_berry",
+      "kind": "item",
+      "preserved_form": "Berry smoothie in a lidded cup with two straws and berries.",
+      "identity_reference": "assets/items/item_smoothie_berry.png",
+      "identity_reference_sha256": "ea91f1a7bda52f89cb9abdeaa6b1b1d560211536bb3d6ca8658389949337a70d",
+      "cell": [
+        0,
+        1
+      ]
+    },
+    {
+      "key": "item_smoothie_gold",
+      "kind": "item",
+      "preserved_form": "Golden sunrise smoothie in a lidded cup with one straw.",
+      "identity_reference": "assets/items/item_smoothie_gold.png",
+      "identity_reference_sha256": "7e4408fba11c53fd28dfd551a3e601282721aa21fa250334cf4de6a657290c60",
+      "cell": [
+        1,
+        1
+      ]
+    },
+    {
+      "key": "second-wind-band",
+      "kind": "charm",
+      "preserved_form": "Green wrist band with a silver leaf medallion.",
+      "identity_reference": "assets/items/second-wind-band.png",
+      "identity_reference_sha256": "d40ed7dba89bb105a40c96179c24c3f4785c88525d2151bdba7abf7fa47e4774",
+      "cell": [
+        2,
+        1
+      ]
+    },
+    {
+      "key": "morning-dew",
+      "kind": "charm",
+      "preserved_form": "Rounded blue teardrop charm with a silver cap.",
+      "identity_reference": "assets/items/morning-dew.png",
+      "identity_reference_sha256": "cab4aa070bef4333fe7a0bf9d6672c1da2f962ead9e074202b7081bcc9ecf90f",
+      "cell": [
+        3,
+        1
+      ]
+    },
+    {
+      "key": "pace-token",
+      "kind": "charm",
+      "preserved_form": "Round gray medallion with an orange spiral and cord loop.",
+      "identity_reference": "assets/items/pace-token.png",
+      "identity_reference_sha256": "2c0d55e4a07586f833d9d2845b5778b57f6846ee02ea3718286db1e4890098cb",
+      "cell": [
+        4,
+        1
+      ]
+    },
+    {
+      "key": "momentum-feather",
+      "kind": "charm",
+      "preserved_form": "Orange feather with a round golden attachment.",
+      "identity_reference": "assets/items/momentum-feather.png",
+      "identity_reference_sha256": "5ba573b7d1be0ed500da527f8cc6866f5a27265986cc96ffbcadbcffe9b4fb2f",
+      "cell": [
+        5,
+        1
+      ]
+    },
+    {
+      "key": "hydration-bead",
+      "kind": "charm",
+      "preserved_form": "Pointed aqua teardrop gemstone in a silver frame.",
+      "identity_reference": "assets/items/hydration-bead.png",
+      "identity_reference_sha256": "dbe463161519dc24ea3afbfe86ac30baf2bfef33e42eee4e339d32302fb3fefe",
+      "cell": [
+        0,
+        2
+      ]
+    },
+    {
+      "key": "recovery-shell",
+      "kind": "charm",
+      "preserved_form": "Blue coiled shell divided by pale cream ribs.",
+      "identity_reference": "assets/items/recovery-shell.png",
+      "identity_reference_sha256": "a92cf25e92233d747dc773ffc1d9a5c56627638851b61f442ace9f3a22094974",
+      "cell": [
+        1,
+        2
+      ]
+    },
+    {
+      "key": "steady-cord",
+      "kind": "charm",
+      "preserved_form": "Coiled blue cord bracelet with a linked silver clasp.",
+      "identity_reference": "assets/items/steady-cord.png",
+      "identity_reference_sha256": "4525bc8283c14a67f13a2bb634cb1677144356cfff466aa29214c7c01f132c0e",
+      "cell": [
+        2,
+        2
+      ]
+    },
+    {
+      "key": "trail-spark",
+      "kind": "charm",
+      "preserved_form": "Golden faceted crystal with angular mounting and a small spark.",
+      "identity_reference": "assets/items/trail-spark.png",
+      "identity_reference_sha256": "f50f03503fe35b381fc00d30ed1e94a450f0b4b1cd274e88dd696825b8dcc436",
+      "cell": [
+        3,
+        2
+      ]
+    },
+    {
+      "key": "balance-root",
+      "kind": "charm",
+      "preserved_form": "Interwoven brown root ring around a green faceted stone.",
+      "identity_reference": "assets/items/balance-root.png",
+      "identity_reference_sha256": "2de7f1fb2472abac2a9042e3f0cc7ded2534399f6551606248eb6d5357b7ebda",
+      "cell": [
+        4,
+        2
+      ]
+    },
+    {
+      "key": "form-ribbon",
+      "kind": "charm",
+      "preserved_form": "Long curled pink ribbon with a folded tail.",
+      "identity_reference": "assets/items/form-ribbon.png",
+      "identity_reference_sha256": "5b89fad72f2f4e6e507c0abc432a91e10ff664999d9775f5927983cc91e1348a",
+      "cell": [
+        5,
+        2
+      ]
+    },
+    {
+      "key": "focus-stone",
+      "kind": "charm",
+      "preserved_form": "Tall purple faceted stone secured by a dark pronged setting.",
+      "identity_reference": "assets/items/focus-stone.png",
+      "identity_reference_sha256": "0971a4193d1ddd8ccb3ab60bcb906bf953a502ef6cd1c100c5b096bcefbef87f",
+      "cell": [
+        0,
+        3
+      ]
+    },
+    {
+      "key": "fuelseed",
+      "kind": "charm",
+      "preserved_form": "Golden seed with curled husk sections and a pale inner kernel.",
+      "identity_reference": "assets/items/fuelseed.png",
+      "identity_reference_sha256": "b03f293c904a8e8e16eae2bed699c11125ec50e024eaf2acadd0c3d166ef34f1",
+      "cell": [
+        1,
+        3
+      ]
+    },
+    {
+      "key": "breath-bell",
+      "kind": "charm",
+      "preserved_form": "Bronze bell with a green hanging strap and round clapper.",
+      "identity_reference": "assets/items/breath-bell.png",
+      "identity_reference_sha256": "aa088d005ab2261f378f6d8052d79373872090caea032936e74ef0e48da13763",
+      "cell": [
+        2,
+        3
+      ]
+    },
+    {
+      "key": "restleaf-charm",
+      "kind": "charm",
+      "preserved_form": "Green leaf pendant with a spiral vein and a golden ring.",
+      "identity_reference": "assets/items/restleaf-charm.png",
+      "identity_reference_sha256": "6e8eefcbd7698b7fbe28d6c47ff01ca5f89f924566bccc5acfe2d2a899632290",
+      "cell": [
+        3,
+        3
+      ]
+    },
+    {
+      "key": "kinship-thread",
+      "kind": "charm",
+      "preserved_form": "Wooden spool wound with teal and gold braided thread.",
+      "identity_reference": "assets/items/kinship-thread.png",
+      "identity_reference_sha256": "a4021865e5d03674dfc14b2f8a86c6a03f568c9bae347ff28ddc744c72830ac2",
+      "cell": [
+        4,
+        3
+      ]
+    }
+  ],
+  "visual_review": "All 23 forms reviewed in row-major order; berry blend keeps two straws, other blends one; charm silhouettes and original palettes retained."
+}

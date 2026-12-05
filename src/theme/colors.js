@@ -1,38 +1,29 @@
-// Companion Quest — limited, deliberately retro palette.
-// Hard edges, no gradients. Evokes a late-2000s handheld monster RPG
-// while staying 100% original. Keep this list short on purpose.
+// Companion Quest — warm walnut, leather, parchment and brass interface.
+// Creature palettes below remain untouched: the art owns its original colours.
 
 export const palette = {
-  // Base / windows
-  ink: '#1a1228',
-  inkSoft: '#3a2c52',
-  bg: '#0f0f1b',
-  bgAlt: '#191a2e',
-
-  // Window chrome (classic bordered dialogue/menu windows)
-  windowFill: '#f7f3e8',
-  windowFillAlt: '#e8e0c8',
-  windowBorder: '#2a1e3d',
-  windowBorderLight: '#b8a98a',
-  // The window frame is a bevelled band, not a flat rule: a lit top-left edge
-  // and a shadowed bottom-right are what give a menu physical depth on a
-  // handheld screen. Three tones, so the bevel has something to bevel with.
-  windowFrame: '#4a3a6e',
-  windowFrameLight: '#8570b8',
-  windowFrameDark: '#1d1430',
-  windowStud: '#ffcf4d',
-  windowFillHi: '#fffdf6',
-  windowText: '#2a1e3d',
-  windowTextDim: '#6b5d7a',
-
-  // Brand / accents
-  primary: '#5b8cff',
-  primaryDark: '#2f4fb0',
-  secondary: '#ffcf4d',
-  accent: '#ff6b9d',
-  accentDark: '#c43e6f',
-
-  // Nature / overworld tiles
+  ink: '#38271D',
+  inkSoft: '#3A2921',
+  bg: '#241A16',
+  bgAlt: '#3A2921',
+  windowFill: '#F2E3BE',
+  windowFillAlt: '#E5D0A2',
+  windowBorder: '#77543B',
+  windowBorderLight: '#B79965',
+  windowFrame: '#67472B',
+  windowFrameLight: '#B79459',
+  windowFrameDark: '#17120F',
+  windowStud: '#E4BE75',
+  windowFillHi: '#FFF4D8',
+  // Legacy text aliases stay distinct from explicit semantic token colours;
+  // PixelText adapts these two aliases to their surrounding surface.
+  windowText: '#39281E',
+  windowTextDim: '#6B513E',
+  primary: '#754332',
+  primaryDark: '#3D241C',
+  secondary: '#E4BE75',
+  accent: '#D5A354',
+  accentDark: '#745025',
   grass: '#5aa86b',
   grassDark: '#3f7d50',
   grassTall: '#3e9156',
@@ -47,20 +38,16 @@ export const palette = {
   wall: '#e8d8b8',
   wallDark: '#b8a07a',
   sand: '#e6d4a0',
-
-  // HP / status bars
-  hpHigh: '#5ed46a',
-  hpMid: '#ffcf4d',
-  hpLow: '#ff5e5e',
-  xp: '#5b8cff',
-  barTrack: '#4a3d5e',
-
-  // Feedback
-  white: '#ffffff',
-  shadow: '#00000055',
-  flash: '#fffbe6',
-  danger: '#ff5e5e',
-  success: '#5ed46a',
+  hpHigh: '#8BBC72',
+  hpMid: '#E3B95E',
+  hpLow: '#D97566',
+  xp: '#79B6B2',
+  barTrack: '#211713',
+  white: '#FFF5DC',
+  shadow: '#100C0966',
+  flash: '#FFF4D8',
+  danger: '#9F4C3F',
+  success: '#8BBC72',
 };
 
 // Small named palettes used by the in-engine pixel-art renderer.

@@ -8,9 +8,11 @@
 // The base URL is the SAME proxy the Coach already uses — friends live on it
 // too — so a player who has configured one has configured both.
 
+import { isPracticeMode } from '../state/practice';
+
 const BASE = (process.env.EXPO_PUBLIC_COACH_API_URL || '').replace(/\/+$/, '');
 
-export const configured = () => !!BASE;
+export const configured = () => !isPracticeMode() && !!BASE;
 
 // Long enough for a cold server, short enough that a dead one does not hang a
 // screen forever behind a spinner.
@@ -25,6 +27,9 @@ export class ApiError extends Error {
 }
 
 async function request(path, { method = 'GET', body, token } = {}) {
+  if (isPracticeMode()) {
+    throw new ApiError('Accounts and sharing are turned off in the practice adventure.', 0, 'practice_mode');
+  }
   if (!BASE) {
     throw new ApiError('No server is set up for this app yet.', 0, 'not_configured');
   }

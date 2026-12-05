@@ -1,0 +1,74 @@
+{
+  "source": "14 user-supplied terrain references, preserved under docs/visual-references/biomes",
+  "adaptation": "Recomposed as wide original panoramas with consistent pixel language; rocky and ice-cavern scenes filled the missing groups; petrified scene given stone-tree identity. No figures or preview marks are included.",
+  "atlases": [
+    {
+      "file": "assets/handheld-world/trail-horizons-a.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 3050999,
+      "sha256": "e19c90794c95729af2810a825f1930646dc96c2d7196020bf5946fdf796fb1bf",
+      "rows": [
+        "forest",
+        "deep-forest",
+        "meadow",
+        "coast"
+      ],
+      "sourcePixelsUnchanged": true,
+      "tool": "built-in image_gen"
+    },
+    {
+      "file": "assets/handheld-world/trail-horizons-b.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 2939393,
+      "sha256": "de20aefd47a11f64c06e69e8550617ed2b81663b4c17de2fd5f53e5f53e2f5b8",
+      "rows": [
+        "arid",
+        "volcanic",
+        "snow",
+        "wetland"
+      ],
+      "sourcePixelsUnchanged": true,
+      "tool": "built-in image_gen"
+    },
+    {
+      "file": "assets/handheld-world/trail-horizons-c.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 3578313,
+      "sha256": "b927aca215a6b9016ef7abae94396ee58f24da81e8fcbd952909fb0853b47d6c",
+      "rows": [
+        "rocky",
+        "ice-cavern",
+        "geothermal",
+        "orchard"
+      ],
+      "sourcePixelsUnchanged": true,
+      "tool": "built-in image_gen"
+    },
+    {
+      "file": "assets/handheld-world/trail-horizons-d.png",
+      "size": [
+        1254,
+        1254
+      ],
+      "bytes": 3313695,
+      "sha256": "60f7b141b4d97e12413ae1951b99af2daf761629a07778c264c1d3a410611966",
+      "rows": [
+        "alpine",
+        "mangrove",
+        "petrified",
+        "moonstone"
+      ],
+      "sourcePixelsUnchanged": true,
+      "tool": "built-in image_gen"
+    }
+  ]
+}

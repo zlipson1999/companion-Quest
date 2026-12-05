@@ -4,7 +4,7 @@ const { width, height } = Dimensions.get('window');
 
 export const screen = { width, height };
 
-// Overworld tile size — chunky on purpose.
+// Legacy tile metric; world screens measure their actual available space.
 export const TILE = Math.floor(Math.min(width, 420) / 11);
 
 export const space = {
@@ -17,9 +17,9 @@ export const space = {
 };
 
 export const border = {
-  thin: 2,
-  thick: 4,
-  radius: 0,
+  thin: 1,
+  thick: 2,
+  radius: 2,
 };
 
 export default { screen, TILE, space, border };

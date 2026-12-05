@@ -20,13 +20,13 @@ export default function HPBar({ hp, maxHp, width = 120, showNumbers = true, labe
   return (
     <View>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <PixelText size="tiny" color={palette.secondary} style={{ marginRight: 6 }}>
+        <PixelText size="tiny" color={palette.windowTextDim} style={{ marginRight: 6 }}>
           {label}
         </PixelText>
         <BarFill ratioAnim={anim} color={color} height={12} style={{ width }} />
       </View>
       {showNumbers ? (
-        <PixelText size="tiny" color={palette.windowFill} align="right" style={{ marginTop: 4 }}>
+        <PixelText size="tiny" color={palette.windowText} align="right" style={{ marginTop: 4 }}>
           {Math.max(0, Math.round(hp))}/{maxHp}
         </PixelText>
       ) : null}

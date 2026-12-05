@@ -20,6 +20,7 @@ import { palette, tokens, scale, space } from '../theme';
 import { formatClock, splitPer500 } from '../state/cardioMaths';
 import { hasLoggableManualWork, MACHINE_BY_ID } from '../data/cardioMachines';
 import { CARDIO_MIN_ACTIVE_SEC } from '../state/economy';
+import { isPracticeMode } from '../state/practice';
 
 function Row({ label, value, tone }) {
   return (
@@ -54,14 +55,15 @@ export default function CardioSummary({
   // plainly that without one there is no row to keep.
   const unsensed = activeSeconds < 5;
   const hasManual = hasLoggableManualWork(station, manual);
+  const sample = isPracticeMode();
 
   return (
     <View
       style={[
         {
-          backgroundColor: '#101219f2',
-          borderColor: tokens.line,
-          borderWidth: 3,
+          backgroundColor: tokens.surfaceSunken,
+          borderColor: tokens.frameLight,
+          borderWidth: 2,
           borderRadius: scale.radius.panel,
           padding: space.sm,
         },
@@ -76,13 +78,13 @@ export default function CardioSummary({
         <Row label="Active time" value={formatClock(activeSeconds)} tone={palette.secondary} />
         {inactiveSeconds > 0 ? <Row label="Inactive (unpaid)" value={formatClock(inactiveSeconds)} /> : null}
         {pausedSeconds > 0 ? <Row label="Paused (unpaid)" value={formatClock(pausedSeconds)} /> : null}
-        {machine && machine.tracking === 'gps' ? <Row label="GPS distance" value={`${miles.toFixed(2)} mi`} /> : null}
+        {machine && machine.tracking === 'gps' ? <Row label={sample ? 'Sample distance' : 'GPS distance'} value={`${miles.toFixed(2)} mi`} /> : null}
         {machine && machine.tracking === 'gps' && activeSeconds > 30 ? (
           <Row label="Average speed" value={`${(miles / (activeSeconds / 3600)).toFixed(1)} mph`} />
         ) : null}
         {machine && machine.id === 'treadmill' ? <Row label="Distance" value={`${miles.toFixed(2)} mi`} /> : null}
         {machine && machine.tracking === 'steps' ? (
-          <Row label={machine.id === 'elliptical' ? 'Strides (sensor)' : 'Steps (sensor)'} value={steps.toLocaleString()} />
+          <Row label={`${machine.id === 'elliptical' ? 'Strides' : 'Steps'} (${sample ? 'sample' : 'sensor'})`} value={steps.toLocaleString()} />
         ) : null}
         {machine && machine.id === 'stairclimber' && activeSeconds > 30 ? (
           <Row label="Steps per minute" value={String(Math.round(steps / (activeSeconds / 60)))} />

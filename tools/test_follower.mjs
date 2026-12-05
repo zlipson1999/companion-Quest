@@ -32,6 +32,7 @@ const FACINGS = ['up', 'down', 'left', 'right'];
 let inWall = [];
 let offMap = [];
 let tooFar = [];
+let avoidableOverlap = [];
 let checked = 0;
 
 for (const map of maps) {
@@ -45,10 +46,11 @@ for (const map of maps) {
         if (spot.x < 0 || spot.y < 0 || spot.x >= map.cols || spot.y >= map.rows) {
           offMap.push(`${map.id} ${x},${y} ${facing}`);
         }
-        // It appears WITH you, so it can only ever be the player's tile or the
-        // one behind it. Anything further is a teleport across the room.
+        // It appears WITH you, so every candidate is at most one tile away.
         const dist = Math.abs(spot.x - x) + Math.abs(spot.y - y);
         if (dist > 1) tooFar.push(`${map.id} ${x},${y} ${facing} -> ${spot.x},${spot.y}`);
+        const hasNeighbor = [[0, 1], [0, -1], [1, 0], [-1, 0]].some(([dx, dy]) => isWalkable(map, x + dx, y + dy));
+        if (dist === 0 && hasNeighbor) avoidableOverlap.push(`${map.id} ${x},${y} ${facing}`);
       }
     }
   }
@@ -58,6 +60,7 @@ ok('the companion never arrives inside a wall', inWall.length === 0,
   inWall.slice(0, 4).join('; ') || `${checked} placements`);
 ok('the companion never arrives off the map', offMap.length === 0, offMap.slice(0, 4).join('; '));
 ok('it arrives beside you, never across the room', tooFar.length === 0, tooFar.slice(0, 4).join('; '));
+ok('it never overlaps the player when adjacent ground is available', avoidableOverlap.length === 0, avoidableOverlap.slice(0, 4).join('; '));
 
 // ---- it really does stand behind you where it can ------------------------
 

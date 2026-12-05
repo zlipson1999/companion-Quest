@@ -19,6 +19,7 @@
 
 import { loadAccount } from './account';
 import api from '../net/api';
+import { canSyncState, isPracticeMode } from './practice';
 
 // Pushes ride on the ordinary save-to-disk path, debounced hard: the reducer
 // saves on every action, and uploading the whole blob every squat would be
@@ -32,6 +33,7 @@ let lastPush = 0;
 let pending = null;
 
 async function push(state) {
+  if (!canSyncState(state)) return false;
   const acc = await loadAccount();
   if (!acc) return false;
   try {
@@ -44,7 +46,7 @@ async function push(state) {
 }
 
 export function pushCloudSaveSoon(state) {
-  if (!state || !state.started) return;
+  if (!state || !state.started || !canSyncState(state)) return;
   pending = state;
   if (timer) return;
   const wait = Math.max(SETTLE_MS, MIN_GAP_MS - (Date.now() - lastPush));
@@ -57,18 +59,19 @@ export function pushCloudSaveSoon(state) {
 }
 
 export function pushCloudSaveNow(state) {
-  if (!state || !state.started) return Promise.resolve(false);
+  if (!state || !state.started || !canSyncState(state)) return Promise.resolve(false);
   return push(state);
 }
 
 // The restore half: what the account has stored, or null. Only worth acting
 // on when the local save is not started — rule 2 above.
 export async function pullCloudSave() {
+  if (isPracticeMode()) return null;
   const acc = await loadAccount();
   if (!acc) return null;
   try {
     const out = await api.getSave(acc.token);
-    return (out && out.save && out.save.started) ? out.save : null;
+    return (out && out.save && out.save.started && canSyncState(out.save)) ? out.save : null;
   } catch (e) {
     return null;
   }

@@ -2,21 +2,23 @@
 // are best-effort and never throw into the UI.
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { canSaveState, storageKeysFor } from './practice';
 
-const SAVE_KEY = 'companionquest:save:v1';
-const CARDIO_DRAFT_KEY = 'companionquest:cardio-draft:v1';
+const { save: SAVE_KEY, cardio: CARDIO_DRAFT_KEY } = storageKeysFor();
 
 export async function loadGame() {
   try {
     const raw = await AsyncStorage.getItem(SAVE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw);
+    const saved = JSON.parse(raw);
+    return canSaveState(saved) ? saved : null;
   } catch (e) {
     return null;
   }
 }
 
 export async function saveGame(state) {
+  if (!canSaveState(state)) return false;
   try {
     await AsyncStorage.setItem(SAVE_KEY, JSON.stringify(state));
     return true;

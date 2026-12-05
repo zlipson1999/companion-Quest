@@ -8,6 +8,44 @@ Touch targets never go below 44 (`tokens.scale.touchMin`). `TrailAction`
 already honours that. `PixelButton` now does too, so leftover Window
 screens are not 28px tall.
 
+## Current material finish
+
+The December 2026 interface uses dark walnut and leather surfaces, warm
+parchment pages and narrow brass keylines. `src/theme/tokens.js` owns the
+semantic colors; the legacy aliases in `colors.js` resolve to the same
+materials. The supplied HUD and backpack references establish material,
+pixel-corner and inventory-density direction. The shared frames and layout
+are original React Native components.
+
+`PanelFinish` adds subtle repeating material texture and small square corner
+studs. `FieldCard`, `ObjectiveRibbon` and the `HudPanel` framing the battle status
+plates share it. `PixelButton`
+and `TrailAction` use a raised edge, clear focus border and the same 44-point
+minimum target. Journal display headings use a serif face; body copy remains
+native text at its established 12/14/16-point sizes.
+
+The Backpack has six labeled pocket tiles. Food and Trail Gear use
+`InventorySlot` grids showing each existing object's sprite, carried quantity
+and worn/selected state. Selecting a slot reveals its parchment detail card;
+Use, Equip and Take off invoke their existing reducer actions there. A
+depleted food selection resolves to the next owned item, and discovered
+zero-stock charms remain visible without an Equip action. Phone records,
+badge progress, knots, keepsakes and all back navigation retain their current
+data and destinations.
+
+Town and room headers open the backpack directly, and the movement deck keeps
+compact companion meters visible on phones. The trail HUD shows the companion,
+walk figures and discovery meter. Its backpack opens over the existing session,
+so real activity keeps recording and a pending encounter waits until the bag
+closes. The battle HUD shares the brass frames and exposes the turn-based item
+pocket through its Backpack action. Menus and journals use the same materials
+through their shared controls and panels.
+
+`tools/test_theme_contrast.mjs` checks the actual body, secondary, status and
+button text roles at a minimum contrast ratio of 4.5:1. The existing panel
+migration/contrast guard remains in place. Visual checks should include a
+narrow Backpack, a selected food item, a worn charm and a world HUD.
+
 ## Already on Trailkeeper
 
 | Screen | Notes |

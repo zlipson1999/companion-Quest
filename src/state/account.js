@@ -13,10 +13,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import api, { ApiError, configured } from '../net/api';
 import { syncPayload } from '../net/sync';
+import { canSyncState, isPracticeMode } from './practice';
 
 const KEY = 'companionquest:account:v1';
 
 export async function loadAccount() {
+  if (isPracticeMode()) return null;
   try {
     const raw = await AsyncStorage.getItem(KEY);
     if (!raw) return null;
@@ -31,6 +33,7 @@ export async function loadAccount() {
 }
 
 export async function saveAccount(account) {
+  if (isPracticeMode()) return;
   if (!account) return AsyncStorage.removeItem(KEY);
   return AsyncStorage.setItem(KEY, JSON.stringify(account));
 }
@@ -110,7 +113,7 @@ export function useAccount() {
 
   const push = useCallback(
     (state, opts) => run(async () => {
-      if (!account) return null;
+      if (!account || !canSyncState(state)) return null;
       return api.sync(account.token, syncPayload(state, opts));
     }),
     [run, account]

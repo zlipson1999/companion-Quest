@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 1,
+  "biome": "arid",
+  "asset": "assets/handheld-world/trail-sections-v3/arid.png",
+  "generatedAt": "2026-12-03",
+  "generator": "image_gen.imagegen",
+  "operation": "New vertically repeatable middle-trail section using the original terminal painting as a style reference.",
+  "sourceReference": "assets/handheld-world/trails-v2/arid.png",
+  "sourceReferenceSha256": "60998fc9b9f44eec879b21f5de2019d473cb3a481a248b71276b4872942538da",
+  "generatedPath": "/workspace/scratch/7e277a448596/generated_images/exec-7215d17f-542a-4f9a-a155-32c3a05ea2d3.png",
+  "dimensions": {
+    "width": 1024,
+    "height": 1536
+  },
+  "sha256": "c5a7086c388d4abe9a86b803e381c5a26503ca163fc0b14f6a04e210bc0a15ea",
+  "bytes": 4077930,
+  "modifications": "None; generated PNG copied byte-for-byte. Original terminal painting unchanged.",
+  "prompt": "Use case: style-transfer.\nAsset type: production raster game map, a vertically repeatable MIDDLE TRAIL SECTION.\nInput image: style/material reference and layout edit source only. Create a NEW continuation section using exactly this original pixel-painting's rendering, pixel grain, palette and elevated-ground camera. Preserve its biome identity, but redesign the composition as a loopable playable section.\n\nOutput: portrait 1024 x 1536 pixels, no border, opaque. This is the middle of a very long path, so show ONLY nearby traversable terrain filling the entire canvas. NO sky, horizon, distant panorama, arena, clearing, overlook, fence barrier, destination or text anywhere.\nThe walking path is one clearly readable continuous solid road, approximately 90 pixels wide at native resolution, kept at the SAME width through the picture. It enters at the bottom center x512, exits at the top center x512. It is straight and vertical for the first160 and last160 pixels of image height. Between these collars it meanders in three to five broad organic bends through the landscape, approximately through source coordinates from bottom to top: (512,1536),(512,1376),(350,1250),(210,1080),(330,930),(650,800),(810,650),(680,480),(380,350),(350,230),(512,160),(512,0). The road must stay clear of obstacles, visibly solid and continuous, never fork.\nCRITICAL SEAM DESIGN: the entire top128-pixel and bottom128-pixel bands contain only low unobstructed local ground texture, flat ground cover and the centered vertical road. Make these two edge bands match in ground colors, road width, centerline and small-scale texture so identical sections can stack vertically. There must be NO tree canopy, trunk, cliff silhouette, ledge, building, giant rock, bridge, waterfall or tall plant cut by either horizontal edge. All tall terrain features are comfortably inside the middle1180 pixels. No vertical flipping or perspective convergence.\nPlace native plants, rocks and any water meaningfully in the side fields, with roots and contacts embedded into the ground. Match the reference texture density and lighting, not a separate cartoon sprite style. Preserve open visible path edges. Use the elevated handheld pixel-art landscape view of the reference with consistent scale from top to bottom. NO characters, creatures, signage, icons, UI, labels, lettering or watermark.\nBiome-specific direction: Sunset canyon scrubland. Warm ochre and terracotta sandy road, golden dry grasses, muted sagebrush, small red flowers and cactus groups on side fields; interior red sandstone rock outcrops. Joining bands are flat ochre soil, low dry grass and the unobstructed centered road. No huge canyon walls crossing borders.",
+  "coordinateSpace": "Native source-image pixels; x rightward, y downward. Points ordered from bottom entrance to top exit.",
+  "pathPoints": [
+    [
+      512,
+      1536
+    ],
+    [
+      512,
+      1480
+    ],
+    [
+      512,
+      1420
+    ],
+    [
+      512,
+      1360
+    ],
+    [
+      512,
+      1300
+    ],
+    [
+      508,
+      1240
+    ],
+    [
+      480,
+      1180
+    ],
+    [
+      444,
+      1140
+    ],
+    [
+      351,
+      1100
+    ],
+    [
+      266,
+      1060
+    ],
+    [
+      198,
+      1020
+    ],
+    [
+      162,
+      980
+    ],
+    [
+      162,
+      940
+    ],
+    [
+      185,
+      900
+    ],
+    [
+      224,
+      860
+    ],
+    [
+      311,
+      820
+    ],
+    [
+      460,
+      780
+    ],
+    [
+      627,
+      740
+    ],
+    [
+      764,
+      700
+    ],
+    [
+      825,
+      660
+    ],
+    [
+      854,
+      620
+    ],
+    [
+      859,
+      580
+    ],
+    [
+      825,
+      540
+    ],
+    [
+      770,
+      500
+    ],
+    [
+      720,
+      460
+    ],
+    [
+      595,
+      420
+    ],
+    [
+      411,
+      380
+    ],
+    [
+      322,
+      340
+    ],
+    [
+      279,
+      300
+    ],
+    [
+      273,
+      260
+    ],
+    [
+      309,
+      220
+    ],
+    [
+      405,
+      180
+    ],
+    [
+      509,
+      140
+    ],
+    [
+      512,
+      80
+    ],
+    [
+      512,
+      0
+    ]
+  ],
+  "pathTracing": {
+    "method": "Manual visual centerline trace, refined against native-pixel road-color row bounds where the terrain palette makes them distinguishable. Coordinates are an authored traversal guide, not a pixel-perfect road segmentation."
+  },
+  "manualVerification": {
+    "reviewed": true,
+    "topCenter": [
+      512,
+      0
+    ],
+    "bottomCenter": [
+      512,
+      1536
+    ],
+    "pathWidthApproxPx": 90,
+    "lowGroundCollarsPx": 64,
+    "recommendedSeamBlendPx": 64,
+    "assessment": "Centered straight road at both ends. Low rooted plants and ground texture in the immediate horizontal join collars; no tall silhouette is cut by the top or bottom edge. Tall trees, rocks and any water are contained farther inside. No sky, horizon, clearing, characters, UI or text. A short ground-only blend at runtime remains appropriate because generation is not pixel-exact tiling."
+  }
+}

@@ -1,0 +1,911 @@
+{
+  "purpose": "Rear-facing locomotion for all 174 playable companion stages",
+  "orientation": "Back faces viewer; movement points toward top of screen",
+  "frames": [
+    "idle",
+    "left step",
+    "right step"
+  ],
+  "assets": [
+    {
+      "id": "00",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-00.png",
+      "identities": [
+        "sproutle",
+        "bloomtail",
+        "groveheart",
+        "emberkit",
+        "pyrelynx",
+        "cindermane",
+        "dewbble",
+        "tidewade",
+        "maelstride"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. sproutle; 2. bloomtail; 3. groveheart; 4. emberkit; 5. pyrelynx; 6. cindermane; 7. dewbble; 8. tidewade; 9. maelstride.",
+      "sheet": "rear-00.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        165,
+        319,
+        503,
+        667,
+        839,
+        1010,
+        1165,
+        1334,
+        1536
+      ],
+      "sha256": "5fdcc4294802244a21777ce9711fb9f6f88766c13fa7e9f4baf1221438d24163",
+      "alpha_zero_fraction": 0.6256516774495443,
+      "alpha_under_16_fraction": 0.7848669687906901
+    },
+    {
+      "id": "01",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-01.png",
+      "identities": [
+        "pebblepup",
+        "cairnhound",
+        "monolithound",
+        "wispurr",
+        "galegait",
+        "skywhorl",
+        "sporelet",
+        "mycobloom",
+        "canopore"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. pebblepup; 2. cairnhound; 3. monolithound; 4. wispurr; 5. galegait; 6. skywhorl; 7. sporelet; 8. mycobloom; 9. canopore.",
+      "cleanup": {
+        "reason": "remove white stripe through sixth row and residual backdrop",
+        "source_sha256": "3a41e760d53a0217f887973900eeb4e7b2099222b11856608fbcd09b99770f89",
+        "prompt": "Use case: background-extraction. Edit this exact27-figure rear-facing sprite atlas. Remove the thin white horizontal divider/stripe that spans the whole canvas across the sixth creature row (blue flowing wind fox Skywhorl) at roughly55% image height. It is an unwanted artifact, not part of any creature. Remove ALL residual backdrop/gradients/glows outside silhouettes and this line so all non-creature pixels have true alpha=0. Preserve every one of the27 full figures unchanged: nine rows, three columns, exact creature identities/anatomy/poses/colors and rear-facing orientation. Do not resize or reposition the figures. Keep all body parts intact. Transparent RGBA1024x1536, no floor, no white line, no labels, no grid, no new art.",
+        "provider": "built-in image_gen"
+      },
+      "sheet": "rear-01.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        162,
+        323,
+        504,
+        653,
+        802,
+        982,
+        1122,
+        1320,
+        1536
+      ],
+      "sha256": "6484d7e69d7259bd305d698ac5bf6cbdee6e3ddb34d3f354d89d2cad6e56300d",
+      "alpha_zero_fraction": 0.7141361236572266,
+      "alpha_under_16_fraction": 0.7633202870686849
+    },
+    {
+      "id": "02",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-02.png",
+      "identities": [
+        "spinseed",
+        "whirlkey",
+        "samaraile",
+        "bramblet",
+        "briarthicket",
+        "hedgeroot",
+        "lanternbud",
+        "gleambud",
+        "grovelamp"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. spinseed; 2. whirlkey; 3. samaraile; 4. bramblet; 5. briarthicket; 6. hedgeroot; 7. lanternbud; 8. gleambud; 9. grovelamp.",
+      "sheet": "rear-02.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        173,
+        345,
+        515,
+        684,
+        845,
+        1026,
+        1179,
+        1351,
+        1536
+      ],
+      "sha256": "9127c65b8584567ff48a664e7e86faf61d0684fb97d79a5bfe7d354cb08c75c9",
+      "alpha_zero_fraction": 0.3439210255940755,
+      "alpha_under_16_fraction": 0.7919648488362631
+    },
+    {
+      "id": "03",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-03.png",
+      "identities": [
+        "rubblet",
+        "cairnstack",
+        "dolmenhold",
+        "chockit",
+        "crackwedge",
+        "cliffchock",
+        "facetel",
+        "prismore",
+        "quartzspire"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. rubblet; 2. cairnstack; 3. dolmenhold; 4. chockit; 5. crackwedge; 6. cliffchock; 7. facetel; 8. prismore; 9. quartzspire.",
+      "sheet": "rear-03.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        158,
+        328,
+        505,
+        666,
+        835,
+        1002,
+        1154,
+        1341,
+        1536
+      ],
+      "sha256": "02348cb32c502115bcb9418ca16c828e6dccc68513c7ff4f25effa6d0d589a79",
+      "alpha_zero_fraction": 0.5452480316162109,
+      "alpha_under_16_fraction": 0.7689825693766276
+    },
+    {
+      "id": "04",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-04.png",
+      "identities": [
+        "whistlet",
+        "reedgale",
+        "stormflute",
+        "kitefin",
+        "ribbonsail",
+        "skysheet",
+        "loftburr",
+        "driftpuff",
+        "cloudburr"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. whistlet; 2. reedgale; 3. stormflute; 4. kitefin; 5. ribbonsail; 6. skysheet; 7. loftburr; 8. driftpuff; 9. cloudburr.",
+      "cleanup": {
+        "reason": "repair alpha or overlapping cell figures",
+        "source_sha256": "8d73a822a5c066516c508f4a2e66555c85524dffe078743fc3494a295206a8b2",
+        "prompt": "Use case: precise-object-edit. Repair spacing and transparency of this exact rear-facing game sprite atlas, preserving ALL27 rear-facing creatures, their original identities, colors, anatomy and exact poses in the existing3-column9-row order. Each figure must fit a separate equal-sized cell. Reduce figures uniformly within their own cell by approximately20%, retaining one fixed scale across each row's three poses, so no bird feet, wing tips or fronds touch or overlap the following row. Recenter each full figure inside its same cell. Leave at least20px fully empty transparent gutters vertically and horizontally. Remove every backdrop, gradient, glow outside silhouettes, ground shadow or floor; pure alpha=0 empty space everywhere outside creature silhouettes. Canvas1024x1536 transparent RGBA. No labels, no grid, no text. Keep backs facing the viewer and feet pointing toward top of canvas.",
+        "provider": "built-in image_gen"
+      },
+      "sheet": "rear-04.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        178,
+        358,
+        529,
+        697,
+        856,
+        1002,
+        1162,
+        1333,
+        1536
+      ],
+      "sha256": "63acea91dfdf320fb9a9d4748c6a4b590ccbbd4e1b924e1b60191a551d20e98b",
+      "alpha_zero_fraction": 0.7444095611572266,
+      "alpha_under_16_fraction": 0.8435719807942709
+    },
+    {
+      "id": "05",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-05.png",
+      "identities": [
+        "fernap",
+        "fiddlefrond",
+        "frondrest",
+        "dapple",
+        "glimmoth",
+        "leaflight",
+        "stillcup",
+        "dewbasin",
+        "rainhold"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. fernap; 2. fiddlefrond; 3. frondrest; 4. dapple; 5. glimmoth; 6. leaflight; 7. stillcup; 8. dewbasin; 9. rainhold.",
+      "cleanup": {
+        "reason": "repair alpha or overlapping cell figures",
+        "source_sha256": "b11a46590ffdce7cf28445365999f107b8ed5fa849bddfddef92c62db6e1b43f",
+        "prompt": "Use case: precise-object-edit. Repair spacing and transparency of this exact rear-facing game sprite atlas, preserving ALL27 rear-facing creatures, their original identities, colors, anatomy and exact poses in the existing3-column9-row order. Each figure must fit a separate equal-sized cell. Reduce figures uniformly within their own cell by approximately20%, retaining one fixed scale across each row's three poses, so no bird feet, wing tips or fronds touch or overlap the following row. Recenter each full figure inside its same cell. Leave at least20px fully empty transparent gutters vertically and horizontally. Remove every backdrop, gradient, glow outside silhouettes, ground shadow or floor; pure alpha=0 empty space everywhere outside creature silhouettes. Canvas1024x1536 transparent RGBA. No labels, no grid, no text. Keep backs facing the viewer and feet pointing toward top of canvas.",
+        "provider": "built-in image_gen"
+      },
+      "sheet": "rear-05.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        196,
+        376,
+        551,
+        701,
+        848,
+        1005,
+        1170,
+        1342,
+        1536
+      ],
+      "sha256": "2e580f3dd81b3ada12d1165077aaa8347be9a62615ccc0fc983c81008a0ec526",
+      "alpha_zero_fraction": 0.7404797871907552,
+      "alpha_under_16_fraction": 0.8239631652832031
+    },
+    {
+      "id": "06",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-06.png",
+      "identities": [
+        "brineling",
+        "shoregleam",
+        "tidecrown",
+        "dusthorn",
+        "mesaquill",
+        "suncerast",
+        "mireblink",
+        "lunareed",
+        "fenoracle"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. brineling; 2. shoregleam; 3. tidecrown; 4. dusthorn; 5. mesaquill; 6. suncerast; 7. mireblink; 8. lunareed; 9. fenoracle.",
+      "cleanup": {
+        "reason": "repair alpha or overlapping cell figures",
+        "source_sha256": "609f8eaf10c4906c0d0c40173a9ecba944b8fd04d53be6962acf3307ad3a05cd",
+        "prompt": "Use case: background-extraction. Edit the exact supplied rear-facing sprite atlas. Remove ALL white backdrop, diffuse halos, gradients, floor, and shadows completely. Output true RGBA transparency: every pixel outside each isolated creature must have alpha=0, no white or colored wash, no checkerboard painted in. Preserve every creature's colors, material, shape, rear orientation, exact limbs and poses, and the existing 3-column9-row identity order. Do not turn any creature around. Leave all full bodies isolated and unclipped; actual transparent gaps between rows and columns. Keep canvas1024x1536. No new text or grid.",
+        "provider": "built-in image_gen"
+      },
+      "sheet": "rear-06.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        178,
+        346,
+        524,
+        674,
+        845,
+        1015,
+        1176,
+        1349,
+        1536
+      ],
+      "sha256": "7fab36b2507671becb55f8de5a58b8581af69b13488e04d3b5d89a6121cf2a37",
+      "alpha_zero_fraction": 0.709906260172526,
+      "alpha_under_16_fraction": 0.7827739715576172
+    },
+    {
+      "id": "07",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-07.png",
+      "identities": [
+        "pinepuff",
+        "rimecone",
+        "frostbough",
+        "clinket",
+        "bellstride",
+        "canyonchime",
+        "glintfoal",
+        "astramare",
+        "cometmane"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. pinepuff; 2. rimecone; 3. frostbough; 4. clinket; 5. bellstride; 6. canyonchime; 7. glintfoal; 8. astramare; 9. cometmane.",
+      "sheet": "rear-07.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        166,
+        338,
+        524,
+        681,
+        848,
+        1020,
+        1187,
+        1358,
+        1536
+      ],
+      "sha256": "fcf73438a99b54d48c19bf24addda591bef1b34a196a63a5b988da8a129d8113",
+      "alpha_zero_fraction": 0.6206620534261068,
+      "alpha_under_16_fraction": 0.7933870951334635
+    },
+    {
+      "id": "08",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-08.png",
+      "identities": [
+        "propfin",
+        "mangrusk",
+        "rootback",
+        "zapram",
+        "voltibex",
+        "stormhorn",
+        "nectlet",
+        "combwing",
+        "apiarch"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. propfin; 2. mangrusk; 3. rootback; 4. zapram; 5. voltibex; 6. stormhorn; 7. nectlet; 8. combwing; 9. apiarch.",
+      "sheet": "rear-08.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        157,
+        331,
+        509,
+        682,
+        862,
+        1036,
+        1192,
+        1352,
+        1536
+      ],
+      "sha256": "81590f45171c9c594c373d2d43ac70a631540e182ce306a97978e4ded05f3d4f",
+      "alpha_zero_fraction": 0.6033172607421875,
+      "alpha_under_16_fraction": 0.7634054819742838
+    },
+    {
+      "id": "09",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "reference": "assets/illustrated/companions-v2/sheet-09.png",
+      "identities": [
+        "chipmagma",
+        "shardscale",
+        "obsidrake",
+        "bellbun",
+        "chimehare",
+        "bloomrunner",
+        "nailnut",
+        "ferracorn",
+        "ironstag"
+      ],
+      "rows": 9,
+      "columns": 3,
+      "orientation": "up: back faces viewer",
+      "poseOrder": [
+        "rear idle",
+        "left step",
+        "right step"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game sprite atlas for an original creature companion hiking game.\nInput is the identity reference: NINE distinct creatures in 3 columns by 3 rows. Read input left to right then top to bottom. Preserve each one's exact anatomy, colors, material, proportions and life stage.\nRequest: redraw those SAME NINE creatures WALKING AWAY FROM THE VIEWER, seen directly from BEHIND, traveling toward the TOP of the canvas. This is a REAR VIEW sprite atlas, not a front view or sideways view. The back of head, back of torso, rear sides of ears/leaves/wings, tail and heels are visible. No eyes, no face, no front belly patch, no looking over shoulder.\nOUTPUT: exactly THREE columns and NINE equal-height rows, 27 separate figures on genuinely transparent alpha, portrait 1024x1536. Each output row is one identity with three complete separate poses. Preserve input row-major identity order, converting the 3x3 input into nine horizontal strips.\nColumns: 1 neutral rear stance; 2 left foot forward away/right foot behind toward viewer and opposite arm swing; 3 right foot forward away/left foot behind and opposite arm swing. For quadrupeds use opposing diagonal leg pairs, for winged creatures two distinct wing beats, for legless creatures articulate only their actual appendages; never invent limbs. Same scale and body-center alignment for the three poses. Clear visible walking articulation.\nCell spacing: broad completely empty transparent gutters between ALL cells; each figure centered horizontally, feet on a consistent baseline at 85% of each row; all full bodies fit inside their cells with at least 10 pixels breathing space at every edge. NO ground shadows, NO floor, NO text, NO labels, NO grid, NO border, NO backdrop.\nStyle: preserve the input's polished compact game sprite craftsmanship and colors, crisp outlined forms, hard-edged cel/pixel shading, fine material detail. Upper-left lighting. Do not simplify to a generic round mascot.\nMandatory output row identities top to bottom: 1. chipmagma; 2. shardscale; 3. obsidrake; 4. bellbun; 5. chimehare; 6. bloomrunner; 7. nailnut; 8. ferracorn; 9. ironstag.",
+      "sheet": "rear-09.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        181,
+        341,
+        536,
+        711,
+        872,
+        1047,
+        1203,
+        1369,
+        1536
+      ],
+      "sha256": "a2b21ce19929ef3ea87edff60a5f38c489f349e68ba77fed28a19f5037f81a2e",
+      "alpha_zero_fraction": 0.6716194152832031,
+      "alpha_under_16_fraction": 0.7611789703369141
+    },
+    {
+      "sheet": "rear-10.png",
+      "identities": [
+        "pipolyp",
+        "reeframble",
+        "coralith",
+        "veilisk",
+        "duneshade",
+        "mirajinn",
+        "plinkbat",
+        "cavernwing",
+        "rainvault"
+      ],
+      "reference": "assets/illustrated/companions-v2/sheet-10.png",
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. pipolyp (reference identity 1, reading left to right then top to bottom).\n2. reeframble (reference identity 2, reading left to right then top to bottom).\n3. coralith (reference identity 3, reading left to right then top to bottom).\n4. veilisk (reference identity 4, reading left to right then top to bottom).\n5. duneshade (reference identity 5, reading left to right then top to bottom).\n6. mirajinn (reference identity 6, reading left to right then top to bottom).\n7. plinkbat (reference identity 7, reading left to right then top to bottom).\n8. cavernwing (reference identity 8, reading left to right then top to bottom).\n9. rainvault (reference identity 9, reading left to right then top to bottom).",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "columns": 3,
+      "rows": 9,
+      "row_bounds": [
+        0,
+        171,
+        344,
+        532,
+        686,
+        858,
+        1044,
+        1195,
+        1347,
+        1536
+      ],
+      "sha256": "dc9f8ce0f46184b0ada61c3e39167b80d8624179a43d7defe2c79e0a2cae3e1c",
+      "alpha_zero_fraction": 0.6372884114583334,
+      "alpha_under_16_fraction": 0.7053775787353516,
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-30bf29b1-0a58-4d28-bb64-4c9094f8254e.png",
+      "orientation": "rear/up"
+    },
+    {
+      "sheet": "rear-11.png",
+      "identities": [
+        "burrcalf",
+        "thistlebuck",
+        "prairieguard",
+        "prismink",
+        "aurorermine",
+        "polarveil",
+        "kneebit",
+        "swampstride",
+        "cypressage"
+      ],
+      "reference": "assets/illustrated/companions-v2/sheet-11.png",
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. burrcalf (reference identity 1, reading left to right then top to bottom).\n2. thistlebuck (reference identity 2, reading left to right then top to bottom).\n3. prairieguard (reference identity 3, reading left to right then top to bottom).\n4. prismink (reference identity 4, reading left to right then top to bottom).\n5. aurorermine (reference identity 5, reading left to right then top to bottom).\n6. polarveil (reference identity 6, reading left to right then top to bottom).\n7. kneebit (reference identity 7, reading left to right then top to bottom).\n8. swampstride (reference identity 8, reading left to right then top to bottom).\n9. cypressage (reference identity 9, reading left to right then top to bottom).",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "columns": 3,
+      "rows": 9,
+      "row_bounds": [
+        0,
+        176,
+        362,
+        536,
+        700,
+        852,
+        1034,
+        1178,
+        1354,
+        1536
+      ],
+      "sha256": "91b1c0735293c8ffa42ea1ab405bd89fe386c0544ac717a619c65899dc954e6b",
+      "alpha_zero_fraction": 0.6075604756673177,
+      "alpha_under_16_fraction": 0.7795111338297526,
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-832f2411-9199-481c-8e0e-696f29c5fc68.png",
+      "orientation": "rear/up"
+    },
+    {
+      "sheet": "rear-12.png",
+      "identities": [
+        "mumblewool",
+        "heatheram",
+        "moorwarden",
+        "skiprock",
+        "basalisk",
+        "breakwater",
+        "glimrice",
+        "paddyglow",
+        "terracelume"
+      ],
+      "reference": "assets/illustrated/companions-v2/sheet-12.png",
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. mumblewool (reference identity 1, reading left to right then top to bottom).\n2. heatheram (reference identity 2, reading left to right then top to bottom).\n3. moorwarden (reference identity 3, reading left to right then top to bottom).\n4. skiprock (reference identity 4, reading left to right then top to bottom).\n5. basalisk (reference identity 5, reading left to right then top to bottom).\n6. breakwater (reference identity 6, reading left to right then top to bottom).\n7. glimrice (reference identity 7, reading left to right then top to bottom).\n8. paddyglow (reference identity 8, reading left to right then top to bottom).\n9. terracelume (reference identity 9, reading left to right then top to bottom).",
+      "provider": "built-in image_gen",
+      "generated_at": "2026-12-03",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "columns": 3,
+      "rows": 9,
+      "row_bounds": [
+        0,
+        174,
+        346,
+        524,
+        686,
+        848,
+        1002,
+        1158,
+        1334,
+        1536
+      ],
+      "sha256": "0aa137d1d1d54bcec28685c6c85386cf8982d8499702a59dba1c5f7a2fc15584",
+      "alpha_zero_fraction": 0.6005541483561198,
+      "alpha_under_16_fraction": 0.7138684590657552,
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-cf3344fb-e04a-41ca-ada1-0a1e87662732.png",
+      "orientation": "rear/up"
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-13.png",
+      "identities": [
+        "roseling",
+        "facetram",
+        "quartzibex",
+        "wicklet",
+        "willowisp",
+        "mereweaver",
+        "sootfinch",
+        "ashlark",
+        "emberchorus"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. roseling (reference identity 1, reading left to right then top to bottom).\n2. facetram (reference identity 2, reading left to right then top to bottom).\n3. quartzibex (reference identity 3, reading left to right then top to bottom).\n4. wicklet (reference identity 4, reading left to right then top to bottom).\n5. willowisp (reference identity 5, reading left to right then top to bottom).\n6. mereweaver (reference identity 6, reading left to right then top to bottom).\n7. sootfinch (reference identity 7, reading left to right then top to bottom).\n8. ashlark (reference identity 8, reading left to right then top to bottom).\n9. emberchorus (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-0df7d95c-6d3b-4781-bf24-51800b894faf.png",
+      "sheet": "rear-13.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        181,
+        348,
+        526,
+        686,
+        852,
+        1024,
+        1179,
+        1343,
+        1536
+      ],
+      "sha256": "f5de0dd056764fb5586f37b2231dedb0df79a3a187dd027dcef74a64f67ab7e4",
+      "alpha_zero_fraction": 0.7525609334309896,
+      "alpha_under_16_fraction": 0.8035500844319662
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-14.png",
+      "identities": [
+        "budice",
+        "petalfloe",
+        "glacibloom",
+        "niblet",
+        "cacaocrest",
+        "canopycacao",
+        "siltip",
+        "marshcoil",
+        "estuaryn"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. budice (reference identity 1, reading left to right then top to bottom).\n2. petalfloe (reference identity 2, reading left to right then top to bottom).\n3. glacibloom (reference identity 3, reading left to right then top to bottom).\n4. niblet (reference identity 4, reading left to right then top to bottom).\n5. cacaocrest (reference identity 5, reading left to right then top to bottom).\n6. canopycacao (reference identity 6, reading left to right then top to bottom).\n7. siltip (reference identity 7, reading left to right then top to bottom).\n8. marshcoil (reference identity 8, reading left to right then top to bottom).\n9. estuaryn (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-81e7ef26-3c9e-4317-b4be-5f1fc5381db9.png",
+      "sheet": "rear-14.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        170,
+        352,
+        519,
+        686,
+        864,
+        1032,
+        1187,
+        1354,
+        1536
+      ],
+      "sha256": "35668b5c53594920d1b436c4c6ec82aa5327fad08939234982dd68432b5b35a7",
+      "alpha_zero_fraction": 0.69256591796875,
+      "alpha_under_16_fraction": 0.7715015411376953
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-15.png",
+      "identities": [
+        "mistyak",
+        "cloudyak",
+        "skyburden",
+        "twigglypt",
+        "ringback",
+        "chronotree",
+        "glyphish",
+        "runefin",
+        "tideglyph"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. mistyak (reference identity 1, reading left to right then top to bottom).\n2. cloudyak (reference identity 2, reading left to right then top to bottom).\n3. skyburden (reference identity 3, reading left to right then top to bottom).\n4. twigglypt (reference identity 4, reading left to right then top to bottom).\n5. ringback (reference identity 5, reading left to right then top to bottom).\n6. chronotree (reference identity 6, reading left to right then top to bottom).\n7. glyphish (reference identity 7, reading left to right then top to bottom).\n8. runefin (reference identity 8, reading left to right then top to bottom).\n9. tideglyph (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-b946cab5-546f-4212-85c4-617a1e41f5ce.png",
+      "cleanup_edit": {
+        "provider": "built-in image_gen",
+        "reference": "/workspace/scratch/7e277a448596/generated_images/exec-b946cab5-546f-4212-85c4-617a1e41f5ce.png",
+        "prompt": "Use case: background-extraction. Asset type: transparent sprite atlas for a game.\nEdit the provided rear-view sprite sheet. KEEP every creature, pose, color, limb, material, detail, position, size and grid layout exactly as it is.\nREMOVE ALL background and ALL diffuse colored halos, ambient glows, shadows, gradients and haze surrounding the creatures. The entire canvas outside the actual solid creature silhouettes must become COMPLETELY TRANSPARENT (alpha=0). This includes every gap between limbs, wings, horns and leaves, every margin, every column gutter, and every row gutter.\nProduce a PNG with true alpha transparency and clean cutout silhouette edges. No white, gray, brown, colored, or checkerboard backdrop; no glow, no shadow, no ambient field. Preserve the artwork itself at original dimensions. Do not add text or redraw. Output exactly the existing 9 rows by3 columns atlas with all figures preserved and isolated on empty transparent canvas. The purpose is seamless overlay on a game world. Any diffuse background inside a cell would appear as a rectangle and is unacceptable.",
+        "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-6c0ec8e8-cfe9-42d6-a5e6-07093c3b0b47.png"
+      },
+      "sheet": "rear-15.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        174,
+        345,
+        514,
+        686,
+        844,
+        1019,
+        1166,
+        1340,
+        1536
+      ],
+      "sha256": "84056379dec744f852581cecbbc4550fc37fe282581fc6314b9c31437acdb9a1",
+      "alpha_zero_fraction": 0.6667868296305338,
+      "alpha_under_16_fraction": 0.7112312316894531
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-16.png",
+      "identities": [
+        "knockit",
+        "bamboar",
+        "canebrute",
+        "pepkit",
+        "capsiclaw",
+        "scovlion",
+        "pebbloom",
+        "selencore",
+        "moonvault"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. knockit (reference identity 1, reading left to right then top to bottom).\n2. bamboar (reference identity 2, reading left to right then top to bottom).\n3. canebrute (reference identity 3, reading left to right then top to bottom).\n4. pepkit (reference identity 4, reading left to right then top to bottom).\n5. capsiclaw (reference identity 5, reading left to right then top to bottom).\n6. scovlion (reference identity 6, reading left to right then top to bottom).\n7. pebbloom (reference identity 7, reading left to right then top to bottom).\n8. selencore (reference identity 8, reading left to right then top to bottom).\n9. moonvault (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-b74b2e73-298e-4601-b241-3fa4b2136b60.png",
+      "cleanup_edit": {
+        "provider": "built-in image_gen",
+        "reference": "/workspace/scratch/7e277a448596/generated_images/exec-b74b2e73-298e-4601-b241-3fa4b2136b60.png",
+        "prompt": "Use case: background-extraction. Asset type: transparent sprite atlas for a game.\nEdit the provided rear-view sprite sheet. KEEP every creature, pose, color, limb, material, detail, position, size and grid layout exactly as it is.\nREMOVE ALL background and ALL diffuse colored halos, ambient glows, shadows, gradients and haze surrounding the creatures. The entire canvas outside the actual solid creature silhouettes must become COMPLETELY TRANSPARENT (alpha=0). This includes every gap between limbs, wings, horns and leaves, every margin, every column gutter, and every row gutter.\nProduce a PNG with true alpha transparency and clean cutout silhouette edges. No white, gray, brown, colored, or checkerboard backdrop; no glow, no shadow, no ambient field. Preserve the artwork itself at original dimensions. Do not add text or redraw. Output exactly the existing 9 rows by3 columns atlas with all figures preserved and isolated on empty transparent canvas. The purpose is seamless overlay on a game world. Any diffuse background inside a cell would appear as a rectangle and is unacceptable.",
+        "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-801ffb32-f777-4f13-94ba-c682023a5470.png"
+      },
+      "sheet": "rear-16.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        176,
+        354,
+        516,
+        675,
+        836,
+        1003,
+        1168,
+        1338,
+        1536
+      ],
+      "sha256": "e419d8dc7cb96020e18c70328fdd9cada2b42b34f6e4ab9ede6e5ff988810073",
+      "alpha_zero_fraction": 0.6537990570068359,
+      "alpha_under_16_fraction": 0.7035083770751953
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-17.png",
+      "identities": [
+        "lotadpole",
+        "bloomnewt",
+        "lotosaur",
+        "kernelit",
+        "millwing",
+        "harvestail",
+        "conecko",
+        "barkglide",
+        "redwoodrake"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. lotadpole (reference identity 1, reading left to right then top to bottom).\n2. bloomnewt (reference identity 2, reading left to right then top to bottom).\n3. lotosaur (reference identity 3, reading left to right then top to bottom).\n4. kernelit (reference identity 4, reading left to right then top to bottom).\n5. millwing (reference identity 5, reading left to right then top to bottom).\n6. harvestail (reference identity 6, reading left to right then top to bottom).\n7. conecko (reference identity 7, reading left to right then top to bottom).\n8. barkglide (reference identity 8, reading left to right then top to bottom).\n9. redwoodrake (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-2c579ecf-5a44-4592-b976-d29dc35ace19.png",
+      "sheet": "rear-17.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        176,
+        340,
+        542,
+        681,
+        847,
+        1019,
+        1182,
+        1347,
+        1536
+      ],
+      "sha256": "fae73d4191be2145a64f348cfe18295c960f0a0576c5884a8bb7b1d45c78cd80",
+      "alpha_zero_fraction": 0.6457799275716146,
+      "alpha_under_16_fraction": 0.7378692626953125
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-18.png",
+      "identities": [
+        "bloopot",
+        "vaportoise",
+        "geyshell",
+        "figbat",
+        "orchardusk",
+        "noctifera",
+        "ammonip",
+        "spiralisk",
+        "aeoncoil"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 9-row sprite atlas, canvas 1024x1536 pixels portrait. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. bloopot (reference identity 1, reading left to right then top to bottom).\n2. vaportoise (reference identity 2, reading left to right then top to bottom).\n3. geyshell (reference identity 3, reading left to right then top to bottom).\n4. figbat (reference identity 4, reading left to right then top to bottom).\n5. orchardusk (reference identity 5, reading left to right then top to bottom).\n6. noctifera (reference identity 6, reading left to right then top to bottom).\n7. ammonip (reference identity 7, reading left to right then top to bottom).\n8. spiralisk (reference identity 8, reading left to right then top to bottom).\n9. aeoncoil (reference identity 9, reading left to right then top to bottom).",
+      "rows": 9,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-92e376cd-5b69-4d1f-b8bf-097004dd8902.png",
+      "sheet": "rear-18.png",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "row_bounds": [
+        0,
+        178,
+        325,
+        521,
+        670,
+        846,
+        1015,
+        1166,
+        1332,
+        1536
+      ],
+      "sha256": "9fbb4afe985646d26b64d1c40862ddabae93c85cc0e467ca41f245a2986337dd",
+      "alpha_zero_fraction": 0.6246941884358724,
+      "alpha_under_16_fraction": 0.7234573364257812
+    },
+    {
+      "provider": "built-in image_gen",
+      "reference": "assets/illustrated/companions-v2/sheet-19.png",
+      "identities": [
+        "tinkid",
+        "alpengait",
+        "summitbell"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent 2D game sprite sheet, rear-view walk-cycle atlas.\nInput image is the exact existing identity and style reference for Companion Quest creatures. Preserve the individual silhouettes, colors, anatomy, species, materials, appendages, markings and life stages. Turn these established creatures around; do not redesign them.\n\nPRIMARY CORRECTION: The creatures must walk AWAY FROM THE CAMERA, toward the TOP OF THE SCREEN and a distant mountain. Every figure is seen strictly from BEHIND. We see backs of heads, backs, hindquarters and rear of leaves/wings/shells. No eyes, noses, faces, mouths or front bellies visible. Do not mirror the front view. Do not use side profile. No looking back.\n\nOutput a perfectly organized 3-column by 3-row sprite atlas, canvas 1024x1024 pixels square. Every output row is ONE distinct creature repeated in three walking poses. The input is a 3x3 master; unfold its row-major identities into separate rows in exactly the list below. Do not copy the input arrangement.\nColumns left to right: (1) neutral rear standing/resting pose; (2) left foot or diagonal limb pair forward away from viewer, opposite arm/appendage swing; (3) right foot or opposite diagonal pair forward. Wings/fins/legless spirits use their own appendages for three distinct anatomical locomotion states. Do not add legs or arms to legless bodies. Keep the torso and head the same size in all three poses; animate limbs and appendages only. Ensure the walk poses have visibly different left/right articulation, not mere translated copies.\n\nComposition: equal-width columns and equal-height rows. Identical centered body anchor and same foot baseline within each row. Keep every whole figure fully inside its cell; minimum 10px truly transparent padding on every side and clear empty horizontal gutters. All cells isolated, no overlaps. Crisp detailed original cel/pixel game art, matching source materials and outlines, upper-left lighting. True transparent background, with no floor, ground shadow, scenery, labels, text, grid, border or watermark.\n\nOutput rows from top to bottom:\n1. tinkid (reference TOP ROW identity 1).\n2. alpengait (reference TOP ROW identity 2).\n3. summitbell (reference TOP ROW identity 3).\nONLY the three goat companions in the TOP ROW of the input belong in this output. Ignore the six creatures in the middle and lower rows entirely. Output must be 3 rows x 3 columns = 9 figures, all three goat identities once per row, each in three rear walking poses.",
+      "rows": 3,
+      "columns": 3,
+      "orientation": "rear/up",
+      "generated_at": "2026-12-03",
+      "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-f91f4d42-03cb-44bd-be61-b20512c5f5ae.png",
+      "cleanup_edit": {
+        "provider": "built-in image_gen",
+        "reference": "/workspace/scratch/7e277a448596/generated_images/exec-f91f4d42-03cb-44bd-be61-b20512c5f5ae.png",
+        "prompt": "Use case: background-extraction. Asset type: transparent sprite atlas for a game.\nEdit the provided rear-view sprite sheet. KEEP every creature, pose, color, limb, material, detail, position, size and grid layout exactly as it is.\nREMOVE ALL background and ALL diffuse colored halos, ambient glows, shadows, gradients and haze surrounding the creatures. The entire canvas outside the actual solid creature silhouettes must become COMPLETELY TRANSPARENT (alpha=0). This includes every gap between limbs, wings, horns and leaves, every margin, every column gutter, and every row gutter.\nProduce a PNG with true alpha transparency and clean cutout silhouette edges. No white, gray, brown, colored, or checkerboard backdrop; no glow, no shadow, no ambient field. Preserve the artwork itself at original dimensions. Do not add text or redraw. Output exactly the existing 3 rows by3 columns atlas with all figures preserved and isolated on empty transparent canvas. The purpose is seamless overlay on a game world. Any diffuse background inside a cell would appear as a rectangle and is unacceptable.",
+        "source_generated_path": "/workspace/scratch/7e277a448596/generated_images/exec-6a71c13a-f789-43a6-a861-4049d9ba0ddb.png"
+      },
+      "sheet": "rear-19.png",
+      "dimensions": [
+        1254,
+        1254
+      ],
+      "row_bounds": [
+        0,
+        388,
+        804,
+        1254
+      ],
+      "sha256": "511454c5265a2923bbd120118b9c4784410c917518f6a8a3be1a03f6ba5f37a5",
+      "alpha_zero_fraction": 0.7613505999303027,
+      "alpha_under_16_fraction": 0.7967918927374984
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+[
+  {
+    "id": "forest",
+    "routes": [
+      "maple",
+      "rill"
+    ],
+    "file": "assets/handheld-world/scenes-a.png",
+    "frame": [
+      4,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "meadow",
+    "routes": [
+      "gale",
+      "cometgrass",
+      "starfall"
+    ],
+    "file": "assets/handheld-world/scenes-a.png",
+    "frame": [
+      772,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "coast",
+    "routes": [
+      "saltglass",
+      "tideglass"
+    ],
+    "file": "assets/handheld-world/scenes-a.png",
+    "frame": [
+      4,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "arid",
+    "routes": [
+      "suncrack",
+      "redmesa"
+    ],
+    "file": "assets/handheld-world/scenes-a.png",
+    "frame": [
+      772,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "volcanic",
+    "routes": [
+      "ember"
+    ],
+    "file": "assets/handheld-world/scenes-b.png",
+    "frame": [
+      4,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "snow",
+    "routes": [
+      "needlesnow"
+    ],
+    "file": "assets/handheld-world/scenes-b.png",
+    "frame": [
+      772,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "wetland",
+    "routes": [
+      "reedwalk",
+      "moonfen"
+    ],
+    "file": "assets/handheld-world/scenes-b.png",
+    "frame": [
+      4,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "deep-forest",
+    "routes": [
+      "canopy",
+      "mangrove"
+    ],
+    "file": "assets/handheld-world/scenes-b.png",
+    "frame": [
+      772,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "rocky",
+    "routes": [
+      "cairn",
+      "echorail"
+    ],
+    "file": "assets/handheld-world/scenes-c.png",
+    "frame": [
+      4,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "ice-cavern",
+    "routes": [
+      "frostpine"
+    ],
+    "file": "assets/handheld-world/scenes-c.png",
+    "frame": [
+      772,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "geothermal",
+    "routes": [
+      "copper"
+    ],
+    "file": "assets/handheld-world/scenes-c.png",
+    "frame": [
+      4,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "orchard",
+    "routes": [
+      "honeyfall",
+      "amber"
+    ],
+    "file": "assets/handheld-world/scenes-c.png",
+    "frame": [
+      772,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "alpine",
+    "routes": [
+      "staticridge",
+      "thunderstep"
+    ],
+    "file": "assets/handheld-world/scenes-d.png",
+    "frame": [
+      4,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "mangrove",
+    "routes": [
+      "rootwater"
+    ],
+    "file": "assets/handheld-world/scenes-d.png",
+    "frame": [
+      772,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "petrified",
+    "routes": [
+      "ringwood"
+    ],
+    "file": "assets/handheld-world/scenes-d.png",
+    "frame": [
+      4,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "moonstone",
+    "routes": [
+      "deephorizon"
+    ],
+    "file": "assets/handheld-world/scenes-d.png",
+    "frame": [
+      772,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "gym",
+    "routes": [],
+    "file": "assets/handheld-world/scenes-e.png",
+    "frame": [
+      4,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "title",
+    "routes": [],
+    "file": "assets/handheld-world/scenes-e.png",
+    "frame": [
+      772,
+      4,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "home",
+    "routes": [],
+    "file": "assets/handheld-world/scenes-e.png",
+    "frame": [
+      4,
+      516,
+      760,
+      504
+    ]
+  },
+  {
+    "id": "town",
+    "routes": [],
+    "file": "assets/handheld-world/scenes-e.png",
+    "frame": [
+      772,
+      516,
+      760,
+      504
+    ]
+  }
+]

@@ -14,10 +14,12 @@ import { palette, space } from '../theme';
 import TitleScreen from './TitleScreen';
 import IntroScreen from './IntroScreen';
 import OutfitSelectScreen from './OutfitSelectScreen';
+import WardrobeScreen from './WardrobeScreen';
 import HomeIntroScreen from './HomeIntroScreen';
 import GoalSelectScreen from './GoalSelectScreen';
 import PairingScreen from './PairingScreen';
 import HubScreen from './HubScreen';
+import TownWellnessScreen from './TownWellnessScreen';
 import GymScreen from './GymScreen';
 import SparIntroScreen from './SparIntroScreen';
 import MapleSessionScreen from './MapleSessionScreen';
@@ -27,6 +29,7 @@ import RouteScreen from './RouteScreen';
 import BattleScreen from './BattleScreen';
 import WorkoutScreen from './WorkoutScreen';
 import HomeRestScreen from './HomeRestScreen';
+import GardenCottageScreen from './GardenCottageScreen';
 import ReceptionScreen from './ReceptionScreen';
 import IndexScreen from './IndexScreen';
 import BagScreen from './BagScreen';
@@ -48,10 +51,12 @@ const SCREENS = {
   title: TitleScreen,
   intro: IntroScreen,
   outfit: OutfitSelectScreen,
+  wardrobe: WardrobeScreen,
   homeIntro: HomeIntroScreen,
   goal: GoalSelectScreen,
   pairing: PairingScreen,
   hub: HubScreen,
+  townWellness: TownWellnessScreen,
   gym: GymScreen,
   sparIntro: SparIntroScreen,
   mapleSession: MapleSessionScreen,
@@ -61,6 +66,7 @@ const SCREENS = {
   battle: BattleScreen,
   workout: WorkoutScreen,
   rest: HomeRestScreen,
+  cottage: GardenCottageScreen,
   reception: ReceptionScreen,
   index: IndexScreen,
   bag: BagScreen,
@@ -83,13 +89,13 @@ const SCREENS = {
 // just kept playing over the walk.
 const TOWN_BGM = new Set([
   'title', 'intro', 'outfit', 'homeIntro', 'goal', 'pairing', 'sparIntro', 'mapleSession', 'cookbook', 'smoothiebar', 'hub', 'gym', 'route', 'rest', 'workout', 'reception', 'index', 'bag', 'friends', 'board',
-  'party', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world',
+  'party', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world', 'wardrobe', 'cottage', 'townWellness',
 ]);
 
 // Somewhere you can WALK AROUND. Arriving at one is a fresh context rather than
 // a step deeper, so it clears the trail behind it: what matters from inside the
 // Forge is that you came from the gym, not everywhere you had been before that.
-const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro']);
+const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro', 'cottage']);
 
 // Only places get named on a back button. Anywhere else it is just "Back",
 // because "Back to the movement picker" is worse than saying nothing.
@@ -143,7 +149,13 @@ export default function Router() {
         to: backTo,
         label: PLACE_LABELS[backTo] ? `Back to ${PLACE_LABELS[backTo]}` : 'Back',
       },
-      toBattle: (params = {}) => setPendingBattle(params),
+      toBattle: (params = {}) => {
+        // The Keeper is already standing with us on this ledge. Preserve that
+        // view while the controls change; an encounter wipe implies travel.
+        if (params.from === 'route' && params.warden && params.trailViewport) {
+          setRoute({ name: 'battle', params });
+        } else setPendingBattle(params);
+      },
     };
   }, [route, stack]);
 
