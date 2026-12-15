@@ -1,3 +1,4 @@
+import {underPlan,mechanism} from '../data/underways';
 // All side paths are measured from the same accepted miles as the Keeper.
 // Backtracking to a marked place is free. A shortcut opens a side area only.
 import { getCreature } from '../data/creatures';
@@ -97,7 +98,7 @@ export function trailPhoto(state, route, clock) {
 }
 
 const jobs = {
-  mend: 'tent', catch: 'fish', buy: 'market', clear: 'tree', search: 'cave', trainer: 'trainer',
+  caveDeep:'cave',ruinsDeep:'ruins',mend: 'tent', catch: 'fish', buy: 'market', clear: 'tree', search: 'cave', trainer: 'trainer',
   cut: 'pass', decipher: 'ruins', habitat: 'habitat', photograph: 'vista',
 };
 
@@ -183,6 +184,14 @@ export function wildernessReducer(state, action) {
       if (notes.tree) return state;
       notes.tree = true;
       receipt = 'You pulled the branches aside. The blaze points toward a hidden footpath.';
+      break;
+    case 'caveDeep':
+    case 'ruinsDeep':
+      if(!notes[target]||notes[job]||!Array.isArray(value)||!mechanism(underPlan(routeId,target),value)?.done)return state;
+      notes[job]=true;
+      credits+=5;
+      addItem('knot');
+      receipt='Hidden gallery opened. Five credits and a Kinship Knot packed.';
       break;
     case 'search':
       if (notes.cave || value !== tunnel) return state;

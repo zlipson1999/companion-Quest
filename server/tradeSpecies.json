@@ -1,0 +1,698 @@
+{
+ "sproutle": [
+  "sproutle",
+  60
+ ],
+ "bloomtail": [
+  "sproutle",
+  100
+ ],
+ "groveheart": [
+  "sproutle",
+  152
+ ],
+ "emberkit": [
+  "emberkit",
+  64
+ ],
+ "pyrelynx": [
+  "emberkit",
+  108
+ ],
+ "cindermane": [
+  "emberkit",
+  164
+ ],
+ "dewbble": [
+  "dewbble",
+  58
+ ],
+ "tidewade": [
+  "dewbble",
+  96
+ ],
+ "maelstride": [
+  "dewbble",
+  146
+ ],
+ "pebblepup": [
+  "pebblepup",
+  66
+ ],
+ "cairnhound": [
+  "pebblepup",
+  112
+ ],
+ "monolithound": [
+  "pebblepup",
+  170
+ ],
+ "wispurr": [
+  "wispurr",
+  54
+ ],
+ "galegait": [
+  "wispurr",
+  94
+ ],
+ "skywhorl": [
+  "wispurr",
+  148
+ ],
+ "sporelet": [
+  "sporelet",
+  62
+ ],
+ "mycobloom": [
+  "sporelet",
+  104
+ ],
+ "canopore": [
+  "sporelet",
+  158
+ ],
+ "spinseed": [
+  "spinseed",
+  56
+ ],
+ "whirlkey": [
+  "spinseed",
+  96
+ ],
+ "samaraile": [
+  "spinseed",
+  148
+ ],
+ "bramblet": [
+  "bramblet",
+  62
+ ],
+ "briarthicket": [
+  "bramblet",
+  104
+ ],
+ "hedgeroot": [
+  "bramblet",
+  160
+ ],
+ "lanternbud": [
+  "lanternbud",
+  58
+ ],
+ "gleambud": [
+  "lanternbud",
+  98
+ ],
+ "grovelamp": [
+  "lanternbud",
+  150
+ ],
+ "rubblet": [
+  "rubblet",
+  70
+ ],
+ "cairnstack": [
+  "rubblet",
+  112
+ ],
+ "dolmenhold": [
+  "rubblet",
+  170
+ ],
+ "chockit": [
+  "chockit",
+  68
+ ],
+ "crackwedge": [
+  "chockit",
+  110
+ ],
+ "cliffchock": [
+  "chockit",
+  168
+ ],
+ "facetel": [
+  "facetel",
+  64
+ ],
+ "prismore": [
+  "facetel",
+  108
+ ],
+ "quartzspire": [
+  "facetel",
+  164
+ ],
+ "whistlet": [
+  "whistlet",
+  54
+ ],
+ "reedgale": [
+  "whistlet",
+  94
+ ],
+ "stormflute": [
+  "whistlet",
+  148
+ ],
+ "kitefin": [
+  "kitefin",
+  52
+ ],
+ "ribbonsail": [
+  "kitefin",
+  92
+ ],
+ "skysheet": [
+  "kitefin",
+  146
+ ],
+ "loftburr": [
+  "loftburr",
+  50
+ ],
+ "driftpuff": [
+  "loftburr",
+  90
+ ],
+ "cloudburr": [
+  "loftburr",
+  144
+ ],
+ "fernap": [
+  "fernap",
+  60
+ ],
+ "fiddlefrond": [
+  "fernap",
+  102
+ ],
+ "frondrest": [
+  "fernap",
+  156
+ ],
+ "dapple": [
+  "dapple",
+  56
+ ],
+ "glimmoth": [
+  "dapple",
+  96
+ ],
+ "leaflight": [
+  "dapple",
+  152
+ ],
+ "stillcup": [
+  "stillcup",
+  58
+ ],
+ "dewbasin": [
+  "stillcup",
+  100
+ ],
+ "rainhold": [
+  "stillcup",
+  154
+ ],
+ "brineling": [
+  "brineling",
+  58
+ ],
+ "shoregleam": [
+  "brineling",
+  99
+ ],
+ "tidecrown": [
+  "brineling",
+  148
+ ],
+ "dusthorn": [
+  "dusthorn",
+  62
+ ],
+ "mesaquill": [
+  "dusthorn",
+  105
+ ],
+ "suncerast": [
+  "dusthorn",
+  158
+ ],
+ "mireblink": [
+  "mireblink",
+  56
+ ],
+ "lunareed": [
+  "mireblink",
+  95
+ ],
+ "fenoracle": [
+  "mireblink",
+  143
+ ],
+ "pinepuff": [
+  "pinepuff",
+  60
+ ],
+ "rimecone": [
+  "pinepuff",
+  102
+ ],
+ "frostbough": [
+  "pinepuff",
+  153
+ ],
+ "clinket": [
+  "clinket",
+  64
+ ],
+ "bellstride": [
+  "clinket",
+  109
+ ],
+ "canyonchime": [
+  "clinket",
+  163
+ ],
+ "glintfoal": [
+  "glintfoal",
+  54
+ ],
+ "astramare": [
+  "glintfoal",
+  92
+ ],
+ "cometmane": [
+  "glintfoal",
+  138
+ ],
+ "propfin": [
+  "propfin",
+  58
+ ],
+ "mangrusk": [
+  "propfin",
+  99
+ ],
+ "rootback": [
+  "propfin",
+  148
+ ],
+ "zapram": [
+  "zapram",
+  62
+ ],
+ "voltibex": [
+  "zapram",
+  105
+ ],
+ "stormhorn": [
+  "zapram",
+  158
+ ],
+ "nectlet": [
+  "nectlet",
+  56
+ ],
+ "combwing": [
+  "nectlet",
+  95
+ ],
+ "apiarch": [
+  "nectlet",
+  143
+ ],
+ "chipmagma": [
+  "chipmagma",
+  64
+ ],
+ "shardscale": [
+  "chipmagma",
+  109
+ ],
+ "obsidrake": [
+  "chipmagma",
+  163
+ ],
+ "bellbun": [
+  "bellbun",
+  54
+ ],
+ "chimehare": [
+  "bellbun",
+  92
+ ],
+ "bloomrunner": [
+  "bellbun",
+  138
+ ],
+ "nailnut": [
+  "nailnut",
+  62
+ ],
+ "ferracorn": [
+  "nailnut",
+  105
+ ],
+ "ironstag": [
+  "nailnut",
+  158
+ ],
+ "pipolyp": [
+  "pipolyp",
+  52
+ ],
+ "reeframble": [
+  "pipolyp",
+  88
+ ],
+ "coralith": [
+  "pipolyp",
+  133
+ ],
+ "veilisk": [
+  "veilisk",
+  54
+ ],
+ "duneshade": [
+  "veilisk",
+  92
+ ],
+ "mirajinn": [
+  "veilisk",
+  138
+ ],
+ "plinkbat": [
+  "plinkbat",
+  52
+ ],
+ "cavernwing": [
+  "plinkbat",
+  88
+ ],
+ "rainvault": [
+  "plinkbat",
+  133
+ ],
+ "burrcalf": [
+  "burrcalf",
+  66
+ ],
+ "thistlebuck": [
+  "burrcalf",
+  112
+ ],
+ "prairieguard": [
+  "burrcalf",
+  168
+ ],
+ "prismink": [
+  "prismink",
+  52
+ ],
+ "aurorermine": [
+  "prismink",
+  88
+ ],
+ "polarveil": [
+  "prismink",
+  133
+ ],
+ "kneebit": [
+  "kneebit",
+  60
+ ],
+ "swampstride": [
+  "kneebit",
+  102
+ ],
+ "cypressage": [
+  "kneebit",
+  153
+ ],
+ "mumblewool": [
+  "mumblewool",
+  58
+ ],
+ "heatheram": [
+  "mumblewool",
+  99
+ ],
+ "moorwarden": [
+  "mumblewool",
+  148
+ ],
+ "skiprock": [
+  "skiprock",
+  60
+ ],
+ "basalisk": [
+  "skiprock",
+  102
+ ],
+ "breakwater": [
+  "skiprock",
+  153
+ ],
+ "glimrice": [
+  "glimrice",
+  54
+ ],
+ "paddyglow": [
+  "glimrice",
+  92
+ ],
+ "terracelume": [
+  "glimrice",
+  138
+ ],
+ "roseling": [
+  "roseling",
+  58
+ ],
+ "facetram": [
+  "roseling",
+  99
+ ],
+ "quartzibex": [
+  "roseling",
+  148
+ ],
+ "wicklet": [
+  "wicklet",
+  50
+ ],
+ "willowisp": [
+  "wicklet",
+  85
+ ],
+ "mereweaver": [
+  "wicklet",
+  127
+ ],
+ "sootfinch": [
+  "sootfinch",
+  52
+ ],
+ "ashlark": [
+  "sootfinch",
+  88
+ ],
+ "emberchorus": [
+  "sootfinch",
+  133
+ ],
+ "budice": [
+  "budice",
+  58
+ ],
+ "petalfloe": [
+  "budice",
+  99
+ ],
+ "glacibloom": [
+  "budice",
+  148
+ ],
+ "niblet": [
+  "niblet",
+  56
+ ],
+ "cacaocrest": [
+  "niblet",
+  95
+ ],
+ "canopycacao": [
+  "niblet",
+  143
+ ],
+ "siltip": [
+  "siltip",
+  56
+ ],
+ "marshcoil": [
+  "siltip",
+  95
+ ],
+ "estuaryn": [
+  "siltip",
+  143
+ ],
+ "mistyak": [
+  "mistyak",
+  64
+ ],
+ "cloudyak": [
+  "mistyak",
+  109
+ ],
+ "skyburden": [
+  "mistyak",
+  163
+ ],
+ "twigglypt": [
+  "twigglypt",
+  58
+ ],
+ "ringback": [
+  "twigglypt",
+  99
+ ],
+ "chronotree": [
+  "twigglypt",
+  148
+ ],
+ "glyphish": [
+  "glyphish",
+  54
+ ],
+ "runefin": [
+  "glyphish",
+  92
+ ],
+ "tideglyph": [
+  "glyphish",
+  138
+ ],
+ "knockit": [
+  "knockit",
+  62
+ ],
+ "bamboar": [
+  "knockit",
+  105
+ ],
+ "canebrute": [
+  "knockit",
+  158
+ ],
+ "pepkit": [
+  "pepkit",
+  56
+ ],
+ "capsiclaw": [
+  "pepkit",
+  95
+ ],
+ "scovlion": [
+  "pepkit",
+  143
+ ],
+ "pebbloom": [
+  "pebbloom",
+  58
+ ],
+ "selencore": [
+  "pebbloom",
+  99
+ ],
+ "moonvault": [
+  "pebbloom",
+  148
+ ],
+ "lotadpole": [
+  "lotadpole",
+  54
+ ],
+ "bloomnewt": [
+  "lotadpole",
+  92
+ ],
+ "lotosaur": [
+  "lotadpole",
+  156
+ ],
+ "kernelit": [
+  "kernelit",
+  56
+ ],
+ "millwing": [
+  "kernelit",
+  95
+ ],
+ "harvestail": [
+  "kernelit",
+  143
+ ],
+ "conecko": [
+  "conecko",
+  54
+ ],
+ "barkglide": [
+  "conecko",
+  92
+ ],
+ "redwoodrake": [
+  "conecko",
+  138
+ ],
+ "bloopot": [
+  "bloopot",
+  60
+ ],
+ "vaportoise": [
+  "bloopot",
+  102
+ ],
+ "geyshell": [
+  "bloopot",
+  153
+ ],
+ "figbat": [
+  "figbat",
+  52
+ ],
+ "orchardusk": [
+  "figbat",
+  88
+ ],
+ "noctifera": [
+  "figbat",
+  133
+ ],
+ "ammonip": [
+  "ammonip",
+  58
+ ],
+ "spiralisk": [
+  "ammonip",
+  99
+ ],
+ "aeoncoil": [
+  "ammonip",
+  148
+ ],
+ "tinkid": [
+  "tinkid",
+  56
+ ],
+ "alpengait": [
+  "tinkid",
+  95
+ ],
+ "summitbell": [
+  "tinkid",
+  143
+ ]
+}

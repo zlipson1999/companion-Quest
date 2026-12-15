@@ -7,6 +7,8 @@ import { Animated, Image, Platform, View } from 'react-native';
 
 // Keep the authored square clusters crisp when the full-room view scales an
 // actor down. Native images retain their normal platform sampling behavior.
+const density=Platform.OS==='web'&&typeof window!=='undefined'?Math.max(1,window.devicePixelRatio||1):1;
+const snap=point=>Math.round(point*density)/density;
 const pixelSampling = pixelFinish(Platform.OS);
 
 export default function CroppedSprite({ art, size, flash, onError, tintColor }) {
@@ -32,8 +34,8 @@ export default function CroppedSprite({ art, size, flash, onError, tintColor }) 
         }}>
           <div style={{
             position: 'absolute', overflow: 'hidden', contain: 'layout paint',
-            clipPath: art.clipPath, width: cropWidth, height: cropHeight, left: (size - cropWidth) / 2,
-            top: (targetHeight - cropHeight) * (art.anchor === 'center' ? 0.5 : 1),
+            clipPath: art.clipPath, width: cropWidth, height: cropHeight, left: snap((size - cropWidth) / 2),
+            top: snap((targetHeight - cropHeight) * (art.anchor === 'center' ? 0.5 : 1)),
             transform: art.mirror ? 'scaleX(-1)' : undefined,
           }}>
             <img src={uri} alt="" draggable={false} onError={onError}

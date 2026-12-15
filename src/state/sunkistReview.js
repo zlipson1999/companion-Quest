@@ -5,7 +5,7 @@ const review = typeof window !== 'undefined' && typeof document !== 'undefined' 
 export const isSunkistReview = () => review;
 const preview = review && new URLSearchParams(window.location?.search || '').get('cave');
 const visit=review && new URLSearchParams(window.location?.search||'').get('visit');
-export const previewScene = () => visit==='story'?'story':['alder','pinecross'].includes(visit) ? 'district' : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
+export const previewScene = () => visit==='story'?'story':['alder','pinecross','fenlight','coppervale','amberwick','ringhaven'].includes(visit) ? 'district' : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
 export const isCavePreview = () => !!previewScene();
 
 export function episodeState(base, sample, chapter) {

@@ -1,3 +1,4 @@
+import {scripts} from './moveScripts';
 import {ARTS,styleFor} from './combatArts';
 import {whereabouts} from './travel';
 export const leaders={
@@ -34,7 +35,34 @@ export function choreography(move,terrain='forest'){
   const shapes={Strength:'fissure',Endurance:'wave',Agility:'arc',Core:'ring',Mobility:'leaf',Explosive:'star',Signature:'spiral'};
   const field=/coast|rill|ice|wet|tide|water|mangrove/.test(terrain)?'spray':/rock|volca|ember|desert|stone|arid/.test(terrain)?'grit':'leaves';
   const palette={spray:'#8ce5ff',grit:'#ffc989',leaves:'#cbe880'};
-  return {art,shape:shapes[art],tint:ARTS[art][2],field,dust:palette[field],
-    spin:(seed%2?1:-1)*(32+seed%220),height:12+(seed>>>11)%52,angle:(seed>>>5)%360,
+  const [gesture,height,delay]=scripts[move.id]||['dash',31,2];
+  return {gesture,delay,art,shape:shapes[art],tint:ARTS[art][2],field,dust:palette[field],
+    spin:(seed%2?1:-1)*(32+seed%220),height,angle:(seed>>>5)%360,
     count:4+(seed>>>18)%5,spread:.36+(seed%53)/100,seed};
+}
+
+// Five key poses for each strike. u tracks progress along the line between
+// partners and v is the lift above it. Side strikes converge on the contact.
+export function motionPath({gesture,delay},i){
+  const s=[0,-1,1][i],b=.55+delay*.14;
+  return ({
+    dash:[[0,0],[-.06,0],[.11,.05],[.72,.1],[1,0]],
+    wave:[[0,0],[.26,-b*.6],[.54,b],[.83,-.45],[1,0]],
+    hook:[[0,0],[.18,.61],[.5,1.3],[1.07,.97],[1,0]],
+    slam:[[0,0],[.24,1],[.9,1.7],[1,1.1],[1,0]],
+    rise:[[0,0],[.39,-.36],[.85,-.66],[.96,-.41],[1,0]],
+    dive:[[0,0],[.05,1.28],[.23,1.54],[.72,.86],[1,0]],
+    vault:[[0,0],[.12,.9],[.47,1.67],[.85,.83],[1,0]],
+    fan:[[0,0],[.23,.72*s],[.56,1.32*s],[.8,.98*s],[1,0]],
+    pair:[[0,0],[.34,i?b:-b],[.58,0],[.72,i?-.6:.6],[1,0]],
+    spin:[[0,0],[.46,b],[.29,.08],[.62,-b*.72],[1,0]],
+    guard:[[0,0],[.03,s*.54],[.05,.1],[.4,s*.64],[1,0]],
+    burst:[[0,0],[.5,0],[.77,0],[1+.055*s,s*b],[1,0]],
+  })[gesture];
+}
+// The predictable duel reward is a seal or a chapter. A trained team should
+// still feel its level. Never adjust these stats to the player's current HP.
+export function duelStats(level,hp){
+  const regular=18+2*(level-1);
+  return {hp:Math.max(hp,Math.round(regular*(level<10?2.7:level<26?3.4:3.9))),counter:Math.min(15,3+Math.floor(level*.24))};
 }

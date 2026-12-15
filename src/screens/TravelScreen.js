@@ -1,3 +1,5 @@
+import {villageLife} from '../data/roadVillages';
+import Errand from '../components/Errand';
 import React, { useState, useRef } from 'react';
 import { Image, ScrollView, View, useWindowDimensions } from 'react-native';
 import { Screen, FieldCard, PixelButton, PixelText, TrailAction } from '../components';
@@ -59,7 +61,7 @@ export default function TravelScreen() {
   const walk=t=>{
     if (!change({type:'TRAVEL_ROAD',payload:{id:t.id}})) return;
     setDown(t,false);
-    if(t.id==='pinecross'||t.id==='alder')return navigate('district');
+    if(t.id!=='sunkist')return navigate('district');
     say('You reach '+t.name+' on foot. Lane Taxi now knows this stop.');
     scroll.current?.scrollTo({y:0,animated:false});
   };
@@ -73,7 +75,7 @@ export default function TravelScreen() {
     setDown(plan.stop,plan.transfer);
     if (plan.transfer) return navigate(plan.stop.id==='sunkist'?'hub':'caverns');
     if (choice.resume && savedTrail && plan.stop.trails.includes(savedTrail.id)) return navigate('route');
-    navigate(plan.stop.id==='sunkist'?'hub':['alder','pinecross'].includes(plan.stop.id)?'district':'station');
+    navigate(plan.stop.id==='sunkist'?'hub':'district');
   };
   const save=()=>{
     if (change({type:'TRAVEL_SAVE'})) say('Return point marked at '+town.name+'. Find it under Phone in your bag.');
@@ -124,7 +126,8 @@ export default function TravelScreen() {
               <TrailAction label={plan.transfer && plan.stop===town?'Walk to the cave entrance':'Ride to '+plan.stop.name} tone="accent" onPress={ride}/>
               <PixelButton label="Choose another stop" size="small" style={button} tone="plain" onPress={()=>choose(null)}/>
             </FieldCard>) : <>
-              {['alder','pinecross'].includes(town.id) && <TrailAction label={'Explore '+town.name} tone="accent" sublabel={town.id==='alder'?'Harbor Gym, pier and lighthouse':'Ranger lodge, mill and signal cabin'} onPress={()=>navigate('district')}/>}
+              {town.id!=='sunkist' && <TrailAction label={'Explore '+town.name} tone="accent" sublabel={villageLife[town.id]?.objective||(town.id==='alder'?'Harbor Gym, pier and lighthouse':'Ranger lodge, mill and signal cabin')} onPress={()=>navigate('district')}/>}
+              <Errand/>
               <FieldCard tone="paper" title="Return point" caption={savedText}>
                 <View style={rows}>
                   <TrailAction label="Save this stop" sublabel="Remember this town and your current local trail" tone="paper" onPress={save}/>

@@ -474,11 +474,12 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
     npc.smallTalk && !npc.entering && (!best || distance(npc) < distance(best)) ? npc : best, null);
   const living = !!(sunkistReview && state.meta?.sunkistChapter);
   const clock = living && worldClock(state);
-  const outside = living && map.id === 'hub';
-  const light = living && !!state.settings?.lightTown;
+  const outside = living && map.id === 'hub' && !map.regional;
+  const reducedMotion = useReducedMotion();
+  const light = living && (!!state.settings?.lightTown || reducedMotion);
   const bridge = outside && !!state.meta.lane?.bridge;
-  const surface = map.id === 'district' ? (map.visualId==='alder' && player.y>24 && player.x<10?'wood':'stone') : map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
-    ? 'wood' : clock.weather === 'snow' ? 'snow' : map.grid[player.y]?.[player.x] === '.' ? 'grass'
+  const surface = map.id === 'district' ? (map.visualId==='alder' && player.y>24 && player.x<10?'wood':'stone') : map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside && !map.regional ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
+    ? 'wood' : clock?.weather === 'snow' ? 'snow' : map.grid[player.y]?.[player.x] === '.' ? 'grass'
       : map.grid[player.y]?.[player.x] === ':' ? 'sand' : 'stone';
   const highlightTile = tourTarget || destination;
   const porch = sunkistReview && map.id === 'hub' && map.anchors.fromHouse;
@@ -517,7 +518,6 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const nextFoot = useRef(0);
   const [activityFrame, setActivityFrame] = useState(0);
   const activityCycle = useRef(new Animated.Value(0)).current;
-  const reducedMotion = useReducedMotion();
   const lastPos = useRef(`${player.x},${player.y}`);
   const parkTimer = useRef(null);
   const activityType = playerActivity?.type;

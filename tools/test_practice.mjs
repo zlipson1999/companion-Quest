@@ -118,6 +118,7 @@ for (const action of [
   () => practice.api.api.sync('sample', sample),
   () => practice.api.api.getSave('sample'),
   () => practice.api.api.putSave('sample', sample),
+  () => practice.api.api.trade('sample',{op:'list'}),
   () => practice.api.api.friends('sample'),
 ]) {
   await assert.rejects(action, (error) => error.code === 'practice_mode');
@@ -125,7 +126,14 @@ for (const action of [
 assert.equal(practice.coach.isCoachConfigured(), false);
 assert.equal((await practice.coach.sendCoachMessage({ messages: [] })).ok, false);
 assert.equal(calls.requests, 0, 'practice account, friends and coach methods never reach fetch');
+await Promise.all([1,2,3].map(credits=>practice.storage.saveGame({...sample,credits})));
+assert.equal((await practice.storage.loadGame()).credits,3);
+store.set(practiceKeys.save,'{');
+assert.equal((await practice.storage.loadGame()).credits,2,'recover interrupted save');
+store.set(practiceKeys.save,JSON.stringify(real));
+assert.equal((await practice.storage.loadGame()).credits,2,'reject misplaced normal save');
 await practice.storage.clearGame();
+assert.equal(store.has(practiceKeys.save+'.previous'),false);
 assert.equal(store.has(practiceKeys.save), false);
 assert.equal(store.has(practiceKeys.cardio), false);
 assert.deepEqual(JSON.parse(store.get(realKeys.save)), real, 'practice reset preserves real progress');

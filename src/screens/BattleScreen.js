@@ -1,4 +1,4 @@
-import {choreography,forecast} from '../data/duels';
+import {choreography,forecast,duelStats} from '../data/duels';
 import {Technique,ArrivalBand} from '../components/DuelArt';
 import {bondArts} from '../data/bondArts';
 import { onJourney, townChallenge } from '../data/travel';
@@ -147,7 +147,8 @@ function BattleRound({ params, onRelay }) {
     return local || trailBattleDifficulty(params.routeId,miles);
   });
   const baseTarget = resolveTarget(params);
-  const target = { ...baseTarget, hp: Math.round(baseTarget.hp * difficulty.resolveMult) };
+  const matchStats=params.duel?duelStats(params.level,baseTarget.hp):null;
+  const target = { ...baseTarget, hp: matchStats?.hp || Math.round(baseTarget.hp * difficulty.resolveMult) };
   const foe = params.opponent || getCreature(target.targetId);
   const wild = params.alias ? {...foe,name:params.alias} : params.hall ? {...foe,name:HALL_PATHS[params.path]?.hound || 'Cairn'}
     : params.trainer === 'Rowan' || params.sparIntro || drill || params.rowanStage
@@ -331,7 +332,7 @@ function BattleRound({ params, onRelay }) {
   };
 
   const gifts=bondArts(companion,rotating && !drill);
-  const wildCounter = () => Math.max(1,(params.hall && params.path==='power' ? 8 : 4) + Math.floor(target.hp / 15) + Math.floor(Math.random() * 4) + difficulty.counterBonus + (turn?.force||0) - (charmRef.current.hits===0?gifts.shield:0));
+  const wildCounter = () => Math.max(1,(params.hall && params.path==='power' ? 8 : 4) + (matchStats?.counter??Math.floor(target.hp / 15)) + Math.floor(Math.random() * 4) + difficulty.counterBonus + (turn?.force||0) - (charmRef.current.hits===0?gifts.shield:0));
 
   const startMove = (moveId) => {
     const move = getMove(moveId);

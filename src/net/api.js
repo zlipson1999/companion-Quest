@@ -89,6 +89,7 @@ export const api = {
 
   sync: (token, payload) => request('/sync', { method: 'POST', token, body: payload }),
 
+  trade: (token, data) => request('/trades', { method: 'POST', token, body: data }),
   getSave: (token) => request('/save', { token }),
   putSave: (token, save) => request('/save', { method: 'PUT', token, body: { save } }),
 

@@ -251,3 +251,14 @@ check-in only; it does not read or write friend-board stats. Friends "See the
 boards" opens this same screen. Cork with pinned
 cards, because that is the honest object — a board of your friends' weeks is a
 few notes somebody put up, not a stock ticker.
+
+## Permanent trades
+
+Use the standard signed-in adventure with the updated server. The local Sunkist preview keeps its guest exchange. The server creates the exchange and delivery tables on startup. Back up the SQLite database before updating. Run `npm test` inside the server directory for a loopback test against a temporary database. Test authentication must stay disabled on every public server.
+
+1. Accept a friend. Open **Friends → Permanent trade → Check trades**. Choose a friend and an unequipped reserve. Send the offer.
+2. The friend refreshes, checks the offered companion, selects a reserve and agrees to that specific pair. Either player can cancel before final confirmation. An offer expires in 24 hours.
+3. The sender refreshes, reviews both companions and confirms. The server rechecks the friendship, slots and unchanged records. It writes both parties and delivery receipts in one SQLite transaction.
+4. Refresh on the second device to collect the receipt. A save with an older exchange revision cannot upload over it. If the local reserve no longer matches, review the recovery warning before replacing local party changes with the cloud party. This recovery preserves local progress outside the party.
+
+Species, growth points, bond, experience, supported growth path and learned manuals transfer. The new companion starts with base Resolve. Private memories, personal names, behavior logs, cosmetics and workout data are excluded from the exchange. The server stores a digest of each proposed reserve and a history of delivered exchanges. Old versions that cannot read receipts need to update before syncing. This service still relies on player-submitted saves for progression, so it is unsuitable for a ranked trading economy.

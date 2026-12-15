@@ -1,3 +1,4 @@
+import Errand from '../components/Errand';
 import React,{useState} from 'react';
 import {View,ScrollView,useWindowDimensions} from 'react-native';
 import {Screen,FieldCard,PixelButton,PixelText,TrailAction,DialogueBox,PixelSprite} from '../components';
@@ -19,7 +20,7 @@ export default function StoryScreen(){
   const [lines,show]=useState(null),[notes,send]=useState('');
   const {width}=useWindowDimensions();
   const encounter=migrant(state,worldClock(state).dayKey);
-  const townScene=town.id==='sunkist'?'hub':['pinecross','alder'].includes(town.id)?'district':'station';
+  const townScene=town.id==='sunkist'?'hub':'district';
   const act=(key,data)=>dispatch({type:'STORY_'+key,payload:{id:chapter?.id,...data}});
   const answer=n=>{
     const seq=(notes==='miss'?'':notes)+n;
@@ -42,7 +43,7 @@ export default function StoryScreen(){
         <View style={[row,{justifyContent:'space-between'}]}>
           <PixelText size="heading" color={tokens.textOnDark}>The Missing Chorus</PixelText>
           <View style={row}>
-            {townScene!=='station'&&<PixelButton size="small" tone="dark" label={town.name} onPress={()=>navigate(townScene)}/>}
+            <PixelButton size="small" tone="dark" label={town.name} onPress={()=>navigate(townScene)}/>
             <PixelButton size="small" tone="dark" label="Town stops" onPress={()=>navigate('station')}/>
           </View>
         </View>
@@ -85,6 +86,7 @@ export default function StoryScreen(){
                 <TrailAction label={'Challenge '+leader.name} tone="primary" disabled={!partner||!ready}
                   sublabel={'Lv. '+leader.level+' · '+getCreature(leader.id).name} onPress={()=>toBattle(challenger(chapter))}/>
               </>}
+              <Errand/>
             </>}
           </View>
         </View>

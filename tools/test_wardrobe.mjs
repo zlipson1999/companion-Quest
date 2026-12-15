@@ -238,6 +238,7 @@ const pixels = load('src/components/PixelSprite.js', {
   '../state/useReducedMotion': { __esModule: true, default: () => false },
   '../data/characterArt': { illustratedArtFor, silhouetteColorFor },
   '../data/handheldIcons': { handheldIconFor: () => null },
+  './Expression': { __esModule: true, default: 'Expression' },
   './CroppedSprite': { __esModule: true, default: 'CroppedSprite' },
   './GameIcon': { __esModule: true, default: 'GameIcon' },
   './CharacterWearables': wearable,

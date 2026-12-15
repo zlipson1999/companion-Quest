@@ -43,6 +43,8 @@ export default function OptionsScreen() {
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: space.md }}>
       <FieldCard tone="ink" title="Sound" style={{ marginTop: space.md }}>
         <TrailAction label="Sound FX" sublabel={sfxOn ? 'On' : 'Off'} tone={sfxOn ? 'primary' : 'quiet'} selected={sfxOn} onPress={toggleSfx} />
+        {!!state.meta.sunkistChapter&&<TrailAction label="Music mix" sublabel={state.settings.softScore?'Soft · brings footsteps forward':'Full arrangement'} tone="quiet"
+          onPress={()=>dispatch({type:'SET_SETTING',payload:{key:'softScore',value:!state.settings.softScore}})} style={{marginTop:space.sm}}/>}
         <TrailAction label="Music" sublabel={bgmOn ? 'On' : 'Off'} tone={bgmOn ? 'primary' : 'quiet'} selected={bgmOn} onPress={toggleBgm} style={{ marginTop: space.sm }} />
       </FieldCard>
 

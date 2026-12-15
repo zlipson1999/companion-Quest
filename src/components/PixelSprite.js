@@ -1,3 +1,4 @@
+import Expression from './Expression';
 // Animated art renderer. Illustrated atlases supply every person and
 // companion; the handheld vector registry supplies objects and UI emblems.
 // A failed atlas retains its footprint with a quiet, newly drawn placeholder.
@@ -218,6 +219,8 @@ export default function PixelSprite({
       <Frame {...a11y} style={[{ width: size, height }, ...motionStyle]}>
         <Body style={[{ width: size, height }, breathing]}>
           <CroppedSprite art={illustratedArt} size={size} tintColor={tintColor} flash={!reduce ? flash : null} onError={() => setFailedImage(spriteKey)} />
+          {partner && expression && !tintColor && !walking && illustratedArt.slot===0 &&
+            <Expression art={illustratedArt} pose={expression} size={size} reduce={reduce}/>}
           {illustratedArt.kind === 'person' && !tintColor ? <CharacterWearables art={illustratedArt}
             size={size} outfit={outfit} backpack={backpack} /> : null}
         </Body>

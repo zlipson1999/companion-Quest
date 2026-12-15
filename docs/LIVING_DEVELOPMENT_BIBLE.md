@@ -480,7 +480,41 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V22 The Missing Chorus**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V23 Beyond the pass**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+## V23 · Beyond the pass
+
+Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi desks respect the cave crossing and the towns you have actually visited.
+
+| Town | People and places | What to try |
+| --- | --- | --- |
+| Sunkist Lane | Rowan and Shale | Take the old ribbon along Maple and decide where it belongs. |
+| [Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross) | Ida, Jules and the watermill | Find cedar, cut a cog and help Ida tell the story of the repair. |
+| [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) | Vale, the observatory and the lighthouse | Land a fish, restore the light and decide who needs it most. |
+| [Fenlight](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) | Ivo at Marsh Hide and Pip at the Bird Sanctuary | Settle the birds and find a quieter campsite on the marsh. |
+| [Coppervale](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale) | Nessa at Signal Archive and Bram at Clock Works | Repair the clock and recover a sound from a local cave or ruin. |
+| [Amberwick](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=amberwick) | Vale at Finish Line Studio and Alba at Cider Press | Press the harvest and bring back a trail photograph. |
+| [Ringhaven](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=ringhaven) | Sela at Signal Library and Ori at Chart Room | Guide a boat through the roots and decide who carries the signal book. |
+
+The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 28 walkable rooms in total.
+
+### Discoveries and combat
+
+After solving a cave or ruins puzzle, choose **Enter hidden gallery** in the room menu. The 26 trails each have two additional chambers. The sluice, echo court, orchard lights and dial use different rules. A first clear on the trail pays five credits and a Kinship Knot. Rehearsals pay nothing.
+
+The title screen’s **Companion gallery** offers Sleep, Pet, Listen and Greet. The three starters keep their painted sleep frames. The remaining forms close their eyes using face positions fitted to the current illustrations. All 177 forms use their existing body drawings. The battle catalog assigns 286 moves a path, height and timing. Twelve motion patterns share the same terrain effects. The nine trainer encounters use a level-based Resolve curve and a cap on counters.
+
+### Controls, sound and recovery
+
+Use **Options** to switch town effects to Light and the music mix to Soft. The browser score cycles through eight sections over 64 bars with separate town themes, a quieter passage and a closing cadence. The map filters offscreen objects and aligns web sprites to device pixels. Reduced motion pauses decorative animation. The gallery has larger touch targets.
+
+Saves write in order and retain one earlier valid generation per journey. If the current record cannot be read, the loader tries that journey’s previous record. Erasing the game also clears this copy. A GPS session discards weak fixes, backwards timestamps and large jumps. After a loss of signal, the next valid fix starts a new segment. Only distance is applied to the game.
+
+### Connected play and release checks
+
+Sunkist Post still uses temporary guests. Permanent trades use **Friends → Permanent trade** in a signed-in standard adventure connected to the updated account server. [Account setup and exchange rules](ACCOUNTS.md) cover delivery and recovery. The public Pages preview has no account server.
+
+Run the root and server test suites. Before a production release, repeat the opening and final homecoming on hardware, compare a measured outdoor walk against the recorded distance, interrupt tracking, check speaker balance, and trade between two signed-in phones. Synthetic distance samples, local sessions and exported bundles cover different risks from these device checks.
 
 ## V17–V22 · The Missing Chorus
 
@@ -590,17 +624,17 @@ The player loses to Rowan’s evolved Pebblepup at Quest Fitness. Coach Maple ge
 | Release | In this build | Before sign-off |
 | --- | --- | --- |
 | V12 Living Sunkist Lane | Schedules, visible commutes, the pond, four east doors and two changing homes | Check the route on physical phones. |
-| V13 Companion Life | Eight temperaments, greetings, targeted puddles and three starters’ new poses | Extend custom poses beyond the starters. |
-| V14 Battle Overhaul | Move rotation, seven techniques, mastery, three path moves and three distinct adult hounds | Playtest balance at each pin threshold. |
+| V13 Companion Life | Eight temperaments, greetings and fitted expressions for all 177 forms | Review the eye alignment and gestures at phone scale. |
+| V14 Battle Overhaul | 286 scripted attacks, move rotation, seven techniques, mastery and three distinct adult hounds | Playtest balance at each pin threshold. |
 | V15 Quest Fitness | Stations, demonstrations, records, routines, gear, trainers and Cup | Check movement previews and test each console on native devices. |
-| V16 Wilderness | 260 discovery slots, two walkable puzzle types, fishing and camp | Broaden room variety and verify outdoor distance on device. |
+| V16 Wilderness | 260 discovery slots, 52 base rooms and 52 hidden galleries, fishing and camp | Verify outdoor distance on device. |
 | V17 Adventure Journal | Nine embroidered pockets, folding map, notes, pin history and guide | Test text scaling on more phone sizes. |
-| V18 Living World | Four seasonal routes, weather, repairs, arrivals and eleven regional scores | Check the sound mix on phone speakers. |
+| V18 Living World | Seven walkable towns, 28 additional rooms, seven errands, weather and 64-bar arrangements | Check the sound mix on phone speakers. |
 | V19 The Companion League | Rematch, relay, evolved field partner and four cedar shield matches | Test late-game difficulty with returning players. |
-| V20 Connected Adventures | Cards, visits, loans, clubs and a real-time relay | Verify two physical devices. Permanent transfers would require account recovery and ownership safeguards. |
+| V20 Connected Adventures | Cards, visits, loans, clubs, relay and permanent account trades | Deploy the account service and test recovery on two physical devices. |
 
 ### A release check that matters
 
 Carry an existing save into the new build. Train once, equip a charm and write a journal note. Change the hour, take a walk, recover at camp and return to a different town scene. Quit and reload. Confirm the log, equipment, lesson and story changes survived exactly once. Repeat after an interruption, with reduced motion and with audio off.
 
-Preserve stable species and movement identifiers, full-color source masters and the original save. Keep experimental pixel depth optional. Never let an indoor machine award outdoor distance. Respect rest, alternatives and the player’s choice of pace. The private practice build uses simulated travel and local records. Keep it separate from the ordinary fitness journey and keep the project off GitHub.
+Preserve stable species and movement identifiers, full-color source masters and the original save. Keep experimental pixel depth optional. Never let an indoor machine award outdoor distance. Respect rest, alternatives and the player’s choice of pace. The private practice build uses simulated travel and local records. Keep it separate from the ordinary fitness journey. Only tracked game code and current assets belong in the release. Private handoff archives and personal saves stay out of source control.

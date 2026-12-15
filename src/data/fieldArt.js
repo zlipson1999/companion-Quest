@@ -31,7 +31,7 @@ export function fieldArtFor(key, { growthPath, expression, walking, locomotion, 
   // The planted and airborne drawings have a common foot anchor. Alternate
   // the lifted rear paw only in the away-facing pose, where it reads correctly.
   const mirror = rear ? Boolean(active && (cycle & 2)) : facing === 'right' || (!locomotion && facing !== 'left');
-  return { ...art, mirror, fieldKey: path ? growthPath : key };
+  return { ...art, mirror, sleepDrawing:!!sleep, fieldKey: path ? growthPath : key };
 }
 export const fieldRegistry = Object.fromEntries(Object.keys(poses)
   .filter(k => !branches.includes(k) && !k.endsWith('_sleep'))

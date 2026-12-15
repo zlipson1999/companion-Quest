@@ -71,7 +71,7 @@ def build_checks():
          str(len(re.findall(r'^  \w+: \w+Screen,', router, re.M)))),
         ('component count', r'## 9\. UI components \((\d+)\)',
          str(len(re.findall(r'^export ', read('src/components/index.js'), re.M)))),
-        ('runtime images', r'V22 ships (\d+) image files',
+        ('runtime images', r'V23 ships (\d+) image files',
          str(len(json.loads(read('tools/current-art.json'))))),
         ('runtime sprites', r'Sprite inventory \((\d+) runtime',
          str(read('src/data/sprites.js').count('"palette":'))),

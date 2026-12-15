@@ -1,0 +1,211 @@
+import assert from 'node:assert/strict';
+import {villages,localShift,villageLife} from '../src/data/roadVillages.js';
+import {venues} from '../src/data/districtRooms.js';
+import {isWalkable,interactionAt} from '../src/data/maps.js';
+import {pathToTile} from '../src/state/worldNavigation.js';
+import {eyelines} from '../src/data/eyelines.js';
+import { readCharacterArt } from './read-character-art.mjs';
+const {illustratedArtFor:fieldArtFor}=readCharacterArt();
+assert.equal(Object.keys(eyelines).length,177);
+for(const [k,[color,y,r,...eyes]] of Object.entries(eyelines)){
+  const special=['power','guard','swift'].includes(k);
+  const {frame:[,,w,h]}=fieldArtFor(special?'monolithound':k,{growthPath:special?k:null});
+  assert.ok(color.startsWith('#')&&r>0&&y<h&&eyes.every(x=>x>0&&x<w),k);
+}
+for(const [name,list] of Object.entries(venues)){
+  assert.equal(Object.keys(list).length,villages[name]?4:6);
+  for(const room of Object.values(list)){
+    assert.ok(isWalkable(room,5,9)&&isWalkable(room,5,10));
+    assert.ok(room.furnishings.some(f=>f.interaction.kind===room.venue));
+    for(const {label,at,approach} of room.stations[0].stations.slice(0,-1)){
+      const msg=room.label+' '+label;
+      assert.ok(isWalkable(room,approach.x,approach.y),msg);
+      assert.ok(interactionAt(room,at.x,at.y),msg);
+      assert.ok(pathToTile(room,room.spawn,at).length,msg);
+    }
+  }
+}
+console.log('PASS 177 face rigs and station paths in 28 interiors');
+import {scripts} from '../src/data/moveScripts.js';
+import {choreography,motionPath,leaders,duelStats} from '../src/data/duels.js';
+import {chapters} from '../src/data/chorus.js';
+import {GYM_MOVES} from '../src/data/gymMoves.js';
+import {TRAIL_MANUALS,learnedMovesFor} from '../src/data/battleMoves.js';
+import {WILD_COMPANION_IDS} from '../src/data/creatures.js';
+for(const id of WILD_COMPANION_IDS){
+  for(const move of learnedMovesFor({id,level:55,taughtMoves:TRAIL_MANUALS.map(t=>t.move.id)}))assert.ok(scripts[move.id],move.id);
+}
+assert.ok(GYM_MOVES.every(m=>scripts[m.id]));
+for(const id of Object.keys(scripts)){
+  const fx=choreography({id});
+  for(let i=0;i<3;i++)assert.deepEqual(motionPath(fx,i).at(-1),[1,0]);
+}
+for(const {level,hp,name} of [...Object.values(leaders),...chapters.map(c=>c.leader)]){
+ const foe=duelStats(level,hp),hits=Math.ceil(foe.hp/(18+2*(level-1)));
+ assert.ok(hits>=3&&hits<=5,name+' '+hits);
+}
+console.log('PASS '+Object.keys(scripts).length+' combat scripts and all 9 leader/rival curves');
+import {ROUTE_ORDER} from '../src/data/routes.js';
+import {underPlan,mechanism} from '../src/data/underways.js';
+const layouts=new Set();
+for(const id of ROUTE_ORDER)for(const type of ['cave','ruins']){
+ const p=underPlan(id,type);layouts.add(p.grid.join(''));
+ for(const goal of p.goals)assert.ok(pathToTile(p,p.spawn,goal).length);
+ const seq=[[2,2],[...p.notes].reverse(),[0,2],[2,1,0]][p.kind];
+ assert.ok(mechanism(p,seq).done);
+ assert.equal(mechanism(p,seq.concat(1)),null);
+}
+assert.equal(layouts.size,52);
+console.log('PASS 52 unique hidden galleries and four puzzle rules');
+import {scoreFor,compositions} from '../src/audio/livingSound.js';
+import {phraseAt,tunes} from '../src/audio/arrangements.js';
+import {towns} from '../src/data/travel.js';
+import {errand,errandAction} from '../src/data/errands.js';
+import {FRESH,hydrateSave} from '../src/state/hydrate.js';
+import {createPracticeSave} from '../src/state/practice.js';
+import {episodeState} from '../src/state/sunkistReview.js';
+import {acceptFix} from '../src/state/gpsFix.js';
+import {receiveTrades} from '../src/state/receiveTrades.js';
+for(const key of [...Object.keys(tunes),...Object.keys(compositions).map(id=>'trail-'+id),'battle']){
+  for(const night of [true,false]){
+    const score=scoreFor(key,night,false);
+    const parts=new Set();
+    for(let i=0;i<512;i++){
+      const frame=phraseAt(score,i);
+      parts.add(frame.name);
+      assert.ok([frame.note,frame.chord,...frame.pad,frame.reply??0].every(Number.isFinite),key+i);
+    }
+    assert.equal(parts.size,8);
+    assert.deepEqual(phraseAt(score,512),phraseAt(score,0));
+  }
+}
+const start=episodeState(FRESH,createPracticeSave(FRESH,FRESH.meta.lastPlayedDate),'free');
+for(const town of towns){
+  const id=town.id;
+  const original={...start,meta:{...start.meta,travel:{town:id}}};
+  assert.equal(errand(original).id,id);
+  assert.equal(errandAction(original,{type:'ERRAND_START',payload:{id:'nowhere'}}),original);
+  const s=errandAction(original,{type:'ERRAND_START',payload:{id}});
+  const ready={...s,trails:{...s.trails,progress:{maple:{miles:1}}},meta:{...s.meta,chorus:{home:true},
+    wilderness:{routes:{[town.trails[0]]:{cave:true,photo:true,tent:true}}},
+    districts:{pinecross:{gear:true},alder:{light:true,landings:1}}}};
+  assert.ok(errand(ready).ready,id);
+  for(const answer of [0,1]){
+    const action={type:'ERRAND_END',payload:{id,answer}};
+    const end=hydrateSave(JSON.parse(JSON.stringify(errandAction(ready,action))));
+    assert.equal(end.credits,s.credits+8);
+    assert.equal(errand(end).ending,errand(ready).options[answer][1]);
+    assert.equal(errandAction(end,action),end);
+  }
+}
+console.log('PASS music loops and 14 persistent town endings');
+const fix=(x,t,accuracy=4)=>({timestamp:t,coords:{latitude:0,longitude:x/111194.9266,accuracy}});
+let anchor=null,total=0;
+for(let i=0;i<=200;i++){
+  const step=acceptFix(anchor,fix(i*5,i*3000));
+  anchor=step.anchor;total+=step.meters;
+}
+assert.ok(Math.abs(total-1000)<.01);
+for(const sample of [fix(1001,602000),fix(1005,595000),fix(1400,602000),fix(1100,655000),
+  fix(1020,605000,80),fix(NaN,605000),fix(1012,605000,null),null])assert.equal(acceptFix(anchor,sample).meters,0);
+const lost=acceptFix(anchor,fix(1005,605000,99));
+assert.equal(acceptFix(lost.anchor,fix(1200,607000)).meters,0);
+const base={...FRESH,started:true,party:[{id:'emberkit'},{id:'pebblepup'}],activeIndex:0};
+const slip=[{rev:1,index:1,sent:'pebblepup',received:{id:'dewbble',xp:5}}];
+const paid=receiveTrades(base,slip);
+assert.equal(paid.party[1].id,'dewbble');
+assert.equal(receiveTrades(paid,slip),paid);
+assert.equal(receiveTrades({...base,activeIndex:1},slip).party,base.party);
+assert.equal(receiveTrades(start,slip),start);
+console.log('PASS synthetic kilometre, loss of signal, noise, skipped timestamps and delivery replay');
+for(const [id,map] of Object.entries(villages)){
+  for(const {at,approach,label} of map.stations[0].stations){
+    assert.ok(isWalkable(map,approach.x,approach.y),label);
+    assert.ok(pathToTile(map,map.spawn,at).length,label);
+    assert.ok(interactionAt(map,at.x,at.y),label);
+  }
+  const state={...start,meta:{...start.meta,travel:{town:id}}};
+  assert.equal(localShift(state,{payload:{id,input:[]}}),state);
+  const action={payload:{id,input:villageLife[id].answer}};
+  const shifted=localShift(state,action);
+  assert.notEqual(shifted,state);
+  assert.equal(localShift(shifted,action),shifted);
+}
+console.log('PASS four regional streets, daily tasks, service doors and exits');
+
+import {readFileSync} from 'node:fs';
+import {getCreature,familyChain} from '../src/data/creatures.js';
+const exchange=JSON.parse(readFileSync(new URL('../server/tradeSpecies.json',import.meta.url),'utf8'));
+assert.deepEqual(exchange,Object.fromEntries(WILD_COMPANION_IDS.flatMap(id=>familyChain(id).map(k=>[k,[id,getCreature(k).baseHp]]))));
+console.log('PASS every transferable form matches the game catalog');
+
+// One continuous, simulated save, with no pre-granted towns, pins or story wins.
+// Simulate the results of workouts and duels, then exercise their real gates.
+import {livingJourney} from '../src/state/livingJourney.js';
+import {survey} from '../src/state/wildernessReducer.js';
+import {emptyTrails,setActiveTrail,addTrailMiles,addTrailReps,getRoute,awardPin,trailReady} from '../src/data/routes.js';
+import {crossing,whereabouts,localTrail,reachableScreen} from '../src/data/travel.js';
+import {chorus} from '../src/data/chorus.js';
+let journey=hydrateSave({...start,trails:emptyTrails()});
+const core=(s,a)=>a.type==='SET_TRAIL'?{...s,trails:setActiveTrail(s.trails,a.payload.routeId)}:s;
+function doAction(type,payload){
+  const next=livingJourney(journey,{type,payload},core);
+  assert.notEqual(next,journey,type+' '+JSON.stringify(payload));
+  journey=hydrateSave(JSON.parse(JSON.stringify(next)));
+}
+const travel=(kind,id)=>doAction('TRAVEL_'+kind,{id});
+const cross=back=>{
+  const stops=back?[...crossing].reverse():crossing;
+  for(const id of stops.slice(1)){
+    travel('STEP',id);
+    if(whereabouts(journey).chamber)assert.notEqual(reachableScreen(journey,'district'),'district');
+  }
+};
+for(const town of towns){
+  const id=town.id;
+  if(id==='alder'){travel('ROAD','sunkist');cross(false);}
+  else if(town.tier)travel('ROAD',id);
+  assert.equal(whereabouts(journey).town.id,id);
+  assert.equal(reachableScreen(journey,'district'),town.tier?'district':'hub');
+  doAction('ERRAND_START',{id});
+  const story=chapters[town.tier];
+  doAction('STORY_READ',{id:story.id});
+  doAction('STORY_TRACK',{id:story.id});
+  if(id==='pinecross'||id==='alder'){
+    for(const task of id==='alder'?['CATCH','RESEARCH','SIGNAL']:['TIMBER','REPAIR','SIGNAL'])doAction('TOWN_'+task);
+    doAction('DUEL_WIN',{id,foe:leaders[id].id});
+  }
+  if(villages[id])doAction('VILLAGE_SHIFT',{id,input:villageLife[id].answer});
+  for(const routeId of town.trails){
+    const r=getRoute(routeId);
+    assert.ok(localTrail(journey,routeId),routeId);
+    if(journey.trails.activeId!==routeId)doAction('SET_TRAIL',{routeId});
+    let tracks=addTrailReps(addTrailMiles(journey.trails,routeId,r.miles),routeId,r.reps);
+    assert.ok(trailReady(r,tracks.progress[routeId]));
+    journey={...journey,trails:tracks};
+    const visit=(job,value)=>doAction('WILD_LIFE_DO',{job,routeId,value});
+    visit('mend');visit('photograph');
+    visit('search',survey(journey).tunnel);visit('decipher',survey(journey).runes.join('/'));
+    for(const type of ['cave','ruins']){
+      const p=underPlan(routeId,type);
+      visit(type+'Deep',[[2,2],[...p.notes].reverse(),[0,2],[2,1,0]][p.kind]);
+    }
+    journey={...journey,trails:awardPin(journey.trails,routeId).trails};
+  }
+  if(id==='ringhaven')doAction('STORY_REPLY',{id:story.id,notes:'LSS'});
+  assert.ok(chorus(journey).ready,id);
+  doAction('STORY_WIN',{id:story.id,foe:story.leader.id});
+  if(id!=='ringhaven')doAction('ERRAND_END',{id,answer:town.tier%2});
+}
+doAction('TRAVEL_SAVE');
+travel('TAXI','sunkist');assert.equal(whereabouts(journey).town.id,'alder');
+cross(true);doAction('STORY_HOME');
+doAction('TRAVEL_TAXI',{resume:true});
+assert.equal(whereabouts(journey).town.id,'sunkist');
+cross(false);doAction('TRAVEL_TAXI',{resume:true});
+assert.equal(whereabouts(journey).town.id,'ringhaven');
+doAction('ERRAND_END',{id:'ringhaven',answer:1});
+assert.ok(journey.meta.chorus.home);
+assert.ok(ROUTE_ORDER.every(id=>journey.trails.progress[id].pin&&journey.meta.wilderness.routes[id].ruinsDeep&&journey.meta.wilderness.routes[id].caveDeep));
+assert.ok(towns.every(({id})=>Number.isInteger(journey.meta.errands[id].answer)));
+console.log('PASS continuous simulated campaign, all 26 pins, 104 puzzles, seven calls and errands, homecoming and saved stop');

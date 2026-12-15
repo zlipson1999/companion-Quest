@@ -1,3 +1,4 @@
+import {receiveTrades} from './receiveTrades';
 import { livingJourney } from './livingJourney';
 import { moveLearningReducer } from './moveLearning';
 // Central game state: a reducer + context with automatic persistence.
@@ -153,6 +154,8 @@ function seenDex(dex, targetId) {
 
 function reducer(state, action) {
   switch (action.type) {
+    case 'EXCHANGE_RECEIPTS':
+      return isPracticeMode() ? state : receiveTrades(state,action.payload);
     case 'HYDRATE':
       return hydrateSave(action.payload);
 

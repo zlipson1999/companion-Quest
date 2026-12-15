@@ -167,6 +167,7 @@ export default function Router() {
     return () => { clearInterval(timer); off?.(); };
   }, [chapter]);
   const clock = worldClock(state);
+  const regionTown=state.meta.travel?.town||'sunkist';
   const region = getRoute(state.trails.activeId).regionId;
   useEffect(() => {
     if (!route) return;
@@ -176,13 +177,14 @@ export default function Router() {
         : ['route','trailCamp','world'].includes(name) ? 'trail-' + region
           : ['gym','clubhouse','forge','workout','mapleSession'].includes(name) ? 'gym'
             : ['rest','homestead','homeIntro','wardrobe'].includes(name) ? 'home'
+              : name==='story'?'story':['station','district'].includes(name)&&regionTown!=='sunkist'?'town-'+regionTown
               : name === 'cottage' ? 'garden' : ['tunnel','caverns'].includes(name) ? 'tunnel' : 'lane';
       conduct(scene, { night: clock.night, weather: clock.weather }, state.settings);
       return;
     }
     if (route.name === 'battle' || route.name === 'movePractice') playBgm('battle');
     else if (TOWN_BGM.has(route.name)) playBgm('town');
-  }, [route, chapter, clock.night, clock.weather, region, state.settings]);
+  }, [route, chapter, clock.night, clock.weather, region, regionTown, state.settings]);
 
   // Every screen used to hardcode where its Back button went, which is why the
   // Forge sent you to Town whether you had walked in from the gym or opened it

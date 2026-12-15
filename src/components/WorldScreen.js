@@ -30,6 +30,7 @@ function entranceAction(map, x, y) {
     return { verb, label: 'Stairs — ' + verb.toLowerCase() };
   }
   if (code === 'D' && map.id === 'home') return { verb: 'Leave home', label: 'Front door — Sunkist Lane' };
+  if (code === 'X' && map.venue) return {verb:'Go outside',label:'Return to the street'};
   if (code === 'X' && map.id==='caverns') return interactionAt(map,x,y);
   if (code === 'X' && map.id==='fieldRoom') return {verb:'Return to camp',label:'Camp entrance'};
   if (code === 'X') return { verb: 'Go outside', label: 'Exit — Sunkist Lane' };
@@ -306,7 +307,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
                 {destinations}
               </>}
             </ScrollView>
-            <TrailAction label={panel === 'stations' ? (outdoor ? 'Back to Sunkist Lane' : map.id==='gym' ? 'Back to the gym floor' : 'Back to '+placeTitle) : 'Return to the world'}
+            <TrailAction label={panel === 'stations' ? (outdoor ? 'Back to '+(map.regional?placeTitle:'Sunkist Lane') : map.id==='gym' ? 'Back to the gym floor' : 'Back to '+placeTitle) : 'Return to the world'}
               tone="primary" onPress={() => setPanel(null)} />
           </Pressable>
         </Pressable>

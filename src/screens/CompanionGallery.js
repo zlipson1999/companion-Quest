@@ -27,7 +27,7 @@ const darkInk='#51311f';
 function Button({ children, onPress, selected=false, dark=false, label, style }) {
   return <Pressable accessibilityRole="button" accessibilityLabel={label || children} accessibilityState={{selected}}
     onPress={onPress} style={({pressed,hovered})=>[{
-      minHeight:40,paddingHorizontal:11,borderWidth:1,borderRadius:8,
+      minHeight:44,paddingHorizontal:11,borderWidth:1,borderRadius:8,
       borderColor:dark?gold:selected?green:'#cda768',
       backgroundColor:pressed?'#dca75d':selected?pine:dark?(hovered?pine:green):hovered?'#ffe6a5':'#fff4d8',
     },center,style]}>
@@ -122,15 +122,15 @@ export default function CompanionGallery({close}) {
                     <View style={{height:size+14,alignItems:'center',justifyContent:'flex-end',marginBottom:10}}>
                       <View style={{position:'absolute',backgroundColor:'#85603330',height:body*.082,width:body*.79,borderRadius:99,bottom:-3}}/>
                       <PixelSprite spriteKey={sprite} growthPath={path} size={body} silhouette={mode==='Silhouette'?'#253a38':false}
-                        expression={mode==='Stride'?'study':undefined} locomotion facing={mode==='Rear'?'up':'left'}/>
+                        expression={({Stride:'study',Sleep:'sleep',Pet:'love',Listen:'watch',Greet:'meet'})[mode]} locomotion facing={mode==='Rear'?'up':'left'}/>
                     </View>
                     <PixelText color={darkInk} size="heading" align="center" numberOfLines={1} style={{fontSize:compact?Math.max(10,Math.min(15,Math.floor(size/6.3))):22}}>{name}</PixelText>
                   </Pressable>;
                 })}
               </View>
-              <View style={[line,{marginVertical:14,gap:compact?4:9}]}>
-                {['Front','Rear','Stride','Silhouette'].map(view=><Button key={view} selected={mode===view} onPress={()=>change(view)}
-                  style={{flex:view==='Silhouette'?1.45:1,paddingHorizontal:0}}>{view}</Button>)}
+              <View style={[line,{flexWrap:'wrap',marginVertical:14,gap:compact?4:9}]}>
+                {['Front','Rear','Stride','Silhouette','Sleep','Pet','Listen','Greet'].map(view=><Button key={view} selected={mode===view} onPress={()=>change(view)}
+                  style={{flexGrow:1,flexBasis:'21%',paddingHorizontal:0}}>{view}</Button>)}
               </View>
               <View style={{paddingTop:14,borderTopWidth:1,borderColor:'#cda76a',flexDirection:compact?'column':'row',gap:compact?12:26}}>
                 <View style={{flex:compact?undefined:1.55}}>

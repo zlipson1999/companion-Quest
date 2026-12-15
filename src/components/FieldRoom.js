@@ -1,3 +1,4 @@
+import Underway from './Underway';
 import React, { memo, useMemo, useRef, useState } from 'react';
 import { View } from 'react-native';
 import Svg, { Ellipse, Path, Defs, RadialGradient, Stop } from 'react-native-svg';
@@ -41,7 +42,7 @@ export const Understory=memo(function Understory({map,s}){
       <Path d={ridges} fill={cave?'#160e29':'#1d341a'} opacity={cave ? .53 : .27} />
     </Svg>
     {blocks}
-    <View style={{...pos(0,0,width,height),backgroundColor:cave?'#16133988':'#1135213f'}}/>
+    <View style={{...pos(0,0,width,height),backgroundColor:map.color?map.color+'68':cave?'#16133988':'#1135213f'}}/>
     <Svg width={width} height={height} style={pos(0,0,width,height)} viewBox="0 0 220 240">
       <Defs><RadialGradient id={id}><Stop offset="0%" stopColor="#ffdb7a" stopOpacity=".83"/><Stop offset="100%" stopColor="#ffad23" stopOpacity="0"/></RadialGradient></Defs>
       {lamps.map(([x,y])=><Ellipse key={x} cx={x*20+10} cy={y*20-3} rx="35" ry="32" fill={'url(#'+id+')'}/>)}
@@ -49,18 +50,19 @@ export const Understory=memo(function Understory({map,s}){
     </Svg>
     {lamps.map(([x,y])=><IllustratedSprite key={x} name="laneLantern" width={s} height={s*1.48} style={pos(x*s,(y-.5)*s,s,s*1.48)}/>)}
     {goals.map(({x,y,index})=>{
-      const lit=map.completed||(!cave&&map.sequence.includes(glyphs[index]));
+      const lit=map.completed||((map.deep||!cave)&&map.sequence.includes(glyphs[index]));
       const spring=cave && map.source===index;
       return <Svg key={index} width={s} height={s*1.26} viewBox="0 0 20 25" style={pos(x*s,(y-.26)*s,s,s*1.26)}>
         <Path d="M1 23V9Q1 1 10 1Q19 1 19 9V23Z" fill={cave?'#131324':lit?'#216456':'#674c38'} stroke="#201726" strokeWidth="2"/>
         <Path d="M2 21V8Q2 2 10 2Q18 2 18 8V21M1 22H19" stroke={lit?'#a5ffdc':'#dfb770'} fill="none" strokeWidth="1.6"/>
-        <Path transform="translate(0 2)" d={spring?'M10 3Q1 15 10 15Q19 15 10 3Z':cave?'M5 10h10M6 13h8':signs[index]} stroke={spring?'#9cf5ff':lit?'#beffe1':'#ffdf88'} strokeWidth="1.5" fill={spring?'#3cabde':'none'}/>
+        <Path transform="translate(0 2)" d={spring?'M10 3Q1 15 10 15Q19 15 10 3Z':cave&&!map.deep?'M5 10h10M6 13h8':signs[index]} stroke={spring?'#9cf5ff':lit?'#beffe1':'#ffdf88'} strokeWidth="1.5" fill={spring?'#3cabde':'none'}/>
       </Svg>;
     })}
   </View>;
 });
 export default function FieldRoom({type,view,act,leave,rehearsal=false}){
   const plan=useMemo(()=>fieldRoom(type,view.route.id),[type,view.route.id]);
+  const [deep,open]=useState(false);
   const [player,setPlayer]=useState(plan.spawn);
   const [sequence,setSequence]=useState([]);
   const [lines,say]=useState(null);
@@ -93,8 +95,10 @@ export default function FieldRoom({type,view,act,leave,rehearsal=false}){
     }
     return clear;
   }
-  return <WorldScreen map={map} player={player} place={(map.cave?'Whispering cave':'Ancient ruins')+(rehearsal?' — Practice':'')}
-    onMove={move} prominentObjective showControl={!lines} objective={completed?'Found it! Walk down to the gold arrow.':map.cave?'Find the blue spring. Walk down to leave.':view.runes.join(' › ')+'  ·  '+sequence.length+'/3. Walk down to leave.'}
+  if(deep)return <Underway view={view} type={type} act={act} leave={leave} rehearsal={rehearsal}/>;
+  return <WorldScreen menu={completed?[{label:'Enter hidden gallery',value:'deep',sublabel:'A second puzzle beyond the seals'}]:[]}
+    onSelect={()=>open(true)} map={map} player={player} place={(map.cave?'Whispering cave':'Ancient ruins')+(rehearsal?' — Practice':'')}
+    onMove={move} prominentObjective showControl={!lines} objective={completed?'Open the menu for the hidden gallery or walk down to the gold arrow.':map.cave?'Find the blue spring. Walk down to leave.':view.runes.join(' › ')+'  ·  '+sequence.length+'/3. Walk down to leave.'}
     dialogue={lines?<DialogueBox lines={lines} onComplete={()=>say(null)}/>:null}
     stationGuide={[{heading:completed?'Back to camp':map.cave?'Find the blue spring':view.runes.join(' › '),stations:[...map.goals.map(g=>({label:g.interaction.label,at:{x:g.x,y:g.y},approach:{x:g.x,y:g.y+(g.y===1?1:-1)}})),{label:'Back to camp',at:map.exit,approach:map.spawn}]}]} />;
 }

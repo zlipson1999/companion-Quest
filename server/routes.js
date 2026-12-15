@@ -7,6 +7,7 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
 const { db } = require('./db');
+const {revision,transact} = require('./trades');
 const {
   verifyIdToken, findOrCreatePlayer, issueSession, endSession, requireAuth, cleanName,
 } = require('./auth');
@@ -160,10 +161,22 @@ router.post('/sync', requireAuth, writeLimit, (req, res) => {
 // 256kb; this cap is tighter so the error names the real problem.
 const MAX_SAVE_BYTES = 200 * 1024;
 
+router.post('/trades', requireAuth, writeLimit, (req,res,next) => {
+  try {
+    return res.json(transact.immediate(req.player.id,req.body||{}));
+  } catch (error) {
+    if (error.trade) return res.status(409).json({error:'trade',message:error.message});
+    return next(error);
+  }
+});
+
 router.put('/save', requireAuth, writeLimit, (req, res) => {
   const { save } = req.body || {};
   if (!save || typeof save !== 'object' || typeof save.version !== 'number') {
     return res.status(400).json({ error: 'bad_save' });
+  }
+  if ((save.meta?.exchangeRev||0)!==revision(req.player.id)) {
+    return res.status(409).json({error:'stale_trade',message:'A trade changed your party. Refresh in Friends first.'});
   }
   const blob = JSON.stringify(save);
   if (Buffer.byteLength(blob, 'utf8') > MAX_SAVE_BYTES) {
@@ -217,6 +230,8 @@ router.post('/friends/accept', requireAuth, writeLimit, (req, res) => {
 });
 
 router.delete('/friends/:id', requireAuth, writeLimit, (req, res) => {
+  db.prepare('DELETE FROM exchange WHERE (sender=? AND receiver=?) OR (sender=? AND receiver=?)')
+    .run(req.player.id,req.params.id,req.params.id,req.player.id);
   res.json(removeFriend(req.player.id, req.params.id));
 });
 

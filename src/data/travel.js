@@ -65,7 +65,7 @@ export function reachableScreen(state,name) {
   if (!onJourney(state)) return name;
   const {town,chamber}=whereabouts(state);
   const here=homeScreen(state);
-  if(name==='district' && (chamber || !['alder','pinecross'].includes(town.id)))return here;
+  if(name==='district' && (chamber || town.id==='sunkist'))return here;
   if (name==='route' && !localTrail(state,state.trails.activeId)) return here==='hub' ? 'station' : here;
   if (['station','story'].includes(name) && chamber) return here;
   if (['caverns','tunnel'].includes(name) && name!==here) return here;

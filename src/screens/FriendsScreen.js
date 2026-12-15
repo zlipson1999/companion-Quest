@@ -1,3 +1,4 @@
+import Exchange from '../components/Exchange';
 // Signing in, and who can see your training.
 //
 // The whole account exists to answer one question — who is allowed to see your
@@ -216,6 +217,7 @@ export default function FriendsScreen() {
               />
             </FieldCard>
 
+            <Exchange key={acc.me.id} token={acc.token} friends={friends}/>
             <FieldCard
               tone="paper"
               title="Circle"

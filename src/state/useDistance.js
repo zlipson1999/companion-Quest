@@ -1,3 +1,4 @@
+import {acceptFix} from './gpsFix';
 // Distance engine. Real movement drives the game: your steps become miles
 // (~2000 steps/mi) indoors, and GPS measures real outdoor runs or bicycle rides.
 // While GPS is active, steps are ignored for distance so miles aren't double
@@ -25,17 +26,6 @@ const MOTION_MIN_HZ = 15;
 
 // How long to wait for the first samples before declaring the sensor dead.
 const MOTION_PROBE_MS = 1200;
-
-function haversineMeters(a, b) {
-  const R = 6371000;
-  const toRad = (d) => (d * Math.PI) / 180;
-  const dLat = toRad(b.latitude - a.latitude);
-  const dLon = toRad(b.longitude - a.longitude);
-  const lat1 = toRad(a.latitude);
-  const lat2 = toRad(b.latitude);
-  const h = Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLon / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(h));
-}
 
 export function useDistance({ enabled = true } = {}) {
   const [pedAvailable, setPedAvailable] = useState(null);
@@ -203,60 +193,63 @@ export function useDistance({ enabled = true } = {}) {
     };
   }, [enabled]);
 
+  const watchGeneration=useRef(0);
+  const pending=useRef(false);
+  const detach=useCallback(()=>{
+    watchGeneration.current++;
+    pending.current=false;
+    runningRef.current=false;
+    const old=gpsSubRef.current;
+    gpsSubRef.current=null;
+    lastCoordRef.current=null;
+    try { old?.remove?.(); } catch (e) { /* Already detached by the browser. */ }
+  },[]);
   const startRun = useCallback(async () => {
-    if (!enabled) return false;
+    if(!enabled||pending.current)return false;
+    if(runningRef.current)return true;
+    const generation=++watchGeneration.current;
+    const current=()=>generation===watchGeneration.current;
+    pending.current=true;
+    setGpsError(null);
     try {
-      const { status } = await Location.requestForegroundPermissionsAsync();
-      if (status !== 'granted') {
+      const {status}=await Location.requestForegroundPermissionsAsync();
+      if(!current())return false;
+      if(status!=='granted'){
         setGpsError('Location permission is needed for GPS tracking.');
         return false;
       }
-      lastCoordRef.current = null;
-      gpsSubRef.current = await Location.watchPositionAsync(
+      runningRef.current=true;
+      const watch=await Location.watchPositionAsync(
         { accuracy: Location.Accuracy.High, distanceInterval: 5, timeInterval: 2000 },
-        (loc) => {
-          const { latitude, longitude } = loc.coords;
-          if (lastCoordRef.current) {
-            const d = haversineMeters(lastCoordRef.current, { latitude, longitude });
-            if (d > 1 && d < 80) addMiles(d / METERS_PER_MILE); // ignore jitter and GPS jumps
-          }
-          lastCoordRef.current = { latitude, longitude };
-        }
+        loc=>{
+          if(!current())return;
+          const {anchor,meters,weak}=acceptFix(lastCoordRef.current,loc);
+          lastCoordRef.current=anchor;
+          setGpsError(weak?'Waiting for a clearer GPS signal.':null);
+          if(meters>0)addMiles(meters/METERS_PER_MILE);
+        },
+        ()=>{if(current()){lastCoordRef.current=null;setGpsError('Waiting for GPS to reconnect.');}}
       );
-      runningRef.current = true;
+      if(!current()){watch.remove();return false;}
+      gpsSubRef.current=watch;
       setRunning(true);
-      setGpsError(null);
       return true;
-    } catch (e) {
-      setGpsError('GPS is unavailable on this device.');
+    }catch(e){
+      if(current()){detach();setGpsError('GPS is unavailable on this device.');}
       return false;
-    }
-  }, [enabled]);
+    }finally{if(current())pending.current=false;}
+  }, [enabled,detach]);
 
   const stopRun = useCallback(() => {
-    runningRef.current = false;
+    detach();
     setRunning(false);
-    try {
-      if (gpsSubRef.current && gpsSubRef.current.remove) gpsSubRef.current.remove();
-    } catch (_error) {
-      // Expo Location's web shim can throw after it has already detached its
-      // browser watcher. Ending a ride must still return the player to the gym.
-    }
-    gpsSubRef.current = null;
-    lastCoordRef.current = null;
-  }, []);
+    setGpsError(null);
+  }, [detach]);
 
-  useEffect(
-    () => () => {
-      try {
-        if (gpsSubRef.current && gpsSubRef.current.remove) gpsSubRef.current.remove();
-      } catch (_error) {
-        // The watcher is already ending; never turn a platform cleanup quirk
-        // into an unmount crash.
-      }
-    },
-    []
-  );
+  useEffect(()=>{
+    if(!enabled)stopRun();
+    return detach;
+  },[enabled,detach,stopRun]);
 
   const injectSteps = useCallback((n) => {
     stepsRef.current += n;

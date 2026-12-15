@@ -1,7 +1,41 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V22 The Missing Chorus**
+**December 15, 2026 · V23 Beyond the pass**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+
+## V23 · Beyond the pass
+
+Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi desks respect the cave crossing and the towns you have actually visited.
+
+| Town | People and places | What to try |
+| --- | --- | --- |
+| Sunkist Lane | Rowan and Shale | Take the old ribbon along Maple and decide where it belongs. |
+| [Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross) | Ida, Jules and the watermill | Find cedar, cut a cog and help Ida tell the story of the repair. |
+| [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) | Vale, the observatory and the lighthouse | Land a fish, restore the light and decide who needs it most. |
+| [Fenlight](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) | Ivo at Marsh Hide and Pip at the Bird Sanctuary | Settle the birds and find a quieter campsite on the marsh. |
+| [Coppervale](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale) | Nessa at Signal Archive and Bram at Clock Works | Repair the clock and recover a sound from a local cave or ruin. |
+| [Amberwick](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=amberwick) | Vale at Finish Line Studio and Alba at Cider Press | Press the harvest and bring back a trail photograph. |
+| [Ringhaven](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=ringhaven) | Sela at Signal Library and Ori at Chart Room | Guide a boat through the roots and decide who carries the signal book. |
+
+The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 28 walkable rooms in total.
+
+### Discoveries and combat
+
+After solving a cave or ruins puzzle, choose **Enter hidden gallery** in the room menu. The 26 trails each have two additional chambers. The sluice, echo court, orchard lights and dial use different rules. A first clear on the trail pays five credits and a Kinship Knot. Rehearsals pay nothing.
+
+The title screen’s **Companion gallery** offers Sleep, Pet, Listen and Greet. The three starters keep their painted sleep frames. The remaining forms close their eyes using face positions fitted to the current illustrations. All 177 forms use their existing body drawings. The battle catalog assigns 286 moves a path, height and timing. Twelve motion patterns share the same terrain effects. The nine trainer encounters use a level-based Resolve curve and a cap on counters.
+
+### Controls, sound and recovery
+
+Use **Options** to switch town effects to Light and the music mix to Soft. The browser score cycles through eight sections over 64 bars with separate town themes, a quieter passage and a closing cadence. The map filters offscreen objects and aligns web sprites to device pixels. Reduced motion pauses decorative animation. The gallery has larger touch targets.
+
+Saves write in order and retain one earlier valid generation per journey. If the current record cannot be read, the loader tries that journey’s previous record. Erasing the game also clears this copy. A GPS session discards weak fixes, backwards timestamps and large jumps. After a loss of signal, the next valid fix starts a new segment. Only distance is applied to the game.
+
+### Connected play and release checks
+
+Sunkist Post still uses temporary guests. Permanent trades use **Friends → Permanent trade** in a signed-in standard adventure connected to the updated account server. [Account setup and exchange rules](ACCOUNTS.md) cover delivery and recovery. The public Pages preview has no account server.
+
+Run the root and server test suites. Before a production release, repeat the opening and final homecoming on hardware, compare a measured outdoor walk against the recorded distance, interrupt tracking, check speaker balance, and trade between two signed-in phones. Synthetic distance samples, local sessions and exported bundles cover different risks from these device checks.
 
 ## V17–V22 · The Missing Chorus
 

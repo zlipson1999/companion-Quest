@@ -2,6 +2,7 @@ import React,{useEffect,useRef} from 'react';
 import {Animated,Easing,View} from 'react-native';
 import Svg,{Path,Circle} from 'react-native-svg';
 import useReducedMotion from '../state/useReducedMotion';
+import {motionPath} from '../data/duels';
 import PixelText from './PixelText';
 import PixelSprite from './PixelSprite';
 
@@ -32,10 +33,12 @@ export function Technique({fx,layout}){
   const d=Math.max(22,Math.min(75,enemy.size*.55));
   return <View pointerEvents="none" style={full} accessible={false}>
     {[2,1,0].map(i=>{
-      const t=.022*i;
+      const t=.006*fx.delay*i;
+      const points=motionPath(fx,i);
+      const times=points.map((_,j)=>t+j*.04);
       return <Animated.View key={i} style={{position:'absolute',width:d,height:d,left:-d/2,top:-d/2,
         opacity:value([t,t+.03,t+.15,t+.34],[0,1-i*.31,1-i*.31,0]),
-        transform:[{translateX:value([t,t+.145],[ax,bx])},{translateY:value([t,t+.073,t+.145],[ay,(ay+by)/2-fx.height,by])},
+        transform:[{translateX:value(times,points.map(([u])=>ax+u*(bx-ax)))},{translateY:value(times,points.map(([u,v])=>ay+u*(by-ay)-v*Math.min(fx.height,enemy.size*.56)))},
           {rotate:value([t,t+.29],[fx.angle+'deg',(fx.angle+fx.spin)+'deg'])},{scale:value([t,t+.14,t+.34],[.3,1-i*.2,1.6])}]}}>
         <Svg width={d} height={d} viewBox="0 0 64 64"><Path d={glyph[fx.shape]} fillRule="evenodd" fill={fx.tint} stroke="#fff4cb" strokeWidth={2}/></Svg>
       </Animated.View>;

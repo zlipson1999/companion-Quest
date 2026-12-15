@@ -1,3 +1,5 @@
+import {localShift} from '../data/roadVillages';
+import {errandAction} from '../data/errands';
 import {chorusAction} from '../data/chorus';
 import {duelResult} from '../data/duels';
 import {districtAction} from '../data/districts';
@@ -18,15 +20,16 @@ import { getCreature } from '../data/creatures';
 const actions = [
   ['LANE_', laneReducer], ['COMBAT_', combatReducer], ['BUDDY_', buddyReducer],
   ['CLUB_', clubReducer], ['HOME_LIFE_', homeReducer], ['WILD_LIFE_', wildernessReducer],
-  ['POST_', postReducer], ['TRAVEL_', travelReducer], ['MINE_',mineAction], ['TOWN_',districtAction], ['DUEL_',duelResult], ['STORY_',chorusAction],
+  ['POST_', postReducer], ['TRAVEL_', travelReducer], ['MINE_',mineAction], ['TOWN_',districtAction], ['DUEL_',duelResult], ['STORY_',chorusAction], ['ERRAND_',errandAction],
 ];
 const shops = {
   HOME_LIFE_: 'At home', LANE_: 'Sunkist Lane', CLUB_: 'Quest Fitness',
   WILD_LIFE_: 'On the trail', POST_: 'Post office', COMBAT_: 'The League',
-  BUY_ITEM: 'Shop', BUY_CHARM: 'Trail gear', WIN_BATTLE: 'Challenge won', COMPLETE_WORKOUT: 'Training session',
+  ERRAND_: 'Town errand', BUY_ITEM: 'Shop', BUY_CHARM: 'Trail gear', WIN_BATTLE: 'Challenge won', COMPLETE_WORKOUT: 'Training session',
   COMPLETE_CARDIO: 'Cardio session', LOG_MODULE: 'Daily goal', LOG_STEPS: 'Trail miles',
 };
 function update(state, action, core) {
+  if (action.type === 'VILLAGE_SHIFT') return localShift(state,action);
   if (action.type === 'SET_TRAIL' && onJourney(state) && !localTrail(state,action.payload?.routeId)) return state;
   if (action.type === 'SET_ALMANAC') return adjustSky(state, action);
   if (action.type === 'JOURNAL_NOTE') {

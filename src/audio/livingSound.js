@@ -1,5 +1,7 @@
+import {phraseAt,tunes} from './arrangements';
 // Original handheld score. Schedule a small rolling window of notes so the
 // pocket edition needs no network, samples, or separate audio install.
+let mix=1;
 let ctx, bus, hiss, beat = 0, nextBeat = 0, interval, lastFoot = -1;
 let scene = '', night = false, intense = false, quiet = true, music = false, sky = 'clear';
 export function soundSeed(key) {
@@ -96,34 +98,31 @@ export function scoreFor(key, dark, danger) {
   const h = soundSeed(key);
   const fight = key.startsWith('battle');
   const fast = fight || key === 'gym';
+  const local=tunes[key];
   const score=key.startsWith('trail-') ? compositions[key.slice(6)] : null;
   return {
     root: (dark ? 53 : 60) + h % 8, bass:score?.bass || [0,5,9,7], stride: score ? score.pulse*(dark?1.18:1) : (danger ? 0.135 : fight ? 0.177 : fast ? 0.216 : dark ? 0.359 : 0.264) + (h % 4) * 0.006,
-    scale: scales[fight ? 1 : dark ? 2 : h % 3], song: score?.song || melodies[(h >>> 5) % melodies.length], fast, h,
+    scale: scales[fight ? 1 : dark ? 2 : h % 3], song: score?.song || (local?[...local].map(Number):null) || melodies[(h >>> 5) % melodies.length], fast, h,
   };
 }
 function tick() {
   if (!ctx || ctx.state !== 'running' || quiet || !scene) return;
   if (nextBeat < ctx.currentTime - 0.08) nextBeat = ctx.currentTime + 0.035;
-  const { root, stride, scale, fast, song, bass, h } = scoreFor(scene, night, intense);
+  const score=scoreFor(scene,night,intense);
+  const {root,stride,fast}=score;
   while (nextBeat < ctx.currentTime + 0.16) {
     const at = nextBeat - ctx.currentTime;
-    const bar = (beat >> 3) % 4;
-    const chord = bass[bar];
     if (music) {
-      if (beat % 4 === 0) tone(pitch(root + chord - 24),stride * 4.8,0.077,at,'triangle');
-      if (beat % 2 === 0 || (fast && beat % 8 === 3)) {
-        const idx = song[((beat >> 1) + (song.length===32?0:h%4)) % song.length];
-        const note = root + scale[idx] + (beat % 64 >= 32 && idx < 3 ? 12 : 0);
-        tone(pitch(note), stride * (night ? 3.5 : 2.15),0.055,at,night ? 'sine' : 'triangle');
-        if(song.length===32 && (beat%8===6 || (night && beat%8===2))){
-          tone(pitch(root+scale[song[(beat/2+3)%32]]-12),stride*3,.026,at+stride*.5,'sine');
-        }
-        if (bar === 3 && beat % 4 === 0) tone(pitch(note + 7),stride * 2,0.02,at + 0.09);
-      }
-      if (beat % 4 === 1) tone(pitch(root + chord - 5),stride * 2.4,0.025,at);
-      if (fast && beat % 2 === 0) tone(110,stride,0.055,at,'sine',48);
-      if (fast || beat % 8 === 5) rustle(4900,0.075,0.029,at);
+      const {chord,band,note,lead,bass,reply,pad,bell,level,beat:drums}=phraseAt(score,beat);
+      const vol=mix*level;
+      if(bass)tone(pitch(root+chord-24),stride*4.8,.072*vol,at,'triangle');
+      if(lead)tone(pitch(note),stride*(night?3.5:2.15),.058*vol,at,night||band===0?'sine':'triangle');
+      if(reply)tone(pitch(reply-12),stride*3,.033*vol,at+.015,'sine');
+      if(bell)for(const harmonic of [1,2,3])tone(pitch(root+12)*harmonic,stride*7/harmonic,.037*vol/harmonic,at,'sine');
+      for(const n of pad)tone(pitch(n),stride*7.75,.018*vol,at,'sine');
+      if(drums&&beat%4===1)tone(pitch(root+chord-5),stride*2.4,.025*vol,at);
+      if(drums&&fast&&beat%2===0)tone(110,stride,.049*vol,at,'sine',48);
+      if(drums&&(fast||beat%8===5))rustle(4900,.075,.026*vol,at);
     }
     if(scene==='tunnel' && [1,6,16].includes(beat%23)){
       const f=665+(beat*347)%430;
@@ -156,7 +155,11 @@ function unlock() {
       const Engine = window.AudioContext || window.webkitAudioContext;
       if (!Engine) return;
       ctx = new Engine(); bus = ctx.createGain(); bus.gain.value = 0.64;
-      bus.connect(ctx.destination);
+      if(ctx.createDynamicsCompressor){
+        const limiter=ctx.createDynamicsCompressor();
+        limiter.threshold.value=-13;limiter.ratio.value=5;
+        bus.connect(limiter).connect(ctx.destination);
+      }else bus.connect(ctx.destination);
       hiss = ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
       const data = hiss.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -187,6 +190,7 @@ export function conduct(key, clock, settings) {
     intense = false; beat = 0; nextBeat = 0;
   }
   scene = key; night = clock.night; sky = clock.weather;
+  mix=settings.softScore?.52:1;
   quiet = !!settings.muted; music = !settings.bgmMuted;
   if (bus) bus.gain.value = quiet ? 0 : 0.64;
 }

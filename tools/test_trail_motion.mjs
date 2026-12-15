@@ -164,7 +164,7 @@ function mount({ reduced = false, hidden = false, background = false, component 
         silhouetteColorFor: () => undefined };
       if (name === '../data/handheldIcons') return { handheldIconFor: () => null };
       if (name === '../state/useReducedMotion') return { __esModule: true, default: () => reduce };
-      if (['./PixelSprite', './PixelText', './CroppedSprite', './GameIcon', './ScrollingTrail', './SceneBackdrop', './CharacterWearables'].includes(name)) return { __esModule: true, default: name.slice(2) };
+      if (['./Expression', './PixelSprite', './PixelText', './CroppedSprite', './GameIcon', './ScrollingTrail', './SceneBackdrop', './CharacterWearables'].includes(name)) return { __esModule: true, default: name.slice(2) };
       throw new Error(`Unexpected component dependency: ${name}`);
     },
   });

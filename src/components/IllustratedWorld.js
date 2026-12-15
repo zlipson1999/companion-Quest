@@ -198,7 +198,7 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   const water = surfaceShape(map, new Set(['~']), s);
   // The scalloped outline follows the same blocked pond cells. A stone
   // lip and a wet inner edge mark the bank without adding any obstacles.
-  const bank = town && sunkist;
+  const bank = town && sunkist && !map.regional;
   if (bank) water.edge = water.fill = 'M3.06 15.72 Q3.2 14.99 4.17 15.02 L5.52 15.06 Q6.03 15.09 6.12 15.69 L6.75 16.08 Q7.1 16.48 6.95 17.11 L6.96 18.54 Q6.85 19.04 6.26 19.12 Q5.94 19.36 5.94 19.94 Q5.29 20.94 4.57 20.98 L3.75 20.94 Q3.11 20.89 2.93 20.11 Q2 20.02 2.01 19.15 L2.09 16.85 Q2.01 16.09 2.68 16.03 Z'.replace(/[0-9.]+/g, n => String(+n * s));
   const pad = map.trainingPad;
   const [pondWalk, ...gardenWalks] = town ? LANE_FOOTPATHS.map((route) => route.map(([x, y], i) =>
@@ -224,7 +224,7 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
     <Rect width="100%" height="100%" fill={'url(#' + id + '-grass)'} opacity={town ? 0.83 : 1} />
     {groveShade}
     {!town ? <Rect width="100%" height="100%" fill="#32492A" opacity={0.13} /> : null}
-    {town ? [pondWalk, gardenWalks.join('')].map((d, index) => {
+    {town && !map.regional ? [pondWalk, gardenWalks.join('')].map((d, index) => {
       const width = s * (index === 0 ? 0.76 : 1.06);
       return <React.Fragment key={index}>
         <Path d={d} fill="none" stroke="#4e532d" strokeWidth={width + s * 0.19} strokeLinecap="round" strokeLinejoin="round" />
@@ -776,15 +776,17 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
     const layer = opacity => <View key={key} pointerEvents="none" style={{ ...base, opacity }}>{art}</View>;
     return { rect, bottom, canopy, x:object.x, normal:layer(1), faded:layer(.5), clear:canopy ? layer(.10) : null };
   }).filter(Boolean), [map, s, depthExperiment, machineMotion, wind, still]);
+  // A single camera band spans several steps. Only examine the visible
+  // subset for occlusion when the player changes cells within that band.
+  const visible = useMemo(()=>!paintArea?layers:layers.filter(({rect:r})=>
+    !beyond(paintArea,r.x,r.y,r.width,r.height)),[layers,paintArea]);
   let visibility = '';
-  for (const layer of layers) {
-    const {x,y,width,height}=layer.rect;
-    if(beyond(paintArea,x,y,width,height)){visibility+='3';continue;}
+  for (const layer of visible) {
     const behind = occlusionOpacity(layer.rect, layer.bottom, player, .5, depthExperiment) < 1;
     visibility += !behind ? '0' : layer.canopy && Math.abs(layer.x - player.x) < .72 ? '2' : '1';
   }
-  return useMemo(() => <>{layers.map((layer,i) => visibility[i]==='3' ? null : visibility[i] === '0'
-    ? layer.normal : visibility[i] === '1' ? layer.faded : layer.clear)}</>, [layers, visibility]);
+  return useMemo(() => <>{visible.map((layer,i) => visibility[i] === '0'
+    ? layer.normal : visibility[i] === '1' ? layer.faded : layer.clear)}</>, [visible, visibility]);
 });
 
 export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSize, style, sunkist = false, still = false, showProps = true, showStructures = true, showBuildings = true, player }) {
@@ -792,7 +794,7 @@ export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSi
   const terrain = terrainFor(map);
   return <View pointerEvents="none" style={[{ width: map.cols * s, height: map.rows * s, backgroundColor: terrain.base }, style]}>
     {terrain.indoor ? <IndoorGround map={map} s={s} /> : <OutdoorGround map={map} s={s} terrain={terrain} sunkist={sunkist} />}
-    {map.id === 'hub' ? <LanePlantings s={s} wind={sunkist && !still} /> : null}
+    {map.id === 'hub' && !map.regional ? <LanePlantings s={s} wind={sunkist && !still} /> : null}
     <GroundContacts map={map} s={s} indoor={terrain.indoor} />
     {showStructures && terrain.indoor ? <IndoorWalls map={map} s={s} /> : null}
     {showStructures && showBuildings ? <IllustratedStructures map={map} tileSize={s} player={player} /> : null}
