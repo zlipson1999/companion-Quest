@@ -71,7 +71,7 @@ for(const room of [MILL_HOUSE,VACANT_MILL]) {
 for (const map of [LANE_MAP, BRIDGE_MAP, SOUTH_TUNNEL]) {
   assert.equal(map.grid.length, map.rows);
   for (const row of map.grid) assert.equal(row.length, map.cols);
-  const passage = map.anchors.tunnelDoor || map.anchors.barrier;
+  const passage = map.anchors.tunnelDoor || map.anchors.cave;
   assert.equal(map.guards.length, 2);
   assert.ok(map.guards.some(g => g.x < passage.x) && map.guards.some(g => g.x > passage.x),
     'Each end has a guard on either side of the open aisle');
@@ -83,8 +83,8 @@ for (const map of [LANE_MAP, BRIDGE_MAP, SOUTH_TUNNEL]) {
     }, { ...map, tileSize: 40 });
     assert.deepEqual(hit(-0.48), { x, y }, 'The cap selects its guard');
     assert.deepEqual(hit(0.55), { x, y }, 'The uniform selects its guard');
-    assert.deepEqual(hit(-0.72), { x, y: y - 1 }, 'The arch or tape above the cap stays interactive');
-    if (map.id === 'tunnel') assert.deepEqual(worldWalkTarget(map, hit(-1.22)), map.anchors.barrier);
+    assert.deepEqual(hit(-0.72), { x, y: y - 1 }, 'The arch above the cap stays interactive');
+    if (map.id === 'tunnel') assert.deepEqual(worldWalkTarget(map, hit(-1.22)), map.anchors.cave);
     assert.ok(pathToTile(map, map.spawn, guard).length, 'Both guards can be approached');
   }
 }
@@ -111,16 +111,17 @@ for (const map of [LANE_MAP, BRIDGE_MAP]) {
 const tunnel = SOUTH_TUNNEL;
 const exits = [];
 tunnel.grid.forEach((row, y) => [...row].forEach((code, x) => {
-  if (y <= 3) assert.ok(!isWalkable(tunnel, x, y), 'Tape and walls block ' + x + ',' + y);
+  if (y <= 3) assert.ok(!isWalkable(tunnel, x, y), 'Arch and walls block ' + x + ',' + y);
   if (triggerForCode(code)) exits.push({ x, y, code });
 }));
 assert.deepEqual(exits, [3, 4, 5].map(x => ({ x, y: 12, code: 'X' })));
 for (const exit of exits) assert.ok(pathToTile(tunnel, tunnel.spawn, exit).length);
-for (let x = 2; x <= 6; x++) {
-  assert.ok(pathToTile(tunnel, tunnel.spawn, { x, y: tunnel.anchors.barrier.y }).length,
-    'The tape is readable along its full span');
+for (let x = 3; x <= 5; x++) {
+  assert.equal(interactionFrom(tunnel,x,3,{x,y:4}).screen,'caverns');
+  assert.ok(pathToTile(tunnel, tunnel.spawn, { x, y: tunnel.anchors.cave.y }).length,
+    'Every open bay leads to Lantern Hollow');
 }
-console.log('PASS both south-road facades and Places routes, four guard posts and the sealed outer exit');
+console.log('PASS both south-road facades and Places routes, four guard posts and the north cave entrance');
 assert.ok(pathToTile(LANE_MAP,{x:1,y:17},{x:7,y:17}).length>6);
 assert.equal(pathToTile(BRIDGE_MAP,{x:1,y:17},{x:7,y:17}).length,6);
 let state=at(9);

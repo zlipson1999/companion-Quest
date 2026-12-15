@@ -473,7 +473,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const outside = living && map.id === 'hub';
   const light = outside && !!state.settings?.lightTown;
   const bridge = outside && !!state.meta.lane?.bridge;
-  const surface = map.id === 'tunnel' || map.id === 'fieldRoom' ? 'tunnel' : !outside ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
+  const surface = map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
     ? 'wood' : clock.weather === 'snow' ? 'snow' : map.grid[player.y]?.[player.x] === '.' ? 'grass'
       : map.grid[player.y]?.[player.x] === ':' ? 'sand' : 'stone';
   const highlightTile = tourTarget || destination;
@@ -618,7 +618,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   );
 
   const costume = useMemo(() => outfitPalette(playerOutfit, playerGender, spriteKey), [playerOutfit, playerGender, spriteKey]);
-  const Understory = map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
+  const Understory = map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
   const tunnel = map.id === 'tunnel' || !!Understory;
   const TunnelArt = map.guards ? require('./TunnelArt').default : null;
   const Finish = sunkistReview && !depthExperiment && (map.id === 'home' || map.id === 'gym')
@@ -633,7 +633,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
         viewport ? null : style,
       ]}
     >
-      {Understory ? <Understory map={map} s={s}/> : null}
+      {Understory ? <Understory map={map} s={s} book={state.meta.lane?.passage} /> : null}
       {tunnel ? null : <IllustratedTerrain map={map} tileSize={s} sunkist={sunkistReview} still={light} showProps={false} showBuildings={false} />}
       {TunnelArt ? <TunnelArt map={map} s={s} depth={depthExperiment} /> : null}
       {outside ? <LaneGround light={light} hour={clock.hour} map={map} s={s} bridge={bridge} weather={clock.weather} period={clock.period} season={clock.season} /> : null}

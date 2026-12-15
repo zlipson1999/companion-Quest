@@ -10,7 +10,7 @@ import useWorldTransition from '../state/useWorldTransition';
 import { forgetSpot, recallSpot, rememberSpot } from './placeMemory';
 
 const stations = [{ heading:'South Tunnel', stations:[
-  { label:'Caution tape', at:room.anchors.barrier, approach:{ x:4, y:4 } },
+  { label:'Glimmerdeep Caves', at:room.anchors.cave, approach:{ x:4, y:4 } },
   { label:'Sunkist Lane', at:room.anchors.return, approach:{ x:4, y:11 } },
 ] }];
 
@@ -34,6 +34,14 @@ export default function SouthTunnelScreen() {
     setPlayer(next);
     if (!open) {
       const thing = interactionAt(room,x,y);
+      if (thing?.screen === 'caverns') {
+        playSfx('confirm');
+        transition.schedule(() => {
+          forgetSpot('caverns');
+          rememberSpot(room.id, {x:4,y:4,facing:'down'});
+          navigate('caverns');
+        }, 140);
+      }
       if (thing?.words) setLines([{ speaker:thing.label, text:thing.words }]);
       return false;
     }
@@ -50,8 +58,8 @@ export default function SouthTunnelScreen() {
     return true;
   };
   return <WorldScreen map={room} player={player} onMove={move} place="South Tunnel"
-    objective={player.y <= 5 ? 'The road beyond the tape is closed. Walk down to return to Sunkist Lane.'
-      : 'Follow the lamps to the guards. Walk down to return to Sunkist Lane.'}
+    objective={player.y <= 5 ? 'Up through the arch for Glimmerdeep Caves. Down to Sunkist Lane.'
+      : 'Follow the lamps north into Glimmerdeep Caves.'}
     showControl={!lines} stationGuide={stations}
     dialogue={lines ? <DialogueBox lines={lines} onComplete={() => setLines(null)} /> : null}
     status={<CompanionStatus companion={companion} stats={state.stats} />} />;

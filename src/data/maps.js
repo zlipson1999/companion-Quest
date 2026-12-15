@@ -397,6 +397,7 @@ export const GARDEN_COTTAGE = {
     { field: 'tile_home_rug', x0: 6, y0: 4, x1: 9, y1: 8 },
   ],
   interactions: {
+    x: { label: 'Rowan’s tea table', verb: 'Fill flask', passage:'cottage' },
     o: { screen: 'index', verb: 'Browse', label: 'Field shelf — browse your Creature Index' },
     k: { screen: 'world', verb: 'Read', label: 'Trail almanac — explore the regions' },
     a: { screen: 'cookbook', verb: 'Open cookbook', label: 'Garden table — browse the cookbook' },

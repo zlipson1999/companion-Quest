@@ -95,6 +95,10 @@ function Walk({ friend, lane, onClose }) {
   function inspect(at) {
     const code = tileAt(map, at.x, at.y);
     const entrance = interactionFrom(map,at.x,at.y,player);
+    if (tunnel && entrance?.screen === 'caverns') {
+      setLine('Glimmerdeep Caves. Return to your own lane to take your companion through the pass.');
+      return true;
+    }
     if (inside && code === 'X') {
       setPlayer(east ? east.approach : tunnel ? LANE_MAP.anchors.fromTunnel : LANE_MAP.anchors.fromMill);
       setLine('Back on the lane.');

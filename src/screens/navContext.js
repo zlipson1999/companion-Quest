@@ -11,6 +11,7 @@ export const PLACE_LABELS = {
   rest: 'Home',
   cottage: 'Garden Cottage',
   tunnel: 'South Tunnel',
+  caverns: 'Glimmerdeep',
   route: 'the trails',
   world: 'the world map',
 };

@@ -14,7 +14,7 @@ import { screen, tokens } from '../theme';
 import { veilFor } from '../data/daylight';
 import useDaylight from '../state/useDaylight';
 import useWorldNavigation from '../state/useWorldNavigation';
-import { tileAt, isWalkable, interactionFrom, triggerForCode, TRIGGER_LABELS } from '../data/maps';
+import { tileAt, isWalkable, interactionAt, interactionFrom, triggerForCode, TRIGGER_LABELS } from '../data/maps';
 import { useNav } from '../screens/navContext';
 import { isSunkistReview } from '../state/sunkistReview';
 import SunkistHUD from './SunkistHUD';
@@ -29,6 +29,7 @@ function entranceAction(map, x, y) {
     return { verb, label: 'Stairs — ' + verb.toLowerCase() };
   }
   if (code === 'D' && map.id === 'home') return { verb: 'Leave home', label: 'Front door — Sunkist Lane' };
+  if (code === 'X' && map.id==='caverns') return interactionAt(map,x,y);
   if (code === 'X' && map.id==='fieldRoom') return {verb:'Return to camp',label:'Camp entrance'};
   if (code === 'X') return { verb: 'Go outside', label: 'Exit — Sunkist Lane' };
   const destination = triggerForCode(code);
@@ -147,8 +148,11 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
   // companion. Keep the whole room as the default for large screens and
   // guided indoor tours. Overview and tracking share identical hit geometry.
   const followRoom = review && indoor && !wide && width < 620 && (!walker || walker.kind === 'rowan');
-  const fit = viewMode === 'map' || (!outdoor && viewMode === 'default' && !stackedExercise && !followRoom);
-  const tile = review && outdoor && !fit
+  const cavern = map.id === 'caverns';
+  const fit = viewMode === 'map' || (!cavern && !outdoor && viewMode === 'default' && !stackedExercise && !followRoom);
+  const tile = cavern && !fit
+    ? Math.max(26, Math.round(Math.max(viewport.width/23, viewport.height/23, Math.min(viewport.width/11,viewport.height/10))))
+    : review && outdoor && !fit
     ? Math.round(Math.max(24, viewport.width / (map.cols - 1),
       Math.min(viewport.width / 13, viewport.height / 11)))
     : originalTile;
@@ -253,7 +257,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
         }} style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
           <TileMap map={map} player={player} tileSize={tile} fit={fit}
             viewport={viewport} cameraEdgeShare={review && outdoor ? 0.42 : townView ? 0.19 : 0.5}
-            walker={walker} townResidents={townResidents} groundedActors={outdoor}
+            walker={walker} townResidents={townResidents} groundedActors={outdoor || cavern}
             onBuddyPress={review && canExplore ? () => { navigation.cancel(); navigate('buddy'); } : undefined}
             playerActivity={playerActivity} onTilePress={canExplore && (!review || !panel) ? pressTile : undefined} tourTarget={tourTarget} highlightTile={navigation.target} />
           {veil && veil.opacity > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: veil.color, opacity: Math.min(veil.opacity, 0.2) }} /> : null}

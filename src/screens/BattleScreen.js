@@ -145,7 +145,7 @@ function BattleRound({ params, onRelay }) {
     : params.trainer === 'Rowan' || params.sparIntro || drill || params.rowanStage
       ? { ...foe, name: ({ cairnhound: 'Shale', monolithound: 'Cairn' })[foe.id] || foe.name }
       : foe;
-  const returnTo = params.from === 'route' ? 'route' : params.from === 'gym' ? 'gym' : 'hub';
+  const returnTo = params.from === 'caverns' ? 'caverns' : params.from === 'route' ? 'route' : params.from === 'gym' ? 'gym' : 'hub';
   const knots = state.bag.knot || 0;
   const teamFull = party.members.length >= 6;
 

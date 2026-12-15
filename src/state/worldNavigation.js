@@ -39,10 +39,14 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
-  // A tap on the sunlit road beyond the tape goes to the notice itself.
+  // The painted arch and its threshold share the same destination.
   if (map.id === 'tunnel' && target.y < 3) {
-    const halfWidth = target.y === 2 ? 2 : 1; // The tape reaches both posts.
-    if (Math.abs(target.x - map.anchors.barrier.x) <= halfWidth) return map.anchors.barrier;
+    const halfWidth = target.y === 2 ? 2 : 1;
+    if (Math.abs(target.x - map.anchors.cave.x) <= halfWidth) return map.anchors.cave;
+  }
+  if (map.id === 'caverns') {
+    if (target.y <= map.north.y && Math.abs(target.x - map.north.x) <= 2) return map.north;
+    if (target.y === map.south.y && Math.abs(target.x - map.south.x) <= 2) return map.south;
   }
   if (map.id === 'hub' && !isWalkable(map, target.x, target.y)) {
     const building = map.buildings?.find(({ footprint }) => footprint
@@ -63,6 +67,16 @@ export function worldWalkTarget(map, target) {
 // interaction. Doors and stairs are destinations, never shortcuts to a different
 // target: walking through one would leave the room before that target is reached.
 export function pathToTile(map, from, target) {
+  // A tap on a distant doorway should take the dry path if one exists.
+  // Tapping the moss itself or steering manually still invites encounters.
+  if (map?.id === 'caverns' && target && tileAt(map,target.x,target.y) !== ',') {
+    const dryPath = walkPath(map,from,target,true);
+    if (dryPath.length) return dryPath;
+  }
+  return walkPath(map,from,target,false);
+}
+
+function walkPath(map, from, target, avoidMoss) {
   if (!map || !from || !target || target.x < 0 || target.y < 0 || target.x >= map.cols || target.y >= map.rows) return [];
   const key = (x, y) => `${x},${y}`;
   const destination = worldWalkTarget(map, target);
@@ -94,6 +108,7 @@ export function pathToTile(map, from, target) {
       if (goals.has(next)) return finish([...at.path, dir]);
       if (seen.has(next) || !isWalkable(map, x, y)) continue;
       const code = tileAt(map, x, y);
+      if (avoidMoss && code === ',') continue;
       if (triggerForCode(code) || (map.id === 'home' && code === 's')) continue;
       seen.add(next);
       queue.push({ x, y, path: [...at.path, dir] });

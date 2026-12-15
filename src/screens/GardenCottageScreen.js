@@ -3,7 +3,7 @@ import { CompanionStatus, WorldScreen, DialogueBox } from '../components';
 import { GARDEN_COTTAGE, HUB, interactionAt, isWalkable, tileAt } from '../data/maps';
 import { playSfx } from '../audio';
 import useNeighbours from '../state/useNeighbours';
-import { EAST, errandHint, LANE_MAP, MILL_HOUSE, VACANT_MILL } from '../data/neighbours';
+import { visitCounter, cottageGuide, EAST, errandHint, LANE_MAP, MILL_HOUSE, VACANT_MILL } from '../data/neighbours';
 import useRowanRounds from '../state/useRowanRounds';
 import { useCompanion, useGame } from '../state';
 import useWorldTransition from '../state/useWorldTransition';
@@ -58,6 +58,14 @@ export default function GardenCottageScreen({ params = {} }) {
       setLines([{ speaker: 'Behind the fern', text: 'There’s a stack of planks wrapped in twine, marked “For Beck.” You carry it outside to help with the pond bridge.' }]);
       return false;
     }
+    if (station?.passage && state.meta.sunkistChapter && state.meta.townTourDone) {
+      const id = station.passage;
+      const result = visitCounter(state, id);
+      if (result.changes) dispatch({ type:'LANE_PASSAGE', payload:{id} });
+      playSfx('confirm');
+      setLines([{ speaker:station.label, text:result.text }]);
+      return false;
+    }
     if (east && station?.errand != null) {
       const next = lane.planter || 0;
       if (next === station.errand) dispatch({ type:'LANE_PLANTER', payload:{id:next} });
@@ -72,8 +80,10 @@ export default function GardenCottageScreen({ params = {} }) {
     return walkable;
   };
 
+  const guide = east ? east.guide : !state.meta.townTourDone || !state.meta.sunkistChapter ? []
+    : !mill ? cottageGuide('cottage',7,5) : lane.moved ? cottageGuide('mill',3,5) : cottageGuide('mill',8,1);
   return (
-    <WorldScreen map={room} prominentObjective={!!east} stationGuide={east ? east.guide : []} showControl={!lines && !rounds?.lines && !neighbors.lines}
+    <WorldScreen map={room} prominentObjective={!!east} stationGuide={guide} showControl={!lines && !rounds?.lines && !neighbors.lines}
       dialogue={rounds?.lines ? <DialogueBox lines={rounds.lines} onComplete={rounds.finishTalk} />
         : neighbors.lines ? <DialogueBox lines={neighbors.lines} onComplete={neighbors.finishTalk} />
         : lines ? <DialogueBox lines={lines} onComplete={() => setLines(null)} /> : null}
@@ -81,7 +91,7 @@ export default function GardenCottageScreen({ params = {} }) {
       onResidentApproach={mill || east ? neighbors.approach : rounds?.approach}
       player={player} onMove={move}
       place={east ? east.label : mill ? "Mill House" : "Garden Cottage"}
-      objective={east ? (lane.planter===4 ? "Mint is growing at League Hall. Services on the right." : errandHint(lane) + " · Back counter") : inspected?.label || (mill ? lane.moved ? 'Oren and Kit return home in the evening.' : 'A single chest awaits the new family. Meet Oren on the south road.'
+      objective={east ? (east.guide[0].stations[1].label + ' on the left · ' + (lane.planter===4 ? east.guide[0].stations[2].label + ' on the right' : errandHint(lane))) : inspected?.label || (mill ? lane.moved ? 'Learn Kit’s echo call at the workbench. Oren and Kit return at dusk.' : 'Open Kit’s chest for a cave melody. Meet Oren on the south road.'
         : lane.met?.beck && !lane.boards ? 'Check the potted fern on the lower left wall.' : 'Browse the field shelf, open the trail almanac, or sit with your companion.')}
       status={<CompanionStatus companion={companion} stats={state.stats} />} />
   );

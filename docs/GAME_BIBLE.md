@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V14 ships 132 image files. The [art kit](ART_KIT.md) describes the current
+V15 ships 136 image files. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
@@ -178,7 +178,9 @@ the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
 stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 44, registered in `screens/Router.js`)
+## 4. Screens (all 45, registered in `screens/Router.js`)
+
+**Caverns** connects South Tunnel and the Alder Reach gate. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
 
 Router holds the `SCREENS` map, `navigate(name, params)`, `toBattle(params)`
 (which normally plays the `BattleTransition` flash/wipe first), a `TOWN_BGM` set — every

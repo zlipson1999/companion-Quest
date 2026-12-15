@@ -12,13 +12,11 @@ const sampling = Platform.OS === 'web' ? { imageRendering:'pixelated' } : null;
 const cautionBand = Array.from({ length:22 }, (_,i) => 'M' + (i * 20 - 6) + ' 24l13 -22h10l-13 22Z').join('');
 const placard = { borderColor:ink, backgroundColor:'#ffdc52', alignItems:'center', justifyContent:'center' };
 
-function Crossing({ s }) {
-  return <>
-    <Image source={floor} resizeMode="stretch" accessible={false} fadeDuration={0}
-      style={[{ width:s*9, height:s*13, position:'absolute' }, sampling]} />
+export function GateTape({ s }) {
+  return (
     <View accessible accessibilityRole="image" accessibilityLabel="Yellow and black caution tape. Not open yet."
-      testID="south-tunnel-tape" pointerEvents="none"
-      style={{ position:'absolute', left:s*2.3, top:s*2.26, width:s*4.4, height:s*1.08 }}>
+      testID="alder-gate-tape" pointerEvents="none"
+      style={{ position:'absolute', left:s*10.3, top:s*8.91, width:s*4.4, height:s*1.08 }}>
       <Svg width={s*4.4} height={s*1.08} viewBox="0 0 440 108">
         {[0,400].map(x=><React.Fragment key={x}>
           <Path fill="#16101c" opacity=".51" d={'M'+x+' 97h40v9h-40z'}/>
@@ -41,6 +39,13 @@ function Crossing({ s }) {
           fontFamily:Platform.OS === 'web' ? 'Arial, sans-serif' : undefined, color:'#221821', letterSpacing:s*.006 }}>NOT OPEN YET</Text>
       </View>
     </View>
+  );
+}
+
+function Crossing({ s }) {
+  return <>
+    <Image source={floor} resizeMode="stretch" accessible={false} fadeDuration={0}
+      style={[{ width:s*9, height:s*13, position:'absolute' }, sampling]} />
     <View pointerEvents="none" style={{ position:'absolute', left:3.58*s, top:12.10*s, opacity:.9 }}>
       <Svg width={s*1.84} height={s*.8} viewBox="0 0 92 40">
         <Path d="M24 5l22 12L68 5v10L46 28 24 15zM24 20l22 12 22-12v6L46 39 24 26z" fill="#281c25" opacity=".76" />

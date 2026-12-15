@@ -1,3 +1,4 @@
+import { passageVisit } from '../data/passage';
 // Stories in Sunkist Lane can be completed in any order. The reducer repeats
 // the dialogue's guards so a second tap cannot mint another reward.
 import { worldClock } from './livingClock';
@@ -137,6 +138,12 @@ export function laneReducer(state, { type, payload = {} }) {
   const add = item => ({ ...state.bag, [item]: (state.bag?.[item] || 0) + 1 });
   const { id, stage, result } = payload;
   switch (type) {
+    case 'LANE_PASSAGE': {
+      const book = lane.passage || {};
+      const result = passageVisit(book, id, clock.dayKey);
+      if (!result?.changes) return state;
+      return save({passage:{...book,...result.changes}}, result.item ? {bag:add(result.item)} : {});
+    }
     case 'LANE_PLANTER':
       if ((lane.planter || 0) !== id || !Number.isInteger(id) || id < 0 || id > 3) return state;
       return save({planter:id+1},id === 3 ? {bag:add('knot')} : {});

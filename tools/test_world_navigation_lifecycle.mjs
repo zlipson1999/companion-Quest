@@ -11,6 +11,8 @@ import * as homeWalk from '../src/state/homeWalk.js';
 import * as maps from '../src/data/maps.js';
 import { HOME_TRAIL_MANUAL } from '../src/data/battleMoves.js';
 import { canCollectHomeManual } from '../src/state/trailManuals.js';
+import * as caverns from '../src/data/glimmerdeep.js';
+import * as passage from '../src/data/passage.js';
 import * as neighbours from '../src/data/neighbours.js';
 import * as laneReducer from '../src/state/laneReducer.js';
 import * as laneClock from '../src/state/livingClock.js';
@@ -297,6 +299,7 @@ function room(file, entries = [], props = {}, meta = {}, { review = false, compa
   });
   const Screen = host.load('screens/' + file, {
     '../data/neighbours': neighbours,
+    '../data/glimmerdeep': caverns, '../data/passage': passage,
     '../state/useNeighbours': { __esModule: true, default: useNeighbours },
     '../state/useRowanRounds': { __esModule: true, default: useRounds },
     '../components': Object.fromEntries(['Screen', 'WorldScreen', 'DialogueBox', 'CompanionStatus'].map((name) => [name, name])),
@@ -309,7 +312,7 @@ function room(file, entries = [], props = {}, meta = {}, { review = false, compa
     '../state/livingClock': livingClockHome,
     '../state/useWorldTransition': { __esModule: true, default: useTransition },
     '../state/useLaneResidents': { __esModule: true, default: useResidents },
-    './navContext': { useNav: () => ({ navigate: (name, params) => visits.push({ name, params }) }) },
+    './navContext': { useNav: () => ({ navigate: (name, params) => visits.push({ name, params }), toBattle: params => visits.push({name:'battle',params}) }) },
     '../audio': { playSfx() {} },
     '../data/maps': maps,
     '../data/rowanSpar': rowanSpar,
@@ -988,30 +991,55 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   const inside = enter('SouthTunnelScreen.js');
   assert.ok(lane.sameLaneTile(scene(inside).player, SOUTH_TUNNEL.spawn));
   for (const post of SOUTH_TUNNEL.guards) assert.equal(inspect(inside, post), post.interaction.words);
-  assert.match(inspect(inside, SOUTH_TUNNEL.anchors.barrier), /NOT OPEN YET/);
-  // Repeated forward input after dismissing the notice still cannot cross.
-  const stop = scene(inside).player;
-  assert.equal(stop.y, SOUTH_TUNNEL.anchors.barrier.y + 1);
-  assert.equal(scene(inside).onMove('up'), false);
-  inside.host.flush();
-  assert.ok(lane.sameLaneTile(stop, scene(inside).player));
-  assert.equal(inside.visits.length, 0);
-  scene(inside).dialogue.props.onComplete();
-  inside.host.flush();
-
-  for (const x of [4, 3, 5]) {
-    const passage = x === 4 ? inside : enter('SouthTunnelScreen.js');
-    depart(passage, { x, y: SOUTH_TUNNEL.anchors.return.y }, 'hub');
-    assert.ok(lane.sameLaneTile(passage.spots.get('hub'), fromTunnel));
+  depart(inside, SOUTH_TUNNEL.anchors.cave, 'caverns');
+  const mine = enter('CavernsScreen.js',inside.spots);
+  function through(south=false) {
+    const map=scene(mine).map;
+    mine.walk(south?map.south:map.north);
+    const pending=mine.host.active().filter(t=>!t.interval);
+    assert.equal(pending.length,1,'The arch owns one transition in '+map.title);
+    assert.equal(scene(mine).onMove('right'),false,'Lock additional movements during crossing');
+    mine.host.fire(pending[0]);
+    mine.host.flush();
+    assert.equal(scene(mine).map.visualId,south?map.before:map.after);
+    assert.ok(lane.sameLaneTile(scene(mine).player,south?scene(mine).map.fromNorth:scene(mine).map.spawn));
   }
-  const back = enter('HubScreen.js', inside.spots);
+  assert.equal(scene(mine).map.visualId,'lantern');
+  for(let i=0;i<3;i++) through();
+  assert.equal(mine.dispatches.at(-1).payload.id,'cross');
+  mine.walk(scene(mine).map.north);
+  assert.match(scene(mine).dialogue.props.lines[0].text,/NOT OPEN YET/);
+  assert.equal(scene(mine).player.y,10);
+  scene(mine).dialogue.props.onComplete();mine.host.flush();
+  assert.equal(scene(mine).onMove('up'),false);
+  mine.host.flush();assert.equal(scene(mine).player.y,10);
+  scene(mine).dialogue.props.onComplete();mine.host.flush();
+  for(let i=0;i<3;i++) through(true);
+  depart(mine,scene(mine).map.south,'tunnel');
+  const returned = enter('SouthTunnelScreen.js',mine.spots);
+  assert.equal(scene(returned).player.y,4);
+  for (const x of [4, 3, 5]) {
+    const tunnel = x === 4 ? returned : enter('SouthTunnelScreen.js');
+    depart(tunnel, { x, y: SOUTH_TUNNEL.anchors.return.y }, 'hub');
+    assert.ok(lane.sameLaneTile(tunnel.spots.get('hub'), fromTunnel));
+  }
+  const fighter=room('CavernsScreen.js',[],{},meta,{review:true,companion:{id:'sproutle'}});
+  const wild=scene(fighter).map.furnishings.find(f=>f.name==='wild');
+  const encounter=depart(fighter,wild,'battle');
+  assert.equal(encounter.from,'caverns');
+  assert.equal(encounter.creatureId,'pebblepup');
+  const resume=enter('CavernsScreen.js',fighter.spots);
+  assert.ok(lane.sameLaneTile(scene(resume).player,fighter.spots.get('caverns')));
+  assert.equal(scene(resume).player.quiet,8);
+  resume.host.unmount();
+  const back = enter('HubScreen.js', returned.spots);
   assert.ok(lane.sameLaneTile(scene(back).player, fromTunnel));
   const millParams = depart(back, millDoor, 'cottage');
   assert.ok(millParams.mill);
   const mill = enter('GardenCottageScreen.js', back.spots, millParams);
   depart(mill, scene(mill).map.anchors.door, 'hub');
   assert.ok(lane.sameLaneTile(mill.spots.get('hub'), fromMill));
-  console.log('PASS South Tunnel walk, both guard pairs, repeated tape interaction, all return lanes and the relocated mill');
+  console.log('PASS South Tunnel walk, all cave rooms, wild encounter return, town gate, guards, return lanes and mill');
 }
 
 {

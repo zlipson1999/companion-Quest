@@ -1,7 +1,28 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V14 Wildforms**
+**December 15, 2026 · V15 Glimmerdeep**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+
+## V15 · Glimmerdeep Caves
+
+After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then enter the dark opening. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
+
+Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. The yellow tape marks the future town boundary. Turn south to retrace the whole trip.
+
+Bright moss rustles before wild meetings. Walk on clear ground to avoid them, or approach a visible companion for a battle. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
+
+| Building | What to do there |
+| --- | --- |
+| Home | Sleep, change clothes, manage the garden and furnish rooms. |
+| Quest Fitness | Learn moves, train, spar and shop for supplies. |
+| Garden Cottage | Fill your flask at Rowan’s tea table each day. |
+| Potting Shed | Pick up glowmint for a quiet round trip through the pass. |
+| Beck’s Workshop | Fit an amber lens that lights up unrecorded stones. |
+| Finch’s Wagon | Pick up a daily letter. Deliver it to the red postbox for a Kinship Knot. |
+| Mill House | Learn Kit’s call at the packing chest or workbench. Ring the brass bell at Windrise Steps to meet Whistlet. |
+| League Hall | Turn in three rubbings for the Surveyor seal and a Bond Charm. |
+
+The new East Lane services are on the left. The planter errand stays at the back counter and the original services remain on the right. Check the mailbox news to review your progress. The three-cave crossing works without collecting anything. The separate Trail Camp puzzle still works as before.
 
 ## V14 Wildforms
 
@@ -31,7 +52,7 @@ Use the repository root for a rebuild. Run `npm test` and check `tools/test_east
 
 The desktop browser playthrough covered the four-stop errand, both puzzles, local controls and a 38-move two-tab win with reset and disconnect. Check two physical devices for the direct connection. Check frame pacing on a physical phone and on the player’s computer. The generated route variations share two room designs. Per-species poses for the entire roster, commercial sound production, public matchmaking and permanent player-to-player transfers remain outside this build.
 
-## V12.2 South Tunnel
+## V12.2 South Tunnel (historical, superseded by V15)
 
 Choose **Free exploration** on a fresh save or **Continue** after Rowan’s tour. Select **Places → South Tunnel** and follow the walk to the arch. Press **E** or **Enter tunnel** there. You can also click the arch to walk in. The red roof on the west fork belongs to Mill House.
 

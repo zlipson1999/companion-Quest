@@ -1,3 +1,9 @@
+import { counters, passageVisit } from './passage';
+import { worldClock } from '../state/livingClock';
+export const visitCounter = (state, id) => passageVisit(state.meta.lane?.passage || {}, id, worldClock(state).dayKey);
+export const cottageGuide = (key, x, y) => [{heading:'Mountain passage',stations:[
+  {label:counters[key].verb, detail:counters[key].detail, at:{x,y}, approach:{x,y:y+1}},
+]}];
 import { HUB, GARDEN_COTTAGE, TOWN_PLACES } from './maps';
 import { NEIGHBORS } from '../state/laneReducer';
 import { laneFacing, sameLaneTile } from './laneRoutine';
@@ -36,8 +42,8 @@ const anchors = { ...HUB.anchors,
 };
 export const millDoor = p => sameLaneTile(p, anchors.millDoor);
 export const LANE_PLACES = [...TOWN_PLACES, {heading:'East lane',stations:eastStations}, { heading:'South road', stations:[
-  { label:'South Tunnel', at:anchors.tunnelDoor, approach:anchors.fromTunnel, detail:'Follow the lanterns around the hill' },
-  { label:'Mill House', at:anchors.millDoor, approach:anchors.fromMill, detail:'Red roof on the west fork' },
+  { label:'South Tunnel', at:anchors.tunnelDoor, approach:anchors.fromTunnel, detail:'Glimmerdeep Caves → Alder Reach' },
+  { label:'Mill House', at:anchors.millDoor, approach:anchors.fromMill, detail:'Learn Kit’s cave call' },
 ] }];
 
 const guard = (x, y, variant, name, words) => ({
@@ -45,12 +51,12 @@ const guard = (x, y, variant, name, words) => ({
   width:1, height:1, interaction:{ label:'Guard ' + name, verb:'Talk to ' + name, words },
 });
 const entranceGuards = [
-  guard(8,34,0,'Mara','You can walk through as far as the yellow tape. The road on the other side is still being built.'),
+  guard(8,34,0,'Mara','The caves are open. Take the lantern path north. The guards have moved the tape to the town gate beyond the mountain.'),
   guard(12,34,1,'Pax','Listen to your footsteps under the arch. Sometimes you hear a second set before your companion even moves.'),
 ];
 const farGuards = [
-  guard(2,4,2,'Iris','See that bend in the sunlight? That’s where the new road starts. We’re keeping it closed until it’s ready.'),
-  guard(6,4,3,'Sol','The crew is still out there. Head back down the lantern path to Sunkist Lane.'),
+  guard(2,4,2,'Iris','The blue moss stirs when you step on it. If you want a quiet crossing, get glowmint from Nia’s Potting Shed.'),
+  guard(6,4,3,'Sol','Three caves, then daylight. You can turn back anywhere. Finch pays for letters left in the red postbox across the mountain.'),
 ];
 const doorway = (door, approach, interaction) => ({
   ...door, code:'H', name:'doorway', width:1, height:1, drawnSeparately:true, approach, interaction,
@@ -67,19 +73,18 @@ export const LANE_MAP = {
     doorway(anchors.millDoor, anchors.fromMill, { label:'Mill House', verb:'Visit Mill House', screen:'cottage', params:{mill:true} }),
     doorway(anchors.tunnelDoor, anchors.fromTunnel, { label:'South Tunnel', verb:'Enter tunnel', screen:'tunnel' }),
     { x:10,y:29,code:'i',name:'signpost',width:1,height:1,visualHeight:1.4,approach:{x:10,y:28},
-      interaction:{ label:'South road',verb:'Read sign',words:'South Tunnel → Follow the road around the hill. The passage is open up to the caution tape.\n← Mill House' } },
+      interaction:{ label:'South road',verb:'Read sign',words:'South Tunnel → Follow the road around the hill. North through the arch for Glimmerdeep Caves and Alder Reach.\n← Mill House' } },
     ...entranceGuards,
   ],
   interactions:{ ...HUB.interactions, '%':{ label:'Mailbox · News from the lane', verb:'Check mail', screen:'laneLife' } },
 };
 export const BRIDGE_MAP = { ...LANE_MAP, grid: bridgeGrid };
 
-// The lit arch is a reserved, solid boundary. No future map or reward is
-// attached to it. All three south exit cells return to the same safe landing.
+// The arch acts like a building door. Its three central tiles open the descent.
 export const SOUTH_TUNNEL = {
   id:'tunnel', visualId:'south-tunnel', cols:9, rows:13, guards:farGuards,
   spawn:{ x:4, y:10, facing:'up' },
-  anchors:{ barrier:{ x:4, y:3 }, return:{ x:4, y:12 } },
+  anchors:{ cave:{ x:4, y:3 }, return:{ x:4, y:12 } },
   grid:[
     'WWWWWWWWW','WWWWWWWWW','WWWWWWWWW','WWWWWWWWW',
     'WWW...WWW','WW.....WW','WW.....WW','WW.....WW',
@@ -88,8 +93,8 @@ export const SOUTH_TUNNEL = {
   ],
   furnishings:[
     ...farGuards,
-    { x:2, y:3, width:5, height:1, code:'W', name:'tunnelTape', drawnSeparately:true,
-      interaction:{ label:'Caution tape', verb:'Read notice', words:'NOT OPEN YET\nThe road beyond South Tunnel is under construction. Return to Sunkist Lane.' } },
+    { x:3, y:3, width:3, height:1, code:'W', name:'caveDoor', drawnSeparately:true,
+      interaction:{ label:'Glimmerdeep Caves', verb:'Enter caves', screen:'caverns' } },
   ],
   interactions:{},
 };
@@ -108,7 +113,7 @@ const mill = {
   zones: [{ field: 'tile_home_rug', x0: 6, y0: 3, x1: 9, y1: 7, rug: true, sprite: 'roundRug' }],
 };
 export const MILL_HOUSE = { ...mill, interactions: {
-  a: { words: 'A half-finished fiddle rests on a stack of cedar shavings.', label: 'Oren’s workbench', verb: 'Examine' },
+  a: { ...counters.mill, passage:'mill' },
   x: { words: 'There’s a brass plaque on the case. “Kit, my first duet was with you. Dad.”', label: 'Fiddle case', verb: 'Read' },
   o: { words: 'Every Sunkist melody is here, from the morning march to the last autumn dance.', label: 'Sheet music', verb: 'Read' },
   p: { words: 'The trunk still smells faintly of the cedar woods across the river.', label: 'Cedar and herbs', verb: 'Examine' },
@@ -117,7 +122,7 @@ export const MILL_HOUSE = { ...mill, interactions: {
 export const VACANT_MILL = {
   ...mill, grid: mill.grid.map((row, y) => y === 1 ? 'W.......ppW' : row.replace(/[maxflp]/g,'.')),
   furnishings: mill.furnishings.filter(item => item.name === 'storageChest'),
-  interactions: { p: { label: 'Packing chest', verb: 'Read', words: 'A note from Oren and Kit. “We’re waiting for the crossing to reopen. Look for us at the south road.”' } },
+  interactions: { p: { ...counters.mill, label:'Kit’s packing chest', passage:'mill' } },
   zones: [],
 };
 

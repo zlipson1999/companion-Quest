@@ -1,3 +1,4 @@
+import { surveyCount } from '../data/passage';
 // A village notice board and the pages tucked in the player's satchel.
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -44,6 +45,7 @@ function Entry({ title, text, sprite, resolved, children }) {
 }
 
 function News({ state, clock, dispatch, lane, navigate }) {
+  const book = lane.passage || {};
   const event = lane.festival?.day === clock.dayKey && lane.festival;
   const when = [...moments].reverse().find(([hour]) => clock.hour >= hour) || moments[moments.length - 1];
   const open = clock.hour >= 17 && clock.hour < 21;
@@ -77,7 +79,17 @@ function News({ state, clock, dispatch, lane, navigate }) {
         : lane.boards ? 'Bring the planks to Beck. His shift is listed on the People page.'
           : lane.met?.beck ? 'Find the spare planks behind the fern by the entrance to Garden Cottage.'
             : 'The storm washed away the crossing. Speak to Beck by the pond during the day.'} />
-    <Entry title="South Tunnel" text="Follow the lanterns around the hill past Garden Cottage. The tunnel is open for a walk, but the road beyond the yellow tape is still closed." />
+    <Entry title={'Glimmerdeep · '+surveyCount(book)+'/3'} resolved={book.badge}
+      text={book.badge ? 'Surveyor seal earned at League Hall.' : 'Take a rubbing from each cave, then visit the desk on the left in League Hall.'}>
+      <PixelText size="small">{[
+        book.crossed ? 'Alder Reach gate discovered.' : 'Follow South Tunnel north to the caves.',
+        book.letter ? 'Deliver Finch’s letter to the red postbox.' : book.delivered===clock.dayKey ? 'Mail delivered today.' : 'Pick up a letter at Finch’s Wagon.',
+        book.lens ? 'Amber lens fitted.' : 'Get a survey lens at Beck’s Workshop.',
+        book.song ? 'Kit’s call learned. Try the bell in Windrise Steps.' : 'Learn Kit’s tune in Mill House.',
+        book.mint ? 'Glowmint keeps the moss quiet.' : 'Pack glowmint at the Potting Shed for a quiet crossing.',
+        'Rowan keeps water at the tea table in Garden Cottage.',
+      ].join('\n')}</PixelText>
+    </Entry>
     <Entry title="A fiddle at Mill House" resolved={lane.moved} text={lane.moved
       ? 'Visit Oren and Kit after 9 pm. Take the west fork or choose Mill House in Places.'
       : 'Once the bridge is open, welcome Oren on the south road. He and Kit will move into the empty house.'} />

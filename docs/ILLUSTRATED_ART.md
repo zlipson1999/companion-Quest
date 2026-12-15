@@ -6,7 +6,7 @@ Keep doorways readable, feet aligned with the ground, and furniture within
 reach. Check the silhouettes of new companions at the size they appear
 beside a walking player.
 
-## V14 artwork
+## V15 artwork
 
 The [current image inventory](../tools/current-art.json) records every PNG
 path and SHA-256 hash. [Wildforms](WILDFORMS.md) covers evolution and pose
@@ -20,6 +20,7 @@ selection. See the [art kit](ART_KIT.md) for verification and updates.
 | Town, tunnel, interiors and props | 20 | [Cohesive world](../assets/handheld-world/cohesive-v3/) |
 | Nature, biomes, scenes and vista | 9 | [World](../src/data/illustratedAssets.js) and [scene](../src/data/sceneArt.js) registries |
 | Trail maps and trail sections | 32 | [Maps](../src/data/trailMaps.js) and [sections](../src/data/trailSectionArt.js) |
+| Three cave chambers and the Alder Reach entrance | 4 | [Glimmerdeep](../src/data/glimmerdeep.js) |
 | Battle stages | 5 | [Battle art](../src/data/battleSceneArt.js) |
 | Bag contents and wardrobe | 2 | [Items](../src/data/pixelItems.js) and [clothing](../src/data/clothingArt.js) |
 

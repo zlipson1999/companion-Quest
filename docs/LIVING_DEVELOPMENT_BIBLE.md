@@ -480,7 +480,28 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V14 Wildforms**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V15 Glimmerdeep**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+### V15 · Glimmerdeep Caves
+
+After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then enter the dark opening. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
+
+Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. The yellow tape marks the future town boundary. Turn south to retrace the whole trip.
+
+Bright moss rustles before wild meetings. Walk on clear ground to avoid them, or approach a visible companion for a battle. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
+
+| Building | What to do there |
+| --- | --- |
+| Home | Sleep, change clothes, manage the garden and furnish rooms. |
+| Quest Fitness | Learn moves, train, spar and shop for supplies. |
+| Garden Cottage | Fill your flask at Rowan’s tea table each day. |
+| Potting Shed | Pick up glowmint for a quiet round trip through the pass. |
+| Beck’s Workshop | Fit an amber lens that lights up unrecorded stones. |
+| Finch’s Wagon | Pick up a daily letter. Deliver it to the red postbox for a Kinship Knot. |
+| Mill House | Learn Kit’s call at the packing chest or workbench. Ring the brass bell at Windrise Steps to meet Whistlet. |
+| League Hall | Turn in three rubbings for the Surveyor seal and a Bond Charm. |
+
+The new East Lane services are on the left. The planter errand stays at the back counter and the original services remain on the right. Check the mailbox news to review your progress. The three-cave crossing works without collecting anything. The separate Trail Camp puzzle still works as before.
 
 ### V14 Wildforms
 
