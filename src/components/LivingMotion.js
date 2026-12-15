@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 import useReducedMotion from '../state/useReducedMotion';
+import CroppedSprite from './CroppedSprite';
+import { illustratedArtFor } from '../data/characterArt';
 
 export function useExerciseCadence(active) {
   const [foot, setFoot] = useState(0);
@@ -47,7 +49,29 @@ function Butterfly({ s, progress, reduce }) {
   </Motion>;
 }
 
-export function LifePose({ pose, s, children, walker = false }) {
+// Fold a player's legs using the raised knees and soles from the same
+// outfit's walk cycle. Keep the idle upper body and its wearable layers.
+// All measurements below are in tiles, relative to a 1.6-tile character.
+function SeatedTrainer({s,body,facing}){
+  const {spriteKey,outfit,palette}=body.props;
+  const kit=illustratedArtFor(spriteKey,{outfit,palette});
+  if(!kit?.frames)return body;
+  const piece=(index,x,w,offset,height)=>(
+    <View style={{position:'absolute',bottom:0,left:x*s,width:w*s,height:height*s,overflow:'hidden'}}>
+      <View style={{position:'absolute',bottom:0,left:-offset*s}}>
+        <CroppedSprite art={{...kit,frame:kit.frames[index]}} size={1.6*s/kit.aspect}/>
+      </View>
+    </View>
+  );
+  return <View style={{width:1.6*s/kit.aspect,height:s*1.39}}>
+    <View style={{height:1.19*s,overflow:'hidden'}}>{body}</View>
+    {facing==='left'
+      ? piece(1,.12,.50,.28,.41)
+      : <>{piece(8,.19,.34,.26,.42)}{piece(4,.535,.34,.43,.42)}</>}
+  </View>;
+}
+
+export function LifePose({ pose, s, children, walker = false, seatFacing }) {
   const reduce = useReducedMotion();
   const phase = useRef(new Animated.Value(0)).current;
   const fast = ['exercise','run','celebrate','splash','chase'].includes(pose);
@@ -78,7 +102,7 @@ export function LifePose({ pose, s, children, walker = false }) {
       : { transform:[
       { translateY: interpolate(0, -height * s) }, { rotate: interpolate(-turn + 'deg', turn + 'deg') },
       { scaleY: interpolate(1 - offset, 1 - offset - .018) },
-    ] }]}>{seated ? <View style={{alignItems:'center'}}>
+    ] }]}>{seated && seatFacing ? <SeatedTrainer s={s} body={children} facing={seatFacing}/> : seated ? <View style={{alignItems:'center'}}>
         <View style={{height:1.08*s,overflow:'hidden'}}>{children}</View>
         <Svg width={s*.93} height={s*.38} viewBox="0 0 24 10" style={{marginTop:-s*.08}}>
           <Path fill="#2c202b" d="M1 1H23V8H20V10H4V8H1Z"/>

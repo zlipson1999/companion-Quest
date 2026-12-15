@@ -71,6 +71,8 @@ for(const [id,map] of Object.entries(DISTRICTS)){
 for(const map of [LANE_MAP,BRIDGE_MAP]){
   const seats=map.furnishings.filter(f=>f.code==='+');
   assert.equal(seats.length,3);
+  assert.equal(interactionAt(map,8,17).seat.facing,'left','Look over the pond');
+  assert.equal(interactionAt(map,17,19).seat.facing,'up','Look toward the fountain');
   for(const f of seats){
     assert.ok(LANE_PLACES.some(group=>group.stations.some(s=>s.at.x===f.x&&s.at.y===f.y)));
     assert.ok(f.interaction.seat&&!f.interaction.screen);

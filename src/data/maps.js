@@ -68,7 +68,7 @@ export const HUB = {
     { code: '%', name: 'mailbox', x: 3, y: 11, width: 1, height: 1, visualHeight: 1.4, approach: { x: 3, y: 12 } },
     { code: '+', name: 'pondBenchWest', x: 8, y: 17, width: 1, height: 1, visualHeight: 1.6, approach: { x: 7, y: 17 },
       interaction: { kind:'bench', label:'Pond Bench', verb:'Sit on the bench',
-        seat:{center:8.43, foot:17.94, buddy:{x:8,y:18,facing:'up'}, meditate:true,
+        seat:{center:8.37, foot:17.93, facing:'left', buddy:{x:7,y:18,facing:'left'}, meditate:true,
           message:'Small rings spread across the pond under the reeds.'} } },
     { code: '&', name: 'pondTapEast', x: 6, y: 20, width: 2, height: 1, visualHeight: 1.82, approach: { x: 8, y: 20 } },
     { code: '?', name: 'stretchRail', x: 6, y: 22, width: 2, height: 1, approach: { x: 7, y: 23 } },
@@ -77,7 +77,7 @@ export const HUB = {
     { code: '3', name: 'gardenTrellis', x: 19, y: 17, width: 2, height: 1, visualHeight: 1.83 },
     { code: '+', name: 'gardenBenchNorth', x: 17, y: 19, width: 2, height: 1, visualHeight: 1.2, approach: { x: 17, y: 18 },
       interaction: { kind:'bench', label:'Garden Bench', verb:'Sit on the bench',
-        seat:{center:17.98, foot:19.65, facing:'up', buddy:{x:18,y:18,facing:'up'}, meditate:true,
+        seat:{center:18, foot:19.29, facing:'up', buddy:{x:19,y:18,facing:'left'}, meditate:true,
           message:'From the bench you can hear the fountain beyond the flowers.'} } },
   ],
   interactions: {

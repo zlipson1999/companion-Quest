@@ -679,7 +679,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
       >
         {grounded && !pose && !seat ? <ContactShadow s={s} /> : null}
         <Animated.View testID={pose ? 'cardio-training-player' : undefined} style={seat?{left:(seat.center-player.x-.5)*s,top:(seat.foot-player.y-1)*s}:machineStance}>
-          <LifePose s={s} walker={seat?.facing!=='up'} pose={gesture}>
+          <LifePose s={s} walker={seat?.facing!=='up'} seatFacing={seat?facing:undefined} pose={gesture}>
           <WorldSprite
             spriteKey={spriteKey}
             palette={costume}

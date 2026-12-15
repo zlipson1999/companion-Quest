@@ -67,6 +67,10 @@ const OPEN_LANE_PLANTINGS=[...LANE_PLANTINGS,...EAST_BORDERS];
 
 const LANE_FOOTPATHS = [
   [[9.25, 20.55], [8.46, 20.55], [7.59, 19.63], [7.55, 17.05], [7.67, 16.05], [8.21, 15.62], [9.28, 15.62]],
+  // Worn ground follows the walk to the seats. Use the same loam as the
+  // main paths instead of an isolated rectangle of street cobbles.
+  [[7.58,17.55],[8.37,17.53]],
+  [[16.57,19.25],[17.46,19.28],[18.54,19.32]],
   [[17.98, 12.40], [17.98, 14.68], [17.55, 15.58], [17.48, 16.22]],
   [[11.67, 16.93], [12.77, 16.91], [13.82, 16.55], [15.52, 16.58], [16.82, 16.7]],
   [[11.73, 23.55], [13.12, 23.49], [14.17, 22.42], [15.64, 21.54], [16.82, 20.76], [16.56, 19.58], [16.58, 18.72], [17.48, 17.79], [17.48, 16.84]],
@@ -209,7 +213,7 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
     paving.grid[y] = row.slice(0, x) + '#' + row.slice(x + 1);
   }
   if(map.guards && town){
-    for(const item of map.furnishings)if(item.interaction?.seat){
+    for(const item of map.furnishings)if(item.name==='parkBench'){
       const {x,y,width}=item;
       paving.grid[y]=paving.grid[y].slice(0,x)+'#'.repeat(width)+paving.grid[y].slice(x+width);
     }
@@ -794,7 +798,7 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
       </>}
     </>;
     const layer = opacity => <View key={key} pointerEvents="none" style={{ ...base, opacity }}>{art}</View>;
-    return { rect, bottom, canopy, x:object.x, normal:layer(1), faded:layer(.5), clear:canopy ? layer(.10) : null };
+    return { rect, bottom, canopy, bench:object.code==='+', x:object.x, normal:layer(1), faded:layer(.5), clear:canopy ? layer(.10) : null };
   }).filter(Boolean), [map, s, depthExperiment, machineMotion, wind, still]);
   // A single camera band spans several steps. Only examine the visible
   // subset for occlusion when the player changes cells within that band.
@@ -802,7 +806,9 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
     !beyond(paintArea,r.x,r.y,r.width,r.height)),[layers,paintArea]);
   let visibility = '';
   for (const layer of visible) {
-    const behind = occlusionOpacity(layer.rect, layer.bottom, player, .5, depthExperiment) < 1;
+    // Short slats sit in front of the player's legs at the fountain.
+    // Leave them opaque even with the camera's normal cutaway effect.
+    const behind = !layer.bench && occlusionOpacity(layer.rect, layer.bottom, player, .5, depthExperiment) < 1;
     visibility += !behind ? '0' : layer.canopy && Math.abs(layer.x - player.x) < .72 ? '2' : '1';
   }
   return useMemo(() => <>{visible.map((layer,i) => visibility[i] === '0'
