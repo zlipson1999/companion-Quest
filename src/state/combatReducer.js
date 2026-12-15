@@ -1,3 +1,4 @@
+import { onJourney, townChallenge } from '../data/travel';
 import { addTrailReps, ROUTE_ORDER } from '../data/routes';
 import { familyOf, getCreature } from '../data/creatures';
 import { nextBattleMoves } from '../data/battleMoves';
@@ -81,7 +82,9 @@ export function combatReducer(state, { type, payload = {} }) {
     case 'COMBAT_USE': {
       if (index !== state.activeIndex || payload.memberId !== member.id ||
           payload.turn !== (member.moveTurn || 0) || member.lastTrainedTurn === payload.turn) return state;
-      const move = nextBattleMoves(member, { extraReps: Math.min(4, Math.max(0, Math.floor(payload.extraReps || 0))) })
+      const local = onJourney(state) && townChallenge(payload.routeId);
+      const extraReps = local ? local.extraReps : Math.min(4, Math.max(0, Math.floor(payload.extraReps || 0)));
+      const move = nextBattleMoves(member, { extraReps })
         .find((m) => m.id === payload.moveId);
       if (!move) return state;
       const uses = mastery(member, move.id).count;

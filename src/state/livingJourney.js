@@ -1,3 +1,4 @@
+import { localTrail, onJourney, travelReducer } from '../data/travel';
 // The Sunkist chapter is a separate local save. Neither the guide clock,
 // correspondence nor any story reward may touch the normal journey.
 import { adjustSky, worldClock } from './livingClock';
@@ -13,7 +14,7 @@ import { getCreature } from '../data/creatures';
 const actions = [
   ['LANE_', laneReducer], ['COMBAT_', combatReducer], ['BUDDY_', buddyReducer],
   ['CLUB_', clubReducer], ['HOME_LIFE_', homeReducer], ['WILD_LIFE_', wildernessReducer],
-  ['POST_', postReducer],
+  ['POST_', postReducer], ['TRAVEL_', travelReducer],
 ];
 const shops = {
   HOME_LIFE_: 'At home', LANE_: 'Sunkist Lane', CLUB_: 'Quest Fitness',
@@ -22,6 +23,7 @@ const shops = {
   COMPLETE_CARDIO: 'Cardio session', LOG_MODULE: 'Daily goal', LOG_STEPS: 'Trail miles',
 };
 function update(state, action, core) {
+  if (action.type === 'SET_TRAIL' && onJourney(state) && !localTrail(state,action.payload?.routeId)) return state;
   if (action.type === 'SET_ALMANAC') return adjustSky(state, action);
   if (action.type === 'JOURNAL_NOTE') {
     const text = String(action.payload?.text || '').trim().slice(0,180);

@@ -24,6 +24,7 @@ export const FIELD_POCKETS = [
   ['album', 'Companion Album', 'Album', 'Meet your team', 'party'],
   ['keys', 'Key Ring', 'Keys', 'Homes and access', 'knot'],
   ['badges', 'Badge Case', 'Badges', 'Keeper and region wins', 'spark'],
+  ['phone', 'Phone', 'Phone', 'Call a taxi or check your records', 'grid'],
   ['wallet', 'Wallet', 'Wallet', 'Credits and receipts', 'bag'],
 ].map(([id,label,shortLabel,sub,icon]) => ({ id, label, shortLabel, railLabel: shortLabel, sub, icon }));
 
@@ -73,6 +74,7 @@ export default function FieldJournal({ page, open }) {
   const { navigate } = useNav();
   const clock = worldClock(state);
   const complete = state.meta.townTourDone;
+  const local = !state.meta.travel?.chamber && (!state.meta.travel?.town || state.meta.travel.town==='sunkist');
   const lane = state.meta.lane || {};
   const link = (label, sublabel, target, icon = 'book', params) => (
     <TrailAction label={label} sublabel={sublabel} icon={icon} tone="paper" onPress={() => {
@@ -85,7 +87,7 @@ export default function FieldJournal({ page, open }) {
   const pins = Object.entries(state.trails.progress).filter(([,prog]) => prog.pin);
   return <View style={{ gap: 9 }}>
     {page === 'journal' && <>
-      {complete && link('Around town', 'Meet your neighbors and follow their stories', 'laneLife','party')}
+      {complete && local && link('Around town', 'Meet your neighbors and follow their stories', 'laneLife','party')}
       {complete && link('Almanac', clockLabel(clock) + ' · ' + clock.season + ' · ' + clock.weather, 'almanac', 'compass')}
       {complete && <PocketGuide state={state} />}
       {complete && link('Post office', 'Club cards, trading and cooperative journeys', 'post','knot')}
@@ -102,15 +104,16 @@ export default function FieldJournal({ page, open }) {
     {page === 'map' && <>
       {complete?<Foldout bridge={lane.bridge}/>:null}
       <FieldCard tone="paper" title={route.name} caption={route.region + ' · ' + pins.length + ' trails cleared'} />
+      {complete && !state.meta.travel?.chamber && link('Town stops','Local trails, roads and your save point','station','compass')}
       {complete && link('Unfold world map','All regions, pins and trail gates','world','compass')}
-      {complete && link('Trail camp','Discoveries, cooking and your next walk','trailCamp','move')}
+      {complete && !state.meta.travel?.chamber && link('Trail camp','Discoveries, cooking and your next walk','trailCamp','move')}
       {complete && link('Almanac', 'Time, seasons and weather', 'almanac','compass')}
       {pins.map(([id]) => <FieldCard key={id} tone="paper" title={getRoute(id).name} caption={getRoute(id).pinName} />)}
     </>}
     {page === 'training' && <>
       {state.party.length > 0 && link('Move Learner','Gym library and rotating attacks','moveLearner','move')}
       {state.party.length > 0 && link('Mastery & evolution','Move ranks, training pace and Rowan','legacy','spark')}
-      {complete && link('Quest Fitness','Plan your week and enter the monthly cup','clubhouse','grid')}
+      {complete && local && link('Quest Fitness','Plan your week and enter the monthly cup','clubhouse','grid')}
       {link('Training records','Phone, workouts and personal bests','#phone','book')}
       {complete && link('This week','Training history','week','grid')}
     </>}
@@ -118,7 +121,7 @@ export default function FieldJournal({ page, open }) {
       {state.party.length > 0 && link('Your companion','Play, personality and memories','buddy','party')}
       {link('Team', state.party.length + ' companions','party','party')}
       {link('Species index','Discoveries and evolution families','index')}
-      {complete && link('Souvenir wall','Photos and trophies','homestead','spark',{tab:'wall'})}
+      {complete && local && link('Souvenir wall','Photos and trophies','homestead','spark',{tab:'wall'})}
     </>}
     {page === 'keys' && <>
       <FieldCard tone="paper" title="Brass keys" pad={12}>
@@ -127,7 +130,7 @@ export default function FieldJournal({ page, open }) {
         <Line>Mill House · {lane.moved ? 'Occupied' : 'South road, west fork'}</Line>
         <Line>Sunroom · {state.meta.homestead?.expanded ? 'Built' : 'Available at home'}</Line>
       </FieldCard>
-      {complete && link('Home & garden','Furnish the house and host a visitor','homestead','bag')}
+      {complete && local && link('Home & garden','Furnish the house and host a visitor','homestead','bag')}
       {complete && <Line>East lane · Potting Shed, Beck’s Workshop, Finch’s Wagon and League Hall</Line>}
       {complete && link('Gym rooms','Check your training passes','clubhouse','grid',{tab:'Rooms'})}
     </>}

@@ -1,3 +1,4 @@
+import { onJourney, townChallenge } from '../data/travel';
 // Exercise challenge. Your active companion channels real exercises into
 // Resolve. Trail companions may tie a Kinship Knot with you after trust is built;
 // bad-habit obstacles are cleared. Rotate changes the Circle's lead.
@@ -136,8 +137,11 @@ function BattleRound({ params, onRelay }) {
     ...sceneSize, routeId: params.routeId, group: params.stageTone, trailMiles: params.trailViewport?.trailMiles,
   }) : null, [finaleAtTrailEnd, sceneSize, params.routeId, params.stageTone, params.trailViewport?.trailMiles]);
 
-  const [difficulty] = useState(() =>
-    trailBattleDifficulty(params.routeId, state.trails.progress[params.routeId]?.miles));
+  const [difficulty] = useState(() => {
+    const miles=state.trails.progress[params.routeId]?.miles;
+    const local=onJourney(state) && params.from==='route' && townChallenge(params.routeId,miles);
+    return local || trailBattleDifficulty(params.routeId,miles);
+  });
   const baseTarget = resolveTarget(params);
   const target = { ...baseTarget, hp: Math.round(baseTarget.hp * difficulty.resolveMult) };
   const foe = params.opponent || getCreature(target.targetId);
@@ -772,7 +776,7 @@ function BattleRound({ params, onRelay }) {
         />
         <StatusPlate
           name={wild.name}
-          level={params.hall || params.stoneGuard || drill || params.rowanStage ? params.level : undefined}
+          level={params.hall || params.stoneGuard || drill || params.rowanStage ? params.level : difficulty.level}
           resolveDuration={params.stoneGuard && !reduceMotion ? 560 : undefined}
           hp={wildHp}
           maxHp={target.hp}

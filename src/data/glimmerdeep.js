@@ -43,7 +43,7 @@ const rooms = {
     stone:[4,19], special:[18,15,'bell'],
   },
   alder:{
-    title:'Alder Reach', hint:'The town is taking shape. Post a letter or go south to the caves.',
+    title:'Alder Reach', hint:'Choose Town stops for trails and taxis. Post a letter by the gate or head south to the caves.',
     north:9, rows:[
       [],[],[],[],[],[],[],[],[],[10,14],[5,6,8,16,18,18],[4,18],[3,21],[3,21],[3,22],
       [3,22],[3,21],[5,20],[3,20],[3,20],[3,19],[3,18],[6,18],[6,18],[11,13],

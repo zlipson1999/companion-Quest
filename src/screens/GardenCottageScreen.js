@@ -90,6 +90,8 @@ export default function GardenCottageScreen({ params = {} }) {
       townResidents={mill || east ? neighbors.actors : rounds?.actors} residentAction={mill || east ? neighbors.action : rounds?.action}
       onResidentApproach={mill || east ? neighbors.approach : rounds?.approach}
       player={player} onMove={move}
+      menu={east && params.east==='leagueHall' ? [{label:'Town Hall · Travel desk',value:'station',sublabel:'save a stop or plan a journey'}] : []}
+      onSelect={item=>navigate(item.value)}
       place={east ? east.label : mill ? "Mill House" : "Garden Cottage"}
       objective={east ? (east.guide[0].stations[1].label + ' on the left · ' + (lane.planter===4 ? east.guide[0].stations[2].label + ' on the right' : errandHint(lane))) : inspected?.label || (mill ? lane.moved ? 'Learn Kit’s echo call at the workbench. Oren and Kit return at dusk.' : 'Open Kit’s chest for a cave melody. Meet Oren on the south road.'
         : lane.met?.beck && !lane.boards ? 'Check the potted fern on the lower left wall.' : 'Browse the field shelf, open the trail almanac, or sit with your companion.')}

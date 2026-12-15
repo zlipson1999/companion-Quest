@@ -23,11 +23,18 @@ export function episodeState(base, sample, chapter) {
     },
   };
 }
+export function previewState(base,sample) {
+  const seed=episodeState(base,sample,'free');
+  return {...seed,meta:{...seed.meta,travel:{town:'sunkist',chamber:previewScene()==='tunnel'?'tunnel':'lantern',north:true}}};
+}
 export function resumeChapter(state) {
   const { meta } = state;
   if (!meta.sunkistChapter) return null;
   if (!state.started) return state.playerGender ? 'homeIntro' : 'intro';
   if (!meta.sparDone) return 'gym';
   if (!meta.homeTourDone || meta.sunkistAtDoor) return 'rest';
-  return 'hub';
+  const trip=meta.travel;
+  if (trip?.chamber==='tunnel') return 'tunnel';
+  if (trip?.chamber || trip?.town==='alder') return 'caverns';
+  return trip?.town && trip.town!=='sunkist' ? 'station' : 'hub';
 }

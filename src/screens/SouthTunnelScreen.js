@@ -15,12 +15,12 @@ const stations = [{ heading:'South Tunnel', stations:[
 ] }];
 
 export default function SouthTunnelScreen() {
-  const { state } = useGame();
+  const { state, dispatch } = useGame();
   const companion = useCompanion();
   const { navigate } = useNav();
   const transition = useWorldTransition(room.visualId);
   const [lines, setLines] = useState(null);
-  const [player, setPlayer] = useState(() => recallSpot(room.id, room.spawn,
+  const [player, setPlayer] = useState(() => recallSpot(room.id, state.meta.travel?.north===false ? {x:4,y:2,facing:'down'} : room.spawn,
     p => isWalkable(room, p.x, p.y) && tileAt(room, p.x, p.y) !== 'X'));
   const current = useRef(player);
   const move = dir => {
@@ -39,6 +39,7 @@ export default function SouthTunnelScreen() {
         transition.schedule(() => {
           forgetSpot('caverns');
           rememberSpot(room.id, {x:4,y:2,facing:'down'});
+          dispatch({type:'TRAVEL_STEP',payload:{id:'lantern'}});
           navigate('caverns');
         }, 140);
       }
@@ -50,6 +51,7 @@ export default function SouthTunnelScreen() {
       transition.schedule(() => {
         forgetSpot(room.id);
         rememberSpot('hub', LANE_MAP.anchors.fromTunnel);
+        dispatch({type:'TRAVEL_STEP',payload:{id:'sunkist'}});
         navigate('hub');
       }, 135);
       return false;

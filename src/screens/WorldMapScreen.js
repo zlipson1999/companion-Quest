@@ -1,3 +1,4 @@
+import { localTrail, onJourney, trailHint, whereabouts } from '../data/travel';
 // World Map / Region Journey.
 //
 // The world now reads as one sequential journey: clear trails inside a region,
@@ -170,7 +171,7 @@ function WorldView({ trails, currentRegionId, onOpenRegion }) {
   );
 }
 
-function RegionView({ region, trails, dex, currentTrailId, onPickTrail, onBack }) {
+function RegionView({ state, region, trails, dex, currentTrailId, onPickTrail, onBack }) {
   const status = regionStatus(region, trails);
   const ids = trailIdsOf(region);
   const badgeEarned = regionBadgeEarned(trails, region.id);
@@ -219,7 +220,7 @@ function RegionView({ region, trails, dex, currentTrailId, onPickTrail, onBack }
       <FieldCard tone="paper" title="Trails" style={{ marginTop: space.sm }}>
         {ids.map((tid) => {
           const route = getRoute(tid);
-          const unlocked = isTrailUnlocked(tid, trails);
+          const unlocked = localTrail(state,tid);
           const prog = trails.progress[tid] || { miles: 0, reps: 0, pin: false };
           const active = tid === currentTrailId;
           const gate = trailGateRoute(tid);
@@ -233,7 +234,7 @@ function RegionView({ region, trails, dex, currentTrailId, onPickTrail, onBack }
             <TrailAction
               key={tid}
               label={route.name}
-              sublabel={sub}
+              sublabel={onJourney(state) ? trailHint(state,tid)+(unlocked?' · '+sub:'') : sub}
               tone={active ? 'primary' : unlocked ? 'paper' : 'quiet'}
               selected={active}
               disabled={!unlocked}
@@ -265,7 +266,7 @@ export default function WorldMapScreen({ params = {} }) {
     : 'Choose a region. Regional badges open the next gate.';
 
   const pickTrail = (tid) => {
-    if (!isTrailUnlocked(tid, trails)) return;
+    if (!localTrail(state,tid)) return;
     playSfx('confirm');
     dispatch({ type: 'SET_TRAIL', payload: { routeId: tid } });
     navigate('route', { from: 'world' });
@@ -275,8 +276,10 @@ export default function WorldMapScreen({ params = {} }) {
     <Screen style={{ padding: space.md }}>
       <ObjectiveRibbon place={region ? region.name : 'World Map'} objective={objective} tone={region && region.id === 'redmesa' ? 'ember' : 'grove'} />
       <ScrollView showsVerticalScrollIndicator={false} style={{ marginTop: space.md }}>
+        {onJourney(state) && !whereabouts(state).chamber && <TrailAction label={whereabouts(state).town.name+' · Town stops'}
+          tone="accent" sublabel="See local trails and roads" onPress={()=>navigate('station')} style={{marginBottom:12}}/>}
         {region ? (
-          <RegionView region={region} trails={trails} dex={state.dex} currentTrailId={trails.activeId} onPickTrail={pickTrail} onBack={() => setFocus(null)} />
+          <RegionView state={state} region={region} trails={trails} dex={state.dex} currentTrailId={trails.activeId} onPickTrail={pickTrail} onBack={() => setFocus(null)} />
         ) : (
           <WorldView trails={trails} currentRegionId={currentRegionId} onOpenRegion={(id) => setFocus(id)} />
         )}

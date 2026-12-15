@@ -1,3 +1,4 @@
+import { localTrail, onJourney, trailTown, whereabouts } from '../data/travel';
 // Route 1. Real distance moves you: steps become miles (or GPS on a run), your
 // character advances, milestones drop items, and trail markers reveal
 // encounters — companions to meet and bad habits to work through.
@@ -22,7 +23,6 @@ import { encourageLine } from '../data/personality';
 import {
   ROUTES,
   getRoute,
-  isTrailUnlocked,
   isRegionalWarden,
   trailOf,
   trailReady,
@@ -70,7 +70,9 @@ export default function RouteScreen({ params = {} }) {
   const atTrailEnd = endpointState !== 'walking';
   const [visuallyArrived, setVisuallyArrived] = useState(atTrailEnd);
   const nextTrail = ROUTES[ROUTES.findIndex((item) => item.id === route.id) + 1];
-  const nextTrailUnlocked = nextTrail && isTrailUnlocked(nextTrail.id, state.trails);
+  const localTown = onJourney(state) ? whereabouts(state).town : null;
+  const nextTrailUnlocked = nextTrail && localTrail(state,nextTrail.id);
+  const nextStop = localTown && nextTrail && trailTown(nextTrail.id)!==localTown ? trailTown(nextTrail.id) : null;
 
   const onWeb = Platform.OS === 'web';
   const practice = isPracticeMode();
@@ -280,7 +282,7 @@ export default function RouteScreen({ params = {} }) {
     encThreshRef.current * encounterMeterScale(companion.creature, sceneEncounterContext)
   ) : null;
   const endpointMessage = endpointState === 'cleared'
-    ? nextTrailUnlocked ? `Trail cleared. ${nextTrail.name} is ready when you are.` : 'Trail cleared. You have reached the final clearing.'
+    ? nextTrailUnlocked ? `Trail cleared. ${nextTrail.name} is ready when you are.` : nextStop ? 'Trail cleared. Visit '+nextStop.name+' for '+nextTrail.name+'.' : 'Trail cleared. You have reached the final clearing.'
     : ready ? `You have reached the trail's end. The ${gateTitle} is waiting in the clearing.`
       : `You have reached the trail's end. Explore the clearing for challenges: ${Math.max(0, route.reps - progress.reps)} more reps to meet the ${gateTitle}.`;
   const visibleMessage = atTrailEnd && !busyRef.current
@@ -336,11 +338,12 @@ export default function RouteScreen({ params = {} }) {
     }
 
     forgetSpot('route:session');
-    navigate('hub', { entry: 'trail' });
+    if (localTown && localTown.id!=='sunkist') navigate('station');
+    else navigate('hub', { entry: 'trail' });
   };
 
   const pickTrail = (id) => {
-    if (!isTrailUnlocked(id, state.trails)) return;
+    if (!localTrail(state,id)) return;
     pendingEncounter.current = null;
     setApproachingEncounter(false);
     if (encTimer.current) { clearTimeout(encTimer.current); encTimer.current = null; }
@@ -604,7 +607,7 @@ export default function RouteScreen({ params = {} }) {
             ) : progress.pin ? (
               <View style={{ justifyContent: 'center', paddingVertical: 4, paddingHorizontal: wide ? 14 : 0 }}>
                 <PixelText size="tiny" color={palette.secondary} align="center">
-                  {regionalWarden ? `${route.pinName} earned · next region open` : 'Trail cleared · next trail open'}
+                  {nextStop ? 'Next stop · '+nextStop.name : regionalWarden ? `${route.pinName} earned · next region open` : 'Trail cleared · next trail open'}
                 </PixelText>
               </View>
             ) : null}
@@ -637,8 +640,8 @@ export default function RouteScreen({ params = {} }) {
               <View style={{ marginTop: 16 }}>{stepPanel}</View>
               <PixelText size="small" color={palette.secondary} style={{ marginTop: 5, marginBottom: 10, fontWeight: '700' }}>Choose a trail</PixelText>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7 }}>
-                {ROUTES.map((r) => {
-                  const unlocked = isTrailUnlocked(r.id, state.trails);
+                {ROUTES.filter(r=>!localTown || localTown.trails.includes(r.id)).map((r) => {
+                  const unlocked = localTrail(state,r.id);
                   const active = r.id === route.id;
                   return (
                     <PixelButton key={r.id} label={r.name} tone={active ? 'gold' : 'dark'} size="small"
@@ -650,7 +653,7 @@ export default function RouteScreen({ params = {} }) {
             </ScrollView>
             <TrailAction
               label={endingSession ? 'Saving trail progress...' : 'End Trail Session & Save'}
-              sublabel={`Keep partial miles and challenge progress · return to ${PLACE_LABELS.hub}`}
+              sublabel={`Keep partial miles and challenge progress · return to ${localTown?.name || PLACE_LABELS.hub}`}
               tone="primary"
               disabled={endingSession}
               onPress={endTrailSession}

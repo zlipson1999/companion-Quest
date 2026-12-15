@@ -163,6 +163,14 @@ export default function BagScreen({ onClose } = {}) {
 
   const renderPhone = () => (
     <>
+      {field && state.meta.townTourDone && <FieldCard tone="paper" title="Lane Taxi"
+        caption={state.meta.travel?.chamber ? 'No pickup underground. Walk out to Sunkist Lane or Alder Reach.' : 'Call from a town. Drivers can reach any stop you have visited on this side of the caves.'}
+        style={{marginBottom:space.sm}}>
+        <PixelButton label="Call a taxi" tone="gold" disabled={!!state.meta.travel?.chamber}
+          onPress={()=>navigate('taxi')}/>
+        {!state.meta.travel?.chamber && <PixelButton label="Town stops & save point" size="small" tone="plain"
+          style={{marginTop:8}} onPress={()=>navigate('station')}/>}
+      </FieldCard>}
       <FieldCard tone="ink" pad={12} style={{ marginBottom: space.sm }}>
         <PixelText size="body" color={palette.secondary}>Personal Tracker</PixelText>
         <PixelText size="tiny" color={palette.windowFill} style={{ marginTop: 4, lineHeight: 13 }}>
@@ -473,11 +481,11 @@ export default function BagScreen({ onClose } = {}) {
   };
 
   const renderPocket = () => {
+    if (pocket === 'phone') return renderPhone();
     if (field && pocket === 'front') return renderFood();
     if (field && pocket === 'badges') return <><FieldJournal page="badges" />{renderBadges()}</>;
     if (field && FIELD_POCKETS.some(p => p.id === pocket)) return <FieldJournal page={pocket}
       open={id => switchPocket(POCKETS.find(p => p.id === id))} />;
-    if (pocket === 'phone') return renderPhone();
     if (pocket === 'badges') return renderBadges();
     if (pocket === 'gear') return renderGear();
     if (pocket === 'food') return renderFood();
@@ -520,7 +528,7 @@ export default function BagScreen({ onClose } = {}) {
         <View style={{ flexDirection: wide && !shortLandscape ? 'column' : 'row', flexWrap: wide && !shortLandscape ? 'nowrap' : 'wrap', margin: -2 }}>
           {(field ? FIELD_POCKETS : POCKETS).map((entry) => <View key={entry.id} style={{ width: wide && !shortLandscape ? '100%' : `${100 / (field && !shortLandscape ? 3 : pocketColumns)}%`, padding: 2 }}>
             <BackpackPocket stitch={field?entry.id:null} label={entry.label} shortLabel={shortLandscape ? entry.railLabel : entry.shortLabel} sublabel={entry.sub} icon={entry.icon} spriteKey={entry.sprite}
-              compact={!wide || shortLandscape} stacked={shortLandscape} selected={entry.id === pocket || (field && (pocket === 'phone' ? entry.id === 'training' : POCKETS.some(p => p.id === pocket) && pocket !== 'badges' && entry.id === 'main'))} onPress={() => switchPocket(entry)} />
+              compact={!wide || shortLandscape} stacked={shortLandscape} selected={entry.id === pocket || (field && (pocket !== 'phone' && POCKETS.some(p => p.id === pocket) && pocket !== 'badges' && entry.id === 'main'))} onPress={() => switchPocket(entry)} />
           </View>)}
         </View>
         {wide && !shortLandscape && companion ? <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: packColors.brassDark, paddingTop: 10 }}>
@@ -548,7 +556,7 @@ export default function BagScreen({ onClose } = {}) {
       <ScrollView ref={scrollRef} key={pocket} showsVerticalScrollIndicator contentContainerStyle={{ padding: shortLandscape ? 10 : wide ? 16 : 10, paddingBottom: shortLandscape ? 10 : 16 }} style={{ flex: 1 }}>
         {field ? <PageTurn name={pocket}>
           {!FIELD_POCKETS.some(p => p.id === pocket) && <PixelButton size="small" tone="gold" label="Back to compartments"
-            style={{ marginBottom: 10 }} onPress={() => switchPocket(FIELD_POCKETS[pocket === 'phone' ? 4 : 1])} />}
+            style={{ marginBottom: 10 }} onPress={() => switchPocket(FIELD_POCKETS[1])} />}
           {renderPocket()}
         </PageTurn> : renderPocket()}
       </ScrollView>

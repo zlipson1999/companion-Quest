@@ -1006,7 +1006,8 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   }
   assert.equal(scene(mine).map.visualId,'lantern');
   for(let i=0;i<3;i++) through();
-  assert.equal(mine.dispatches.at(-1).payload.id,'cross');
+  assert.equal(mine.dispatches.at(-2).payload.id,'cross');
+  assert.equal(mine.dispatches.at(-1).payload.id,'alder');
   mine.walk(scene(mine).map.north);
   assert.match(scene(mine).dialogue.props.lines[0].text,/NOT OPEN YET/);
   assert.equal(scene(mine).player.y,10);

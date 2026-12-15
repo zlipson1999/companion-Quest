@@ -1,3 +1,4 @@
+import * as towns from '../src/data/travel.js';
 // Exercise the actual RouteScreen's contract with the finite world. The view
 // may stop at a clearing; it must never fabricate completion or stop accepted
 // real activity from reaching the existing distance/reward pipeline.
@@ -94,6 +95,7 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
     './navContext': { useNav: () => ({ navigate: (name, params) => navigations.push({ name, params }), toBattle: (battle) => battles.push(battle) }), PLACE_LABELS: { hub: 'Town' } },
     '../audio': { playSfx: () => {} },
     '../data/route': pacing,
+    '../data/travel': towns,
     '../data/trailMotion': travel,
     '../data/trailSections': sections,
     '../data/routes': routes,

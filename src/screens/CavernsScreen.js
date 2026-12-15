@@ -10,8 +10,11 @@ import { useNav } from './navContext';
 import useWorldTransition from '../state/useWorldTransition';
 import { forgetSpot, recallSpot, rememberSpot } from './placeMemory';
 
-function initialPosition() {
-  return recallSpot('caverns', arrival(CAVERNS.lantern,true), ({area,x,y}) =>
+function initialPosition(trip) {
+  const savedArea=trip?.chamber || (trip?.town==='alder' ? 'alder' : null);
+  const start=Object.hasOwn(CAVERNS,savedArea) ? CAVERNS[savedArea] : CAVERNS.lantern;
+  return recallSpot('caverns',arrival(start,start.visualId==='alder' || trip?.north!==false), ({area,x,y}) =>
+    (!savedArea || savedArea===area) &&
     Object.hasOwn(CAVERNS,area) && isWalkable(CAVERNS[area],x,y) && tileAt(CAVERNS[area],x,y) !== 'X');
 }
 
@@ -19,7 +22,7 @@ export default function CavernsScreen() {
   const {state,dispatch} = useGame();
   const companion = useCompanion();
   const {navigate,toBattle} = useNav();
-  const [player,setPlayer] = useState(initialPosition);
+  const [player,setPlayer] = useState(()=>initialPosition(state.meta.travel));
   const [lines,setLines] = useState(null);
   const current = useRef(player);
   const room = CAVERNS[player.area];
@@ -37,12 +40,14 @@ export default function CavernsScreen() {
       const next = up ? room.after : room.before;
       if (!next) {
         record('leave');
+        dispatch({type:'TRAVEL_STEP',payload:{id:'tunnel'}});
         forgetSpot('caverns');
         rememberSpot('tunnel',{x:4,y:2,facing:'down'});
         navigate('tunnel');
         return;
       }
       if (next === 'alder') record('cross');
+      dispatch({type:'TRAVEL_STEP',payload:{id:next}});
       stand(arrival(CAVERNS[next],up));
     },140);
   }
@@ -57,7 +62,7 @@ export default function CavernsScreen() {
     if (!thing) return;
     const {kind,label} = thing;
     const speak = text => setLines([{speaker:label,text}]);
-    if (kind==='gate') return speak('NOT OPEN YET. The first houses are up. The town opens in a future chapter. You can post mail here or take the road south.');
+    if (kind==='gate') return speak('NOT OPEN YET. The first houses are up. Choose Town stops for the coastal trails and the road east. The caves lie south.');
     if (kind==='bell') {
       if (!book.song) return speak('Three marks on the brass. “Play Kit’s tune.” Look inside Mill House on Sunkist Lane.');
       return encounter('whistlet');
@@ -93,6 +98,8 @@ export default function CavernsScreen() {
       : room.hint;
   const title=room.title + (room.after ? ' · '+surveyCount(book)+'/3' : '');
   return <WorldScreen key={room.visualId} map={room} place={title} player={player} onMove={move}
+    menu={room.visualId==='alder' ? [{label:'Town stops',value:'station',sublabel:'coastal trails, roads and save point'}] : []}
+    onSelect={item=>navigate(item.value)}
     objective={objective} stationGuide={room.stations} showControl={!lines}
     dialogue={lines ? <DialogueBox lines={lines} onComplete={()=>setLines(null)}/> : null}
     status={<CompanionStatus companion={companion} stats={state.stats}/>} />;

@@ -12,6 +12,8 @@ export const PLACE_LABELS = {
   cottage: 'Garden Cottage',
   tunnel: 'South Tunnel',
   caverns: 'Glimmerdeep',
+  station: 'the road stop',
+  taxi: 'the taxi stand',
   route: 'the trails',
   world: 'the world map',
 };

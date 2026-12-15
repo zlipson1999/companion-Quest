@@ -1,11 +1,29 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V15 Glimmerdeep**
+**December 15, 2026 · V16 Town stops**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
 
+## V16 · Town stops and Lane Taxi
+
+After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk at League Hall. **Save this stop** marks a town and the currently selected local trail. End a trail session to keep partial progress. Open **Bag → Phone → Call a taxi** for the saved stop, a visited town, or the road home. Your first visit is on foot. The station cards are trailheads for future settlements. The streets beyond the Alder Reach gate are still under construction.
+
+| Road | Stop | Local trails | First visit |
+| --- | --- | --- | --- |
+| West | Sunkist Lane | Maple, Cairn, Gale | Home |
+| West | Pinecross | Canopy, Rill, Ember | Clear Gale Reach, then walk from Sunkist Lane |
+| East | Alder Reach | Saltglass, Blackwave, Suncrack, Glassfire | Cross Glimmerdeep on foot. Clear Ember Grade to start Saltglass Strand. |
+| East | Fenlight | Silver Reed, Petalwater, Needle-Snow, Iceflower | Clear Glassfire Descent |
+| East | Coppervale | Echo Rail, Steamstone, Cometgrass, Grainwheel | Clear Iceflower Circuit |
+| East | Amberwick | Honeyfall, Cindergrass, Static Ridge, Heartstone | Clear Grainwheel Road |
+| East | Ringhaven | Rootwater, Giant Step, Ringwood, Bubble Archway | Clear Heartstone Walk |
+
+Each local trail still requires the previous Keeper or Warden. The next town adds one challenge rep to the base move, up to six extra at Ringhaven. Opponent levels, Resolve and counter strength rise with trail progress. The player's chosen training pace and rotating move list still apply.
+
+From Ringhaven, **Go home** offers a ride to Alder Reach. Walk south through Windrise Steps, Mirror Lake and Lantern Hollow. Leave South Tunnel for Sunkist Lane. To return, walk north through the same rooms, then call again from Alder Reach. The saved destination survives both transfers. Drivers never enter caves. Training distance changes only on the trails, never in a cab or on the road.
+
 ## V15 · Glimmerdeep Caves
 
-After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then enter the dark opening. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
+After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then follow the cobbles past the blue crystals to the top edge. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
 
 Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. The yellow tape marks the future town boundary. Turn south to retrace the whole trip.
 
