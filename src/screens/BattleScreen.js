@@ -1,3 +1,6 @@
+import {choreography,forecast} from '../data/duels';
+import {Technique,ArrivalBand} from '../components/DuelArt';
+import {bondArts} from '../data/bondArts';
 import { onJourney, townChallenge } from '../data/travel';
 // Exercise challenge. Your active companion channels real exercises into
 // Resolve. Trail companions may tie a Kinship Knot with you after trust is built;
@@ -123,6 +126,7 @@ function BattleRound({ params, onRelay }) {
   const rotating = !!state.meta.sunkistChapter && !params.sparIntro;
   const [postures, setPostures] = useState({});
   const stance = postures[party.activeIndex] || FRESH_TACTICS;
+  const [fx,setFx]=useState(null);
   const [sparks, setSparks] = useState(null);
   const pace = PACES.find(([id]) => id === companion?.movePace) || PACES[0];
   const windowSize = useWindowDimensions();
@@ -145,11 +149,11 @@ function BattleRound({ params, onRelay }) {
   const baseTarget = resolveTarget(params);
   const target = { ...baseTarget, hp: Math.round(baseTarget.hp * difficulty.resolveMult) };
   const foe = params.opponent || getCreature(target.targetId);
-  const wild = params.hall ? {...foe,name:HALL_PATHS[params.path]?.hound || 'Cairn'}
+  const wild = params.alias ? {...foe,name:params.alias} : params.hall ? {...foe,name:HALL_PATHS[params.path]?.hound || 'Cairn'}
     : params.trainer === 'Rowan' || params.sparIntro || drill || params.rowanStage
       ? { ...foe, name: ({ cairnhound: 'Shale', monolithound: 'Cairn' })[foe.id] || foe.name }
       : foe;
-  const returnTo = params.from === 'caverns' ? 'caverns' : params.from === 'route' ? 'route' : params.from === 'gym' ? 'gym' : 'hub';
+  const returnTo = params.from==='story' ? 'story' : params.from==='district' ? 'district' : params.from === 'caverns' ? 'caverns' : params.from === 'route' ? 'route' : params.from === 'gym' ? 'gym' : 'hub';
   const knots = state.bag.knot || 0;
   const teamFull = party.members.length >= 6;
 
@@ -161,6 +165,8 @@ function BattleRound({ params, onRelay }) {
   // Steady Cord / Trail Spark's "first"), hits taken (Morning Dew's "first"),
   // and the once-per-battle triggers.
   const charmRef = useRef({ moves: 0, hits: 0, secondWind: false, balanceRoot: false });
+  const turn=forecast(params,charmRef.current.moves);
+  const match=choice=>!!turn && turn.art===choice.art;
 
   // Fuelseed / Restleaf arrive already part-recovered; the intro says so.
   const arrival = companion
@@ -174,6 +180,8 @@ function BattleRound({ params, onRelay }) {
     if (!companion) {
       return [{ speaker: 'Narration', text: 'Meet Coach Maple in the gym — then the trail has someone to stand with you.' }];
     }
+    if(params.duel)return [{speaker:params.trainer,text:params.opening}];
+    if (params.guardian) return [{speaker:'Amber Vault',text:params.opening}];
     if (params.hall) return [{speaker:params.trainer,text:params.opening}];
     if (params.rowanStage) return [{ speaker: 'Rowan', text: params.rowanStage === 'mid'
       ? 'Same floor. Same two friends. Shale and I have been waiting for this rematch.'
@@ -322,7 +330,8 @@ function BattleRound({ params, onRelay }) {
     }
   };
 
-  const wildCounter = () => (params.hall && params.path==='power' ? 8 : 4) + Math.floor(target.hp / 15) + Math.floor(Math.random() * 4) + difficulty.counterBonus;
+  const gifts=bondArts(companion,rotating && !drill);
+  const wildCounter = () => Math.max(1,(params.hall && params.path==='power' ? 8 : 4) + Math.floor(target.hp / 15) + Math.floor(Math.random() * 4) + difficulty.counterBonus + (turn?.force||0) - (charmRef.current.hits===0?gifts.shield:0));
 
   const startMove = (moveId) => {
     const move = getMove(moveId);
@@ -342,7 +351,7 @@ function BattleRound({ params, onRelay }) {
       moveIndex: charmRef.current.moves,
       bond: companion.bond,
     });
-    const hit = Math.round(base * mult);
+    const hit = Math.round(base * mult)+(charmRef.current.moves===0?gifts.strike:0)+(match(move)?8:0);
     if (params.hall && params.path==='guard') return Math.max(1,hit-3);
     if (params.hall && params.path==='swift' && charmRef.current.moves%3===2) return Math.max(1,Math.ceil(hit/2));
     return Math.max(1, hit);
@@ -371,6 +380,7 @@ function BattleRound({ params, onRelay }) {
     const scripted = !!params.sparIntro;
     const dmg = scripted ? sparDamage(power, wildHp, params.stoneGuard) : power;
     const newWildHp = Math.max(0, wildHp - dmg);
+    setFx({...choreography(move,params.stageTone),key:charmRef.current.moves,answer:newWildHp>0,guard:match(move)||['Core','Agility'].includes(move.art)});
     if (rotating) settledAt.current = Date.now() + (newWildHp ? 810 : move.skill.rank >= 4 ? 1200 : 440);
     // Hydration Bead pays its sip the moment the movement is done — before
     // any counter lands, and before a victory is banked.
@@ -382,6 +392,7 @@ function BattleRound({ params, onRelay }) {
     const hitText = plan ? [
       move.name + (plan.critical ? ' crit!' : '!') + ' −' + dmg + ' Resolve.',
       sipped > companionHp ? '+' + (sipped - companionHp) + ' recovered.' : '',
+      match(move)?turn.name+' read! +8 power and up to 4 blocked.':'',
       stanceText(plan.next),
       move.source === 'signature' && field ? field[1] : '',
     ].filter(Boolean).join(' ') : '';
@@ -458,7 +469,7 @@ function BattleRound({ params, onRelay }) {
             bond: target.bond,
             targetId: target.targetId,
             companionHp: standingHp,
-            spar: !!(params.opponent || params.sparIntro || (params.trainerBattle && !params.warden)),
+            spar: !!(params.opponent || params.sparIntro || (params.trainerBattle && !params.warden && !params.duel)),
             warden: !!params.warden,
             regionalWarden: !!params.regionalWarden,
             routeId: params.routeId,
@@ -472,6 +483,12 @@ function BattleRound({ params, onRelay }) {
             ? ['Remember that first morning? You couldn’t even get Shale to take a step back.', 'Look at you now.']
             : ['I felt the floor move. You two beat Shale!', 'When you clear four trails, meet my whole team here.'];
           say([...words.map((text) => ({ speaker: 'Rowan', text })), ...extras], () => runLevelEvolveThen(beforeLevel, afterXp, finish));
+        } else if(params.duel){
+          dispatch({type:params.from==='story'?'STORY_WIN':'DUEL_WIN',payload:{id:params.duel,foe:target.targetId}});
+          say([{speaker:params.trainer,text:params.after},...extras],()=>runLevelEvolveThen(beforeLevel,afterXp,finish));
+        } else if (params.guardian) {
+          dispatch({type:'MINE_CLEAR',payload:{id:target.targetId}});
+          say([{speaker:'Amber Vault',text:params.after},...extras],()=>runLevelEvolveThen(beforeLevel,afterXp,finish));
         } else if (params.hall) {
           dispatch({type:'COMBAT_HALL',payload:{hall:params.hall}});
           say([{speaker:params.trainer,text:params.after},...extras],()=>runLevelEvolveThen(beforeLevel,afterXp,finish));
@@ -499,7 +516,7 @@ function BattleRound({ params, onRelay }) {
     let charmNotes = [];
     if (!scripted) {
       const inc = charmIncoming(charmId, counter, charmRef.current.hits, charmName);
-      counter = counterAfter(plan, inc.dmg);
+      counter = Math.max(0,counterAfter(plan, inc.dmg)-(match(move)?4:0));
       charmRef.current.hits += 1;
       if (inc.note) charmNotes.push({ speaker: 'Narration', text: inc.note });
     }
@@ -562,7 +579,7 @@ function BattleRound({ params, onRelay }) {
     const shared = 1 - wildHp / target.hp;
     const standing = companionHp / companion.maxHp;
     const chance = clamp(
-      target.catchRate * (0.25 + 0.45 * shared + 0.3 * standing) + Math.min(0.15, companion.bond / 300),
+      target.catchRate * (0.25 + 0.45 * shared + 0.3 * standing) + Math.min(0.15, companion.bond / 300)+gifts.friend,
       0.05,
       0.95
     );
@@ -571,7 +588,7 @@ function BattleRound({ params, onRelay }) {
       const afterXp = companion.xp + target.xp;
       dispatch({ type: 'SET_HP', payload: { hp: companionHp } });
       dispatch({ type: 'GAIN_XP', payload: { amount: target.xp } });
-      dispatch({ type: 'CATCH', payload: { creatureId: target.targetId, xp: 60, bond: 5 } });
+      dispatch({ type: 'CATCH', payload: { creatureId: target.targetId, xp: 60, bond: 5, strain:params.strain, gem:params.gem, homeChamber:params.homeChamber } });
       playSfx('catch');
       say(catchSuccessLines(wild.name), () => runLevelEvolveThen(beforeLevel, afterXp, finish));
     } else {
@@ -748,7 +765,7 @@ function BattleRound({ params, onRelay }) {
   const keeperHeight = clearingFrame?.keeper.height ?? keeperSize * (illustratedArtFor(keeperSprite)?.aspect || HUMAN_WORLD_ASPECT);
   const leftCenter = layout.ally.x;
   const rightCenter = layout.enemy.x;
-  const encounterLabel = params.hall ? 'Cedar shield · '+params.hall+'/4' : params.rowanStage ? (params.rowanStage === 'mid' ? 'Rowan’s rematch' : 'League final · ' + (params.bout + 1) + '/3') : params.warden ? (params.regionalWarden ? 'Warden challenge' : 'Keeper challenge')
+  const encounterLabel = params.duel ? params.trainer : params.hall ? 'Cedar shield · '+params.hall+'/4' : params.rowanStage ? (params.rowanStage === 'mid' ? 'Rowan’s rematch' : 'League final · ' + (params.bout + 1) + '/3') : params.warden ? (params.regionalWarden ? 'Warden challenge' : 'Keeper challenge')
     : params.opponent || params.trainerBattle ? 'Training together'
       : target.isCompanion ? 'A new companion' : 'Trail challenge';
   const cardStyle = (position) => ({
@@ -776,11 +793,11 @@ function BattleRound({ params, onRelay }) {
         />
         <StatusPlate
           name={wild.name}
-          level={params.hall || params.stoneGuard || drill || params.rowanStage ? params.level : difficulty.level}
+          level={params.hall || params.duel || params.guardian || params.stoneGuard || drill || params.rowanStage ? params.level : difficulty.level}
           resolveDuration={params.stoneGuard && !reduceMotion ? 560 : undefined}
           hp={wildHp}
           maxHp={target.hp}
-          tag={params.rowanStage ? 'Rowan · ' + (params.bout + 1) + '/' + params.lineup.length : params.stoneGuard || drill ? 'Rowan’s partner' : params.trainer ? (spacious ? `${params.trainer}'s` : 'rival') : params.opponent ? 'sparring' : target.isCompanion ? 'wild' : isGrownForm(wild.id) ? 'grown' : 'obstacle'}
+          tag={params.guardian?'guardian':params.strain?'rare':params.rowanStage ? 'Rowan · ' + (params.bout + 1) + '/' + params.lineup.length : params.stoneGuard || drill ? 'Rowan’s partner' : params.trainer ? (spacious ? `${params.trainer}'s` : 'rival') : params.opponent ? 'sparring' : target.isCompanion ? 'wild' : isGrownForm(wild.id) ? 'grown' : 'obstacle'}
           tagColor={target.isCompanion ? palette.hpHigh : palette.danger}
           showNumbers
           compact={compactStatus}
@@ -808,9 +825,11 @@ function BattleRound({ params, onRelay }) {
           </HudPanel>
         ) : null}
 
+        {fx && <Technique key={fx.key} fx={fx} layout={layout}/>}
+        {!clearingFrame && !fx && <ArrivalBand title={params.trainer||encounterLabel} detail={wild.name} kit={params.trainer ? keeperSprite : null}/>}
         {!clearingFrame ? statusPlates : null}
 
-        {params.warden && params.trainer ? (
+        {(params.warden || params.duel) && params.trainer ? (
           <View style={{ position: 'absolute',
             left: clearingFrame ? clearingFrame.keeper.x - keeperSize / 2 : Math.min(sceneSize.width - keeperSize - 12, rightCenter + enemySize * 0.4),
             top: clearingFrame ? clearingFrame.keeper.feet - keeperHeight : Math.max(6, layout.enemy.feet - keeperHeight - 14),
@@ -897,7 +916,7 @@ function BattleRound({ params, onRelay }) {
     bottom = (
       <View style={{ padding: space.md }}>
         <PixelText size="tiny" color={palette.windowTextDim} style={{ marginBottom: 6 }}>
-          {rotating ? stanceText(stance) || 'Pick a technique. All four rotate after a hit.' : isSunkistReview() ? 'Choose a move to practice with your companion.' : 'Choose a move — then do it for real!'}
+          {turn ? turn.hint : rotating ? stanceText(stance) || 'Pick a technique. All four rotate after a hit.' : isSunkistReview() ? 'Choose a move to practice with your companion.' : 'Choose a move — then do it for real!'}
         </PixelText>
         <Menu
           tone="cream"

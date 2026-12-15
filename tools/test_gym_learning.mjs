@@ -1,3 +1,5 @@
+import * as buddy from '../src/state/buddyReducer.js';
+import * as bond from '../src/data/bondArts.js';
 // Run with node --import ./tools/register-esm.mjs tools/test_gym_learning.mjs
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -59,6 +61,7 @@ function mount(name, params, save = state) {
     },
   };
   const imports = {
+    '../state/buddyReducer':buddy, '../data/bondArts':bond, '../components/LivingMotion':{LifePose:'LifePose'},
     react, 'react-native': {}, '../components': {}, '../theme': { space: {}, palette: {} },
     '../state': { useGame: () => ({ state: save, dispatch: (action) => actions.push(action) }),
       useCompanion: () => save.party[save.activeIndex], useRecovery: () => ({}) },

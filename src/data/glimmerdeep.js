@@ -43,7 +43,7 @@ const rooms = {
     stone:[4,19], special:[18,15,'bell'],
   },
   alder:{
-    title:'Alder Reach', hint:'Choose Town stops for trails and taxis. Post a letter by the gate or head south to the caves.',
+    title:'Alder Reach', hint:'Walk north into Alder Reach, post a letter or head south to the caves.',
     north:9, rows:[
       [],[],[],[],[],[],[],[],[],[10,14],[5,6,8,16,18,18],[4,18],[3,21],[3,21],[3,22],
       [3,22],[3,21],[5,20],[3,20],[3,20],[3,19],[3,18],[6,18],[6,18],[11,13],
@@ -55,7 +55,7 @@ const services = {
   bell:['Echo bell','Sound the bell'],
   cache:['Survey chest','Search chest'],
   postbox:['Alder Reach postbox','Check postbox'],
-  gate:['Alder Reach · Town gate','Read notice'],
+  gate:['Alder Reach · Town gate','Enter town'],
 };
 function buildRoom(id, number) {
   const plan = rooms[id];
@@ -121,4 +121,89 @@ export function caveBattle(room, key) {
   const creature = getCreature(id);
   return { ...WILD_COMPANIONS[id], creatureId:id, isCompanion:!!creature.catchable,
     catchRate:creature.catchRate, stageTone:room.tone, from:'caverns' };
+}
+
+// Old miners used the plates as a counterweight. Both weights must sit
+// on their seats together. The crank always restores a solvable layout.
+export const plates=[[8,10],[16,10]];
+const original=[[8,14],[16,14]];
+export const seated=([x,y])=>plates.some(([a,b])=>a===x&&b===y);
+export const weights=book=>book.weights || original;
+export const balanced=book=>weights(book).every(seated);
+export const minePass=book=>!!(book.guardian && book.crossed);
+export function shove(book,{x,y,dx,dy}) {
+  const list=weights(book);
+  const i=list.findIndex(([a,b])=>a===x&&y===b);
+  if(i<0 || balanced(book) || Math.abs(dx)+Math.abs(dy)!==1 || !Number.isInteger(dx)) return null;
+  const a=x+dx,b=y+dy;
+  if(a<6 || a>18 || b<9 || b>17 || list.some(([col,row])=>a===col&&b===row))return null;
+  return list.map((p,j)=>j===i?[a,b]:p);
+}
+export function mineAction(state,{type,payload={}}) {
+  const {lane={},travel={}}=state.meta, book=lane.passage || {};
+  const patch=changes=>({...state,meta:{...state.meta,lane:{...lane,passage:{...book,...changes}}}});
+  if(type==='MINE_LIFT'){
+    if(!minePass(book) || !['lantern','windrise'].includes(travel.chamber))return state;
+    return {...state,meta:{...state.meta,travel:{...travel,chamber:travel.chamber==='lantern'?'windrise':'lantern'}}};
+  }
+  if(type==='MINE_DOOR'){
+    const inVault=travel.chamber==='vault';
+    if(!inVault && travel.chamber!=='lantern')return state;
+    return {...state,meta:{...state.meta,travel:{...travel,chamber:inVault?'lantern':'vault',north:true}}};
+  }
+  if(travel.chamber!=='vault')return state;
+  if(type==='MINE_PUSH'){
+    const next=shove(book,payload);
+    return next ? patch({weights:next}) : state;
+  }
+  if(type==='MINE_RESET' && !balanced(book))return patch({weights:original});
+  if(type==='MINE_CLEAR' && !book.guardian && balanced(book) && payload.id==='dolmenhold')return patch({guardian:true});
+  return state;
+}
+function attach(map,x,y,kind,label,verb,art,extra={}) {
+  const row=map.grid[y];
+  map.grid[y]=row.slice(0,x)+'W'+row.slice(x+1);
+  map.furnishings.push({x,y,name:kind,art,width:1,height:1,drawnSeparately:true,code:'W',interaction:{kind,label,verb,...extra}});
+}
+function guide(map,label,x,y,dir=1) {
+  map.stations[0].stations.push({label,at:{x,y},approach:{x,y:y+dir}});
+}
+attach(CAVERNS.lantern,12,15,'seam','Hollow seam','Listen to rock','geode');
+attach(CAVERNS.lantern,8,15,'log','Shift ledger','Read ledger','ledger');
+attach(CAVERNS.lantern,15,20,'lift','West ore car','Ride the rails','car');
+attach(CAVERNS.windrise,14,18,'lift','East ore car','Ride the rails','car');
+guide(CAVERNS.lantern,'Shift ledger',8,15);
+guide(CAVERNS.lantern,'West ore car',15,20);
+guide(CAVERNS.windrise,'East ore car',14,18);
+const vaultRows=[[],[],[],[],[],[9,15],[7,18],[5,20],[4,20],...[...Array(10)].map(()=>[3,21]),[4,20],[6,18],[9,15],[10,14],[10,14],[11,13]];
+export function vaultMap(book) {
+  const room={id:'caverns',visualId:'vault',title:'Amber Vault',cols:25,rows:25,
+    grid:vaultRows.map(([a,b])=>Array.from({length:25},(_,x)=>x>=a&&x<=b?'.':'W').join('')),
+    furnishings:[],interactions:{},stations:[{heading:'Old pump house',stations:[]}],
+    north:{x:12,y:5},south:{x:12,y:24},spawn:{x:12,y:22,facing:'up'},fromNorth:{x:12,y:7,facing:'down'}};
+  room.grid[24]='W'.repeat(11)+'XXX'+'W'.repeat(11);
+  room.furnishings.push({x:11,y:24,width:3,height:1,code:'X',name:'arch',interaction:{label:'Lantern Hollow',verb:'Leave vault',dir:'down',kind:'exit'}});
+  attach(room,12,5,'altar','Amber heart','Touch crystal',null);
+  attach(room,4,9,'crank','Counterweight winch','Reset boulders','winch');
+  attach(room,20,9,'history','Last shift','Read the last page','ledger');
+  for(const [x,y] of weights(book))attach(room,x,y,'weight','Ore boulder','Push boulder',seated([x,y])?'lit':'rock',{x,y});
+  guide(room,'Amber heart',12,5);guide(room,'Reset winch',4,9);guide(room,'Last shift',20,9);guide(room,'Lantern Hollow',12,24,-1);
+  room.hint=book.guardian?'The guardian sleeps. The ore cars run once you’ve reached Alder Reach.'
+    :balanced(book)?'Both plates are lit. Touch the amber heart between the falls.'
+    :'Stand below each boulder and push it north onto a brass plate. The west winch resets both.';
+  return room;
+}
+export const vaultGuardian={creatureId:'dolmenhold',from:'caverns',guardian:true,level:16,alias:'The Amber Keeper',
+  stageTone:'rocky',hp:178,xp:125,bond:18,catchRate:0,isCompanion:false,
+  opening:'The falls fall silent. A great shape unfolds from the rock and takes its place between you and the amber heart.',
+  after:'The Keeper rests its chin on your hand. The ore cars stir. Once you’ve reached Alder Reach, use either car to skip Mirror Lake.'};
+export const formations={
+  lantern:['rubblet','Cindervein','#ffb86c'], mirror:['facetel','Moonpearl','#8ceaf2'], windrise:['wispurr','Violetwind','#dcabff'],
+};
+export function cavernEncounter(room,key,random=Math.random){
+  if(!key && formations[room.visualId] && random()<.09){
+    const [id,strain,gem]=formations[room.visualId];
+    return {...caveBattle(room,id),strain,gem,alias:strain+' '+getCreature(id).name,homeChamber:room.visualId};
+  }
+  return caveBattle(room,key);
 }

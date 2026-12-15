@@ -1,3 +1,5 @@
+import {abilities,workoutMood,gaitOf} from '../data/bondArts';
+import PartnerMotion from '../components/PartnerMotion';
 import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Screen, PixelButton, PixelText, PixelSprite, FieldCard, InterfaceGlyph } from '../components';
@@ -51,9 +53,9 @@ export default function BuddyScreen({ params = {} }) {
           <Pressable accessibilityRole="button" accessibilityLabel={'Pet ' + creature.name} onPress={() => care('pet')}
             style={{ alignItems:'center', justifyContent:'flex-end', height:140, width:116 }}>
             <View style={{ backgroundColor:'#071c2177', position:'absolute', bottom:0, width:76, height:14, borderRadius:40 }} />
-            <LifePose pose={pose} s={86}>
+            <PartnerMotion member={member} s={86} pose={pose}><LifePose pose={pose} s={86}>
               <PixelSprite growthPath={member.growthPath} expression={pose} spriteKey={creature.sprite} size={111} bob={!pose} locomotion walking={pose === 'celebrate'} />
-            </LifePose>
+            </LifePose></PartnerMotion>
           </Pressable>
           <View style={{ flex:1 }}>
             <PixelText size="tiny" style={{ fontWeight:'bold', letterSpacing:1 }} color={tokens.accent}>LEVEL {member.level}</PixelText>
@@ -62,6 +64,12 @@ export default function BuddyScreen({ params = {} }) {
             <PixelText size="tiny" color={tokens.accent} style={top}>Favorite · {BUDDY_ACTIONS[trait.favorite].label}</PixelText>
           </View>
         </View>
+      </FieldCard>
+      <FieldCard tone="paper" title={gaitOf(member).name+' · Loves '+workoutMood(trait).favorite}
+        caption={creature.name+' '+gaitOf(member).line+'.'+(member.strain?' Rare form from '+member.homeChamber+'.':'')}>
+        {abilities.map(([n,name,detail])=><PixelText key={n} size="tiny" style={{marginTop:6}}>
+          {member.bond>=n?'◆ ':'Bond '+n+' · '}{name} · {detail}
+        </PixelText>)}
       </FieldCard>
       <View style={row}>
         {tabs.map((name) => <PixelButton key={name} label={name} size="small" style={small} tone={tab === name ? 'gold':'dark'} onPress={() => setTab(name)}/>)}

@@ -4,7 +4,8 @@ const review = typeof window !== 'undefined' && typeof document !== 'undefined' 
   (window.__CQ_SUNKIST__ === true || new URLSearchParams(window.location?.search || '').get('sunkist') === '1');
 export const isSunkistReview = () => review;
 const preview = review && new URLSearchParams(window.location?.search || '').get('cave');
-export const previewScene = () => preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
+const visit=review && new URLSearchParams(window.location?.search||'').get('visit');
+export const previewScene = () => visit==='story'?'story':['alder','pinecross'].includes(visit) ? 'district' : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
 export const isCavePreview = () => !!previewScene();
 
 export function episodeState(base, sample, chapter) {
@@ -25,6 +26,8 @@ export function episodeState(base, sample, chapter) {
 }
 export function previewState(base,sample) {
   const seed=episodeState(base,sample,'free');
+  if(previewScene()==='story')return seed;
+  if(previewScene()==='district')return {...seed,meta:{...seed.meta,travel:{town:visit,visited:{[visit]:true}}}};
   return {...seed,meta:{...seed.meta,travel:{town:'sunkist',chamber:previewScene()==='tunnel'?'tunnel':'lantern',north:true}}};
 }
 export function resumeChapter(state) {

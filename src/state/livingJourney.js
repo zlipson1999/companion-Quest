@@ -1,3 +1,7 @@
+import {chorusAction} from '../data/chorus';
+import {duelResult} from '../data/duels';
+import {districtAction} from '../data/districts';
+import { mineAction } from '../data/glimmerdeep';
 import { localTrail, onJourney, travelReducer } from '../data/travel';
 // The Sunkist chapter is a separate local save. Neither the guide clock,
 // correspondence nor any story reward may touch the normal journey.
@@ -14,7 +18,7 @@ import { getCreature } from '../data/creatures';
 const actions = [
   ['LANE_', laneReducer], ['COMBAT_', combatReducer], ['BUDDY_', buddyReducer],
   ['CLUB_', clubReducer], ['HOME_LIFE_', homeReducer], ['WILD_LIFE_', wildernessReducer],
-  ['POST_', postReducer], ['TRAVEL_', travelReducer],
+  ['POST_', postReducer], ['TRAVEL_', travelReducer], ['MINE_',mineAction], ['TOWN_',districtAction], ['DUEL_',duelResult], ['STORY_',chorusAction],
 ];
 const shops = {
   HOME_LIFE_: 'At home', LANE_: 'Sunkist Lane', CLUB_: 'Quest Fitness',

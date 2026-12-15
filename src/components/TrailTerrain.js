@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 // Vegetation and paths are authored together in nearby native-size terrain
 // planes. Only the ground at their shared edges blends; no encounter threshold
 // places a second grass picture over the trail or changes its scenery.
@@ -8,7 +9,7 @@ import { trailMapArtFor } from '../data/trailMaps';
 import { trailSectionArtFor } from '../data/trailSectionArt';
 import { visibleTrailSections } from '../data/trailSections';
 
-const pixelStyle = Platform.OS === 'web' ? { imageRendering: 'pixelated' } : undefined;
+const pixelStyle = pixelFinish(Platform.OS);
 
 function TrailLandscapeSection({ section, layout, frame }) {
   const id = 'trail-join-' + useId().replace(/[^a-zA-Z0-9]/g, '');

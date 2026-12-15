@@ -1,16 +1,19 @@
+import {pixelFinish,objectShadow} from '../data/artDirection';
+import {MineLight,MineObject} from './MineLight';
+import {plates} from '../data/glimmerdeep';
 import React, { memo } from 'react';
 import { Image, Platform, View } from 'react-native';
 import Svg, { Path, Ellipse, Defs, RadialGradient, Stop } from 'react-native-svg';
-import { GateTape } from './TunnelArt';
 
 const floors = {
+  vault: require('../../assets/handheld-world/glimmerdeep/vault.png'),
   lantern: require('../../assets/handheld-world/glimmerdeep/lantern.png'),
   mirror: require('../../assets/handheld-world/glimmerdeep/mirror.png'),
   windrise: require('../../assets/handheld-world/glimmerdeep/windrise.png'),
   alder: require('../../assets/handheld-world/glimmerdeep/alder.png'),
 };
 const pos=(left,top,width,height)=>({position:'absolute',left,top,width,height});
-const pixel=Platform.OS==='web'?{imageRendering:'pixelated'}:null;
+const pixel=pixelFinish(Platform.OS);
 const sheet=require('../../assets/handheld-world/glimmerdeep/objects.png');
 // Trim transparent margins with the viewport. The open chest keeps its
 // ground line and scale so the lid can lift without shifting the base.
@@ -38,17 +41,20 @@ function CaveObject({thing,s,area,book={}}) {
         </RadialGradient></Defs>
         <Ellipse cx="20" cy="24" rx="20" ry="20" fill={'url(#lens-'+area+')'}/>
       </>}
-      <Ellipse cx="20" cy="38" rx={span*10} ry="4" fill="#21142a" opacity=".5"/>
+
     </Svg>
+    <View style={[objectShadow(w*k,2*s,s),{left:s-w*k*.44}]}/>
     <View style={[pos(s-w*k/2,2*s-h*k,w*k,h*k),{overflow:'hidden'}]}>
       <Image source={sheet} fadeDuration={0} resizeMode="stretch" accessible={false}
-        style={pos(-x*k,-y*k,1254*k,1254*k)}/>
+        style={[pos(-x*k,-y*k,1254*k,1254*k),pixel]}/>
     </View>
   </View>;
 }
 function Marker({thing,s,area,book}) {
   const kind=thing.name;
-  if (kind==='gate') return <GateTape s={s}/>;
+  if (kind==='altar') return null;
+  if (thing.art) return <MineObject thing={thing} s={s}/>;
+  if (kind==='gate') return <MineObject thing={{x:10,y:9,art:'lantern'}} s={s}/>;
   if (kind==='arch') {
     const up=thing.interaction.dir==='up';
     return <Svg width={s} height={s*.65} style={pos(12*s,(thing.y+.1)*s,s,s*.65)}
@@ -62,10 +68,12 @@ function Marker({thing,s,area,book}) {
 
 // One stationary image and a handful of markers. Only the camera and actors
 // move on a step. Repaint this layer on room changes and survey progress.
-export default memo(function CavernArt({map,s,book}) {
+export default memo(function CavernArt({map,s,book,still}) {
   const area=map.visualId, side=map.cols*s;
   return <View pointerEvents="none" style={[pos(0,0,side,side),{backgroundColor:'#20182b'}]}>
     <Image source={floors[area]} fadeDuration={0} resizeMode="stretch" style={[pos(0,0,side,side),pixel]}/>
+    {area==='vault' && plates.map(([x,y])=><MineObject key={x} thing={{x,y,art:'plate'}} s={s}/>)}
+    <MineLight s={s} area={area} still={still}/>
     {map.furnishings.map(thing=><Marker key={thing.x+'-'+thing.y} thing={thing} s={s} area={area} book={book}/>)}
   </View>;
 });

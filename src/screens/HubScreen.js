@@ -61,7 +61,7 @@ export default function HubScreen({ params = {} }) {
   const neighbors = useNeighbours({ enabled: alive && !arrivalLocked, paused: !!notice, state, dispatch, playerRef, map, rounds, navigate, toBattle });
   const talking = notice || residents.lines || neighbors.lines;
   const faces = neighbors.actors.length ? [...(residents.actors || []), ...neighbors.actors] : residents.actors;
-  const choices = alive ? [{ label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
+  const choices = alive ? [{ label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label:'The Missing Chorus', value:'story', sublabel:'Rowan’s signal book' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
   const tourFinished = guidedResidents.finished;
   useLayoutEffect(() => {
     if (tourFinished && !townTourDone) dispatch({ type: 'MARK_META', payload: escort ? { townTourDone: true, rowanStartedAt: Date.now() } : { townTourDone: true } });

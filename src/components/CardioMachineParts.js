@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 import React from 'react';
 import { Animated, Image, Platform, View } from 'react-native';
 import { ILLUSTRATED_ATLASES, ILLUSTRATED_SPRITES } from '../data/illustratedAssets';
@@ -5,7 +6,7 @@ import { worldSpriteInkBounds } from '../data/worldDepth';
 import { exerciseTrack, rowerRig, ROW_STROKE_DRIVE, ROW_STROKE_PHASE } from '../data/cardioExercise';
 import CardioExerciseSprite from './CardioExerciseSprite';
 
-const pixelArt = Platform.OS === 'web' ? { imageRendering: 'pixelated' } : null;
+const pixelArt = pixelFinish(Platform.OS);
 
 function Tracks({ name, phase, ink }) {
   const stairs = name === 'stairclimber';

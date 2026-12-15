@@ -125,6 +125,13 @@ function tick() {
       if (fast && beat % 2 === 0) tone(110,stride,0.055,at,'sine',48);
       if (fast || beat % 8 === 5) rustle(4900,0.075,0.029,at);
     }
+    if(scene==='tunnel' && [1,6,16].includes(beat%23)){
+      const f=665+(beat*347)%430;
+      tone(f,.105,.041,at,'sine',f*1.6);
+      tone(f*1.58,.28,.016,at+.105,'sine');
+      tone(f*1.58,.4,.007,at+.31,'sine');
+      rustle(1930,.23,.018,at+.07);
+    }
     const outdoors = scene === 'lane' || scene.startsWith('trail');
     if (outdoors) {
       if (beat % 8 === 0) rustle(sky === 'rain' || sky === 'storm' ? 2200 : 530,stride * 11, sky === 'storm' ? 0.08 : 0.032,at);

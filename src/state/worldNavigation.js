@@ -39,6 +39,11 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
+  if(map.id==='district' && !isWalkable(map,target.x,target.y)){
+    const roof=map.roofs.find(r=>target.x>=r.x0 && target.x<r.x1 && target.y>=r.y0 && target.y<=r.y1);
+    if(roof)return roof.door;
+    if(target.y===34 && Math.abs(target.x-17)<=1)return {x:17,y:34};
+  }
   if (map.id === 'caverns') {
     if (target.y <= map.north.y && Math.abs(target.x - map.north.x) <= 2) return map.north;
     if (target.y === map.south.y && Math.abs(target.x - map.south.x) <= 2) return map.south;

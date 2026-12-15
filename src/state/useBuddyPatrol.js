@@ -1,3 +1,4 @@
+import {attraction, workoutMood} from '../data/bondArts';
 import { useEffect, useRef, useState } from 'react';
 import { buddyBehavior, disposition, distance, sniffOut, puddleAt, floorIsClear, wanderPath, KEEPSAKES, companionFind } from './buddyReducer';
 import { worldClock } from './livingClock';
@@ -15,6 +16,8 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
   const available = !!(enabled && member && state.meta?.townTourDone);
   latest.current = { map, member, residents: residents || [], at, state, dispatch, player };
   const tick = useRef(0);
+  const cardio=state.cardioSessions?.at(-1);
+  const lastCardio=useRef(cardio?.id);
   useEffect(() => {
     setEvent(null);
     if (!available) return undefined;
@@ -42,6 +45,13 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
         path=sniffOut(map,at,player,residents,trait.range+1,p=>puddleAt(map.grid[p.y][p.x],p.x,p.y));
         if(!path.length && !puddleAt(map.grid[at.y]?.[at.x],at.x,at.y))mood='watch';
       }
+      const interest=cycle%2===0 && !nearby && !['exercise','playmate','find'].includes(mood)
+        && attraction(map,player,trait);
+      if(interest){
+        const home=interest.gap(at)===1;
+        const around=home||reduce?[]:sniffOut(map,at,player,residents,trait.range+1,p=>interest.gap(p)===1);
+        if(home||around.length){mood='inspect';path=around;}
+      }
       const payload = { memberIndex: active, memberId: identity };
       const run = (i) => {
         const spot = path[i];
@@ -51,6 +61,11 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
           return;
         }
         let words;
+        if(mood==='inspect'&&interest.gap(path[i-1]||at)===1){
+          setEvent({spot:path[i-1]||at,pose:interest.pose,words:interest.words,pace:trait.pace});
+          later(()=>comeBack(i-2),interest.pose==='sleep'?4200:2300);
+          return;
+        }
         if (mood === 'meet' && nearby) {
           const familiar = member.buddy?.friends?.includes(nearby.name);
           words = (familiar ? 'Hi again, ' : 'Hello, ') + nearby.name + '!';
@@ -101,9 +116,14 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
       };
       run(0);
     };
-    later(observe, 2950);
+    if(cardio?.id && lastCardio.current!==cardio.id){
+      lastCardio.current=cardio.id;
+      const m=workoutMood(disposition(latest.current.member,active),cardio.station);
+      setEvent({spot:latest.current.at,pose:m.pose,words:m.pose==='celebrate'?'Again!':'Together!',pace:300});
+      later(()=>{setEvent(null);later(observe,2400);},2600);
+    }else later(observe, 2950);
     return () => { disposed = true; clearTimeout(timer); };
-  }, [active, identity, available, reduce, floor, player.x, player.y]);
+  }, [active, identity, available, reduce, floor, player.x, player.y, cardio?.id, cardio?.station]);
   const valid = available && event && (!event.spot || !residents?.some((r) => distance(r, event.spot) === 0));
   const visual = valid ? event.spot : at;
   useEffect(() => {

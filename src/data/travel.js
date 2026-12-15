@@ -5,7 +5,7 @@ import { getRoute, isTrailUnlocked, trailGateRoute } from './routes';
 export const towns = [
   ['sunkist','Sunkist Lane','west',['maple','cairn','gale'],'The orange trees mark the road home. The gym and Town Hall are a short walk from the stand.'],
   ['pinecross','Pinecross','west',['canopy','rill','ember'],'Above the sawmill, three paths climb from the river to the cinder fields.'],
-  ['alder','Alder Reach','east',['saltglass','tideglass','suncrack','redmesa'],'The coastal road starts at the postbox. The streets beyond the town gate are still being built.'],
+  ['alder','Alder Reach','east',['saltglass','tideglass','suncrack','redmesa'],'Beyond the postbox, the old lighthouse overlooks a harbor full of life.'],
   ['fenlight','Fenlight','east',['reedwalk','moonfen','needlesnow','frostpine'],'Follow the reeds to the foot of the snow pass. The inn lights shimmer across the lake.'],
   ['coppervale','Coppervale','east',['echorail','copper','cometgrass','starfall'],'The clock tower rings across the old railway and the wheat fields beyond.'],
   ['amberwick','Amberwick','east',['honeyfall','amber','staticridge','thunderstep'],'The millers watch the upper ridge for lightning. Their orchard paths wind out toward the hills.'],
@@ -18,7 +18,7 @@ export const crossing = ['sunkist','tunnel','lantern','mirror','windrise','alder
 export function whereabouts(state) {
   const trip=state.meta?.travel || {};
   const town=townById(trip.town) || towns[0];
-  const chamber=crossing.slice(1,-1).includes(trip.chamber) ? trip.chamber : null;
+  const chamber=trip.chamber==='vault' || crossing.slice(1,-1).includes(trip.chamber) ? trip.chamber : null;
   const visited={...trip.visited,sunkist:true,[town.id]:true};
   // Crossing the meadow in a pre-road save is proof of a visit.
   if (state.meta?.lane?.passage?.crossed) visited.alder=true;
@@ -65,8 +65,9 @@ export function reachableScreen(state,name) {
   if (!onJourney(state)) return name;
   const {town,chamber}=whereabouts(state);
   const here=homeScreen(state);
+  if(name==='district' && (chamber || !['alder','pinecross'].includes(town.id)))return here;
   if (name==='route' && !localTrail(state,state.trails.activeId)) return here==='hub' ? 'station' : here;
-  if (name==='station' && chamber) return here;
+  if (['station','story'].includes(name) && chamber) return here;
   if (['caverns','tunnel'].includes(name) && name!==here) return here;
   if (['hub','gym','rest','cottage','homeIntro','clubhouse','homestead','laneLife','townWellness'].includes(name)
     && (town.id!=='sunkist' || chamber)) return here;

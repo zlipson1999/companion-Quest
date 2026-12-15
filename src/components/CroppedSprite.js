@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 // Tight alpha-aware crops and one scale across animation frames keep the feet
 // planted. Source PNGs remain intact; the renderer clips each frame at runtime.
 import React, { useId } from 'react';
@@ -6,7 +7,7 @@ import { Animated, Image, Platform, View } from 'react-native';
 
 // Keep the authored square clusters crisp when the full-room view scales an
 // actor down. Native images retain their normal platform sampling behavior.
-const pixelSampling = Platform.OS === 'web' ? { imageRendering: 'pixelated' } : null;
+const pixelSampling = pixelFinish(Platform.OS);
 
 export default function CroppedSprite({ art, size, flash, onError, tintColor }) {
   const uid = 'crop' + useId().replace(/[^a-zA-Z0-9]/g, '');

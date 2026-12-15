@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 // The floor and the sprites share a tile grid. The gate, tape and posts
 // are independent from the scenery so the far crossing can open later.
 import React, { memo } from 'react';
@@ -8,7 +9,7 @@ import TunnelGuard from './TunnelGuard';
 
 const floor = require('../../assets/handheld-world/cohesive-v3/tunnel-inside.png');
 const ink = '#251924';
-const sampling = Platform.OS === 'web' ? { imageRendering:'pixelated' } : null;
+const sampling = pixelFinish(Platform.OS);
 const cautionBand = Array.from({ length:22 }, (_,i) => 'M' + (i * 20 - 6) + ' 24l13 -22h10l-13 22Z').join('');
 const placard = { borderColor:ink, backgroundColor:'#ffdc52', alignItems:'center', justifyContent:'center' };
 

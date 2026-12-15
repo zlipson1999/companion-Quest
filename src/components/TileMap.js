@@ -1,3 +1,5 @@
+import {onCamera} from '../data/artDirection';
+import PartnerMotion from '../components/PartnerMotion';
 // The illustrated top-down world, camera, and grounded party movement.
 // Authored maps and interaction coordinates remain the gameplay authority.
 
@@ -438,6 +440,7 @@ const Follower = React.memo(function Follower({ player, map, s, grounded, depthE
       }}
     >
       {grounded ? <ContactShadow s={s} width={0.68} /> : <View style={{ position: 'absolute', bottom: -2, width: s * 0.68, height: s * 0.14, borderRadius: s, backgroundColor: '#1b302c35' }} />}
+      <PartnerMotion s={s} member={companion} walking={walking} pose={patrol.pose}>
       <LifePose s={s} pose={patrol.pose}>
       <View style={waiting && !walking ? { transformOrigin: 'bottom center', transform: [{ scaleY: 0.86 }] } : null}>
         <WorldSprite
@@ -446,13 +449,14 @@ const Follower = React.memo(function Follower({ player, map, s, grounded, depthE
           palette={companion.creature.palette}
           size={widthForHeight(spriteKey, s * FOLLOW_HEIGHT)}
           walking={walking || patrol.pose === 'exercise'}
-          bob={enabled && !patrol.pose}
+          bob={false}
           locomotion
           facing={walking ? facing : waiting?.facing || facing}
           accessibilityLabel={`${companion.creature.name}, ${waiting ? 'resting beside the machine' : 'following you'}`}
         />
       </View>
       </LifePose>
+      </PartnerMotion>
       {patrol.words ? <PassingRemark key={patrol.words} words={patrol.words} s={s} /> : null}
     </Animated.View>
   );
@@ -471,9 +475,9 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const living = !!(sunkistReview && state.meta?.sunkistChapter);
   const clock = living && worldClock(state);
   const outside = living && map.id === 'hub';
-  const light = outside && !!state.settings?.lightTown;
+  const light = living && !!state.settings?.lightTown;
   const bridge = outside && !!state.meta.lane?.bridge;
-  const surface = map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
+  const surface = map.id === 'district' ? (map.visualId==='alder' && player.y>24 && player.x<10?'wood':'stone') : map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
     ? 'wood' : clock.weather === 'snow' ? 'snow' : map.grid[player.y]?.[player.x] === '.' ? 'grass'
       : map.grid[player.y]?.[player.x] === ':' ? 'sand' : 'stone';
   const highlightTile = tourTarget || destination;
@@ -501,8 +505,8 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const camera = webMotion && viewport ? cameraFor(player.x, player.y) : null;
   // Retain a padded band around the camera. Move the band only as a chunk
   // boundary is crossed, so faraway wind, trees and facades stay unmounted.
-  const clipX=outside && camera && !fit ? Math.floor(-camera.x/s/4)*4 : null;
-  const clipY=outside && camera && !fit ? Math.floor(-camera.y/s/4)*4 : null;
+  const clipX=(outside || map.id==='district') && camera && !fit ? Math.floor(-camera.x/s/4)*4 : null;
+  const clipY=(outside || map.id==='district') && camera && !fit ? Math.floor(-camera.y/s/4)*4 : null;
   const paintArea=useMemo(()=>clipX==null?null:{left:clipX-3,top:clipY-3,
     right:clipX+7+viewportWidth/s,bottom:clipY+7+viewportHeight/s},
   [clipX,clipY,viewportWidth,viewportHeight,s]);
@@ -618,7 +622,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   );
 
   const costume = useMemo(() => outfitPalette(playerOutfit, playerGender, spriteKey), [playerOutfit, playerGender, spriteKey]);
-  const Understory = map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
+  const Understory = map.id==='district' ? require('./DistrictArt').default : map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
   const tunnel = map.id === 'tunnel' || !!Understory;
   const TunnelArt = map.guards ? require('./TunnelArt').default : null;
   const Finish = sunkistReview && !depthExperiment && (map.id === 'home' || map.id === 'gym')
@@ -633,7 +637,8 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
         viewport ? null : style,
       ]}
     >
-      {Understory ? <Understory map={map} s={s} book={state.meta.lane?.passage} /> : null}
+      {Understory ? <Understory map={map} s={s} book={map.id==='district'?undefined:state.meta.lane?.passage} still={light||reducedMotion}
+        period={map.id==='district'?clock?.period:undefined} signal={map.id==='district' && !!(state.meta.districts?.[map.visualId]?.light || state.meta.districts?.[map.visualId]?.whistle)} /> : null}
       {tunnel ? null : <IllustratedTerrain map={map} tileSize={s} sunkist={sunkistReview} still={light} showProps={false} showBuildings={false} />}
       {TunnelArt ? <TunnelArt map={map} s={s} depth={depthExperiment} /> : null}
       {outside ? <LaneGround light={light} hour={clock.hour} map={map} s={s} bridge={bridge} weather={clock.weather} period={clock.period} season={clock.season} /> : null}
@@ -650,7 +655,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
         borderWidth: Math.max(1, Math.round(s * 0.08)), borderColor: '#3F402626',
       }} /> : null}
       {walker ? <Walker webMotion={webMotion} walker={walker} s={s} grounded={grounded} depthExperiment={depthExperiment} /> : null}
-      {townResidents?.map((resident) => <Walker key={resident.id} walker={resident} speaking={resident === speaker} webMotion={webMotion} leaderX={resident.spriteKey && townResidents[0]?.id === 'rowan' ? townResidents[0].x : undefined} s={s} porch={porch} grounded={grounded} depthExperiment={depthExperiment} />)}
+      {townResidents?.filter(person=>onCamera(person,paintArea)).map((resident) => <Walker key={resident.id} walker={resident} speaking={resident === speaker} webMotion={webMotion} leaderX={resident.spriteKey && townResidents[0]?.id === 'rowan' ? townResidents[0].x : undefined} s={s} porch={porch} grounded={grounded} depthExperiment={depthExperiment} />)}
       {/* Drawn before the player, so when they end up on adjacent tiles the
           player reads as the one in front. */}
       <Follower webMotion={webMotion} player={player} map={map} s={s} grounded={grounded} depthExperiment={depthExperiment}

@@ -38,7 +38,7 @@ Tap the location at the top of the screen or choose **Around town → News → O
 
 ### Follow the lanterns south
 
-After Rowan’s tour, look for the fork below Garden Cottage. West leads to the red roof and fiddle over the Mill House door. Follow the lanterns around the hill to the stone arch. Mara and Pax let you enter. The daylight ahead frames a bend in a forest path. Iris and Sol watch the yellow **NOT OPEN YET** tape. You can ask each guard about the road, read the notice and return freely through the near end. The road beyond the tape stays closed until the next area is playable.
+After Rowan’s tour, look for the fork below Garden Cottage. West leads to the red roof and fiddle over the Mill House door. Follow the lanterns around the hill to the stone arch. Mara and Pax let you enter. The daylight ahead frames a bend in a forest path. Iris and Sol guard the passage into Glimmerdeep. The trail now leads to Alder Reach.
 
 ### A familiar face
 
@@ -480,7 +480,41 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V16 Town stops**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V22 The Missing Chorus**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+## V17–V22 · The Missing Chorus
+
+Start in [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Finish Rowan’s tour or choose **Free exploration**. Open **The Missing Chorus** from the town menu or **Town stops**. The story follows your Sunkist save. Direct previews start fresh and leave your journey untouched.
+
+### V17 · Amber Vault
+
+Take South Tunnel north. In Lantern Hollow, read the miners’ ledger and inspect the blue seam below the abandoned cart. In the vault, push the two boulders north into the brass sockets. Approach the Keeper after both plates lock. Use the west winch if a rock gets stuck. Defeat the Keeper and reach Alder Reach to take the ore car between Lantern Hollow and Windrise Steps. Lane Taxi still stops at the cave.
+
+The waterfalls, lamps and echoes mark the old workings. Wild companions appear only during encounters. Three rare color variants have separate habitats. Watch for Cindervein in Lantern Hollow, Moonpearl at Mirror Lake and Violetwind on Windrise Steps. Check the Tide Observatory with a rare companion in your party.
+
+### V18 · Two working towns
+
+Walk to **Pinecross** from Sunkist after earning the Gale Reach pin. Collect cedar, repair the mill and use the Signal Cabin. Visit the lodge for strength training, tracking and Ranger Jules’s Cedar seal. Trade pinecones for local supplies.
+
+Walk through the meadow north of Glimmerdeep into **Alder Reach**. Fish off the pier, wait for a bite, then reel in. Take sea glass to the Tide Observatory and install the lens at the lighthouse. Visit Harbor Gym for endurance and cardio sessions or challenge Captain Lio for the Tideglass seal. Spend sea glass at the market. In both towns, use the inn to restore Resolve and save a stop. Use the taxi for visited places on that road. Walk up to a door or tap the roof to open its service panel.
+
+### V19 · Companions
+
+Six gaits follow body shape. Temperament affects workout preferences and how companions respond to nearby furniture. They can watch, doze and celebrate. Bond 15 blocks three points on the opening counter. Bond 35 adds five power on the first strike. Bond 60 adds eight percentage points to a bond attempt before the cap. Rehearsals keep these bonuses separate.
+
+### V20 · Read the challenge
+
+The leader announces a pattern. Check the next attack above the rotating moves. Matching the indicated art grants eight damage and blocks up to four points of the counter. If the match is missing, use the other moves to prepare or defend. A change of pace still preserves the move. Seven effect families use individual trajectories, impact particles and terrain colors. Evolution uses a halo and a reveal. Reduced motion keeps the outcome in text.
+
+### V21 · Seven signals
+
+Read the signal book at each stop, follow fresh tracks, then complete the chapter’s local objective. You can leave the sighting without catching the visitor. Vale returns at Sunkist Lane, Alder Reach and Amberwick. Orla, Ivo, Nessa and Sela guard the other four calls. A loss allows another attempt. Completed chapters stay in **Field notes**. The final call at Ringhaven refers to the flashes in the first scene. Return to Sunkist for the bench scene. Migrating visitors then rotate by town and day.
+
+### V22 · Visual and performance standard
+
+The shared [art direction](ILLUSTRATED_ART.md) governs terrain, sprites, furniture, foreground props and contact shadows. Light mode suppresses animated surf and cave shimmer. Offscreen residents outside the camera margin can stop rendering while their schedules continue. The story, districts, mine, seals and route progress use the same local chapter save.
+
+Quick previews in disposable sessions · [Amber Vault approach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) · [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) · [Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross) · [Story opening](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=story)
 
 ### V16 · Town stops and Lane Taxi
 
@@ -504,7 +538,7 @@ From Ringhaven, **Go home** offers a ride to Alder Reach. Walk south through Win
 
 After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then follow the cobbles past the blue crystals to the top edge. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
 
-Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. The yellow tape marks the future town boundary. Turn south to retrace the whole trip.
+Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. Walk north into the harbor. Turn south to retrace the whole trip.
 
 Wild companions stay hidden until a chance encounter interrupts your walk. Bright moss raises the odds. Pack glowmint to quiet the caves. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
 
@@ -539,7 +573,7 @@ Run `npm run test:living` for focused checks. The East Lane suite walks each doo
 
 ### V12.2 South Tunnel
 
-The 23 × 38 town adds the guarded tunnel and a separate entrance for Mill House. Both routes work before and after the pond bridge repair. The tape spans the entire far exit. Two guards stand at each end. Test clicks on their caps as well as their uniforms, repeated attempts to cross the barrier and the three return tiles. Keep guest visits separate from local progress.
+The 23 × 38 town adds the guarded tunnel and a separate entrance for Mill House. Both routes work before and after the pond bridge repair. The far exit leads into Glimmerdeep. Two guards stand at each end. Test clicks on their caps as well as their uniforms, repeat visits through the arch and the three return tiles. Keep guest visits separate from local progress.
 
 ### V12.1 Desktop walking
 

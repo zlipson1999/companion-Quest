@@ -4,7 +4,9 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V16 Town stops** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V22 The Missing Chorus** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+
+After Rowan’s tour, open **The Missing Chorus** to investigate the migrations. Explore the Amber Vault, restore both towns’ signals, and challenge Vale and the regional champions. [Open the story](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=story), [visit Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) or [walk through Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross) in a separate preview.
 
 Choose **Town stops** for local trails, roads and a return point. Visit a town on foot to add it to **Bag → Phone → Call a taxi**. Drivers stop at Glimmerdeep. Walk through to call a taxi on the other side. See [the full route guide](docs/SUNKIST_REVIEW.md).
 
@@ -30,7 +32,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 138 images the app
+The [image inventory](tools/current-art.json) lists the 142 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

@@ -474,6 +474,7 @@ function reducer(state, action) {
       const member = {
         id: creatureId,
         baseId: creatureId,
+        ...(action.payload.strain ? {strain:action.payload.strain,gem:action.payload.gem,homeChamber:action.payload.homeChamber} : {}),
         xp,
         bond,
         evo: 0,
@@ -786,7 +787,7 @@ function decorate(member) {
   const maxHp = maxHpFor(creature, prog.level);
   return {
     ...member,
-    creature: member.pathName ? { ...creature, name: member.pathName } : creature,
+    creature: member.strain ? {...creature,name:member.strain+' '+(member.pathName||creature.name)} : member.pathName ? { ...creature, name: member.pathName } : creature,
     level: prog.level,
     xpInto: prog.into,
     xpNeeded: prog.needed,

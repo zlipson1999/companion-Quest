@@ -1008,13 +1008,9 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   for(let i=0;i<3;i++) through();
   assert.equal(mine.dispatches.at(-2).payload.id,'cross');
   assert.equal(mine.dispatches.at(-1).payload.id,'alder');
-  mine.walk(scene(mine).map.north);
-  assert.match(scene(mine).dialogue.props.lines[0].text,/NOT OPEN YET/);
-  assert.equal(scene(mine).player.y,10);
-  scene(mine).dialogue.props.onComplete();mine.host.flush();
-  assert.equal(scene(mine).onMove('up'),false);
-  mine.host.flush();assert.equal(scene(mine).player.y,10);
-  scene(mine).dialogue.props.onComplete();mine.host.flush();
+  const harbor=enter('CavernsScreen.js',mine.spots);
+  depart(harbor,scene(harbor).map.north,'district');
+  assert.equal(scene(harbor).player.y,10);
   for(let i=0;i<3;i++) through(true);
   depart(mine,scene(mine).map.south,'tunnel');
   const returned = enter('SouthTunnelScreen.js',mine.spots);

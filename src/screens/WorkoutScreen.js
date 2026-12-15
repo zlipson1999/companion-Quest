@@ -1,3 +1,7 @@
+import {LifePose} from '../components/LivingMotion';
+import {workoutMood} from '../data/bondArts';
+import {disposition} from '../state/buddyReducer';
+import PartnerMotion from '../components/PartnerMotion';
 // Workouts module: pick a real routine, do it, and log it for XP + bond.
 
 import React, { useRef, useState } from 'react';
@@ -34,6 +38,7 @@ export default function WorkoutScreen({ params = {} }) {
   const [stepsDone, setStepsDone] = useState([]);
   const completionStarted = useRef(false);
 
+  const mood=companion && state.meta.sunkistChapter ? workoutMood(disposition(companion,state.activeIndex),selected) : null;
   const workout = selected ? WORKOUTS.find((w) => w.id === selected) : null;
   const checklist = workout && (workout.checklist || state.meta.sunkistChapter);
   const readyToLog = workout && workout.steps.length > 0 && (!checklist || stepsDone.length === workout.steps.length);
@@ -58,7 +63,7 @@ export default function WorkoutScreen({ params = {} }) {
     playSfx('heal');
     const lines = companion
       ? [
-          { speaker: companion.creature.name, text: workoutComplete() },
+          { speaker: companion.creature.name, text: mood?.line || workoutComplete() },
           { speaker: 'Narration', text: `+${gainedXp} XP   +${workout.reward.bond} bond` },
         ]
       : [
@@ -86,7 +91,9 @@ export default function WorkoutScreen({ params = {} }) {
       <Screen style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {companion ? (
-            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
+            <PartnerMotion member={companion} s={98} pose={mood?.pose}><LifePose s={98} pose={mood?.pose}>
+              <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} expression={mood?.pose}/>
+            </LifePose></PartnerMotion>
           ) : (
             <PixelText
               size="tiny"

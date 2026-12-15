@@ -15,7 +15,7 @@ const views=require('../../assets/handheld-world/glimmerdeep/road-stops.png');
 const column={flexGrow:1,flexBasis:300,gap:12};
 const rows={gap:8};
 const button={marginTop:8};
-function Postcard({index}) {
+export function Postcard({index}) {
   return <View style={{aspectRatio:2,width:'100%',overflow:'hidden',borderWidth:2,borderColor:tokens.frame,borderRadius:5}}>
     <Image source={views} fadeDuration={0} accessible={false} resizeMode="stretch"
       style={{position:'absolute',width:'202%',height:'404%',left:(-0.5-index%2*101)+'%',top:(-0.5-Math.floor(index/2)*101)+'%'}}/>
@@ -59,6 +59,7 @@ export default function TravelScreen() {
   const walk=t=>{
     if (!change({type:'TRAVEL_ROAD',payload:{id:t.id}})) return;
     setDown(t,false);
+    if(t.id==='pinecross'||t.id==='alder')return navigate('district');
     say('You reach '+t.name+' on foot. Lane Taxi now knows this stop.');
     scroll.current?.scrollTo({y:0,animated:false});
   };
@@ -72,7 +73,7 @@ export default function TravelScreen() {
     setDown(plan.stop,plan.transfer);
     if (plan.transfer) return navigate(plan.stop.id==='sunkist'?'hub':'caverns');
     if (choice.resume && savedTrail && plan.stop.trails.includes(savedTrail.id)) return navigate('route');
-    navigate(plan.stop.id==='sunkist'?'hub':plan.stop.id==='alder'?'caverns':'station');
+    navigate(plan.stop.id==='sunkist'?'hub':['alder','pinecross'].includes(plan.stop.id)?'district':'station');
   };
   const save=()=>{
     if (change({type:'TRAVEL_SAVE'})) say('Return point marked at '+town.name+'. Find it under Phone in your bag.');
@@ -96,6 +97,7 @@ export default function TravelScreen() {
     {taxi ? <PixelButton size="small" label="Hang up" tone="dark" onPress={goBack}/> : <>
       {landmark && <PixelButton size="small" label={town.id==='sunkist'?'Back to the lane':'Visit the meadow'} tone="dark" onPress={()=>navigate(landmark)}/>}
       <PixelButton label="Bag" size="small" tone="dark" onPress={()=>navigate('bag')}/>
+      <PixelButton label="The Missing Chorus" size="small" tone="dark" onPress={()=>navigate('story')}/>
       <PixelButton label="World map" size="small" tone="dark" onPress={()=>navigate('world')}/>
       <PixelButton label="Title" size="small" tone="dark" onPress={()=>navigate('title')}/>
     </>}
@@ -122,6 +124,7 @@ export default function TravelScreen() {
               <TrailAction label={plan.transfer && plan.stop===town?'Walk to the cave entrance':'Ride to '+plan.stop.name} tone="accent" onPress={ride}/>
               <PixelButton label="Choose another stop" size="small" style={button} tone="plain" onPress={()=>choose(null)}/>
             </FieldCard>) : <>
+              {['alder','pinecross'].includes(town.id) && <TrailAction label={'Explore '+town.name} tone="accent" sublabel={town.id==='alder'?'Harbor Gym, pier and lighthouse':'Ranger lodge, mill and signal cabin'} onPress={()=>navigate('district')}/>}
               <FieldCard tone="paper" title="Return point" caption={savedText}>
                 <View style={rows}>
                   <TrailAction label="Save this stop" sublabel="Remember this town and your current local trail" tone="paper" onPress={save}/>

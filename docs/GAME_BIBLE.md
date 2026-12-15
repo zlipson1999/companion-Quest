@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V16 ships 138 image files. The [art kit](ART_KIT.md) describes the current
+V22 ships 142 image files. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
@@ -178,7 +178,7 @@ the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
 stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 47, registered in `screens/Router.js`)
+## 4. Screens (all 49, registered in `screens/Router.js`)
 
 **Caverns** connects South Tunnel and the Alder Reach gate. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
 
@@ -230,7 +230,9 @@ clears it.
 | `rest` | HomeRestScreen | your house (15×17 downstairs, 13×15 bedroom); the bed sleeps (`HEAL_FULL`) |
 | `station` | TravelScreen | Local trails, save point, town services and first visits on foot. |
 | `taxi` | TravelScreen | Phone dispatch for visited stops. Opposite-road rides end at the near cave entrance. |
-| `caverns` | CavernsScreen | Three chambers, hidden encounters, interactive stones, the echo bell and the Alder Reach postbox. |
+| `story` | StoryScreen | Seven chapters, migrating visitors, Vale, four champions and homecoming. |
+| `district` | DistrictScreen | Walk through Alder Reach and Pinecross and use each local service. |
+| `caverns` | CavernsScreen | Three crossing chambers plus Amber Vault, hidden encounters, interactive stones, the echo bell and the Alder Reach postbox. |
 | `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Walk past the lamps and crystals into Lantern Hollow. The three open tiles at the bottom return to the guarded entrance. |
 | `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
 | `reception` | ReceptionScreen | the desk (gym `N`): arrival records the day's first check-in; the Quest Ledger buys quests with Quest Credits, shows checklists and turns finished quests in for their Token (§5.6b). The Phone holds the full attendance record |

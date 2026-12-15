@@ -1,3 +1,4 @@
+import {paintedTile} from '../data/artDirection';
 // A responsive, playable world. Maps and collision rules are shared across
 // touch, keyboard and click-to-walk; presentation never invents progression.
 import React, { memo, useEffect, useRef, useState } from 'react';
@@ -148,16 +149,16 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
   // companion. Keep the whole room as the default for large screens and
   // guided indoor tours. Overview and tracking share identical hit geometry.
   const followRoom = review && indoor && !wide && width < 620 && (!walker || walker.kind === 'rowan');
-  const cavern = map.id === 'caverns';
+  const cavern = map.id === 'caverns' || map.id==='district';
   const fit = viewMode === 'map' || (!cavern && !outdoor && viewMode === 'default' && !stackedExercise && !followRoom);
   const tile = cavern && !fit
-    ? Math.max(26, Math.round(Math.max(viewport.width/23, viewport.height/23, Math.min(viewport.width/11,viewport.height/10))))
+    ? paintedTile(viewport,map.id==='district')
     : review && outdoor && !fit
     ? Math.round(Math.max(24, viewport.width / (map.cols - 1),
       Math.min(viewport.width / 13, viewport.height / 11)))
     : originalTile;
   const viewLabel = review
-    ? fit ? (outdoor ? 'Zoom into town' : 'Zoom into room') : (outdoor ? 'Show complete town map' : 'Show complete room')
+    ? fit ? (cavern ? 'Follow player' : outdoor ? 'Zoom into town' : 'Zoom into room') : (cavern ? 'Show complete map' : outdoor ? 'Show complete town map' : 'Show complete room')
     : townView ? 'Zoom into town' : outdoor ? 'Return to town view'
       : fit ? 'Zoom into world' : (indoor ? 'Show complete room' : 'Show complete town');
   const zoomIn = review ? fit : outdoor ? townView : fit;

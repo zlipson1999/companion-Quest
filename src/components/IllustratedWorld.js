@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 // The authored grid is still the world. This layer paints it with continuous
 // surfaces and full-resolution objects; navigation, collisions and triggers
 // remain in maps.js and the screen that owns the player.
@@ -20,7 +21,7 @@ import useReducedMotion from '../state/useReducedMotion';
 
 const fill = { position: 'absolute', left: 0, top: 0, right: 0, bottom: 0 };
 const PATH_CODES = new Set(['#', 'D', 'd', 'G', 'X', '$']);
-const pixelArtStyle = Platform.OS === 'web' ? { imageRendering: 'pixelated' } : null;
+const pixelArtStyle = pixelFinish(Platform.OS);
 const LANE_SPRITES = {
   flowers: 'laneWildflowers', tallGrass: 'laneReeds', signpost: 'laneSign', lantern: 'laneLantern',
   mailbox: 'laneMailbox', fence: 'laneFence', trailGate: 'laneTrailGate', wellnessBoard: 'laneWellnessBoard',

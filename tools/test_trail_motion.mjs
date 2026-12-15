@@ -1,3 +1,4 @@
+import * as artDirection from '../src/data/artDirection.js';
 // Runtime acceptance checks for the finite trail. The adapter executes the real
 // components while exposing accepted-distance targets and animation callbacks.
 import assert from 'node:assert/strict';
@@ -144,6 +145,7 @@ function mount({ reduced = false, hidden = false, background = false, component 
       if (name === './IllustratedWorld') return { IllustratedSprite: 'IllustratedSprite', WorldMaterial: 'WorldMaterial' };
       if (name === './TrailTerrain') return mount({ component: 'TrailTerrain' }).exports;
       if (name === '../data/illustratedAssets') return art;
+      if (name === '../data/artDirection') return artDirection;
       if (name === '../data/trailWorld') return world;
       if (name === '../data/trailBiomes' || name === '../data/trailBiomes.js') return biomes;
       if (name === '../data/trailMaps' || name === '../data/trailMaps.js') return maps;

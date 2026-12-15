@@ -1,3 +1,4 @@
+import {pixelFinish} from '../data/artDirection';
 // Pixel material crops repeat at a world-space pitch. Their detail does not
 // stretch when the room or viewport gets larger.
 import React, { memo, useId } from 'react';
@@ -5,7 +6,7 @@ import { Platform, View } from 'react-native';
 import Svg, { ClipPath, Defs, G, Image as SvgImage, Pattern, Rect } from 'react-native-svg';
 import { GROUND_MATERIALS } from '../data/illustratedAssets';
 
-const pixelStyle = Platform.OS === 'web' ? { imageRendering: 'pixelated' } : undefined;
+const pixelStyle = pixelFinish(Platform.OS);
 
 export function MaterialPattern({ id, material, pitch }) {
   const art = typeof material === 'string' ? GROUND_MATERIALS[material] : material;

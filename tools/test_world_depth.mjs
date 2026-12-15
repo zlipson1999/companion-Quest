@@ -1,3 +1,4 @@
+import * as finish from '../src/data/artDirection.js';
 // Opt-in depth experiment: actual renderer wiring, continuous walking order,
 // unchanged atlas crops, and a kitchen run that contacts its occupied floor.
 import assert from 'node:assert/strict';
@@ -80,7 +81,7 @@ function load(file, react, dependencies) {
   const exports = {};
   runInNewContext(compiled.get(file), { exports, window: {},
     require: (name) => name === 'react' ? { __esModule: true, default: react, ...react }
-      : name in dependencies ? dependencies[name] : assert.fail(file + ': missing dependency ' + name),
+      : name === '../data/artDirection' ? finish : name === '../components/PartnerMotion' ? {__esModule:true,default:'PartnerMotion'} : name in dependencies ? dependencies[name] : assert.fail(file + ': missing dependency ' + name),
     setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
   });
   return exports;

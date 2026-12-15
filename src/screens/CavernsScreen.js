@@ -1,8 +1,8 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useMemo } from 'react';
 import { CompanionStatus, DialogueBox, WorldScreen } from '../components';
 import { useCompanion, useGame } from '../state';
 import { interactionAt, isWalkable, tileAt } from '../data/maps';
-import { CAVERNS, arrival, caveBattle, mossStep } from '../data/glimmerdeep';
+import { CAVERNS, arrival, cavernEncounter, mossStep, vaultMap, shove, balanced, minePass, vaultGuardian } from '../data/glimmerdeep';
 import { visitCounter } from '../data/neighbours';
 import { surveyCount } from '../data/passage';
 import { playSfx } from '../audio';
@@ -10,7 +10,8 @@ import { useNav } from './navContext';
 import useWorldTransition from '../state/useWorldTransition';
 import { forgetSpot, recallSpot, rememberSpot } from './placeMemory';
 
-function initialPosition(trip) {
+function initialPosition(trip, vault) {
+  if(trip?.chamber==='vault')return recallSpot('caverns',arrival(vault,true),p=>p.area==='vault' && isWalkable(vault,p.x,p.y) && p.y<24);
   const savedArea=trip?.chamber || (trip?.town==='alder' ? 'alder' : null);
   const start=Object.hasOwn(CAVERNS,savedArea) ? CAVERNS[savedArea] : CAVERNS.lantern;
   return recallSpot('caverns',arrival(start,start.visualId==='alder' || trip?.north!==false), ({area,x,y}) =>
@@ -22,12 +23,14 @@ export default function CavernsScreen() {
   const {state,dispatch} = useGame();
   const companion = useCompanion();
   const {navigate,toBattle} = useNav();
-  const [player,setPlayer] = useState(()=>initialPosition(state.meta.travel));
+  const passage=state.meta.lane?.passage;
+  const book=passage || {};
+  const vault=useMemo(()=>vaultMap(passage || {}),[passage]);
+  const [player,setPlayer] = useState(()=>initialPosition(state.meta.travel,vault));
   const [lines,setLines] = useState(null);
   const current = useRef(player);
-  const room = CAVERNS[player.area];
+  const room = player.area==='vault'?vault:CAVERNS[player.area];
   const transition = useWorldTransition(room.visualId);
-  const book = state.meta.lane?.passage || {};
   function stand(point) {
     current.current = point;
     rememberSpot('caverns',point);
@@ -37,6 +40,11 @@ export default function CavernsScreen() {
   function cross(up) {
     playSfx('confirm');
     transition.schedule(() => {
+      if(player.area==='vault'){
+        dispatch({type:'MINE_DOOR'});
+        stand({...arrival(CAVERNS.lantern,true),x:12,y:16,facing:'down'});
+        return;
+      }
       const next = up ? room.after : room.before;
       if (!next) {
         record('leave');
@@ -53,7 +61,7 @@ export default function CavernsScreen() {
   }
   function encounter(key) {
     if (!companion) return;
-    const battle = caveBattle(room,key);
+    const battle = key==='keeper'?vaultGuardian:cavernEncounter(room,key);
     stand({...current.current,quiet:10,rustle:0,footsteps:0});
     playSfx('encounter');
     transition.schedule(()=>toBattle(battle),125);
@@ -62,7 +70,40 @@ export default function CavernsScreen() {
     if (!thing) return;
     const {kind,label} = thing;
     const speak = text => setLines([{speaker:label,text}]);
-    if (kind==='gate') return speak('NOT OPEN YET. The first houses are up. Choose Town stops for the coastal trails and the road east. The caves lie south.');
+    if(kind==='log')return speak('Shift 62. The pump crew hid their door in the blue vein just south of the cart. Knock there. The weights inside must point toward the falls.');
+    if(kind==='history')return speak('Shift 63. The flood came at midnight. Rowan and his little hound led every miner up the east stairs. We left the Keeper on watch. The last car still waits for its driver.');
+    if(kind==='seam'){
+      playSfx('confirm');
+      return transition.schedule(()=>{dispatch({type:'MINE_DOOR'});stand(arrival(vault,true));},140);
+    }
+    if(kind==='lift'){
+      if(!minePass(book)) return speak('The brake is locked. Reach Alder Reach and earn the trust of the Amber Keeper. A ledger lies below the abandoned mine cart.');
+      const west=player.area==='windrise';
+      return transition.schedule(()=>{
+        dispatch({type:'MINE_LIFT'});
+        stand({...arrival(CAVERNS[west?'lantern':'windrise'],true),x:west?15:14,y:west?21:19});
+      },180);
+    }
+    if(kind==='crank'){
+      if(balanced(book))return speak('The two counterweights have locked into place.');
+      dispatch({type:'MINE_RESET'});
+      stand(arrival(vault,true));
+      return speak('The winch pulls both rocks back onto the starting marks.');
+    }
+    if(kind==='altar'){
+      if(book.guardian)return speak('The Keeper is resting beneath the stone. You hear three notes coming from far beyond the falls.');
+      if(!balanced(book))return speak('Two brass sockets. Two weights. Push from below, toward the falls.');
+      return encounter('keeper');
+    }
+    if(kind==='weight'){
+      if(balanced(book))return speak('The weights are locked. The amber heart is glowing.');
+      const {x,y}=thing;
+      const payload={x,y,dx:x-current.current.x,dy:y-current.current.y};
+      if(!shove(book,payload))return speak('The rock stops at the edge of its track. Use the west winch to reset both weights.');
+      dispatch({type:'MINE_PUSH',payload});
+      playSfx('confirm');stand({...current.current,x,y});return;
+    }
+    if (kind==='gate') return transition.schedule(()=>navigate('district'),120);
     if (kind==='bell') {
       if (!book.song) return speak('Three marks on the brass. “Play Kit’s tune.” Look inside Mill House on Sunkist Lane.');
       return encounter('whistlet');
@@ -98,7 +139,7 @@ export default function CavernsScreen() {
       : room.hint;
   const title=room.title + (room.after ? ' · '+surveyCount(book)+'/3' : '');
   return <WorldScreen key={room.visualId} map={room} place={title} player={player} onMove={move}
-    menu={room.visualId==='alder' ? [{label:'Town stops',value:'station',sublabel:'coastal trails, roads and save point'}] : []}
+    menu={room.visualId==='alder' ? [{label:'Explore Alder Reach',value:'district'},{label:'Town stops',value:'station',sublabel:'coastal trails, roads and save point'}] : []}
     onSelect={item=>navigate(item.value)}
     objective={objective} stationGuide={room.stations} showControl={!lines}
     dialogue={lines ? <DialogueBox lines={lines} onComplete={()=>setLines(null)}/> : null}

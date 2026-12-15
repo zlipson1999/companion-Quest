@@ -1,3 +1,4 @@
+import {EvolutionHalo} from './DuelArt';
 // Growth ceremony — a companion's new form, held long enough to see.
 //
 // Battle used a 120ms white strobe. That is a flash, not a ceremony.
@@ -28,7 +29,7 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
     }
     fade.setValue(1);
     setShown('from');
-    const hold = tint ? 1280 : motion.ceremony;
+    const hold = tint ? 1280 : Math.max(1250,motion.ceremony);
     const anim = Animated.sequence([
       Animated.timing(fade, { toValue: 0.12, duration: hold, useNativeDriver: true }),
       Animated.timing(fade, { toValue: 1, duration: hold, useNativeDriver: true }),
@@ -58,6 +59,7 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
       ) : null}
       <Animated.View style={{ opacity: fade, transform: tint && !reduce ? [{ scale: fade.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }) }] : undefined }}>
         {tint && shown === 'to' ? <CombatBloom tint={tint} size={120} finish /> : null}
+        <EvolutionHalo tint={tint || '#f5ce77'}/>
         <PixelSprite growthPath={creature.growthPath} spriteKey={creature.sprite} palette={creature.palette} size={96} />
       </Animated.View>
       <PixelText size="tiny" color={tokens.textOnDark} style={{ marginTop: scale.gap.sm }} align="center">

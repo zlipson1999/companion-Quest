@@ -46,6 +46,8 @@ import GymLessonNotice from '../components/GymLessonNotice';
 import { rowanSparFor } from '../data/rowanSpar';
 import WorkoutScreen from './WorkoutScreen';
 import HomeRestScreen from './HomeRestScreen';
+import DistrictScreen from './DistrictScreen';
+import StoryScreen from './StoryScreen';
 import TravelScreen from './TravelScreen';
 import { reachableScreen } from '../data/travel';
 import CavernsScreen from './CavernsScreen';
@@ -106,6 +108,8 @@ const SCREENS = {
   cottage: GardenCottageScreen,
   tunnel: SouthTunnelScreen,
   caverns: CavernsScreen,
+  district: DistrictScreen,
+  story: StoryScreen,
   station: TravelScreen,
   taxi: TravelScreen,
   reception: ReceptionScreen,
@@ -130,13 +134,13 @@ const SCREENS = {
 // just kept playing over the walk.
 const TOWN_BGM = new Set([
   'title', 'intro', 'outfit', 'homeIntro', 'goal', 'pairing', 'sparIntro', 'mapleSession', 'cookbook', 'smoothiebar', 'hub', 'gym', 'route', 'rest', 'workout', 'reception', 'index', 'bag', 'friends', 'board',
-  'party', 'moveLearner', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world', 'wardrobe', 'cottage', 'tunnel', 'caverns', 'station', 'taxi', 'townWellness',
+  'party', 'moveLearner', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world', 'wardrobe', 'cottage', 'tunnel', 'caverns', 'station', 'district', 'story', 'taxi', 'townWellness',
 ]);
 
 // Somewhere you can WALK AROUND. Arriving at one is a fresh context rather than
 // a step deeper, so it clears the trail behind it: what matters from inside the
 // Forge is that you came from the gym, not everywhere you had been before that.
-const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro', 'cottage', 'tunnel', 'caverns', 'station']);
+const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro', 'cottage', 'tunnel', 'caverns', 'station', 'district', 'story']);
 
 // Only places get named on a back button. Anywhere else it is just "Back",
 // because "Back to the movement picker" is worse than saying nothing.
