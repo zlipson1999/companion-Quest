@@ -73,27 +73,27 @@ export const LANE_MAP = {
     doorway(anchors.millDoor, anchors.fromMill, { label:'Mill House', verb:'Visit Mill House', screen:'cottage', params:{mill:true} }),
     doorway(anchors.tunnelDoor, anchors.fromTunnel, { label:'South Tunnel', verb:'Enter tunnel', screen:'tunnel' }),
     { x:10,y:29,code:'i',name:'signpost',width:1,height:1,visualHeight:1.4,approach:{x:10,y:28},
-      interaction:{ label:'South road',verb:'Read sign',words:'South Tunnel → Follow the road around the hill. North through the arch for Glimmerdeep Caves and Alder Reach.\n← Mill House' } },
+      interaction:{ label:'South road',verb:'Read sign',words:'South Tunnel → Follow the road around the hill. Follow the blue crystals north for Glimmerdeep Caves and Alder Reach.\n← Mill House' } },
     ...entranceGuards,
   ],
   interactions:{ ...HUB.interactions, '%':{ label:'Mailbox · News from the lane', verb:'Check mail', screen:'laneLife' } },
 };
 export const BRIDGE_MAP = { ...LANE_MAP, grid: bridgeGrid };
 
-// The arch acts like a building door. Its three central tiles open the descent.
+// The cobbles continue past the lamps. Only the north edge changes maps.
 export const SOUTH_TUNNEL = {
   id:'tunnel', visualId:'south-tunnel', cols:9, rows:13, guards:farGuards,
   spawn:{ x:4, y:10, facing:'up' },
-  anchors:{ cave:{ x:4, y:3 }, return:{ x:4, y:12 } },
+  anchors:{ cave:{ x:4, y:0 }, return:{ x:4, y:12 } },
   grid:[
-    'WWWWWWWWW','WWWWWWWWW','WWWWWWWWW','WWWWWWWWW',
+    'WWWWWWWWW','WWW...WWW','WWW...WWW','WWW...WWW',
     'WWW...WWW','WW.....WW','WW.....WW','WW.....WW',
     'WW.....WW','WW.....WW','WW.....WW','WW.....WW',
     'WWWXXXWWW',
   ],
   furnishings:[
     ...farGuards,
-    { x:3, y:3, width:3, height:1, code:'W', name:'caveDoor', drawnSeparately:true,
+    { x:3, y:0, width:3, height:1, code:'W', name:'caveDoor', drawnSeparately:true,
       interaction:{ label:'Glimmerdeep Caves', verb:'Enter caves', screen:'caverns' } },
   ],
   interactions:{},

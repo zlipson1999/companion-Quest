@@ -39,11 +39,6 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
-  // The painted arch and its threshold share the same destination.
-  if (map.id === 'tunnel' && target.y < 3) {
-    const halfWidth = target.y === 2 ? 2 : 1;
-    if (Math.abs(target.x - map.anchors.cave.x) <= halfWidth) return map.anchors.cave;
-  }
   if (map.id === 'caverns') {
     if (target.y <= map.north.y && Math.abs(target.x - map.north.x) <= 2) return map.north;
     if (target.y === map.south.y && Math.abs(target.x - map.south.x) <= 2) return map.south;

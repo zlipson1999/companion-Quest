@@ -3,6 +3,9 @@
 const review = typeof window !== 'undefined' && typeof document !== 'undefined' &&
   (window.__CQ_SUNKIST__ === true || new URLSearchParams(window.location?.search || '').get('sunkist') === '1');
 export const isSunkistReview = () => review;
+const preview = review && new URLSearchParams(window.location?.search || '').get('cave');
+export const previewScene = () => preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
+export const isCavePreview = () => !!previewScene();
 
 export function episodeState(base, sample, chapter) {
   const fresh = chapter === 'start';

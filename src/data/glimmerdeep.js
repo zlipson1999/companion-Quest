@@ -15,7 +15,7 @@ const rooms = {
       [2,7,16,23],[3,10,14,22],[3,21],[2,21],[2,21],[3,20],[5,19],[7,16],[10,14],[10,14],[11,13],
     ],
     moss:[[3,8,3,3],[1,11,2,2],[19,5,3,2],[20,13,3,3],[4,19,4,2],[17,19,3,2]],
-    stone:[20,6], creature:[5,9,'pebblepup'], special:[4,17,'cache'],
+    stone:[20,6], special:[4,17,'cache'],
   },
   mirror:{
     title:'Mirror Lake', tone:'ice-cavern', pool:['dewbble','facetel','stillcup','kitefin'],
@@ -27,7 +27,7 @@ const rooms = {
       [7,18],[8,16],[6,18],[7,17],[11,13],
     ],
     moss:[[6,4,2,1],[17,4,2,1],[2,15,1,2],[20,16,3,2],[7,19,3,2],[15,21,2,2]],
-    stone:[3,15], creature:[18,16,'facetel'],
+    stone:[3,15],
   },
   windrise:{
     title:'Windrise Steps', tone:'moonstone', pool:['wispurr','fernap','bramblet','loftburr'],
@@ -40,7 +40,7 @@ const rooms = {
       [4,5,10,15,19,20],[9,14],[9,14],[9,14],[11,13],
     ],
     moss:[[2,15,2,1],[3,17,2,3],[19,15,3,2],[19,19,2,2]],
-    stone:[4,19], creature:[6,12,'wispurr'], special:[18,15,'bell'],
+    stone:[4,19], special:[18,15,'bell'],
   },
   alder:{
     title:'Alder Reach', hint:'The town is taking shape. Post a letter or go south to the caves.',
@@ -76,10 +76,6 @@ function buildRoom(id, number) {
   function service(x,y,key,width) { fixture(x,y,key,...services[key],width); }
   if (plan.stone) fixture(...plan.stone,'stone',stoneNames[id],'Take rubbing');
   if (plan.special) service(...plan.special);
-  if (plan.creature) {
-    const [x,y,key] = plan.creature;
-    fixture(x,y,'wild',getCreature(key).name,'Meet '+getCreature(key).name,1,{key});
-  }
   const south={x:12,y:24}, north={x:12,y:plan.north};
   const before = sequence[number-1], after = sequence[number+1];
   const from = before ? rooms[before].title : 'South Tunnel';
@@ -105,17 +101,20 @@ function buildRoom(id, number) {
 }
 export const CAVERNS = Object.fromEntries(sequence.map((id,i)=>[id,buildRoom(id,i)]));
 export const arrival = (room, goingNorth) => ({
-  area:room.visualId, ...(goingNorth ? room.spawn : room.fromNorth), quiet:4, rustle:0,
+  area:room.visualId, ...(goingNorth ? room.spawn : room.fromNorth), quiet:6, rustle:0, footsteps:0,
 });
 
-// Crossings are free. Only successful steps in luminous moss count towards
-// a surprise meeting. Plain paths and bridges stay safe in both directions.
+// Encounters exist only as completed walking steps. No hidden actor can
+// block a path or be accidentally selected before the encounter reveal.
 export function mossStep(spot, tile, sheltered, random=Math.random) {
   const quiet = Math.max(0,(spot.quiet || 0)-1);
-  if (sheltered || tile!==',' || spot.quiet>0) return {quiet,rustle:sheltered?0:spot.rustle||0};
-  const rustle=(spot.rustle||0)+1;
-  if (rustle>=5 || (rustle>=2 && random()<0.32)) return {quiet:8,rustle:0,encounter:true};
-  return {quiet,rustle};
+  if (sheltered || spot.quiet>0) return {quiet,rustle:0,footsteps:0};
+  const footsteps=(spot.footsteps||0)+1;
+  const rustle=tile===',' ? (spot.rustle||0)+1 : 0;
+  const chance=rustle>=2 ? 0.32 : footsteps>=9 ? 0.047 : 0;
+  if (rustle>=5 || footsteps>=38 || (chance && random()<chance))
+    return {quiet:10,rustle:0,footsteps:0,encounter:true};
+  return {quiet,rustle,footsteps};
 }
 export function caveBattle(room, key) {
   const id = key || room.pool[Math.floor(Math.random()*room.pool.length)];

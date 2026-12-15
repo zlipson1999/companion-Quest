@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V15 ships 136 image files. The [art kit](ART_KIT.md) describes the current
+V15 ships 137 image files. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
@@ -228,7 +228,7 @@ clears it.
 | `workout` | WorkoutScreen | 35 preset routines in `data/workouts.js`. Stations can open them by ID. The Green Warm-Up uses a checklist and logs a completed warm-up in the daily history. MapleSessionScreen runs the separate first-session routine. |
 | `townWellness` | TownWellnessScreen | The Sunkist Lane Wellness Board reads today's hydration, Green Warm-Up and stillness logs and points to their town stations. |
 | `rest` | HomeRestScreen | your house (15×17 downstairs, 13×15 bedroom); the bed sleeps (`HEAL_FULL`) |
-| `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Its exit to the future road is blocked by caution tape. The three open tiles at the bottom return to the guarded entrance. |
+| `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Walk past the lamps and crystals into Lantern Hollow. The three open tiles at the bottom return to the guarded entrance. |
 | `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
 | `reception` | ReceptionScreen | the desk (gym `N`): arrival records the day's first check-in; the Quest Ledger buys quests with Quest Credits, shows checklists and turns finished quests in for their Token (§5.6b). The Phone holds the full attendance record |
 | `index` | IndexScreen | Creature Index: owned/seen/silhouetted-unknown |

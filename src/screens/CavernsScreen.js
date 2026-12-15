@@ -38,7 +38,7 @@ export default function CavernsScreen() {
       if (!next) {
         record('leave');
         forgetSpot('caverns');
-        rememberSpot('tunnel',{x:4,y:4,facing:'down'});
+        rememberSpot('tunnel',{x:4,y:2,facing:'down'});
         navigate('tunnel');
         return;
       }
@@ -49,15 +49,14 @@ export default function CavernsScreen() {
   function encounter(key) {
     if (!companion) return;
     const battle = caveBattle(room,key);
-    stand({...current.current,quiet:8,rustle:0});
+    stand({...current.current,quiet:10,rustle:0,footsteps:0});
     playSfx('encounter');
     transition.schedule(()=>toBattle(battle),125);
   }
   function inspect(thing) {
     if (!thing) return;
-    const {kind,label,key} = thing;
+    const {kind,label} = thing;
     const speak = text => setLines([{speaker:label,text}]);
-    if (kind==='wild') return encounter(key);
     if (kind==='gate') return speak('NOT OPEN YET. The first houses are up. The town opens in a future chapter. You can post mail here or take the road south.');
     if (kind==='bell') {
       if (!book.song) return speak('Three marks on the brass. “Play Kit’s tune.” Look inside Mill House on Sunkist Lane.');
@@ -84,8 +83,8 @@ export default function CavernsScreen() {
       inspect(interactionAt(room,x,y));
       return false;
     }
-    const step=mossStep(from,tile,book.mint || !companion);
-    stand({x,y,area:from.area,facing:dir,quiet:step.quiet,rustle:step.rustle});
+    const step=mossStep(from,tile,!room.pool || book.mint || !companion);
+    stand({x,y,area:from.area,facing:dir,quiet:step.quiet,rustle:step.rustle,footsteps:step.footsteps});
     if (step.encounter) { encounter(); return false; }
     return true;
   }

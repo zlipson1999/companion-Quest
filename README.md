@@ -6,7 +6,7 @@ befriend companions on the trails, and develop a Circle that evolves with you.
 
 **V15 Glimmerdeep** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
 
-After the tour, choose **Places → South Tunnel** and travel north to explore Glimmerdeep Caves. Both bridges lead to Alder Reach.
+[Start inside Lantern Hollow](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) in an isolated preview. After the tour, choose **Places → South Tunnel** and travel north to explore Glimmerdeep Caves. Both bridges lead to Alder Reach.
 
 Open **Companion gallery** on the title screen to compare 177 forms across 58 families. Select the family name to search the roster. For Pebblepup, switch between the evolution line and the three adult paths. Your party and progress stay unchanged.
 
@@ -28,7 +28,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 136 images the app
+The [image inventory](tools/current-art.json) lists the 137 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

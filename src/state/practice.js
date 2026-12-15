@@ -2,7 +2,7 @@
 // Resolve its mode once per page load so a URL edit cannot move an in-flight
 // write between namespaces. Native builds never have a browser document.
 
-import { isSunkistReview } from './sunkistReview.js';
+import { isCavePreview, isSunkistReview } from './sunkistReview.js';
 
 export function practiceRequested({ browser = false, search = '' } = {}) {
   return browser && new URLSearchParams(search).get('practice') === '1';
@@ -18,6 +18,9 @@ export function isPracticeMode() {
 }
 
 export function storageKeysFor(practice = PRACTICE_MODE) {
+  if (practice && isCavePreview()) return {
+    save:'companionquest:cave-preview:v1', cardio:'companionquest:cave-preview:cardio:v1',
+  };
   if (practice && isSunkistReview()) return {
     save: 'companionquest:sunkist:save:v1', cardio: 'companionquest:sunkist:cardio-draft:v1',
   };

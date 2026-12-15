@@ -1,8 +1,6 @@
 import React, { memo } from 'react';
 import { Image, Platform, View } from 'react-native';
-import Svg, { Path, Ellipse } from 'react-native-svg';
-import { IllustratedSprite } from './IllustratedWorld';
-import PixelSprite from './PixelSprite';
+import Svg, { Path, Ellipse, Defs, RadialGradient, Stop } from 'react-native-svg';
 import { GateTape } from './TunnelArt';
 
 const floors = {
@@ -13,26 +11,40 @@ const floors = {
 };
 const pos=(left,top,width,height)=>({position:'absolute',left,top,width,height});
 const pixel=Platform.OS==='web'?{imageRendering:'pixelated'}:null;
-function SurveyStone({s,done,lens,tint}) {
-  return <Svg width={s*1.6} height={s*1.6} viewBox="0 0 32 32">
-    {!done && lens && <Ellipse cx="16" cy="16" rx="15" ry="15" stroke="#ffdf78" strokeWidth="1.4" fill="#ffce42" fillOpacity=".36"/>}
-    <Ellipse cx="16" cy="27" rx="11" ry="3" fill="#211629" opacity=".65"/>
-    <Path d="M5 25l3-6V10l4-5h8l4 5v9l3 6-2 3H7Z" fill="#211728"/>
-    <Path d="M7 25l3-5V11l3-4h6l3 4v9l3 5z" fill="#564456"/>
-    <Path d="M10 19v-8l3-4h6l2 3h-7l-2 3v6zm-2 5 3-3h10l2 2h-9l-2 1z" fill="#c8aa83"/>
-    <Path d="M11 15l5-6 5 6-5 6z" fill="#2b1c32"/>
-    <Path d={done?'M12 15l3 3 5-6':'M16 11l3 4-3 4-3-4z'} stroke={done?'#a8e8ac':'#fffab2'} strokeWidth="1.3" fill={done?'none':tint}/>
-    {!done && <Path d="M23 0l1 5 4 1-4 1-1 5-1-5-4-1 4-1z" fill="#fff4bc"/>}
-  </Svg>;
-}
-function BrassBell({s}) {
-  return <Svg width={s*1.6} height={s*1.6} viewBox="0 0 32 32">
-    <Ellipse cx="16" cy="28" rx="13" ry="3" fill="#2d162f" opacity=".6"/>
-    <Path d="M6 28V6h20v22M2 5h28M16 6v5" stroke="#281420" strokeWidth="5" fill="none"/>
-    <Path d="M6 28V6h20v22M2 5h28" stroke="#ac633b" strokeWidth="2.5" fill="none"/>
-    <Path d="M9 22l3-5v-4l4-3 4 3v4l3 5h-5l-2 3-2-3Z" fill="#f39f29" stroke="#482326" strokeWidth="1.6"/>
-    <Path d="M13 18v-5l4-1-2 6zm-2 2h9v1h-9z" fill="#fffdb1"/>
-  </Svg>;
+const sheet=require('../../assets/handheld-world/glimmerdeep/objects.png');
+// Trim transparent margins with the viewport. The open chest keeps its
+// ground line and scale so the lid can lift without shifting the base.
+const sprites={
+  lantern:[43,17,323,346,1.34], mirror:[463,16,324,347,1.34], windrise:[884,16,322,347,1.34],
+  cache:[58,502,293,253,1.36], empty:[479,428,283,327,1.32], bell:[857,443,381,319,1.77],
+  postbox:[85,849,241,366,1.02], posted:[493,847,267,368,1.13], spent:[884,846,322,347,1.34],
+};
+function CaveObject({thing,s,area,book={}}) {
+  const kind=thing.name;
+  const key=kind==='stone' ? (book.stones?.[area] ? 'spent' : area)
+    : kind==='cache' && book.cache ? 'empty'
+    : kind==='postbox' && book.delivered && !book.letter ? 'posted' : kind;
+  const [x,y,w,h,span]=sprites[key];
+  const k=span*s/w, cx=(thing.x+.5)*s, base=(thing.y+1.04)*s;
+  const glow=book.lens && key===area;
+  return <View accessible accessibilityRole="image" accessibilityLabel={thing.interaction.label}
+    style={pos(cx-s,base-2*s,2*s,2.2*s)}>
+    <Svg width={2*s} height={2.2*s} viewBox="0 0 40 44" style={pos(0,0,2*s,2.2*s)}>
+      {glow && <>
+        <Defs><RadialGradient id={'lens-'+area}>
+          <Stop offset="0" stopColor="#fff299" stopOpacity="1"/>
+          <Stop offset=".62" stopColor="#ffc149" stopOpacity=".78"/>
+          <Stop offset="1" stopColor="#ffac36" stopOpacity="0"/>
+        </RadialGradient></Defs>
+        <Ellipse cx="20" cy="24" rx="20" ry="20" fill={'url(#lens-'+area+')'}/>
+      </>}
+      <Ellipse cx="20" cy="38" rx={span*10} ry="4" fill="#21142a" opacity=".5"/>
+    </Svg>
+    <View style={[pos(s-w*k/2,2*s-h*k,w*k,h*k),{overflow:'hidden'}]}>
+      <Image source={sheet} fadeDuration={0} resizeMode="stretch" accessible={false}
+        style={pos(-x*k,-y*k,1254*k,1254*k)}/>
+    </View>
+  </View>;
 }
 function Marker({thing,s,area,book}) {
   const kind=thing.name;
@@ -45,16 +57,7 @@ function Marker({thing,s,area,book}) {
         fill="#ffde8b" stroke="#4b2b27" strokeWidth="1.5"/>
     </Svg>;
   }
-  const box=pos((thing.x-.3)*s,(thing.y-.49)*s,1.6*s,1.6*s);
-  const tint={lantern:'#ffb34f',mirror:'#6ff4ff',windrise:'#efa2ff'}[area];
-  return <View accessible accessibilityRole="image" accessibilityLabel={thing.interaction.label}
-    style={[box,{alignItems:'center',justifyContent:'flex-end'}]}>
-    {kind==='stone' ? <SurveyStone s={s} done={book?.stones?.[area]} lens={book?.lens} tint={tint}/> :
-      kind==='wild' ? <PixelSprite spriteKey={thing.interaction.key} size={s*1.34} bob/> :
-        kind==='bell' ? <BrassBell s={s}/> :
-          <IllustratedSprite name={kind==='cache'?'storageChest':'mailbox'} width={s*1.35} height={s*1.45}
-            style={{opacity:kind==='cache' && book?.cache ? .64 : 1}}/>}
-  </View>;
+  return <CaveObject thing={thing} s={s} area={area} book={book}/>;
 }
 
 // One stationary image and a handful of markers. Only the camera and actors

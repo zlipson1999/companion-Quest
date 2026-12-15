@@ -15,7 +15,7 @@ export function passageVisit(book, id, today) {
   switch (id) {
     case 'pottingShed':
       return book.mint ? say('Your glowmint pouch is full. It keeps the blue moss quiet for one cave crossing. Visit again to refill it.')
-        : say('Nia wraps glowmint in a leaf. Wild companions will give you space until you return to South Tunnel. You can still greet the ones you see.', {mint:true});
+        : say('Nia wraps glowmint in a leaf. Wild companions will give you space until you return to South Tunnel. The echo bell still works.', {mint:true});
     case 'workshop':
       return book.lens ? say('Beck polishes your lens. Look for a golden halo around a survey stone in each cavern.')
         : say('Beck clips an amber lens to your lamp. The three survey stones will glow gold, even from the other side of the room.', {lens:true});

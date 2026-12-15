@@ -1,4 +1,4 @@
-// The south crossing is a place in its own right. Only the lane end is open.
+// The south crossing is a place in its own right. Walk north past the lamps to reach Lantern Hollow.
 import React, { useRef, useState } from 'react';
 import { CompanionStatus, DialogueBox, WorldScreen } from '../components';
 import { useCompanion, useGame } from '../state';
@@ -10,7 +10,7 @@ import useWorldTransition from '../state/useWorldTransition';
 import { forgetSpot, recallSpot, rememberSpot } from './placeMemory';
 
 const stations = [{ heading:'South Tunnel', stations:[
-  { label:'Glimmerdeep Caves', at:room.anchors.cave, approach:{ x:4, y:4 } },
+  { label:'Glimmerdeep Caves', at:room.anchors.cave, approach:{ x:4, y:1 } },
   { label:'Sunkist Lane', at:room.anchors.return, approach:{ x:4, y:11 } },
 ] }];
 
@@ -38,7 +38,7 @@ export default function SouthTunnelScreen() {
         playSfx('confirm');
         transition.schedule(() => {
           forgetSpot('caverns');
-          rememberSpot(room.id, {x:4,y:4,facing:'down'});
+          rememberSpot(room.id, {x:4,y:2,facing:'down'});
           navigate('caverns');
         }, 140);
       }
@@ -58,7 +58,7 @@ export default function SouthTunnelScreen() {
     return true;
   };
   return <WorldScreen map={room} player={player} onMove={move} place="South Tunnel"
-    objective={player.y <= 5 ? 'Up through the arch for Glimmerdeep Caves. Down to Sunkist Lane.'
+    objective={player.y <= 5 ? 'Follow the blue crystals north into Glimmerdeep. South to Sunkist Lane.'
       : 'Follow the lamps north into Glimmerdeep Caves.'}
     showControl={!lines} stationGuide={stations}
     dialogue={lines ? <DialogueBox lines={lines} onComplete={() => setLines(null)} /> : null}

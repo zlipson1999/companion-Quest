@@ -15,7 +15,7 @@ import { palette, space } from '../theme';
 import { ScoutedHour } from '../state/useDaylight';
 import { worldClock } from '../state/livingClock';
 import { getRoute } from '../data/routes';
-import { isSunkistReview } from '../state/sunkistReview';
+import { previewScene, isSunkistReview } from '../state/sunkistReview';
 import { conduct, listenForSound } from '../audio/livingSound';
 import LaneLifeScreen from './LaneLifeScreen';
 import BuddyScreen from './BuddyScreen';
@@ -146,7 +146,7 @@ export default function Router() {
     if (hydrated && route === null) {
       setMuted(!!state.settings.muted);
       setBgmMuted(!!state.settings.bgmMuted);
-      setRoute({ name: 'title', params: {} });
+      setRoute({ name: previewScene() || 'title', params: {} });
     }
   }, [hydrated, route, state.settings]);
 

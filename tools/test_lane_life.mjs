@@ -84,7 +84,7 @@ for (const map of [LANE_MAP, BRIDGE_MAP, SOUTH_TUNNEL]) {
     assert.deepEqual(hit(-0.48), { x, y }, 'The cap selects its guard');
     assert.deepEqual(hit(0.55), { x, y }, 'The uniform selects its guard');
     assert.deepEqual(hit(-0.72), { x, y: y - 1 }, 'The arch above the cap stays interactive');
-    if (map.id === 'tunnel') assert.deepEqual(worldWalkTarget(map, hit(-1.22)), map.anchors.cave);
+    if (map.id === 'tunnel') assert.deepEqual(worldWalkTarget(map, hit(-1.22)), hit(-1.22));
     assert.ok(pathToTile(map, map.spawn, guard).length, 'Both guards can be approached');
   }
 }
@@ -111,13 +111,13 @@ for (const map of [LANE_MAP, BRIDGE_MAP]) {
 const tunnel = SOUTH_TUNNEL;
 const exits = [];
 tunnel.grid.forEach((row, y) => [...row].forEach((code, x) => {
-  if (y <= 3) assert.ok(!isWalkable(tunnel, x, y), 'Arch and walls block ' + x + ',' + y);
+  if (y <= 3) assert.equal(isWalkable(tunnel,x,y), y>0 && x>=3 && x<=5, 'Walkable crystal path at ' + x + ',' + y);
   if (triggerForCode(code)) exits.push({ x, y, code });
 }));
 assert.deepEqual(exits, [3, 4, 5].map(x => ({ x, y: 12, code: 'X' })));
 for (const exit of exits) assert.ok(pathToTile(tunnel, tunnel.spawn, exit).length);
 for (let x = 3; x <= 5; x++) {
-  assert.equal(interactionFrom(tunnel,x,3,{x,y:4}).screen,'caverns');
+  assert.equal(interactionFrom(tunnel,x,0,{x,y:1}).screen,'caverns');
   assert.ok(pathToTile(tunnel, tunnel.spawn, { x, y: tunnel.anchors.cave.y }).length,
     'Every open bay leads to Lantern Hollow');
 }

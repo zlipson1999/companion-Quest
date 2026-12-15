@@ -10,7 +10,7 @@ import { moveLearningReducer } from './moveLearning';
 
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import { View } from 'react-native';
-import { isSunkistReview } from './sunkistReview';
+import { episodeState, isCavePreview, isSunkistReview } from './sunkistReview';
 import PracticeBanner from '../components/PracticeBanner';
 import { isPracticeMode, createPracticeSave } from './practice';
 import { forgetAll } from '../screens/placeMemory';
@@ -726,10 +726,11 @@ export function GameProvider({ children }) {
   useEffect(() => {
     let mounted = true;
     (async () => {
-      const saved = await loadGame();
+      const saved = isCavePreview() ? null : await loadGame();
       if (mounted && saved) dispatch({ type: 'HYDRATE', payload: saved });
       if (mounted && !saved && practice) {
-        dispatch({ type: 'HYDRATE', payload: createPracticeSave(FRESH, today()) });
+        const sample = createPracticeSave(FRESH, today());
+        dispatch({ type: 'HYDRATE', payload: isCavePreview() ? episodeState(FRESH,sample,'free') : sample });
       }
       if (!practice && (!saved || !saved.started)) {
         const cloud = await pullCloudSave();

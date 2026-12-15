@@ -9,6 +9,7 @@ import { eligibleCompanions } from '../src/state/companionLife.js';
 import { FRESH, hydrateSave } from '../src/state/hydrate.js';
 const steps = {left:[-1,0],right:[1,0],up:[0,-1],down:[0,1]};
 for (const room of Object.values(CAVERNS)) {
+  assert.ok(!room.furnishings.some(f=>f.name==='wild'));
   assert.equal(room.grid.length,room.rows);
   assert.ok(room.grid.every(r=>r.length===room.cols));
   assert.ok(isWalkable(room,room.spawn.x,room.spawn.y));
@@ -21,7 +22,7 @@ for (const room of Object.values(CAVERNS)) {
         const [dx,dy]=steps[dir]; x+=dx; y+=dy;
         assert.ok(isWalkable(room,x,y));
         assert.notEqual(tileAt(room,x,y),'X');
-        if (['arch','wild','bell'].includes(to.name)) assert.notEqual(tileAt(room,x,y),',',room.title+' '+to.name);
+        if (['arch','bell'].includes(to.name)) assert.notEqual(tileAt(room,x,y),',',room.title+' '+to.name);
       }
     }
   }
@@ -34,6 +35,8 @@ for (const room of Object.values(CAVERNS)) {
 for(let y=9;y<=13;y++) for(let x=0;x<25;x++)
   assert.equal(isWalkable(CAVERNS.mirror,x,y),[6,18].includes(x),'only the two bridges span the lake');
 for(let y=0;y<=9;y++) for(let x=0;x<25;x++) assert.equal(isWalkable(CAVERNS.alder,x,y),false);
+assert.equal(mossStep({footsteps:37},'.',false,()=>1).encounter,true);
+assert.ok(!mossStep({footsteps:37},'.',true,()=>0).encounter);
 let meter={quiet:0,rustle:0};
 assert.equal(mossStep(meter,',',true).rustle,0);
 for(let i=0;i<4;i++) { meter=mossStep(meter,',',false,()=>1); assert.ok(!meter.encounter); }

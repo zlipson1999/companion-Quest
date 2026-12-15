@@ -1017,20 +1017,21 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   for(let i=0;i<3;i++) through(true);
   depart(mine,scene(mine).map.south,'tunnel');
   const returned = enter('SouthTunnelScreen.js',mine.spots);
-  assert.equal(scene(returned).player.y,4);
+  assert.equal(scene(returned).player.y,2);
   for (const x of [4, 3, 5]) {
     const tunnel = x === 4 ? returned : enter('SouthTunnelScreen.js');
     depart(tunnel, { x, y: SOUTH_TUNNEL.anchors.return.y }, 'hub');
     assert.ok(lane.sameLaneTile(tunnel.spots.get('hub'), fromTunnel));
   }
-  const fighter=room('CavernsScreen.js',[],{},meta,{review:true,companion:{id:'sproutle'}});
-  const wild=scene(fighter).map.furnishings.find(f=>f.name==='wild');
-  const encounter=depart(fighter,wild,'battle');
+  const verge = {area:'lantern',x:7,y:21,quiet:0,rustle:4,facing:'up'};
+  const fighter=room('CavernsScreen.js',[['caverns',verge]],{},meta,{review:true,companion:{id:'sproutle'}});
+  assert.equal(scene(fighter).map.furnishings.some(f=>f.name==='wild'),false);
+  const encounter=depart(fighter,{x:7,y:20},'battle');
   assert.equal(encounter.from,'caverns');
-  assert.equal(encounter.creatureId,'pebblepup');
+  assert.ok(caverns.CAVERNS.lantern.pool.includes(encounter.creatureId));
   const resume=enter('CavernsScreen.js',fighter.spots);
   assert.ok(lane.sameLaneTile(scene(resume).player,fighter.spots.get('caverns')));
-  assert.equal(scene(resume).player.quiet,8);
+  assert.equal(scene(resume).player.quiet,10);
   resume.host.unmount();
   const back = enter('HubScreen.js', returned.spots);
   assert.ok(lane.sameLaneTile(scene(back).player, fromTunnel));

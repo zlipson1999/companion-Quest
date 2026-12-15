@@ -488,7 +488,7 @@ After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel be
 
 Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. The yellow tape marks the future town boundary. Turn south to retrace the whole trip.
 
-Bright moss rustles before wild meetings. Walk on clear ground to avoid them, or approach a visible companion for a battle. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
+Wild companions stay hidden until a chance encounter interrupts your walk. Bright moss raises the odds. Pack glowmint to quiet the caves. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
 
 | Building | What to do there |
 | --- | --- |
