@@ -26,11 +26,10 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-All reachable runtime raster artwork comes from the current human, companion,
-and handheld-world asset sets. Older artwork remains in source control for
-provenance and archival checks. A missing character image shows a quiet new
-vector emblem; it never brings back an old indexed sprite. Menus, item and
-reward icons, meters, and navigation use the current code-native visual system.
+The [image inventory](tools/current-art.json) lists the 132 images the app
+loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
+pictures and reference boards remain in Git history at `60836bc`. The game
+uses a vector emblem if an image fails to load.
 
 **Browser first, then iPhone and Android.** A separate browser practice adventure
 lets you play through the systems without a phone step counter. The normal
@@ -147,8 +146,8 @@ python3 -m pip install -r tools/requirements.txt
 npm test
 ```
 
-The image tooling requires **Pillow==12.0.0**. The pin is intentional: other
-versions can change palette quantization and fail the committed-art comparison.
+Local image tools use **Pillow==12.0.0** for repeatable results. The release
+gate checks the original image bytes and current in-game crops directly.
 The suite covers documentation, original art provenance, current character
 and icon coverage, world atlas bounds, scene crops, connected trail landscapes,
 complete-room framing, the runtime art import graph, saves, activity accounting,
@@ -168,8 +167,7 @@ node tools/test_runtime_art.mjs
 
 The runtime guard follows local imports, re-exports, and literal loads from
 `App.js` without executing the application. Every reachable raster must exist
-in an approved current-art directory. Archived originals and the pre-compact
-human references must remain unreachable; unchanged audio is allowed.
+in an approved directory. The graph and Git must match the same inventory.
 
 Bundle checks:
 
@@ -178,22 +176,9 @@ npm run build
 EXPO_OFFLINE=1 CI=1 npx expo export --platform android --output-dir /tmp/cq-android
 ```
 
-When changing the original indexed-sprite or synthesized-audio pipeline:
-
-```bash
-python3 tools/make_sprites.py
-python3 tools/make_audio.py
-python3 tools/check_art.py
-```
-
-Inspect any generated diff. The sprite generator maintains archival indexed
-art and its reproduction checks; that art is not a runtime fallback. The audio
-generator maintains the existing sound assets. Neither generator recreates
-the new pixel-art world. All 13 current generation jobs are recorded in
-[generation-prompts.json](assets/handheld-world/generation-prompts.json), with
-output hashes and source metadata in
-[provenance.json](assets/handheld-world/provenance.json). Atlas layouts
-remain beside the runtime assets.
+The field atlas checker reads the original drawing sheets and compares
+the registered crops with the data in the game. Use `python3 tools/make_audio.py`
+only when changing synthesized sound effects. Review all generated changes.
 
 ## Project structure
 
@@ -211,18 +196,16 @@ assets/
   handheld-world/ current pixel props, nature, materials, scenes, vista, manifests
   illustrated/
     characters/      current compact human kits and provenance
-    companions-v2/   current creature portrait atlases
-    companions-walk/ current creature locomotion atlases and provenance
-  characters/  archived original human portrait masters
+    companions-authored/field14/ current companion sheets and pose registry
+    companions-authored/        stationary opponents
   sfx/         synthesized effects and music
 tools/
-  reference_art/ original companion and obstacle image masters
+  current-art.json   image paths and hashes
   test_*.mjs    regression checks
 server/         optional account, cloud, friends, and remote Coach backend
 ```
 
-The [art record](docs/ILLUSTRATED_ART.md) identifies the active manifests and
-preserves the earlier generation briefs.
+The [art record](docs/ILLUSTRATED_ART.md) describes the current sources.
 
 The stack is Expo/React Native with React Native Web, AsyncStorage,
 expo-sensors, expo-location, expo-camera, expo-av, and Three.js for the muscle

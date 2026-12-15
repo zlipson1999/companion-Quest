@@ -34,4 +34,4 @@ npm run test:living
 npm test
 ```
 
-To rebuild the atlas tables, use the first command with `--write`. The original people and obstacle selections are copied by `node --import ./tools/register-esm.mjs tools/resident-atlas.mjs`. Leave the earlier masters available for historical checks. The current runtime excludes the old companion sheets. The development checks for those older masters still run alongside the new coverage test.
+To rebuild the atlas tables, use the first command with `--write`. The human kits and stationary opponents have a separate registry in `src/data/residentAtlas.js`. Follow the [art kit](ART_KIT.md) when updating image files.

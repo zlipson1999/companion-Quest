@@ -22,6 +22,7 @@ Adding a check is one line in CHECKS. Please do that when you add a number to
 the bible — a documented figure with nothing watching it is the next stale one.
 """
 
+import json
 import pathlib
 import re
 import sys
@@ -61,7 +62,7 @@ def build_checks():
     art_kit = read('docs/ART_KIT.md')
     readme = read('README.md')
     claude = read('CLAUDE.md')
-    masters = len(list((ROOT / 'tools/reference_art').glob('*.png')))
+    masters = len(list((ROOT / 'assets/illustrated/companions-authored/field14').glob('page*.png')))
 
     checks = [
         ('save version', r'`version: (\d+)`',
@@ -70,8 +71,8 @@ def build_checks():
          str(len(re.findall(r'^  \w+: \w+Screen,', router, re.M)))),
         ('component count', r'## 9\. UI components \((\d+)\)',
          str(len(re.findall(r'^export ', read('src/components/index.js'), re.M)))),
-        ('atlas cells', r'\+ (\d+) atlas cells',
-         str(len(re.findall(r'^  "', read('src/data/tileAtlas.js'), re.M)))),
+        ('runtime images', r'V14 ships (\d+) image files',
+         str(len(json.loads(read('tools/current-art.json'))))),
         ('runtime sprites', r'Sprite inventory \((\d+) runtime',
          str(read('src/data/sprites.js').count('"palette":'))),
         ('kcal per lb-mile walking', r'`KCAL_PER_LB_MILE_WALK = ([\d.]+)`',
@@ -191,7 +192,7 @@ def build_checks():
     # Not every documented figure lives in the bible. These are checked against
     # the file that actually claims them.
     other = [
-        ('committed reference masters', art_kit, r'\*\*(\d+) transparent masters', str(masters)),
+        ('active field sheets', art_kit, r'\*\*(\d+) field sheets', str(masters)),
         ('perks', claude, r'`forge/perks\.js` — (\d+) perks',
          str(len(re.findall(r"^    id: '", read('src/modules/forge/perks.js'), re.M)))),
         ('hub menu entries', claude, r'It lists (\w+) places now',

@@ -1,7 +1,6 @@
 // Read actual in-game registry without bundling Expo on Node.
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { readCharacterArt } from './read-character-art.mjs';
 import { familyChain, WILD_COMPANION_IDS, OBSTACLE_IDS } from '../src/data/creatures.js';
 import { hydrateSave, FRESH } from '../src/state/hydrate.js';
 import { FIELD_NOTES, PATH_NOTES } from '../src/data/fieldNotes.js';
@@ -9,8 +8,7 @@ import { PATHS } from '../src/data/combatArts.js';
 import { learnedMovesFor } from '../src/data/battleMoves.js';
 import { pathOptions } from '../src/state/combatReducer.js';
 import { SUNKIST_PARTNER } from '../src/data/rowanSpar.js';
-const read=f=>readFileSync('src/data/'+f+'.js','utf8').replace(/^import .*;$/gm,'').replaceAll('export default ','const pages = ').replaceAll('export ','');
-const { illustratedArtFor, fieldRegistry }=runInNewContext(['fieldPages','fieldArt','residentAtlas','characterArt'].map(read).join('\n')+'\n({illustratedArtFor,fieldRegistry})',{require:p=>p});
+const { illustratedArtFor, fieldRegistry } = readCharacterArt();
 const families=WILD_COMPANION_IDS.flatMap(familyChain);
 assert.equal(families.length,174);
 assert.deepEqual(Object.keys(fieldRegistry).sort(),families.slice().sort());

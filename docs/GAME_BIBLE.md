@@ -95,9 +95,9 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-The older indexed grids, painted item plates, tile atlases, and original
-masters remain source-only provenance; image errors use a quiet new vector
-emblem. Original WAV effects and music remain under `assets/sfx/`.
+V14 ships 132 image files. The [art kit](ART_KIT.md) describes the current
+registries and checks. Historical image assets are available at `60836bc`.
+Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
 ```
 src/
@@ -106,7 +106,7 @@ src/
                wild, obstacles, workouts(34), maps(4 places + zones),
                movements(214), muscles(14), recipes(74), shop, characters,
                outfits, route(pacing), routes(six trails / Wardens / Quest Pins),
-               sprites.js + tileAtlas.js
+               fieldPages.js + residentAtlas.js
                (BOTH GENERATED — never edit by hand)
   state/       GameContext (reducer, save), leveling, evolution, history,
                recovery, economy (Quest Credits), cardioMaths (console numbers),
@@ -741,8 +741,7 @@ price would be a money printer, and the economy has none. (The launch
 ledger priced quests at 10–30; the v12 migration refunds those historical
 prices exactly once, guarded by `quests.refundApplied`, and the 5–15
 pricing applies from then on.)
-Token art: 7 painted plates in `assets/items/tokens/` (masters mirrored in
-`tools/reference_art/tokens/`), drawn via `data/tokenImages.js`.
+The seven token designs use the handheld vector registry. The current art and inventory checks cover every token.
 
 ### 5.7 The cardio console (`components/CardioConsole.js`, `state/cardioMaths.js`)
 
@@ -1444,24 +1443,12 @@ Kinship Knot.
   with four arms. `_l`/`_m`/`_r` are picked from a prop's own neighbours, the
   same way a path picks its edge.
 
-### 8.4 The traced kit (docs/ART_KIT.md)
+### 8.4 Current field artwork
 
-HQ concept (the locked prompt in `tools/CHARACTER_PROMPT.md`) → isolated
-ship master → `convert_reference.py` → `tools/traced_<id>.json` →
-`make_sprites.py` (traced wins). Approval lineups live in
-`tools/reference_art/lineups/` and are for looking at: Maple/Cairn sit on
-a flat field and split with `tools/split_lineup.py`; Gale/Canopy are
-scenic plates and must be re-generated isolated, not split. The converter
-keys a light checkerboard if the PNG is fully opaque, downsamples to 96²,
-quantises to a compact palette. `load_traced()` beats the generated sprite
-of the same name in `build_all`. Palette gotcha: tiny features (Drip's
-pink mouth) need a hand-added palette entry or they quantise away.
-**Every new creature goes through this kit.** A missing trail master
-fails the build. Each family is baby / adolescent / adult — three
-different creatures, not a tinted copy. `check_art.py` fails a family
-whose stages are too similar. The `sphere()` + `eye()` recipe is how
-the first trail pass came out as twelve interchangeable blobs and is
-not used again.
+See the [art kit](ART_KIT.md) for the checked inventory, crop tables and
+replacement procedure. The indexed tile and character inventory above
+describes the earlier implementation. See Git revision `60836bc` for the
+retired images and their original conversion notes.
 
 ## 9. UI components (32)
 

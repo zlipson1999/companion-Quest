@@ -1,3 +1,4 @@
+import { readCharacterArt } from './read-character-art.mjs';
 // Exercise the real closet controls and actual outfit reducer. Clothing is a
 // preview until Wear is pressed, and its saved field remains purely cosmetic.
 import assert from 'node:assert/strict';
@@ -182,13 +183,8 @@ for (const id of wardrobe.TRAINING_OUTFIT_IDS) assert.equal(clothing.clothingArt
 assert.equal(clothing.clothingArtFor('not-an-outfit'), null);
 
 // Render the actual wearable component over the actual resolved body frames.
-const registryPath = resolve(root, 'src/data/illustratedCharacters.js');
-const registry = runInNewContext(text('src/data/illustratedCharacters.js').replaceAll('export const ', 'const ')
-  + '\n({ ILLUSTRATED_COMPANIONS, ILLUSTRATED_PEOPLE, COMPANION_WALKS });', { require: (path) => resolve(dirname(registryPath), path) });
-registry.COMPANION_REAR_WALKS = {};
-registry.basePlayerOutfit = wardrobe.basePlayerOutfit;
-const { illustratedArtFor, silhouetteColorFor } = runInNewContext(text('src/data/characterArt.js').replace(/^import .*;$/gm, '')
-  .replaceAll('export const ', 'const ').replaceAll('export function ', 'function ') + '\n({ illustratedArtFor, silhouetteColorFor });', registry);
+const registry = readCharacterArt(wardrobe.basePlayerOutfit);
+const { illustratedArtFor, silhouetteColorFor } = registry;
 const React = { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) };
 const wearable = load('src/components/CharacterWearables.js', {
   react: { __esModule: true, default: React },

@@ -1,15 +1,4 @@
-# Dependencies for asset reproduction and the image-validation gates.
-#
-# It was documented nowhere, so `python3 tools/make_sprites.py` — the command in
-# the README, the bible and CLAUDE.md — failed on a clean machine with
-# ModuleNotFoundError and no hint as to what was missing.
-#
-#     python3 -m pip install -r tools/requirements.txt
-#
-# make_sprites.py uses Pillow for the preview PNG and tile atlas; the converters
-# and rear-art checker use it to inspect source pixels. check_handheld_world.py
-# also uses NumPy to validate atlas bounds and clear gutters.
-# Quantization is part of the committed reference-master contract. Pillow 13
-# changes the palette and pixels; 12.0.0 reproduces all 191 masters exactly.
+# Local image validation, pixel item generation and world atlas checks.
+# Install with python3 -m pip install -r tools/requirements.txt
 Pillow==12.0.0
 numpy==2.5.5

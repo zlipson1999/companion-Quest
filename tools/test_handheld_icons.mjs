@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runInNewContext } from 'node:vm';
+import { readCharacterArt } from './read-character-art.mjs';
 import { ITEMS } from '../src/data/items.js';
 import { REGIONAL_BADGES } from '../src/data/badges.js';
 import { TOKENS } from '../src/data/quests.js';
@@ -61,27 +61,8 @@ assert.deepEqual(provenance.assets.map(({ key }) => key).sort(), Object.keys(HAN
 assert.equal(createHash('sha256').update(readFileSync(resolve(root, provenance.vector_source))).digest('hex'), provenance.vector_source_sha256, 'The recorded vector source is the source being rendered');
 for (const asset of provenance.assets) {
   assert.ok(asset.preserved_form && asset.vector_source, `${asset.key}: identity and redraw source remain documented`);
-  if (asset.identity_reference) {
-    assert.equal(createHash('sha256').update(readFileSync(resolve(root, asset.identity_reference))).digest('hex'), asset.identity_reference_sha256, `${asset.key}: the identity reference remains intact`);
-  }
 }
-const registryPath = resolve(root, 'src/data/illustratedCharacters.js');
-const registry = runInNewContext(
-  readFileSync(registryPath, 'utf8').replaceAll('export const ', 'const ')
-    + '\n({ ILLUSTRATED_COMPANIONS, ILLUSTRATED_PEOPLE, COMPANION_WALKS });',
-  { require: (path) => resolve(dirname(registryPath), path) },
-);
-const rearPath = resolve(root, 'src/data/companionRear.js');
-Object.assign(registry, runInNewContext(
-  readFileSync(rearPath, 'utf8').replaceAll('export const ', 'const ') + '\n({ COMPANION_REAR_WALKS });',
-  { require: (path) => resolve(dirname(rearPath), path) },
-));
-registry.basePlayerOutfit = (await import('../src/data/wardrobe.js')).basePlayerOutfit;
-const { illustratedArtFor } = runInNewContext(
-  readFileSync(resolve(root, 'src/data/characterArt.js'), 'utf8')
-    .replace(/^import .*;$/gm, '').replaceAll('export const ', 'const ').replaceAll('export function ', 'function ')
-    + '\n({ illustratedArtFor });', registry,
-);
+const { illustratedArtFor } = readCharacterArt((await import('../src/data/wardrobe.js')).basePlayerOutfit);
 for (const creature of Object.values(CREATURES)) {
   for (const walking of [false, true]) {
     const art = illustratedArtFor(creature.sprite, { walking, locomotion: walking });

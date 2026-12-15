@@ -3,7 +3,8 @@
 // is a graph edge too: unused legacy components must not keep old art reachable.
 //
 // Run: node tools/test_runtime_art.mjs
-import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -18,9 +19,6 @@ const audioExtensions = new Set(['.wav', '.mp3', '.ogg', '.m4a', '.aac', '.flac'
 const sourceExtensions = new Set(['.js', '.jsx', '.mjs', '.cjs']);
 const allowedArtwork = [
   'assets/illustrated/characters/',
-  'assets/illustrated/companions-v2/',
-  'assets/illustrated/companions-walk/',
-  'assets/illustrated/companions-rear/',
   'assets/illustrated/companions-authored/',
   'assets/handheld-world/',
 ];
@@ -141,6 +139,19 @@ for (let cursor = 0; cursor < queue.length; cursor += 1) {
     modules.add(canonical);
     try { JSON.parse(readFileSync(canonical, 'utf8')); }
     catch (error) { fail(`json:${canonical}`, `Cannot inspect ${name}: ${error.message}`, from); }
+  }
+}
+
+// Only an explicit refresh may change the release inventory. Python CI also
+// checks this file against every image committed anywhere in the repository.
+const inventoryPath = resolve(root, 'tools/current-art.json');
+if (!failures.size) {
+  const inventory = Object.fromEntries([...rasterFiles].sort().map(file =>
+    [displayPath(file), createHash('sha256').update(readFileSync(file)).digest('hex')]));
+  const data = JSON.stringify(inventory, null, 2) + '\n';
+  if (process.argv.includes('--refresh')) writeFileSync(inventoryPath, data);
+  else if (readFileSync(inventoryPath, 'utf8') !== data) {
+    fail('inventory', 'Runtime image paths or hashes differ from tools/current-art.json. Review changes before using --refresh.');
   }
 }
 
