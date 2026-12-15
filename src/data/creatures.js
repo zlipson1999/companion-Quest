@@ -81,19 +81,19 @@ export const CREATURES = {
   pebblepup: {
     id: 'pebblepup', stage: 1, name: 'Pebblepup', sprite: 'pebblepup', palette: 'rock',
     species: 'Stonehound Companion', kind: 'wild', type: 'stone', baseHp: 66, catchable: true, catchRate: 0.45,
-    flavor: 'A sturdy little stone pup. Steady and dependable — it never skips a day.',
+    flavor: 'Its paws are a size too big. On loose ground, it tests every stone before you put your foot down.',
     evolvesTo: 'cairnhound', evolveLevel: 5, evolvePoints: 30,
   },
   cairnhound: {
-    id: 'cairnhound', stage: 2, name: 'Shale', sprite: 'cairnhound', palette: 'rock',
+    id: 'cairnhound', stage: 2, name: 'Shaloper', sprite: 'cairnhound', palette: 'rock',
     species: 'Cairn Hound Companion', kind: 'evolution', type: 'stone', baseHp: 112, scale: 1.18, catchable: false,
-    flavor: 'Steady days have lengthened its stride and settled every stone into place.',
+    flavor: 'It can hear a pebble roll under a boot. One long bound brings it back to your side.',
     evolvesTo: 'monolithound', evolveLevel: 14, evolvePoints: 110,
   },
   monolithound: {
-    id: 'monolithound', stage: 3, name: 'Cairn', sprite: 'monolithound', palette: 'rock',
+    id: 'monolithound', stage: 3, name: 'Cairnine', sprite: 'monolithound', palette: 'rock',
     species: 'Monolith Guardian Companion', kind: 'evolution', type: 'stone', baseHp: 170, scale: 1.32, catchable: false,
-    flavor: 'A patient guardian built one dependable day at a time.',
+    flavor: 'It stands across loose slopes and waits until the last walker has passed. Moss softens the edges of its stone ruff.',
     evolvesTo: null,
   },
   wispurr: {

@@ -101,7 +101,7 @@ export default function HabitsScreen() {
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           {companion ? (
             <PixelSprite
-              spriteKey={companion.creature.sprite}
+              growthPath={companion.growthPath} spriteKey={companion.creature.sprite}
               palette={companion.creature.palette}
               size={44}
               bob

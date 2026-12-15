@@ -4,8 +4,11 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-[Play Companion Quest](https://zlipson1999.github.io/companion-Quest/) ·
-[Start a browser practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V14 Wildforms** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+
+Open **Companion gallery** on the title screen to compare 177 forms across 58 families. Select the family name to search the roster. For Pebblepup, switch between the evolution line and the three adult paths. Your party and progress stay unchanged.
+
+[Play guide](docs/SUNKIST_REVIEW.md) · [Development bible](docs/LIVING_DEVELOPMENT_BIBLE.md) · [Wildforms art and verification](docs/WILDFORMS.md)
 
 Handheld pixel art gives Sunkist Lane warm timber, rich foliage, gravel walks,
 and layered woodland. Rowan guides players through town after the home

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { memo } from 'react';
 import { useWindowDimensions, View } from 'react-native';
 import PixelSprite from './PixelSprite';
 import PixelText from './PixelText';
@@ -35,28 +35,39 @@ export default function CompanionStatus({ companion, stats, style, compact }) {
     ? (idleLine(companion.creature) || encourageLine(companion.creature))
     : null;
 
+  // useCompanion() returns a fresh wrapper even on an NPC-only tick. Feed
+  // this strip just its visible values, including changes in the idle line.
+  return <StatusStrip small={small} style={style} width={width}
+    growthPath={companion.growthPath} sprite={companion.creature.sprite} colors={companion.creature.palette}
+    name={companion.creature.name} level={companion.level} bond={companion.bond}
+    hp={companion.hp} maxHp={maxHp} hpPart={hpPart} xpInto={companion.xpInto}
+    xpNeeded={companion.xpNeeded} stats={small ? null : stats} mood={small ? null : mood} />;
+}
+
+const StatusStrip = memo(function StatusStrip({ small, style, width, growthPath, sprite, colors, name, level,
+  bond, hp, maxHp, hpPart, xpInto, xpNeeded, stats, mood }) {
   return (
     <HudPanel textured={!small} style={[{ flexDirection: 'row', alignItems: 'center',
       gap: small ? 6 : 10, padding: small ? 6 : 10 }, style]}>
       <View style={{ padding: small ? 2 : 4, backgroundColor: tokens.surfaceSunken,
         borderWidth: 1, borderColor: tokens.frameLight, borderRadius: 2 }}>
-        <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette}
+        <PixelSprite growthPath={growthPath} spriteKey={sprite} palette={colors}
           size={small ? 29 : CREATURE_SIZE} bob={!small} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 3 }}>
           <PixelText size="tiny" color={tokens.accent} numberOfLines={1} style={{ flex: 1, minWidth: 0, fontWeight: '700' }}>
-            {companion.creature.name}
+            {name}
           </PixelText>
           <PixelText size="tiny" color={tokens.textOnDarkDim}>
-            {`Lv ${companion.level}`}
+            {`Lv ${level}`}
           </PixelText>
         </View>
 
         {/* Resolve and Growth are the two meters the game is built on, so they
             are the two that travel with you. */}
         <ProgressBar
-          value={companion.hp}
+          value={hp}
           max={maxHp}
           color={hpPart > 0.5 ? palette.hpHigh : hpPart > 0.22 ? palette.hpMid : palette.hpLow}
           accessibilityLabel="Resolve"
@@ -65,8 +76,8 @@ export default function CompanionStatus({ companion, stats, style, compact }) {
           style={{ marginTop: 5 }}
         />
         <ProgressBar
-          value={companion.xpInto}
-          max={companion.xpNeeded}
+          value={xpInto}
+          max={xpNeeded}
           color={palette.xp}
           accessibilityLabel="Growth"
           height={small ? 5 : 7}
@@ -75,9 +86,9 @@ export default function CompanionStatus({ companion, stats, style, compact }) {
         />
 
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 5 }}>
-          {!small ? <PixelText size="tiny" color={tokens.resolve}>{`Bond ${companion.bond}`}</PixelText> : null}
+          {!small ? <PixelText size="tiny" color={tokens.resolve}>{`Bond ${bond}`}</PixelText> : null}
           <PixelText size="tiny" color={tokens.textOnDarkDim} numberOfLines={1}>
-            {`${Math.round(companion.hp)}/${maxHp}${small && width < 355 ? '' : ' Resolve'}`}
+            {`${Math.round(hp)}/${maxHp}${small && width < 355 ? '' : ' Resolve'}`}
           </PixelText>
         </View>
         {/* What you have actually done, since that is what moved the meters
@@ -99,4 +110,4 @@ export default function CompanionStatus({ companion, stats, style, compact }) {
       </View>
     </HudPanel>
   );
-}
+});

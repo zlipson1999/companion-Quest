@@ -1,0 +1,533 @@
+# Companion Quest
+
+## 00   The first five minutes
+
+Take the west path to the pond at noon. Look for a baker with an extra roll, a gardener looking for a lost companion and a pair of familiar faces from the gym. Come back after dark. The picnic has packed up. Something small is moving along the bank.
+
+### Play the town first
+
+Choose **Free exploration** on a fresh title screen. If you already have a Sunkist save, choose **Continue** to keep it. Starting a different chapter replaces that local practice slot after confirmation. The full opening starts with **Play from the beginning**. To see the turning point first, choose **Battle Rowan**.
+
+Tap the clock and try Noon, 6 pm and Midnight. Speak to the neighbors at each stop. Help Beck repair the bridge, then walk across the water to see what your work changed. The first chapter gives the routes and chapter 11 covers the rewards.
+
+### The game we are building
+
+A place worth returning to. A partner who knows you. Training that means something in the next battle. The player should recognize a street by its landmarks, a companion by its habits and an old rival by the way he treats people after a loss.
+
+This book pairs the design with playable routes, implementation notes and release checks. Sunkist Lane runs a local practice journey. A future production milestone needs its own acceptance pass, even where the current game already has a playable first version.
+
+## 01   Sunkist Lane
+
+At noon Beck and Nia lay a checked picnic blanket beside the pond. He has packed an extra roll. Ask Rowan who gets it and he points you toward Shale. A detail like that gives a player a reason to stop on a familiar street.
+
+### A day on the lane
+
+In the opening story the first gym defeat leads to bed, a guided walk through both floors and Rowan spotting the player from his bench. Let him point out the trail gate and walk into Garden Cottage with Shale. Follow them through the door if you like. The first moments on the local clock give them time to arrive. Free exploration begins with the town already active.
+
+Tap the location at the top of the screen or choose **Around town → News → Open almanac**. Pick an hour and return to the world. Choose **Local** to follow the phone clock again. The weather and season can also be changed. Shopping, training and daily rewards keep the real local date.
+
+| Hour | What to look for |
+| --- | --- |
+| 6 am | Rowan and Shale jog around the pond. Beck starts work along the north bank. |
+| 9 am | Maple opens the gym. Rowan and Shale check the cardio deck. Finch trades near the gym. |
+| Noon | The neighbors picnic west of the main road. Drip plays on the lawn. A rescued Button joins in. |
+| 3 pm | Nia tends the mint near the garden. Rowan and Shale stop to help. Finch sorts letters. |
+| 6 pm | Nia, Beck and Rowan practice friendly rounds in the gym courtyard. The wagon shuts. |
+| 9 pm | Neighbors head indoors. Rowan reads to Shale at Garden Cottage. Once settled, Oren and Kit are at Mill House. |
+| Midnight | The market stays closed. A wandering Glim lights the pond bank. |
+
+### Follow the lanterns south
+
+After Rowan’s tour, look for the fork below Garden Cottage. West leads to the red roof and fiddle over the Mill House door. Follow the lanterns around the hill to the stone arch. Mara and Pax let you enter. The daylight ahead frames a bend in a forest path. Iris and Sol watch the yellow **NOT OPEN YET** tape. You can ask each guard about the road, read the notice and return freely through the near end. The road beyond the tape stays closed until the next area is playable.
+
+### A familiar face
+
+Tap a resident to approach, or stand beside them and use the talk action. A greeting can pass without interrupting movement. Rowan and Shale share one route across the lane, gym and cottage. Between commitments they make a longer circuit. Rowan has no locator. His second line remembers a rematch, a companion’s growth, a new Keeper pin or a shared camp in that order. The first meeting without a pending milestone brings a hiking invitation. Show one passing remark at a time. Fade a canopy that would hide the player’s face.
+
+**Around town → People** gives each neighbor a trade, a home and a conversation count. Each reacts in their own words to a new companion form and Keeper win. Nia and Beck swap garden produce for bread. Finch carries Oren’s letters. Kit plays the fiddles her father makes. Enter Mill House and Garden Cottage on the original lane. After the tour, take the east road to the Potting Shed, Beck’s Workshop, Finch’s Wagon and League Hall. The back counter carries the window box story. The right side opens gardening, furnishings, the post or the League record.
+
+### Implementation and acceptance
+
+`src/data/rowanRounds.js` and `src/data/neighbours.js` define floor paths. `useRowanRounds` and `useNeighbours` handle pauses, approaches and yielding. When the hour changes during a visit, residents follow walkable tiles toward the new circuit or the door. A short memory bridges the time spent in the almanac. A long absence starts with the current schedule. Quest Fitness remains usable overnight. Save progress lives in `meta.lane`, separate from momentary movement.
+
+`tools/test_lane_life.mjs` checks all 24 hours against walkability, door triggers and conflicting patrols. `tools/test_world_navigation_lifecycle.mjs` exercises the opening, a full Rowan circuit, garden and Mill House conversations and timer cleanup. On a phone, repeat the seven visits above, then go through the nearest door and back. Check that only one Rowan and one Shale appear.
+
+## 02   Companion intelligence
+
+A player who puts the phone down for a few seconds should have a reason to look back. An adventurous Pebblepup can wander off after a butterfly. Another Pebblepup might sit at the player's heels. Their species gives them a shared visual identity. Their habits make them individuals.
+
+### Meet your companion
+
+Finish Rowan's walk or enter free exploration. Stop on an open part of Sunkist Lane. After about three seconds the active companion can investigate, greet someone or settle beside you. Start walking again to call them back automatically. Tap their tile or open **Team → Bond** to spend time together. The latter works for a resting party member too.
+
+| Temperament | Extra steps | Favorite activity | Distinguishing behavior |
+| --- | --- | --- | --- |
+| Adventurous | 3 | Play | Scouts the wider area and looks around |
+| Protective | 1 | Look around | Stays within easy reach |
+| Shy | 1 | Rest together | Moves cautiously and settles close |
+| Mischievous | 3 | Play | Dashes away and chases butterflies |
+| Affectionate | 1 | Pet | Offers a heart when content |
+| Competitive | 2 | Play | Has the fastest stride |
+| Lazy | 1 | Rest together | Dozes in quiet moments |
+| Curious | 2 | Look around | Pauses to investigate |
+
+The initial trait uses species and party position. The first saved interaction records it on the member. In **Together**, pet the portrait or use any of the four activities. Each grants one bond point on its first use per local day. The favorite grants two, for five points total. Repeat freely for reactions. Changing the town clock leaves reward dates alone.
+
+### Small discoveries
+
+Select a route in Trails, then choose it in Together. Maple is the initial favorite. Pause near the north exit with the favorite route active to see a celebration. Elsewhere, rainy spells invite splashes and broad-ranging companions chase butterflies in daylight. Gym visits alternate imitation and rest. Near the upstairs bed the companion curls up. Other party members settle in their assigned home habitats and sleep at night.
+
+A nearby named neighbor or companion can earn a greeting. Next time, the greeting changes. **Memories** keeps the last 18 diary entries and remembers up to 48 names. **Keepsakes** holds eight distinct finds such as a robin feather or a glass pebble. Each active companion can bring one home per day until its collection is complete.
+
+### Implementation and acceptance
+
+`src/state/useBuddyPatrol.js` checks nearby residents, the floor, the hour and current activity. It rechecks each outward step and cancels pending movement when the player leaves. Reduced motion keeps discoveries available in place. `src/state/buddyReducer.js` validates member identity and stores progress. `src/screens/BuddyScreen.js` presents reactions and history.
+
+Run `tools/test_buddy_life.mjs` for save round trips, daily limits and 6,656 candidate walks across five spaces. Also interrupt a chase, swap the active member and revisit a neighbor. A greeting can get a reply. After rain, the search checks the same puddles that the player can see. Emberkit, Sproutle and Drip have their own sleep, greeting and play poses. Other families share gesture animations.
+
+## 03   Battle design
+
+### A decision worth making
+
+Give the player a reason to pass up the biggest number. With 6 Resolve left, a focused Thunder Stride can evade a counter. At full health, a focused Burst might end the fight. Read the opposing meter, review the four choices and check the exercise before committing. A player can back out of the exercise prompt without spending a turn.
+
+Open **Move Learner** to preview the next four choices. **Practice battle** simulates attacks against Shale. Practice moves the rotation forward while leaving health, XP, exercise records and mastery untouched. Use a trail battle or a competitive gym match to earn mastery.
+
+### Six reference attacks
+
+These are level 1, first-form values at full pace before charms and trail bonuses. A gym exercise unlocks a move that can be used away from the equipment.
+
+| Move | How to learn it | Battle activity | Damage | Effect |
+| --- | --- | --- | --- | --- |
+| Boulder Break | Bench Press | 6 push-ups | 21 | Break guard for 5 extra damage next attack |
+| Oak Guard | Front Plank | 12 seconds of plank | 21 | Block 7 now and 4 on the next attack |
+| Thunder Stride | Barbell Reverse Lunge | 6 reverse lunges | 20 | Halve the counter or evade it with focus |
+| Solar Burst | Jumping Jacks | 8 jumping jacks | 19 | Store 2 energy |
+| Root Reach | Sproutle family | 8 bird dogs | 20 | Focus the next hit and add 3 damage |
+| Iron Foundation | Wall Sit | 12 seconds of wall sit | 20 | Use the same defensive stance as Oak Guard |
+
+### Seven techniques
+
+Strength opens a gap in the opponent’s guard. Endurance charges up to 3 energy, then releases 10 extra damage on the next hit. Agility and Core reduce incoming damage. Mobility heals up to 8 Resolve and clears fatigue. Explosive attacks have a one-in-four critical chance. A regular Burst leaves a 3-power penalty next turn. A family Signature primes a guaranteed critical Burst or a clean Agility dodge. These rules represent speed and accuracy through specific actions. Separate speed and accuracy meters remain outside this build.
+
+### Progress that belongs to a partner
+
+All four slots advance on a confirmed attack. A stable pool of N moves offers each move exactly four times in N turns. Five known moves produce one new option per turn. With eight or more, all four change.
+
+Each level adds 2 damage and one rep or two timed seconds. The extra workload from levels stops at 10 reps or 20 seconds. **Mastery · Workout pace · Evolution** offers full targets, half targets rounded up or a movement of the player’s choosing for up to five reps. Each option grants equal damage, mastery and trail progress. The local activity log uses the chosen amount.
+
+| Rank | Confirmed uses | Benefit |
+| --- | --- | --- |
+| Bronze | 0 | Standard technique |
+| Silver | 3 | Add 2 damage |
+| Gold | 7 | Gain a second effect specific to the technique |
+| Diamond | 12 | Spark ring on impact |
+| Master | 20 | Geometric flourish on a winning blow |
+
+### Implementation and QA
+
+`src/data/combatArts.js` computes attack effects. `src/state/combatReducer.js` records mastery. `src/screens/BattleScreen.js` resolves attacks. Run `tools/test_combat12.mjs` and `tools/test_move_rotation.mjs`. Check canceled holds, duplicate confirmations, swaps, reloads and reduced motion. Random critical hits can exceed the ordinary damage preview.
+
+## 04   Evolution and lifelong growth
+
+### The player chooses the moment
+
+Evolution is a milestone a player may want to share with someone, save for a special occasion or postpone indefinitely. Preserve the companion’s identity, history and training through the change. A player who likes their current partner can continue adventuring in that form.
+
+From **Team**, select a companion’s **Move Learner**. Open **Mastery · Workout pace · Evolution**, then **Growth**. The notebook shows the next possible form, unmet requirements and recent memories. Review the choices, select a form and confirm **Evolve**. **Later** dismisses the selection without spending progress. A completed choice is permanent.
+
+### What determines readiness
+
+XP determines level. Evolution points track effort across different activities. A personal record earns 5 points, a workout session earns 3, a distance milestone or completed daily goal earns 2 and a battle victory earns 1. Each partner has an individual record. Some lineages also require a behavior milestone. Display the actual requirement from the creature record, including what remains to be earned.
+
+Pebblepup reaches Shaloper at level 5 with 30 evolution points. Shaloper’s last transformation requires level 14 and 110 points. Training history suggests a path. Strength attacks and workouts favor Force. Rest, sleep and bond favor Guardian. Walking, cardio and Agility favor Runner. The player can choose any of the three when the final transformation is ready.
+
+| Path | Player’s adult form | New signature | Battle effect |
+| --- | --- | --- | --- |
+| Force | Bouldog | Summit Break | Add 5 damage to every attack |
+| Guardian | Mossward | Shelter Song | Block 3 incoming damage on attack turns |
+| Runner | Fellstride | Wind Sprint | Dodge every third attack response |
+
+All 58 families can choose these specializations at their final transformation. The 57 other families keep their species artwork across those paths. Their path moves and effects still apply. The original shoulder overlays have been retired so no generic equipment covers the animal. The three mountain dogs share an adult save ID and each has four distinct illustrations. Rowan’s own Shaloper and Cairnine have the nicknames Shale and Cairn.
+
+### The transformation
+
+A musical cue starts the ceremony. The old form recedes, the backdrop changes color and a ring of sparks reveals the evolved sprite. A companion cry follows. With reduced motion enabled, the transition shortens and text identifies both forms. Resolve refills, the species enters the index and the new signature joins the rotation at the final stage. The growth journal keeps a permanent entry. Rowan can acknowledge the transformation in a later conversation.
+
+### Implementation and QA
+
+`src/state/evolution.js` owns readiness. `src/state/combatReducer.js` validates the selected member and path, records the new form and stores its memory. `src/screens/LegacyScreen.js` presents the decision. `src/components/GrowthCeremony.js` presents the transformation.
+
+Check readiness one point below each threshold, postpone and reopen, then evolve an inactive party member. Verify its name, path ability, learned moves, mastery and history after a reload. Check the other teammates remain unchanged. Run `tools/test_combat12.mjs` for branch coverage, repeated confirmations and all three Shale outcomes.
+
+## 05   Quest Fitness
+
+### Make the building teach the player
+
+The first visit still belongs to Maple and Rowan. The opening spar, the morning at home and the town tour come before the Clubhouse. Return to Quest Fitness after Rowan finishes his walk. Open the gym menu for the Clubhouse, step up to the whiteboard to plan a week, or walk to the lockers for the leather bag, wardrobe and companion gear.
+
+### Train on the floor
+
+Walk over to equipment, tap it, or choose it in the station guide. Nine stations offer 35 choices covering 34 distinct movements. The barbell row appears at two stations. The treadmill, bike, rower, stair climber and elliptical retain their own activity consoles.
+
+| Station | Example choices |
+| --- | --- |
+| Dumbbells, power rack and EZ-bar | Shoulder press, back squat and curls |
+| Pull-up rig and cables | Dead hang, pull-up and seated row |
+| Bench and kettlebells | Bench press, fly and goblet squat |
+| Mats and turf | Bird dog, plank, marching and guided circuits |
+
+Select an exercise to see the player demonstrate it beside the active companion. Enter completed sets, reps or seconds and optional load. The preview never records exercise on its own. Log set writes the session, personal best, training load and movement lesson together. Repeating the save cannot pay twice. Open Move Learner to see how the new technique joins the battle rotation.
+
+### Make a routine worth returning to
+
+The Week tab holds a repeating seven-day plan. Set a day to rest, choose a shelf routine or assign a saved Forge plan. The daily count reflects completed sessions. Personal records survive the Monday reset.
+
+Each new move in the shared gym library contributes one reputation point. Maple awards two more per claimed stamp. Learn three moves, train on two different days in one week, or match eight signs in the monthly Maple Cup. The Cup is a local memory relay against three fixed scores. Study three, four and five signs in turn, hide each sequence and tap the signs in order. Keep the best monthly score out of twelve. No online standings are required.
+
+| Reputation | Unlock |
+| --- | --- |
+| 0 | Counting bell sounds on manual counts |
+| 2 | Sunroom opens and the team scarf adds two bond on the first scarf set each day |
+| 4 | Memory visor recalls each round’s first sign |
+| 5 | Iron Hall opens for strength work |
+
+Each partner has one training slot separate from its trail charm. Both rooms are walkable and use the gym’s flooring, fixtures and station controls. Exit south to return.
+
+### Meet the regulars
+
+Jules, Tari and Sam rotate between equipment and breaks on overlapping shifts from morning to evening. Meet them on the floor or open Arena for a friendly trainer battle. Rowan’s rematch follows its own trail pin requirements.
+
+### Implementation and checks
+
+`GymScreen.js` and `ClubhouseScreen.js` use `clubLife.js` for routes and layouts. `StationPanel.js` shares the cardio character renderer and respects reduced motion. `clubReducer.js` reuses Forge records and reward limits inside the local Sunkist save. `tools/test_club12.mjs` exercises all station choices, 700 animation frames, 900 trainer positions, room approaches and exits, replay protection, save reload, weekly plans and monthly score validation. The previews illustrate movements. They cannot measure the player’s form or count real repetitions.
+
+## 06   Graphics and animation
+
+The visual target is an original handheld adventure in the tradition of the early 2000s through the mid 2010s. The town should look inhabited before anyone speaks. A shoe meets the path at the same height as a companion's paws. A bench faces somewhere worth looking. The glow from a window belongs to a room the player can enter.
+
+### A shared scale
+
+Use the walking tile as the unit of measurement. Frame houses and the gym around their actual door positions. Preserve the upstairs stair landing and the clear approach to each piece of furniture. Check every new prop against a standing character, a seated character and the smallest companion. Keep comparable pixel density, dark outlines, shadow direction and material colors throughout.
+
+`src/data/worldFrame.js` supplies structure geometry. `src/components/IllustratedWorld.js` composes the terrain, buildings and furnishings. `src/components/TileMap.js` places the player, followers and residents. In the lane, depth follows the animated foot position, so a figure passing behind a canopy or building is covered by it. Contact shadows hold characters to the floor.
+
+### A walk through four seasons
+
+Tap the town clock to preview different conditions. At dawn, trees and lamps cast long slanted shadows. At dusk the shadows change direction. Warm pools of light appear around windows and lanterns. Small chimney plumes rise over the cottages in calm weather.
+
+Spring brings drifting pink petals, autumn brings copper leaves and clear nights outside winter bring fireflies. Selected trees, flowers and grasses sway. Pond highlights slide over dark reflected shapes and ripple rings. A completed bridge places timber planks underfoot across five pond tiles. Rain darkens the scene and leaves shallow puddles on paving. In snow, blue tracks stand out against the paler ground. The last six steps leave increasingly faint prints, clearing after a pause. Surface sounds distinguish grass, sand, wood, stone and snow.
+
+`src/components/LaneWeather.js` separates effects attached to the map from precipitation attached to the viewport. Trails reuse the weather layer. A single animated transform moves the repeated particle sheet. Reduced motion removes moving precipitation and suppresses environmental loops.
+
+### Character direction and checks
+
+The player walks one tile in 120 milliseconds. Residents use directional walking frames with individual outfits. Rowan rises from his bench. The player wakes under the covers and exercises on equipment. `src/components/LivingMotion.js` adds shared gestures for running, sitting, sleeping, celebrating, exercising, talking and reacting. A butterfly, splash ring or heart helps identify an action at phone scale.
+
+Run `tools/test_world_depth.mjs`, `tools/test_follower.mjs` and `tools/test_gym_cardio_ui.mjs`. Walk behind the trees, approach both doors, cross the bridge and mount a machine. Repeat with reduced motion. Confirm that particles never intercept taps and that the destination marker remains legible.
+
+For new actors, match the baseline of the original sheets. The starters have dedicated expression frames. Other gestures combine the current pose, movement and a small cue. A full pixel density check and physical phone frame timing remain release tasks.
+
+## 07   The leather backpack
+
+The bag should feel like a favorite object. The player wears it when walking, opens it to find a pressed page of field notes and closes it with the next destination in mind. Keep the brass hardware, dark edging, woven lining and stitched tabs consistent with the carried sprite. A bright thread around the selected pocket helps the player see which section is open.
+
+### Nine places for the things you carry
+
+Tap **Bag** in the town. It opens to the journal. Choose a tab at the top in portrait or the side in a wide view. A tray inside a compartment has its own return button.
+
+| Pocket | What belongs here |
+| --- | --- |
+| Front Pocket · Quick use | Food and recovery for the partner who needs them now. |
+| Main Compartment · Supplies | Trail gear, charms, snacks, Kinship Knots, manuals and keepsakes. |
+| Leather Journal | Town stories, almanac, field guide, mail, Quest Log and personal notes. |
+| Folded Map | Active trail, camp, regional routes and earned pins. |
+| Training Notebook | Move Learner, mastery, growth, weekly plans, records and Phone. |
+| Companion Album | Bond, team, species index, souvenirs and trophies. |
+| Key Ring | Garden Cottage, Quest Fitness, Mill House, sunroom and access to rooms. |
+| Badge Case | Keeper pins and the badges earned by clearing regions. |
+| Wallet | Quest Credits, signed transaction amounts and resulting balances. |
+
+### Keep a real record
+
+A note can hold 180 characters. The game keeps the last 60 notes, up to 100 automatic milestones and 40 credit receipts. The journal displays the eight newest milestones. A repaired bridge or a safe return for Button stays visible. The paper uses ruled lines and a handwriting typeface when one is available, with a serif fallback. Personal notes stay on the device.
+
+Use the thirteen-page **Field guide** inside Journal to try a feature. For example, chapter 01 opens the clock. Chapter 11 opens current stories. Chapter 13 leads to the post office.
+
+### Materials and behavior
+
+An opening buckle moves on a spring and pages turn in 195 milliseconds. Reduced motion skips the movement. Each of the nine pockets has a cross-stitch motif. The map folds out along two creases. Its paths and repaired bridge follow the free-roam grid. A red pin marks the last town position.
+
+The regular adventure and the compact bag on a trail keep their existing controls. In battle, using an item follows the combat rules. A visit to the journal cannot spend a turn.
+
+### Implementation and checks
+
+Start with `BackpackFrame.js`, `BagScreen.js`, `FieldJournal.js` and `PocketGuide.js`. Inspect before using. Open gear, equip a charm, change your party lead and inspect again. Buy a snack and compare the receipt with the new balance. Save a note, reload and make sure it appears only in this practice slot. Run the backpack and living journey tests before changing the pocket order.
+
+## 08   Walking and the wilderness
+
+### A walk with a reason to stop
+
+A tent on the shoulder of the trail should feel like something your partner noticed. At the start of Maple Trail, open Camp to pick a companion, gather berries or sit by the fire. Return to the path and choose **Explore farther** once. After the party reaches 0.05 mi, a gold diamond marks the old shelter. Tap the tent or the labeled action to repair it. The next stop is a fishing pool at 0.10 mi.
+
+All 26 trails have ten discoveries. The first four appear within 0.30 mi. Later landmarks follow the length of the painted route. The camera and the world objects use the same path coordinates. Discoveries stay available from Camp after you pass them, including on a previously cleared trail.
+
+### The field journal
+
+| Place | What you can do |
+| --- | --- |
+| Abandoned camp | Mend the roof, collect supplies and make a daily rest restore full Resolve. |
+| Fishing pool | Cast, watch two ripples and reel on the bite. Untimed fishing lets you advance each ripple manually. |
+| Traveling merchant | Spend existing Quest Credits on food, water or weather-dependent stock. |
+| Fallen tree | Pull branches aside together to expose a white trail blaze. |
+| Whispering cave | Follow the sound of water through three passages to find a Knot and unusual tracks. |
+| Wandering trainer | Take a friendly challenge with your current party and regular moves. |
+| Secret shortcut | Follow the blaze to reach the wildlife hide early. Keeper requirements stay intact. |
+| Ancient ruins | Match three stone discs to the carvings and collect a Bond Charm. |
+| Hidden habitat | Meet an eligible local species. Carry a Kinship Knot if you hope to make a friend. |
+| Scenic overlook | Save an illustrated portrait of the player and active companion in the album. |
+
+### Life by the fire
+
+Brush your companion, rest after a difficult battle, switch the trail lead or gather berries. Bake two portions into a portable Energy Bar. Combine a fillet and berries to restore up to 40 Resolve and add six bond. Gathering, brushing, resting, fishing and the two optional encounters each have their own daily limit per route. Summer adds an extra portion to the harvest. A rainy evening changes the catch and merchant stock. If Rowan has invited you on a walk, he and Shale meet you for tea at camp.
+
+### Implementation and verification
+
+`RouteScreen.js` keeps the current walk mounted while its camp overlay is open. `TrailScene.js` projects markers along the existing terrain. `TrailCampScreen.js` and `WildernessArt.js` render the activities. `wildernessReducer.js` checks the active trail, distance, supplies, encounter eligibility and daily limits before saving changes.
+
+Run `tools/test_wilderness.mjs` and `tools/test_route_journey.mjs` with the project’s Node loader. Check very narrow screens, reduced motion, switching routes, a mid-walk reload and returning from battle. The Sunkist edition uses simulated steps and a separate save. Walk the cave and ruins or use the shorter text choices at earned discoveries. A route seed varies the walls in two shared templates across 26 trails. Practice at camp never dispatches a discovery reward. Each overlook stores one replaceable game portrait. No device photo, location or fitness record is required.
+
+## 09   Rowan’s full arc
+
+### Begin and end on the same gym floor
+
+Rowan is the neighbor who remembers the player’s first morning. He is also the rival who can measure how far they have come. Give each encounter a reason to happen. His route through town should make sense even on days when the player never speaks to him.
+
+### Act I   The loss
+
+The first Quest Fitness contest pairs a new companion with Rowan’s level 5 Shale, the first evolution of Pebblepup. The player has one lesson, Push-Up Press. Shale braces. His slower Resolve meter drops from 78 to 72, 66 and 60 against the starting partner. His third counter settles the contest. Rowan notices that the player made Shale move.
+
+Coach Maple sends the pair home. The player sleeps, wakes in their own bed and follows Maple’s guided tour through the interactive rooms. Walking out the front door triggers the bench scene. Rowan notices the player, gets up and leads the walking tour with Shale. He closes with “Why don’t you start by exploring the trails?” Both enter Garden Cottage before the player takes over.
+
+### Act II   A familiar face
+
+Look for Rowan jogging near the pond in the morning, visiting Quest Fitness, eating lunch, tending the garden or going home at night. Approach him or greet Shale. His route, small talk and memories create natural meetings. Keep the player free to walk past. A tracking button would spoil the pleasure of recognizing him across the square.
+
+Watch for a comment after a Keeper victory, a new form or a previous match. A trail invitation gives the pair a shared memory outside the gym. Future writing should expand his goals beyond competitive training and let his earlier setbacks surface in ordinary conversations.
+
+### Act III   Earn the rematch
+
+Open **Move Learner**, then **Mastery · Workout pace · Evolution** and **Rowan**. Finishing the town tour and clearing one trail unlocks a competitive rematch against Shale with 84 Resolve. The full move rotation is available. This time the player can win.
+
+After that victory and four total trail clearances, return to Quest Fitness for a relay. Rowan explains how his team once broke apart after a defeat. Shale stayed with him. The trails brought them back together.
+
+| Bout | Opponent | Level | Resolve |
+| --- | --- | --- | --- |
+| 1 | Squall | 12 | 100 |
+| 2 | Bower | 13 | 126 |
+| 3 | Cairn, Shale’s final form | 14 | 170 |
+
+The player may switch partners. Health carries forward while each opponent begins fresh. A loss leaves the challenge available. A final victory earns the closing exchange.
+
+> Remember that first morning? You couldn’t even get Shale to take a step back.
+>
+> Look at you now.
+
+### Implementation and QA
+
+`src/data/rowanSpar.js` defines the opening. `src/data/rowanRounds.js` and `src/state/useRowanRounds.js` coordinate his rounds. `src/state/combatReducer.js` gates the relay. The finale uses four clearances. The longer regional campaign continues afterward. After winning, look for Cairn beside Rowan on the street and when he visits your home. The opening still uses Shale.
+
+### Act IV   The cedar shield
+
+The shelf in League Hall shows your new opponents. After Rowan’s relay, win the matches in order. A loss leaves the next challenge available. Each win records one carving and a journal entry.
+
+| Pins | Opponent | Read the match |
+| --- | --- | --- |
+| 4 | Beck and Bouldog | Counters hit four points harder. |
+| 10 | Nia and Mossward | Each attack loses three points of damage, with a minimum of one. |
+| 18 | Finch and Fellstride | Every third attack loses half its impact. The preview shows the adjusted damage. |
+| 26 | Rowan and Cairn | Finish the last exhibition to hear what Rowan wrote on the day you met. Find him at the pond afterward. |
+
+The challenge comes from `hallChallenge` in `combatReducer.js`. The reducer checks eligibility again before updating `meta.hallWins`. The original victory count stays at two.
+
+Run `tools/test_rowan_spar.mjs`, `tools/test_rowan_rounds.mjs` and `tools/test_combat12.mjs`. Replay the bench sequence, interrupt a conversation, return after a loss and verify that a completed finale cannot pay twice.
+
+## 10   Home and lifestyle
+
+### An afternoon at home
+
+After Rowan and Shale show you around Sunkist Lane, head home and open the menu. A good first visit takes about a minute. Plant mint, water it, invite Rowan, then find him and Shale beside the dining table. Make tea with your first harvest and share it. A framed memory of the visit goes above the television. These activities never create exercise or food records.
+
+| Player goal | Where to go | What changes |
+| --- | --- | --- |
+| Buy and rearrange furniture | Furnish the house → Rooms | Pick a marked spot and a piece. The floor plan and walkable house both change. |
+| Customize the bedroom | Rooms → Bedroom | Choose the dressing corner, landing or reading corner. The closet and main fixtures keep their approaches. |
+| Expand the house | Expand the house → Build sunroom | Spend 16 credits. Walk through the new arch east of the dining table. Exit south to return. |
+| Grow a garden | Garden & kitchen | The kitchen planter is free. The sunroom adds two more planters. |
+| Cook a meal | Garden or the downstairs cooker | Turn mint, sunberries and snap beans into tea, tarts and stew. Share a serving to make a keepsake. |
+| Change clothes | Wardrobe or the upstairs closet | Try on clothes, turn the character and keep the chosen outfit. |
+| Display trophies and photographs | Memory shelf | Choose an earned trophy and a print from a trail overlook or shared meal. |
+| Prepare companion beds | Company → Beds & habitats | Pick a quilt, fern nest, pebble pool or boulder den for each teammate. |
+| Invite neighbors | Company | Coach Maple and Rowan are available after the tour. Meet Nia, Beck, Finch, Oren and Kit on the lane to unlock their visits. |
+
+### Rules and limits
+
+The cedar chest comes free. Thirteen additional furniture designs cost three to eight credits each. Moving a piece between occupied spots swaps the pair. Packing it away keeps ownership. Eight marked positions across three rooms preserve clear paths around doors, stairs and furniture. The fixed kitchen, bed and original room layout stay in place.
+
+Seeds cost nothing. After watering, mint grows in 12 seconds, sunberries in 20 and beans in 30. Each harvest provides one ingredient. Players can leave and come back. A new photo replaces the earlier print of that occasion. The album stores enough information to redraw the scene using game art, without accessing a camera.
+
+The active companion follows the player. Up to five others use resting spots across the rooms and sleep at night. Each habitat design unlocks for the whole team. One neighbor visits at a time. Rowan brings Shale.
+
+### Implementation and checks
+
+`src/data/homestead.js` adds furnishings and residents to copies of the maps. `src/state/homeReducer.js` owns purchases and saves under `meta.homestead`. `HomeRestScreen.js`, `HomesteadScreen.js` and `HomeDetails.js` handle walking, decorating and displays.
+
+`tools/test_homestead.mjs` checks 544 paths, a full team, credits, harvest timing, reloads and repeat actions. `tools/test_world_navigation_lifecycle.mjs` checks a real guest conversation, crossing the arch both ways and opening a placed chest, alongside the original morning tour.
+
+## 11   Stories that change the lane
+
+A new crossing should shorten a walk. Welcoming a family should fill an empty room. The village post tells players who might need help, then leaves the work to the people on the street.
+
+### First afternoon
+
+Finish Rowan’s walk or use free exploration. Open **Around town → News** from the lane menu, bag or mailbox. Pick a story and return to the street. **People** gives the neighbors’ present shifts and usual homes.
+
+1. **The missing mushroom.** Nia has lost Button. Look below Stretch Green during daylight, tap the little mushroom and return to Nia. You can find Button first. Nia gives one Bond Charm. Button moves to the garden and joins Drip for lunch.
+2. **Storm over the pond.** Talk to Beck. Walk into Garden Cottage and inspect the fern on the lower left wall. Return the planks to Beck. Five water tiles become a walkable timber bridge. The storm predates the opening. Changing the weather never destroys the repair.
+3. **A fiddle at Mill House.** Visit **Places → South road → Mill House** before helping. Read the note in the packing chest. After the repair, greet Oren near the south road. Return to see the workbench, fiddle case and music shelf. After 9 pm Oren and Kit can talk indoors. Kit plays outside at Stretch Green and along the evening lamp walk.
+4. **The window box.** Bring Nia’s mint to Beck, tie the frame with Finch’s cord and hang the planter at League Hall. A single saved stage controls progress. The fourth step places the box and awards one Kinship Knot.
+
+### Passing opportunities
+
+Finch trades from 8 am until 6 pm. Speak once to open **Market**. An apple costs two credits, water three, an energy bar five and a Kinship Knot seven. Each item has one sale per local day. Watch for Glim along the north bank from 8 pm until 6 am. Greet it to start a wild encounter with the usual battle and bonding controls.
+
+Open **News → Visit the arena** for the gym competition. When Rowan invites you, visit camp on a trail and finish the conversation. He remembers the outing next time you meet. **Read the challenge** opens the rematch record.
+
+### Light the lane
+
+Join the lantern walk in **News** from 5 pm until 9 pm. Each season selects a different set of three lights. Use the current clues and visit them in any order. The walk keeps its starting season until the local date changes. Finishing earns a Bramble Blend and a seasonal seal. Collect all four seals over at least four dates.
+
+### Implementation and acceptance
+
+`LaneLifeScreen.js` reads the same `meta.lane` used by `HubScreen.js` and `GardenCottageScreen.js`. The same screen hosts Mill House and the four east rooms. Each uses a separate return point. `src/state/laneReducer.js` records favors, stock, greetings, lamps, seals and Rowan’s recollections. The chapter save owns these changes.
+
+Run `tools/test_lane_life.mjs` for rewards, crossing distance, market restrictions, lantern duplicates and save isolation. The navigation lifecycle test exercises the fern and Kit’s conversation. Play through once with the almanac. Reload between collecting and returning the boards, revisit the occupied house and repeat the last lantern. The crossing must stay open and the bag must receive a single blend.
+
+## 12   Sound you can navigate by
+
+Walk across the lane toward the front door, then step indoors. With your eyes closed, the change in footfall should tell you where you are. Reopen the bag and listen for the little brass sound at the end of the creak. The sound of an action should finish with the action.
+
+### Listening tour
+
+Tap the clock, open **Sound & controls** and turn on **Sound FX** and **Music**. Tap again to let the browser start sound. Come back at night and repeat the same route. A muted player should still see every important prompt.
+
+| Listen for | What changes |
+| --- | --- |
+| Region music | Each regional key selects the pitch, melody, scale and rhythmic variation for a trail. |
+| Night arrangements | The register drops and the lead softens. A longer note hangs over the same street. |
+| Footsteps | Wood, stone, grass, sand and snow have different noise and percussion settings. |
+| Quest Fitness | A low thump and higher metal tones give equipment a sense of weight. |
+| Companion voices | A species key shapes a short rising call and its answering note. |
+| Outdoors | Birds in daylight, insects at night, a bed of wind and water, rain and heavier storms. |
+| Conversation | A soft exchange of two wordless voices marks a busy gym or daytime square. |
+| Leather and paper | A buckle rings against leather. The turned page has two overlapping swishes. |
+| Battles and growth | Trainer or region selects a battle variation. The tempo rises as Resolve drops. A rising flourish marks evolution. |
+
+### How the score works
+
+The browser builds original layered arrangements from a small library of phrases. Home, Garden Cottage, Sunkist Lane, Quest Fitness, trails and fights each select a musical key. In a rotating battle, pressure begins when your partner has at most 30 percent Resolve or the opponent reaches 25 percent. Leaving the encounter cancels the pressure cue. The visible meters remain authoritative.
+
+Eleven regions have individually written melody, bass and tempo patterns. The additional synthesizer uses Web Audio. Native builds retain their original sound system. Studio recordings, full-length arrangements and a device mixing pass remain production work.
+
+### Implementation and checks
+
+`src/audio/livingSound.js` schedules a short window of notes and listens for page visibility. `Router.js` chooses the score. Equipment, movement, companion and page cues come from their respective components. Check the transition between town and battle, a night switch, closing a tab and returning from the background. Repeat with sound disabled. Compare levels through phone speakers and headphones before release.
+
+## 13   Connected adventures
+
+Two people with different schedules can still explore each other’s version of Sunkist Lane. In this build they exchange short cards through a channel they already trust. A friend can leave a challenge for tonight or finish the last stretch of a shared journey tomorrow morning.
+
+### Send the first card
+
+After the walking tour, choose **Bag → Journal → Post office**. In **Post**, choose three defensive moves and copy your card. Your friend pastes it into Incoming mail, checks the alias and taps **Receive card**. Ask for theirs in return. Nothing leaves the game until the player shares it.
+
+### Sunkist Post and the storm guardian
+
+Open **Post → Incoming mail** to receive a trusted friend’s CQ12 card. **Friends → Visit town** opens a walkable snapshot with their hour, bridge, Mill House, Button’s whereabouts and lead companion. A portrait chosen from their alias stands in for the host. Walk south to visit Mill House. Read the guestbook, greet the neighbors and choose **Leave visit** to return. This visit leaves both stories unchanged.
+
+Choose **Join their club**, then open **Club**. At each of six stops from Pine Bridge to Sky Meadow, read Cairn’s stance and choose a response. Guard blocks Dash, Feint slips past Guard and Dash catches Feint. You can retry a tie or miss freely. Each win lights one marker. Six turns follow each trainer between clubs until Monday.
+
+Swap updated cards after playing. Each trainer’s best reported total for that week and club counts once. At 12 turns Cairn’s shield breaks. At 18 the ridge lights up. Contribute a turn to claim a Kinship Knot at each milestone, once a week. Claiming the second also adds a permanent Ridge Lantern seal to your local Post profile. Cards are shared by hand and depend on trust.
+
+### Friends, gifts and trades
+
+**Async battle.** A friend’s card carries three defensive moves. Set a sequence of Dash, Guard and Feint in Friends, then play three turns. Compare the rounds. Rematches are free and independent of the main story.
+
+**Gifts.** Spend one Kinship Knot to write a gift. Check the recipient in Outbox. Only that friend can redeem the letter in the normal flow. Replaying the same letter cannot award a second Knot.
+
+**Companion exchange.** Select a reserve partner and send an offer. A friend chooses their own reserve partner and sends back the reply. Each player hosts a temporary guest of the other’s species. Switch guests out of the lead before recalling a partner from Outbox. Your original companion returns with its own history. A charm worn by a departing guest returns to the bag. Guest progress ends with the visit.
+### Lantern Relay
+
+At Sunkist Post choose **Lantern Relay**. Light three gold lanterns with Pebblepup and three blue ones with Drip. Bring both to the bridge rings. Controls work on one keyboard or touch screen. A private invitation links two tabs. For two devices, exchange invitation and reply cards over a trusted channel. A direct WebRTC link requires compatible networking and can disclose local addresses. No camera, microphone, saved items or rewards are involved. See the [play guide](SUNKIST_REVIEW.md) for pairing and fallback instructions.
+
+### Boundaries and acceptance
+
+Cards contain an alias identifier, species, in-game hour, three town flags, a battle plan, club and weekly progress. Directed letters also carry a recipient and reference. Names, exercise logs, location, journal text and device photos stay out. These codes are readable and editable. They do not authenticate anyone.
+
+Keep visits, gifts, trading, shared trails, bosses, clubs and weekly community goals playable through cards. A live service would need identities, consent controls, transaction recovery, moderation and independent checks for rewards before permanent transfers. The current game has no live matchmaking or permanent trade economy.
+
+Test two different saves. Import the same gift twice, decline a loan, finish a return after reloading, switch clubs midway through the week and repeat the encounter after a failed counter. Review `postOffice.js`, `GuestVisit.js` and `ClubGuardian.js` together.
+
+## 14   Release plan and acceptance
+
+The current build is **V14 Wildforms**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+### V14 Wildforms
+
+Open **Companion gallery** on the title screen. The first page compares the three adult choices. Select **View Pebblepup’s evolution** to see the lineage. Select the family name to browse or search all 58 families, including names you have yet to discover. This reference view leaves the Creature Index, training history and party untouched.
+
+At rest Bouldog is a copper wedge with a short tail and oversized digging paws. Mossward looks like a tall bell, with upright leaf ears and a coat that hangs nearly to the ground. Fellstride’s swept ears and crescent tail frame a narrow waist. Compare the three as silhouettes. Their shared diamond and amber eyes tie them to Pebblepup.
+
+The live roster has 174 main forms, three additional adult choices and 16 separate obstacles. Each of the 177 companions has a front pose, a rear pose and a moving pose from each angle. The three starters also have a sleeping pose. Workout feedback uses a family-specific line on signature hits. A motion setting can hold a companion still while the player moves. The study controls show one chosen drawing at a time.
+
+For atlas registration, progression rules and tests see [Wildforms](WILDFORMS.md).
+
+### V13 East Lane
+
+Start with **Places → Potting Shed** after the tour. Four new buildings share a window box errand. The 35 × 38 grid keeps the old doorway coordinates. Culled objects and facades stay outside the active drawing area until the camera approaches. For a quieter scene on desktop, use **Options → Town effects → Light**. Try the two puzzles at camp, visit the League Hall shelf and play Lantern Relay through Sunkist Post.
+
+Run `npm run test:living` for focused checks. The East Lane suite walks each door and puzzle approach, checks patrols with both bridge states and tests all four post-League gates. The [play guide](SUNKIST_REVIEW.md) records manual checks and limits.
+
+### V12.2 South Tunnel
+
+The 23 × 38 town adds the guarded tunnel and a separate entrance for Mill House. Both routes work before and after the pond bridge repair. The tape spans the entire far exit. Two guards stand at each end. Test clicks on their caps as well as their uniforms, repeated attempts to cross the barrier and the three return tiles. Keep guest visits separate from local progress.
+
+### V12.1 Desktop walking
+
+Walking should feel continuous along the main road. On the Sunkist web build, held arrows, WASD, the D-pad and click paths use the same 135 ms step. A new direction interrupts the previous path. The camera moves with the player. A doorway or loss of focus stops held movement.
+
+The **Town effects** setting in Options changes only the presentation. Full keeps wind moving in view. Light reduces weather particles and pauses decorative motion and footprints. In both modes, check that Rowan and Shale keep their schedule, the player can approach a neighbor, and the lantern festival still works. Test both modes on the target computer before making a frame-rate claim.
+
+### Protect the opening
+
+The player loses to Rowan’s evolved Pebblepup at Quest Fitness. Coach Maple gets them home. They wake in their bed. Each guided conversation walks them to the object it describes. The stairs connect both floors. The closet works. Rowan sees the player from a bench outside and leads them around town. He recommends the trails and walks into Garden Cottage with Shale. The player can then go anywhere their progress allows. Keep Rowan a neighbor without a tracking button.
+
+### Nine milestones
+
+| Release | In this build | Before sign-off |
+| --- | --- | --- |
+| V12 Living Sunkist Lane | Schedules, visible commutes, the pond, four east doors and two changing homes | Check the route on physical phones. |
+| V13 Companion Life | Eight temperaments, greetings, targeted puddles and three starters’ new poses | Extend custom poses beyond the starters. |
+| V14 Battle Overhaul | Move rotation, seven techniques, mastery, three path moves and three distinct adult hounds | Playtest balance at each pin threshold. |
+| V15 Quest Fitness | Stations, demonstrations, records, routines, gear, trainers and Cup | Check movement previews and test each console on native devices. |
+| V16 Wilderness | 260 discovery slots, two walkable puzzle types, fishing and camp | Broaden room variety and verify outdoor distance on device. |
+| V17 Adventure Journal | Nine embroidered pockets, folding map, notes, pin history and guide | Test text scaling on more phone sizes. |
+| V18 Living World | Four seasonal routes, weather, repairs, arrivals and eleven regional scores | Check the sound mix on phone speakers. |
+| V19 The Companion League | Rematch, relay, evolved field partner and four cedar shield matches | Test late-game difficulty with returning players. |
+| V20 Connected Adventures | Cards, visits, loans, clubs and a real-time relay | Verify two physical devices. Permanent transfers would require account recovery and ownership safeguards. |
+
+### A release check that matters
+
+Carry an existing save into the new build. Train once, equip a charm and write a journal note. Change the hour, take a walk, recover at camp and return to a different town scene. Quit and reload. Confirm the log, equipment, lesson and story changes survived exactly once. Repeat after an interruption, with reduced motion and with audio off.
+
+Preserve stable species and movement identifiers, full-color source masters and the original save. Keep experimental pixel depth optional. Never let an indoor machine award outdoor distance. Respect rest, alternatives and the player’s choice of pace. The private practice build uses simulated travel and local records. Keep it separate from the ordinary fitness journey and keep the project off GitHub.

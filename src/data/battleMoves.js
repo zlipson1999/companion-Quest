@@ -1,3 +1,6 @@
+import { trainMove, PATHS } from './combatArts';
+import { levelFromXp } from '../state/leveling';
+import { GYM_MOVES, normalizeGymMoves } from './gymMoves';
 // A signature belongs to the family across all three forms. Shared exercises
 // round out the move list and use their original training-log identifiers.
 import { familyOf, getCreature } from './creatures';
@@ -103,4 +106,87 @@ export function battleMovesFor(companion, round, { sparIntro = false, extraReps 
   const fourth = taughtMove || reps[(first + 1) % reps.length];
   return [signature, reps[first], EXERCISES.plank, fourth]
     .map((move) => decorateMove(move, companion.creature.stage, extraReps));
+}
+
+// The journal and battles both accept saved members or the decorated party view.
+const levelOf = (m) => m.level || levelFromXp(m.xp || 0);
+
+export function decorateBattleMove(move, member, { extraReps = 0 } = {}) {
+  const levels = Math.max(0, levelOf(member) - 1);
+  const stage = (member.creature || getCreature(member.id))?.stage || 1;
+  const result = decorateMove(move, stage, extraReps + Math.min(10, levels));
+  return trainMove({ ...result, power: result.power + levels * 2, blurb: move.gymId ? move.blurb : result.blurb }, member);
+}
+
+export function learnedMovesFor(member, options) {
+  if (!member) return [];
+  const level = levelOf(member);
+  const learned = [{ ...signatureFor(member), source: 'signature', sourceLabel: 'Family signature' }];
+  for (const { id, atLevel } of LEARNSET) {
+    if (atLevel <= level) learned.push({ ...EXERCISES[id], source: 'level', sourceLabel: 'Level ' + atLevel });
+  }
+  for (const { move, name } of TRAIL_MANUALS) {
+    if (member.taughtMoves?.includes(move.id)) learned.push({ ...move, source: 'manual', sourceLabel: name });
+  }
+  const path = PATHS[member.growthPath];
+  if (path) {
+    const signature = signatureFor(member);
+    learned.push({ ...signature, id: 'path-' + member.growthPath, name: path.move, power: 26,
+      source: 'signature', sourceLabel: path.name + ' evolution' });
+  }
+  const gymIds = new Set(normalizeGymMoves(member.gymMoves));
+  for (const move of GYM_MOVES) {
+    if (gymIds.has(move.id)) learned.push({ ...move, source: 'gym', sourceLabel: move.gymName });
+  }
+  return learned.map((move) => decorateBattleMove(move, member, options));
+}
+
+// A reproducible shuffle keeps previews, saves and confirmed hands in sync.
+function shuffle(ids, seed) {
+  let hash = 2166136261;
+  for (const c of seed) hash = Math.imul(hash ^ c.charCodeAt(0), 16777619);
+  const copy = ids.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    hash ^= hash << 13; hash ^= hash >>> 17; hash ^= hash << 5;
+    const j = (hash >>> 0) % (i + 1);
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function moveRotation(member, options) {
+  const moves = learnedMovesFor(member, options);
+  const byId = new Map(moves.map((m) => [m.id, m]));
+  const kept = [...new Set(Array.isArray(member.moveQueue) ? member.moveQueue : [])]
+    .filter((id) => byId.has(id));
+  const known = new Set(kept);
+  const added = moves.filter((move) => !known.has(move.id));
+  // Make new lessons playable immediately, including before the first fight.
+  const fresh = shuffle(added.map((m) => m.id), member.baseId || member.id);
+  const lesson = (id) => ['gym', 'manual'].includes(byId.get(id).source);
+  const queue = [...fresh.filter(lesson), ...fresh.filter((id) => !lesson(id)), ...kept];
+  const offset = kept.length === queue.length ? battleMoveRound(member.moveOffset) % queue.length : 0;
+  return { queue, offset, hand: queue.slice(0, 4).map((id) => byId.get(id)) };
+}
+
+export function nextBattleMoves(member, options) {
+  return member ? moveRotation(member, options).hand : [];
+}
+
+export function advanceMoveHand(member, offered) {
+  const { queue, offset, hand } = moveRotation(member);
+  if (!Array.isArray(offered) || hand.length !== offered.length ||
+      hand.some((move, i) => move.id !== offered[i])) return member;
+  // Rotate all four choices. Only remix after a whole number of complete
+  // passes so exposure is exactly equal even for pools not divisible by 4.
+  const moveOffset = (offset + hand.length) % queue.length;
+  const turn = battleMoveRound(member.moveTurn) + 1;
+  let moveQueue = [...queue.slice(hand.length), ...offered];
+  if (!moveOffset) {
+    const seed = (member.baseId || member.id) + '/' + turn;
+    const other = shuffle(queue.slice(hand.length), seed);
+    const next = [...other, ...shuffle(offered, seed + '/last')];
+    moveQueue = [...shuffle(next.slice(0, 4), seed + '/first'), ...shuffle(next.slice(4), seed + '/rest')];
+  }
+  return { ...member, moveQueue, moveOffset, moveTurn: turn };
 }

@@ -135,3 +135,6 @@ export default function CardioExerciseSprite({ type, ink, tileSize, phase, activ
     <ExerciseHead character={character} outfit={outfit} pose={pose} size={tileSize} />
   </View>;
 }
+
+// The ground stations use the same articulated figure and character art.
+export { Arm, Leg, Torso, ExerciseHead, GEARS, SKIN, DEFAULT_GEAR };

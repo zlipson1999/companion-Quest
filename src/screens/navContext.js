@@ -10,6 +10,7 @@ export const PLACE_LABELS = {
   gym: 'the gym',
   rest: 'Home',
   cottage: 'Garden Cottage',
+  tunnel: 'South Tunnel',
   route: 'the trails',
   world: 'the world map',
 };

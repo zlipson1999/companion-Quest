@@ -5,7 +5,7 @@
 import TrailManualMark from './TrailManualMark';
 import CardioMachineParts from './CardioMachineParts';
 import React, { memo, useEffect, useId, useMemo, useRef } from 'react';
-import { Animated, Image, Platform, Text, View } from 'react-native';
+import { Animated, Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, Ellipse, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 import WorldMaterial, { MaterialPattern } from './WorldSurface';
 export { default as WorldMaterial } from './WorldSurface';
@@ -71,11 +71,23 @@ export const IllustratedSprite = memo(function IllustratedSprite({ name, width, 
   const sourceHeight = (info && info.height) || atlas.height || 1024;
   const placement = worldSpritePlacement(frame, { ...atlas, width: sourceWidth, height: sourceHeight }, width, height, align);
   if (!placement) return null;
+  // A cell is small compared with its full atlas. Paint only this rectangle
+  // on the web, keeping the same scale and offsets as the native image crop.
+  // Both the exported game and the self-contained blob build use these URIs.
+  const uri = typeof atlas.source === 'string' ? atlas.source : atlas.source?.uri || info?.uri;
+  const { cell, image } = placement;
   return (
     <View pointerEvents="none" style={[{ width, height, overflow: 'hidden', opacity }, style]}>
-      <View style={placement.cell}>
-        <Image source={atlas.source} resizeMode="stretch" fadeDuration={0} accessible={false} style={[placement.image, pixelArtStyle]} />
-      </View>
+      {Platform.OS === 'web' && typeof uri === 'string' && uri ? (
+        <div aria-hidden="true" style={{ ...cell, ...pixelArtStyle, pointerEvents:'none',
+          backgroundImage:'url(' + JSON.stringify(uri) + ')', backgroundRepeat:'no-repeat',
+          backgroundSize:image.width + 'px ' + image.height + 'px',
+          backgroundPosition:image.left + 'px ' + image.top + 'px' }} />
+      ) : (
+        <View style={cell}>
+          <Image source={atlas.source} resizeMode="stretch" fadeDuration={0} accessible={false} style={[image, pixelArtStyle]} />
+        </View>
+      )}
     </View>
   );
 });
@@ -107,21 +119,86 @@ function surfaceShape(map, codes, s) {
   return { fill: cells.join(''), edge: edges.join('') };
 }
 
-function LanePlantings({ s }) {
+// The entire lane can have dozens of swaying plants. Give the browser two
+// reusable compositor animations instead of one JS frame loop per plant.
+const windFrames = Platform.OS === 'web' && StyleSheet?.create({
+  tree: { animationKeyframes:{ '0%':{transform:'rotate(0deg)'}, '100%':{transform:'rotate(1.7deg)'} } },
+  plant: { animationKeyframes:{ '0%':{transform:'rotate(0deg)'}, '100%':{transform:'rotate(3deg)'} } },
+  ripple: { animationKeyframes:{ '0%':{opacity:0,transform:'scale(.45)'},
+    '36%':{opacity:.55}, '100%':{opacity:0,transform:'scale(1.04)'} } },
+});
+const repeat = { animationIterationCount:'infinite', animationTimingFunction:'ease-in-out' };
+
+// Slow wind moves the crown around a fixed root without deforming the
+// original texture. Neighbouring plants catch the breeze at offset times.
+let windObserver;
+function useVisibleBreeze(enabled) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!enabled || !el || typeof IntersectionObserver === 'undefined') return undefined;
+    // Observe the clipped map viewport, independent of zoom or camera offset.
+    // Only the decoration pauses. Routes and story timing keep running.
+    if (!windObserver) windObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+      }
+    });
+    windObserver.observe(el);
+    return () => { windObserver.unobserve(el); el.style.animationPlayState = ''; };
+  }, [enabled]);
+  return ref;
+}
+
+const Breeze = memo(function Breeze({ name, width, height, style, delay = 0 }) {
+  const phase = useRef(new Animated.Value(0)).current;
+  const reduced = useReducedMotion();
+  const visibility = useVisibleBreeze(!!windFrames && !reduced);
+  useEffect(() => {
+    if (reduced || windFrames) return undefined;
+    const sway = (v) => Animated.timing(phase, { toValue:v, duration:1900+delay, useNativeDriver:Platform.OS !== 'web', isInteraction:false });
+    const breeze = Animated.loop(Animated.sequence([sway(1),sway(0)]));
+    breeze.start();
+    return () => { breeze.stop(); phase.setValue(0); };
+  }, [phase, reduced, delay]);
+  if (windFrames) return <View ref={visibility} pointerEvents="none" style={[style, { width, height, transformOrigin:'bottom center' },
+    !reduced && (name==='laneBroadleaf' || name==='lanePine' ? windFrames.tree : windFrames.plant),
+    !reduced && { ...repeat, animationDuration:(1900 + delay)+'ms', animationDirection:'alternate' }]}>
+    <IllustratedSprite name={name} width={width} height={height}/>
+  </View>;
+  return <Animated.View pointerEvents="none" style={[style,{width,height, transformOrigin:'bottom center',
+    transform:[{ rotate:phase.interpolate({inputRange:[0,1],outputRange:['0deg',name==='laneBroadleaf' || name==='lanePine' ? '1.7deg':'3deg']}) }] }]}>
+    <IllustratedSprite name={name} width={width} height={height}/>
+  </Animated.View>;
+});
+
+function LanePlantings({ s, wind }) {
   return LANE_PLANTINGS.map(([name, x, y, span]) => {
     const [, , inkWidth, inkHeight] = ILLUSTRATED_SPRITES[name].contentBounds;
     const width = span * s;
     const height = width * inkHeight / inkWidth;
+    if (wind && !name.includes('Lilies') && x % 1 < .62) return <Breeze key={x+'-'+y} name={name} width={width} height={height}
+      delay={Math.round((x + y) * 29) % 470} style={{ position:'absolute', left:x*s-width/2, top:y*s-height }} />;
     return <IllustratedSprite key={`${x}:${y}`} name={name} width={width} height={height}
       style={{ position: 'absolute', left: x * s - width / 2, top: y * s - height }} />;
   });
 }
 
-function OutdoorGround({ map, s, terrain }) {
+function OutdoorGround({ map, s, terrain, sunkist }) {
   const id = 'town-ground-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const town = map.id === 'hub';
-  const path = surfaceShape(map, PATH_CODES, s);
+  // The guards occupy blocked tiles on a continuous paved approach.
+  const paving = town && map.guards ? { ...map, grid: map.grid.slice() } : map;
+  if (paving !== map) for (const { x, y } of map.guards) {
+    const row = paving.grid[y];
+    paving.grid[y] = row.slice(0, x) + '#' + row.slice(x + 1);
+  }
+  const path = surfaceShape(paving, PATH_CODES, s);
   const water = surfaceShape(map, new Set(['~']), s);
+  // The scalloped outline follows the same blocked pond cells. A stone
+  // lip and a wet inner edge mark the bank without adding any obstacles.
+  const bank = town && sunkist;
+  if (bank) water.edge = water.fill = 'M3.06 15.72 Q3.2 14.99 4.17 15.02 L5.52 15.06 Q6.03 15.09 6.12 15.69 L6.75 16.08 Q7.1 16.48 6.95 17.11 L6.96 18.54 Q6.85 19.04 6.26 19.12 Q5.94 19.36 5.94 19.94 Q5.29 20.94 4.57 20.98 L3.75 20.94 Q3.11 20.89 2.93 20.11 Q2 20.02 2.01 19.15 L2.09 16.85 Q2.01 16.09 2.68 16.03 Z'.replace(/[0-9.]+/g, n => String(+n * s));
   const pad = map.trainingPad;
   const [pondWalk, ...gardenWalks] = town ? LANE_FOOTPATHS.map((route) => route.map(([x, y], i) =>
     `${i === 0 ? 'M' : 'L'}${x * s},${y * s}`).join('')) : [];
@@ -177,10 +254,16 @@ function OutdoorGround({ map, s, terrain }) {
       <Rect key={name} x={(door.x + 0.5 - apron / 2) * s} y={(door.y + 0.81) * s} width={s * apron} height={s * 1.03}
         fill={'url(#' + id + '-path)'} stroke="#746557" strokeWidth={s * 0.038} />
       : null) : null}
-    <Path d={water.fill} fill={terrain.water} />
-    <Path d={water.fill} fill={'url(#' + id + '-water)'} opacity={town ? 0.77 : 0.86} />
-    {town ? <Path d={water.edge} fill="none" stroke="#668758" strokeWidth={s * 0.29} opacity={0.73} strokeLinecap="round" /> : null}
-    <Path d={water.edge} fill="none" stroke={town ? '#4e7353' : '#4D6244'} strokeWidth={s * (town ? 0.1 : 0.2)} />
+    {bank ? <>
+      <Path d={water.edge} stroke="#33472e" strokeWidth={s * 0.44} fill="none" strokeLinejoin="round" />
+      <Path d={water.edge} stroke="#94764e" strokeWidth={s * 0.32} fill="none" strokeLinejoin="round" />
+      <Path d={water.edge} stroke="#ceb785" strokeWidth={s * 0.23} strokeDasharray={[s*.23,s*.09,s*.31,s*.075]} fill="none" />
+    </> : null}
+    <Path d={water.fill} fill={bank ? '#19958e' : terrain.water} />
+    <Path d={water.fill} fill={'url(#' + id + '-water)'} opacity={bank ? 0.62 : town ? 0.77 : 0.86} />
+    {bank ? <Path d={water.edge} stroke="#a5dfb8" fill="none" strokeWidth={s * 0.046} strokeDasharray={[s*.41,s*.11,s*.16,s*.29]} /> : null}
+    {town && !bank ? <Path d={water.edge} fill="none" stroke="#668758" strokeWidth={s * 0.29} opacity={0.73} strokeLinecap="round" /> : null}
+    <Path d={water.edge} fill="none" stroke={town ? '#4e7353' : '#4D6244'} strokeWidth={s * (bank ? 0.012 : town ? 0.1 : 0.2)} />
     {!town ? <Path d={water.edge} fill="none" stroke="#9EA57C" strokeWidth={s * 0.1} /> : null}
   </Svg>;
 }
@@ -382,8 +465,12 @@ function IndoorWalls({ map, s }) {
   </>;
 }
 
-function Buildings({ map, s, player, depthExperiment = false }) {
+function beyond(area,x,y,width,height) {
+  return area && (x+width<area.left||y+height<area.top||x>area.right||y>area.bottom);
+}
+function Buildings({ map, s, player, depthExperiment = false, paintArea }) {
   return <>{worldBuildingLayouts(map).map(({ name, x, y, width: unitsW, height: unitsH }) => {
+    if(beyond(paintArea,x,y,unitsW,unitsH)) return null;
     const width = unitsW * s;
     const height = unitsH * s;
     return <View key={name} pointerEvents="none" style={{ position: 'absolute', left: x * s, top: y * s, width, height,
@@ -452,10 +539,31 @@ function GroundContacts({ map, s, indoor }) {
   </Svg>;
 }
 
+// The small porch seat stays against the facade after the neighbours head
+// out. Keep it behind anyone walking across the front path or the doorstep.
+function PorchSeat({ map, s, depthExperiment }) {
+  const door = map.anchors.houseDoor;
+  const left = door.x + 1.02;
+  const foot = door.y + 1.88;
+  const width = s * 1.5;
+  return <View pointerEvents="none" testID="sunkist-porch-bench" style={{
+    position: 'absolute', left: left * s, top: (foot - 1.25) * s, width, height: s * 1.25,
+    zIndex: worldDepthIndex(foot, 0, depthExperiment),
+  }}>
+    <View style={{ position: 'absolute', left: -s * 0.02, bottom: -s * 0.06,
+      width: width + s * 0.12, height: s * 0.25, borderRadius: s, backgroundColor: '#25321B45' }} />
+    <IllustratedSprite name="parkBench" width={width} height={s * 1.25} />
+  </View>;
+}
+
 // Facades and furnishings share the actors' depth context. Tall silhouettes
 // naturally hide actors behind them, then fade only across the player's body.
-export const IllustratedStructures = memo(function IllustratedStructures({ map, tileSize: s, player, depthExperiment = false }) {
-  return map.id === 'hub' ? <Buildings map={map} s={s} player={player} depthExperiment={depthExperiment} /> : null;
+export const IllustratedStructures = memo(function IllustratedStructures({ paintArea, map, tileSize: s, player, depthExperiment = false, porchSeat = false }) {
+  if (map.id !== 'hub') return null;
+  return <>
+    <Buildings paintArea={paintArea} map={map} s={s} player={player} depthExperiment={depthExperiment} />
+    {porchSeat ? <PorchSeat map={map} s={s} depthExperiment={depthExperiment} /> : null}
+  </>;
 });
 
 // The structural stairwell runs west to east and ends at the right wall.
@@ -592,16 +700,18 @@ function FountainRipple({ width, height }) {
   const phase = useRef(new Animated.Value(0)).current;
   const reduceMotion = useReducedMotion();
   useEffect(() => {
-    if (reduceMotion) return undefined;
+    if (reduceMotion || windFrames) return undefined;
     phase.setValue(0);
     const ripple = Animated.loop(Animated.timing(phase, { toValue: 1, duration: 2350, useNativeDriver: true, isInteraction: false }));
     ripple.start();
     return () => ripple.stop();
   }, [phase, reduceMotion]);
   if (reduceMotion) return null;
+  const bounds = { position: 'absolute', left: width * 0.27, bottom: height * 0.26,
+    width: width * 0.46, height: height * 0.10, borderRadius: width, borderWidth: 1, borderColor: '#C1F2DA' };
+  if (windFrames) return <View pointerEvents="none" style={[bounds, windFrames.ripple, repeat, {animationDuration:'2350ms'}]}/>;
   return <Animated.View pointerEvents="none" style={{
-    position: 'absolute', left: width * 0.27, bottom: height * 0.26, width: width * 0.46, height: height * 0.10,
-    borderRadius: width, borderWidth: 1, borderColor: '#C1F2DA',
+    ...bounds,
     opacity: phase.interpolate({ inputRange: [0, 0.36, 1], outputRange: [0, 0.55, 0] }),
     transform: [{ scale: phase.interpolate({ inputRange: [0, 1], outputRange: [0.45, 1.04] }) }],
   }} />;
@@ -624,19 +734,22 @@ function KitchenSegments({ object, name, width, height, s }) {
   })}</>;
 }
 
-export const IllustratedObjects = memo(function IllustratedObjects({ map, tileSize: s, player, depthExperiment = false, machineMotion }) {
-  const objects = useMemo(() => illustratedObjects(map), [map]);
-  return <>{objects.map((object) => {
+export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, map, tileSize: s, player, depthExperiment = false, machineMotion, wind, still }) {
+  // Keep a stable React tree for each prop. Walking only swaps the handful
+  // whose opacity changes as the player's feet cross a prop's back edge.
+  const layers = useMemo(() => illustratedObjects(map).map((object) => {
     const look = objectPresentation(object, map);
     const rect = worldObjectRect(object, map);
     if (!look || !rect) return null;
     const width = rect.width * s;
     const height = rect.height * s;
     const bottom = object.y + object.height;
-    return <View key={`${object.x}-${object.y}-${object.code}`} pointerEvents="none" style={{
-      position: 'absolute', left: rect.x * s, top: rect.y * s, width, height,
-      zIndex: worldDepthIndex(bottom, 0, depthExperiment), opacity: occlusionOpacity(rect, bottom, player, 0.5, depthExperiment),
-    }}>
+    const key = `${object.x}-${object.y}-${object.code}`;
+    const canopy = map.id === 'hub' && object.code === 'T';
+    const base = { position:'absolute', left:rect.x*s, top:rect.y*s, width, height,
+      zIndex:worldDepthIndex(bottom, 0, depthExperiment),
+      ...(wind && Platform.OS === 'web' ? { transitionProperty:'opacity', transitionDuration:'100ms' } : null) };
+    const art = <>
       {object.stairsDirection ? <HouseStairwell width={width} height={height} tileSize={s}
         direction={object.stairsDirection} depth={object.height} length={object.width} />
         : object.code === '-' ? <GardenFence map={map} object={object} name={look.name} width={width} height={height} tileSize={s} />
@@ -646,24 +759,39 @@ export const IllustratedObjects = memo(function IllustratedObjects({ map, tileSi
         {map.id === 'gym' && object.mount && object.name === machineMotion?.type
           ? <CardioMachineParts motion={machineMotion} rect={rect} tileSize={s}>
             <IllustratedSprite name={look.name} width={width} height={height} />
-          </CardioMachineParts> : <IllustratedSprite name={look.name} width={width} height={height} />}
-        {object.code === ';' ? <FountainRipple width={width} height={height} /> : null}
+          </CardioMachineParts> : wind && object.code === 'T' && object.x % 2 === 0
+            ? <Breeze name={look.name} width={width} height={height} delay={object.y * 19} />
+            : <IllustratedSprite name={look.name} width={width} height={height} />}
+        {object.display ? <IllustratedSprite name={object.display} width={width*.55} height={s*1.01}
+          style={{position:'absolute',left:width*.225, bottom:height*.52}} /> : null}
+        {object.code === ';' && !still ? <FountainRipple width={width} height={height} /> : null}
         {map.deskManual && look.name === 'desk'
           ? <View testID="desk-trail-manual" style={{ position: 'absolute', left: width * 0.55, top: height * 0.35 }}>
             <TrailManualMark size={Math.max(9, Math.round(s * 0.62))} />
           </View>
           : null}
       </>}
-    </View>;
-  })}</>;
+    </>;
+    const layer = opacity => <View key={key} pointerEvents="none" style={{ ...base, opacity }}>{art}</View>;
+    return { rect, bottom, canopy, x:object.x, normal:layer(1), faded:layer(.5), clear:canopy ? layer(.10) : null };
+  }).filter(Boolean), [map, s, depthExperiment, machineMotion, wind, still]);
+  let visibility = '';
+  for (const layer of layers) {
+    const {x,y,width,height}=layer.rect;
+    if(beyond(paintArea,x,y,width,height)){visibility+='3';continue;}
+    const behind = occlusionOpacity(layer.rect, layer.bottom, player, .5, depthExperiment) < 1;
+    visibility += !behind ? '0' : layer.canopy && Math.abs(layer.x - player.x) < .72 ? '2' : '1';
+  }
+  return useMemo(() => <>{layers.map((layer,i) => visibility[i]==='3' ? null : visibility[i] === '0'
+    ? layer.normal : visibility[i] === '1' ? layer.faded : layer.clear)}</>, [layers, visibility]);
 });
 
-export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSize, style, showProps = true, showStructures = true, showBuildings = true, player }) {
+export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSize, style, sunkist = false, still = false, showProps = true, showStructures = true, showBuildings = true, player }) {
   const s = tileSize;
   const terrain = terrainFor(map);
   return <View pointerEvents="none" style={[{ width: map.cols * s, height: map.rows * s, backgroundColor: terrain.base }, style]}>
-    {terrain.indoor ? <IndoorGround map={map} s={s} /> : <OutdoorGround map={map} s={s} terrain={terrain} />}
-    {map.id === 'hub' ? <LanePlantings s={s} /> : null}
+    {terrain.indoor ? <IndoorGround map={map} s={s} /> : <OutdoorGround map={map} s={s} terrain={terrain} sunkist={sunkist} />}
+    {map.id === 'hub' ? <LanePlantings s={s} wind={sunkist && !still} /> : null}
     <GroundContacts map={map} s={s} indoor={terrain.indoor} />
     {showStructures && terrain.indoor ? <IndoorWalls map={map} s={s} /> : null}
     {showStructures && showBuildings ? <IllustratedStructures map={map} tileSize={s} player={player} /> : null}

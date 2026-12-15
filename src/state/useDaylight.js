@@ -11,7 +11,7 @@
 // background and coming back to a noon sky at 9pm is the exact failure this
 // feature exists to fix.
 
-import { useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { AppState } from 'react-native';
 import { daylightTone, phaseAt } from '../data/daylight';
 import { sceneTone } from '../data/sceneSky';
@@ -19,6 +19,7 @@ import { sceneTone } from '../data/sceneSky';
 // The phase only changes on an hour boundary, so a minute is far more often
 // than needed and still cheap — one comparison, and setState is a no-op when
 // the answer has not changed.
+export const ScoutedHour = createContext(null);
 const TICK_MS = 60 * 1000;
 
 export default function useDaylight() {
@@ -36,7 +37,8 @@ export default function useDaylight() {
     };
   }, []);
 
-  return phase;
+  const hour = useContext(ScoutedHour);
+  return Number.isInteger(hour) ? phaseAt({ getHours: () => hour }) : phase;
 }
 
 // A biome tone as it looks right now. The convenience every surface actually

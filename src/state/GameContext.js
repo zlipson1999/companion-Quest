@@ -1,3 +1,5 @@
+import { livingJourney } from './livingJourney';
+import { moveLearningReducer } from './moveLearning';
 // Central game state: a reducer + context with automatic persistence.
 // Phase 1.5: you build a TEAM. state.party holds your companions and
 // state.activeIndex is the one currently at your side / fighting. Distance
@@ -8,6 +10,7 @@
 
 import React, { createContext, useContext, useEffect, useReducer } from 'react';
 import { View } from 'react-native';
+import { isSunkistReview } from './sunkistReview';
 import PracticeBanner from '../components/PracticeBanner';
 import { isPracticeMode, createPracticeSave } from './practice';
 import { forgetAll } from '../screens/placeMemory';
@@ -322,6 +325,11 @@ function reducer(state, action) {
 
     case 'TEACH_TRAIL_MOVE':
       return teachTrailMove(state, action.payload);
+
+    case 'LEARN_GYM_MOVES':
+    case 'TEACH_GYM_MOVE':
+    case 'ADVANCE_MOVE_HAND':
+      return moveLearningReducer(state, action);
 
     case 'ADVANCE_BATTLE_MOVES': {
       const round = battleMoveRound(state.meta.battleMoveRound);
@@ -706,9 +714,10 @@ function reducer(state, action) {
 }
 
 const GameContext = createContext(null);
+const journeyReducer = (state, action) => livingJourney(state, action, reducer);
 
 export function GameProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, FRESH);
+  const [state, dispatch] = useReducer(journeyReducer, FRESH);
   const [hydrated, setHydrated] = React.useState(false);
   const [saveError, setSaveError] = React.useState(null);
   const [practiceEpoch, setPracticeEpoch] = React.useState(0);
@@ -756,7 +765,7 @@ export function GameProvider({ children }) {
   return (
     <GameContext.Provider value={{ state, dispatch, hydrated, saveError, practice }}>
       <View style={{ flex: 1 }}>
-        {practice ? <PracticeBanner onReset={resetPractice} /> : null}
+        {practice && !isSunkistReview() ? <PracticeBanner onReset={resetPractice} /> : null}
         <View key={practiceEpoch} style={{ flex: 1 }}>{children}</View>
       </View>
     </GameContext.Provider>
@@ -776,7 +785,7 @@ function decorate(member) {
   const maxHp = maxHpFor(creature, prog.level);
   return {
     ...member,
-    creature,
+    creature: member.pathName ? { ...creature, name: member.pathName } : creature,
     level: prog.level,
     xpInto: prog.into,
     xpNeeded: prog.needed,

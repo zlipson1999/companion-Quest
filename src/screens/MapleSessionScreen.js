@@ -24,6 +24,8 @@ import { levelFromXp } from '../state/leveling';
 import { useNav } from './navContext';
 import { playSfx } from '../audio';
 import { WORKOUTS } from '../data/workouts';
+import { mapleGymId } from '../data/gymMoves';
+import { learnGymMoves, pendingGymMoves } from '../state/gymLearning';
 import { pacingForGoal } from '../data/route';
 import { levelUpLine } from '../coach';
 
@@ -82,10 +84,14 @@ export default function MapleSessionScreen() {
   const [idx, setIdx] = useState(0);
   const [st, setSt] = useState(FRESH_STAGE);
   const [resultLines, setResultLines] = useState([]);
-  const skippedRef = useRef(0);
-  const advancingRef = useRef(false);
+  const completedStages = useRef(new Set());
+  const advanceTimer = useRef(null);
 
   const stage = STAGES[idx];
+
+  // Leaving while the final chime is playing must not finish a cancelled
+  // session or teach the next partner the previous partner's moves.
+  useEffect(() => () => clearTimeout(advanceTimer.current), []);
 
   // The timed stages' clock. Only ticks while START has been pressed, and
   // pausing genuinely stops it — a rest is a rest, not a penalty.
@@ -96,16 +102,15 @@ export default function MapleSessionScreen() {
   }, [phase, idx, stage.kind, st.running]);
 
   const advance = (skipped) => {
-    if (advancingRef.current) return;
-    advancingRef.current = true;
-    if (skipped) skippedRef.current += 1;
+    if (advanceTimer.current !== null) return;
+    if (!skipped) completedStages.current.add(idx);
     playSfx(skipped ? 'cancel' : 'heal');
-    setTimeout(() => {
-      advancingRef.current = false;
+    advanceTimer.current = setTimeout(() => {
       if (idx + 1 >= STAGES.length) {
         complete();
         return;
       }
+      advanceTimer.current = null;
       setIdx(idx + 1);
       setSt(FRESH_STAGE);
     }, skipped ? 150 : 600);
@@ -155,8 +160,9 @@ export default function MapleSessionScreen() {
       payload: { workoutId: SESSION.id, reward: SESSION.reward, sets: STAGES.length },
     });
     dispatch({ type: 'CLAIM_STARTER_PACK' });
+    learnGymMoves(state, dispatch, Array.from(completedStages.current, mapleGymId));
     playSfx('heal');
-    const skipped = skippedRef.current;
+    const skipped = STAGES.length - completedStages.current.size;
     const lines = [
       {
         speaker: 'Coach Maple',
@@ -205,7 +211,7 @@ export default function MapleSessionScreen() {
       <Screen maxWidth={760} style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {companion ? (
-            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
+            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
           ) : null}
         </View>
         <DialogueBox lines={resultLines} onComplete={() => navigate('gym')} />
@@ -214,6 +220,7 @@ export default function MapleSessionScreen() {
   }
 
   const shown = st.easier ? stage.alt : stage.move;
+  const [lesson] = pendingGymMoves(state, [mapleGymId(idx)]);
   const remaining = stage.kind === 'timer' ? Math.max(0, stage.seconds - st.elapsed) : 0;
 
   return (
@@ -233,7 +240,7 @@ export default function MapleSessionScreen() {
         <PixelSprite spriteKey="portrait_maple" size={64} accessibilityLabel="Coach Maple" />
         {companion ? (
           <View style={{ marginLeft: space.lg, alignItems: 'center' }}>
-            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={64} bob />
+            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={64} bob />
             <PixelText size="tiny" color={palette.windowTextDim}>{companionName}</PixelText>
           </View>
         ) : null}
@@ -252,6 +259,11 @@ export default function MapleSessionScreen() {
         <PixelText size="tiny" color={palette.accentDark} style={{ marginTop: space.sm, lineHeight: 14 }}>
           Maple: {stage.coach}
         </PixelText>
+        {lesson ? (
+          <PixelText size="tiny" color={palette.primaryDark} align="center" style={{ marginTop: space.sm, lineHeight: 14 }}>
+            Finish this movement to teach {companionName} {lesson.name} at the end.
+          </PixelText>
+        ) : null}
 
         <View style={{ alignItems: 'center', justifyContent: 'center', marginTop: space.md }}>
           {stage.kind === 'timer' ? (

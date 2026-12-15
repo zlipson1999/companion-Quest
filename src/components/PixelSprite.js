@@ -7,7 +7,7 @@
 // Drive the hit animation by incrementing `hitCount`.
 
 import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, View } from 'react-native';
+import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
 import useReducedMotion from '../state/useReducedMotion';
 import { illustratedArtFor, silhouetteColorFor } from '../data/characterArt';
 import { handheldIconFor } from '../data/handheldIcons';
@@ -19,8 +19,36 @@ import CharacterWearables from './CharacterWearables';
 // movement are the same breath.
 const IDLE_BEAT_MS = 700;
 
+// On web the breathing transform can run in the compositor without involving
+// React or advancing JS timers for each idle creature. Pin its feet to the floor.
+const webBreath = Platform?.OS === 'web' && StyleSheet ? StyleSheet.create({
+  breath: {
+    transformOrigin: 'center bottom',
+    animationKeyframes: {
+      from: { transform: 'scale(1, 1)' },
+      to: { transform: 'scale(1.006, 0.988)' },
+    },
+    animationDelay: IDLE_BEAT_MS + 'ms',
+    animationDuration: IDLE_BEAT_MS + 'ms',
+    animationDirection: 'alternate', animationIterationCount: 'infinite',
+    animationTimingFunction: 'ease-in-out',
+  },
+}).breath : null;
+
+function idleLoop(value, range) {
+  const leg = (toValue) => Animated.timing(value, {
+    toValue, duration: IDLE_BEAT_MS, easing: Easing.inOut(Easing.ease),
+    isInteraction: false, useNativeDriver: true,
+  });
+  const idle = Animated.loop(Animated.sequence([leg(range), leg(0)]));
+  idle.start();
+  return () => { idle.stop(); value.setValue(0); };
+}
+
 export default function PixelSprite({
   spriteKey,
+  growthPath,
+  expression,
   palette,
   size = 96,
   bob = false,
@@ -32,35 +60,39 @@ export default function PixelSprite({
   facing = 'down',
   outfit,
   backpack = false,
-  hitCount = 0,
+  hitCount,
   // Increment to make the sprite lunge toward its opponent — the attack HAS a
   // body now instead of damage simply appearing on the other side.
-  lungeCount = 0,
+  lungeCount,
   lungeDir = { x: 1, y: 0 },
-  fainting = false,
+  fainting,
   flip = false,
   silhouette,
   accessibilityLabel,
   style,
 }) {
-  const bobY = useRef(new Animated.Value(0)).current;
-  const shakeX = useRef(new Animated.Value(0)).current;
-  const flash = useRef(new Animated.Value(0)).current;
-  const faint = useRef(new Animated.Value(0)).current;
-  const lunge = useRef(new Animated.ValueXY({ x: 0, y: 0 })).current;
-  // Used instead of the white flash when motion is reduced.
-  const hitDim = useRef(new Animated.Value(0)).current;
-  const imageBreath = useRef(new Animated.Value(0)).current;
-  const [squashed, setSquashed] = useState(false);
+  // NPCs, field companions and HUD icons never take a hit. They do not
+  // need combat transforms or a second white-tinted copy of the full atlas.
+  const battle = useRef(null);
+  if (battle.current === null && (hitCount != null || lungeCount != null || fainting != null)) {
+    battle.current = {
+      shakeX: new Animated.Value(0), flash: new Animated.Value(0), faint: new Animated.Value(0),
+      lunge: new Animated.ValueXY({ x: 0, y: 0 }), hitDim: new Animated.Value(0),
+    };
+  }
+  const { shakeX, flash, faint, lunge, hitDim } = battle.current || {};
+  const [bobY] = useState(() => new Animated.Value(0));
+  const [imageBreath] = useState(() => new Animated.Value(0));
   const [failedImage, setFailedImage] = useState(null);
   const [walkCycle, setWalkCycle] = useState(0);
   const reduce = useReducedMotion();
   const firstHit = useRef(true);
   const firstLunge = useRef(true);
   const sceneGait = gaitCycle !== undefined;
-  const requestedArt = illustratedArtFor(spriteKey, { outfit, palette, walking: walking && !reduce, locomotion, cycle: gaitCycle ?? walkCycle, facing, reduceMotion: reduce });
+  const requestedArt = illustratedArtFor(spriteKey, { outfit, palette, walking: walking && !reduce, locomotion,
+    cycle: gaitCycle ?? walkCycle, facing, reduceMotion: reduce, growthPath, expression });
   const illustratedArt = failedImage === spriteKey ? null : requestedArt;
-  const icon = handheldIconFor(spriteKey);
+  const icon = !illustratedArt && handheldIconFor(spriteKey);
   const tintColor = silhouetteColorFor(palette, silhouette);
 
   useEffect(() => {
@@ -69,45 +101,22 @@ export default function PixelSprite({
     return () => clearInterval(timer);
   }, [walking, reduce, sceneGait]);
 
-  // One timer owns the idle beat; authored walking poses have their own gait.
+  // Objects can lift, but no person should be bobbed in place.
   useEffect(() => {
-    // A breath is small and continuous, but it is on every companion on every
-    // screen at once — which is the definition of the thing this setting turns
-    // off. It holds still instead.
-    if (!bob || walking || reduce) {
-      setSquashed(false);
-      return undefined;
-    }
-    const timer = setInterval(() => setSquashed((v) => !v), IDLE_BEAT_MS);
-    return () => clearInterval(timer);
-  }, [bob, walking, reduce]);
+    if (!bob || walking || reduce) return undefined;
+    if (requestedArt || !icon) return undefined;
+    return idleLoop(bobY, -2);
+  }, [bob, walking, reduce, requestedArt, icon, bobY]);
 
-  // The illustrated breath is a subtle, foot-anchored change in scale.
-  // Objects may lift slightly on a completed habit, but never deform.
+  const partner = illustratedArt?.kind === 'companion';
   useEffect(() => {
-    if (!bob || walking || reduce) {
-      Animated.timing(bobY, { toValue: 0, duration: 200, useNativeDriver: true }).start();
-      imageBreath.stopAnimation();
-      imageBreath.setValue(0);
-      return;
-    }
-    Animated.parallel([
-      Animated.timing(bobY, {
-        toValue: squashed ? 0 : -2,
-        duration: IDLE_BEAT_MS,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }),
-      Animated.timing(imageBreath, {
-        toValue: squashed ? 1 : 0,
-        duration: IDLE_BEAT_MS,
-        easing: Easing.inOut(Easing.ease),
-        useNativeDriver: true,
-      }),
-    ]).start();
-  }, [bob, walking, squashed, bobY, imageBreath, reduce]);
+    if (!bob || walking || reduce) return undefined;
+    if (!partner || webBreath) return undefined;
+    return idleLoop(imageBreath, 1);
+  }, [bob, walking, reduce, partner, imageBreath]);
 
   useEffect(() => {
+    if (hitCount == null) return;
     if (firstHit.current) {
       firstHit.current = false;
       return;
@@ -140,6 +149,7 @@ export default function PixelSprite({
   }, [hitCount, shakeX, flash, hitDim, reduce]);
 
   useEffect(() => {
+    if (lungeCount == null) return;
     if (firstLunge.current) {
       firstLunge.current = false;
       return;
@@ -165,6 +175,7 @@ export default function PixelSprite({
   }, [lungeCount, reduce]);
 
   useEffect(() => {
+    if (!faint) return;
     if (fainting) {
       Animated.timing(faint, { toValue: 1, duration: 600, useNativeDriver: true }).start();
     } else {
@@ -172,22 +183,21 @@ export default function PixelSprite({
     }
   }, [fainting, faint]);
 
-  const faintTranslate = faint.interpolate({ inputRange: [0, 1], outputRange: [0, reduce ? 0 : 14] });
-  const faintOpacity = faint.interpolate({ inputRange: [0, 1], outputRange: [1, 0] });
-  // Fainting and being hit can overlap, so the two opacities multiply rather
-  // than one winning.
-  const hitOpacity = hitDim.interpolate({ inputRange: [0, 1], outputRange: [1, 0.45] });
-  const motionStyle = [
-    {
-      opacity: Animated.multiply(faintOpacity, hitOpacity),
-      transform: [
-        { translateX: Animated.add(shakeX, lunge.x) },
-        { translateY: Animated.add(lunge.y, Animated.add(requestedArt ? 0 : bobY, faintTranslate)) },
-        { scaleX: flip ? -1 : 1 },
-      ],
-    },
-    style,
-  ];
+  const Frame = battle.current || (icon && bob && !reduce && !walking) ? Animated.View : View;
+  const baseTransform = flip ? [{ scaleX: -1 }] : [];
+  if (icon && bob && !reduce && !walking) baseTransform.push({ translateY: bobY });
+  const motionStyle = [battle.current ? {
+    // Fainting and a hit may overlap, so both affect the visible opacity.
+    opacity: Animated.multiply(
+      faint.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }),
+      hitDim.interpolate({ inputRange: [0, 1], outputRange: [1, 0.45] }),
+    ),
+    transform: [
+      { translateX: Animated.add(shakeX, lunge.x) },
+      { translateY: Animated.add(lunge.y, faint.interpolate({ inputRange: [0, 1], outputRange: [0, reduce ? 0 : 14] })) },
+      ...baseTransform,
+    ],
+  } : baseTransform.length ? { transform: baseTransform } : null, style];
   const a11y = {
     accessible: accessibilityLabel ? true : undefined,
     accessibilityRole: accessibilityLabel ? 'image' : undefined,
@@ -196,7 +206,8 @@ export default function PixelSprite({
 
   if (illustratedArt) {
     const height = size * illustratedArt.aspect;
-    const breathing = illustratedArt.kind === 'companion' && bob && !walking && !reduce ? {
+    const Body = partner && !webBreath ? Animated.View : View;
+    const breathing = partner && bob && !walking && !reduce ? webBreath || {
       transform: [
         { translateY: imageBreath.interpolate({ inputRange: [0, 1], outputRange: [0, height * 0.006] }) },
         { scaleX: imageBreath.interpolate({ inputRange: [0, 1], outputRange: [1, 1.006] }) },
@@ -204,24 +215,24 @@ export default function PixelSprite({
       ],
     } : null;
     return (
-      <Animated.View {...a11y} style={[{ width: size, height }, ...motionStyle]}>
-        <Animated.View style={[{ width: size, height }, breathing]}>
+      <Frame {...a11y} style={[{ width: size, height }, ...motionStyle]}>
+        <Body style={[{ width: size, height }, breathing]}>
           <CroppedSprite art={illustratedArt} size={size} tintColor={tintColor} flash={!reduce ? flash : null} onError={() => setFailedImage(spriteKey)} />
           {illustratedArt.kind === 'person' && !tintColor ? <CharacterWearables art={illustratedArt}
             size={size} outfit={outfit} backpack={backpack} /> : null}
-        </Animated.View>
-      </Animated.View>
+        </Body>
+      </Frame>
     );
   }
 
   if (icon) {
     return (
-      <Animated.View {...a11y} style={[{ width: size, height: size }, ...motionStyle]}>
+      <Frame {...a11y} style={[{ width: size, height: size }, ...motionStyle]}>
         <GameIcon iconKey={spriteKey} size={size} tintColor={tintColor} />
-        {!reduce ? <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: flash }}>
+        {flash && !reduce ? <Animated.View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, opacity: flash }}>
           <GameIcon iconKey={spriteKey} size={size} tintColor="#ffffff" />
         </Animated.View> : null}
-      </Animated.View>
+      </Frame>
     );
   }
 
@@ -229,10 +240,10 @@ export default function PixelSprite({
   // sprite. Keep the original footprint so a load failure cannot shift actors.
   const height = size * (requestedArt ? requestedArt.aspect : 1);
   return (
-    <Animated.View {...a11y} style={[{ width: size, height }, ...motionStyle]}>
+    <Frame {...a11y} style={[{ width: size, height }, ...motionStyle]}>
       <View pointerEvents="none" style={{ flex: 1, alignItems: 'center', justifyContent: 'center', opacity: 0.3 }}>
         <GameIcon iconKey="ui_art_pending" size={Math.min(size * 0.5, 40)} />
       </View>
-    </Animated.View>
+    </Frame>
   );
 }

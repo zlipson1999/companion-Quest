@@ -89,7 +89,8 @@ export function breakdownSince(now = {}, base = {}, workoutName) {
         return { ...e, kind: 'workout', name: (workoutName && workoutName(wid)) || wid };
       }
       const ex = EXERCISES[e.id];
-      return { ...e, kind: ex ? ex.kind : 'reps', name: ex ? ex.exercise : e.id };
+      const activity = getMovement(e.id);
+      return { ...e, kind: ex?.kind || (activity?.unit === 'seconds' ? 'hold' : 'reps'), name: ex?.exercise || activity?.name || e.id };
     })
     .sort((a, b) => b.amount - a.amount);
 }

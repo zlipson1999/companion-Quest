@@ -2,7 +2,7 @@
 // Route and fights first in battle). Everyone grows from your real activity.
 
 import React from 'react';
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { Screen, HPBar, PixelText, PixelButton, PixelSprite, Triangle, FieldCard } from '../components';
 import { palette, space } from '../theme';
 import { useGame, useParty } from '../state';
@@ -11,7 +11,7 @@ import { playSfx } from '../audio';
 import { personalityOf, idleLine } from '../data/personality';
 
 export default function PartyScreen() {
-  const { dispatch } = useGame();
+  const { state, dispatch } = useGame();
   const party = useParty();
   const { navigate, goBack, back } = useNav();
 
@@ -48,11 +48,13 @@ export default function PartyScreen() {
           return (
             <View key={i} style={{ marginBottom: space.sm }}>
               <FieldCard tone={active ? 'ink' : 'paper'} pad={12} style={active ? { borderColor: palette.accent } : null}>
-                <View onTouchEnd={() => setActive(i)} style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <Pressable accessibilityRole="button" accessibilityState={{ selected: active }}
+                  accessibilityLabel={active ? `${m.creature.name}, active buddy` : `Set ${m.creature.name} as active buddy`}
+                  onPress={() => setActive(i)} style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <View style={{ width: 16, justifyContent: 'center' }}>
                     {active ? <Triangle direction="right" size={6} color={palette.accent} /> : null}
                   </View>
-                  <PixelSprite spriteKey={m.creature.sprite} palette={m.creature.palette} size={96} bob={active} />
+                  <PixelSprite growthPath={m.growthPath} spriteKey={m.creature.sprite} palette={m.creature.palette} size={96} bob={active} />
                   <View style={{ flex: 1, marginLeft: space.md }}>
                     <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                       <PixelText size="body" color={active ? palette.secondary : palette.windowText}>
@@ -75,7 +77,15 @@ export default function PartyScreen() {
                       </PixelText>
                     ) : null}
                   </View>
-                </View>
+                </Pressable>
+                {state.meta.sunkistChapter ? (
+                  <View style={{ flexDirection:'row', flexWrap:'wrap', gap:6 }}>
+                    <PixelButton label="Bond" icon="party" size="small" tone={active ? 'gold':'dark'}
+                      style={{ marginTop: space.sm, flexGrow:1, paddingHorizontal:6 }} onPress={() => navigate('buddy', { memberIndex:i })}/>
+                  <PixelButton label="Move Learner" icon="book" size="small" tone={active ? 'gold' : 'dark'}
+                    style={{ marginTop: space.sm, flexGrow:1, paddingHorizontal:6 }} onPress={() => navigate('moveLearner', { memberIndex: i })} />
+                  </View>
+                ) : null}
               </FieldCard>
             </View>
           );

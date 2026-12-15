@@ -1,0 +1,113 @@
+# Companion Quest • Sunkist Lane
+**December 15, 2026 · V14 Wildforms**
+
+This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+
+## V14 Wildforms
+
+Choose **Companion gallery** on the title screen to open the three adult paths for Pebblepup. Choose a portrait to read its note or compare all three in silhouette. Select the family name to search all 58 families. Close the gallery to return to your title screen without creating or replacing a save.
+
+Rowan calls his Shaloper “Shale” and his Cairnine “Cairn.” The three optional adult paths belong to the player. They are Bouldog for Force, Mossward for Guardian and Fellstride for Runner.
+
+## V13 East Lane
+
+Start with **Continue** on an existing Sunkist save. On a fresh one, **Free exploration** puts you in town after the tour. **Battle Rowan** starts with his first bout, then the morning in bed, the home walkthrough and the bench tour. Leave the original save and the opt-in pixel depth experiment separate. Keep earlier HTML files. A new filename or browser can have a different local save.
+
+1. **Grow something together.** Choose **Places → Potting Shed**. Walk in and use **Stations → Gather mint**. Press the interaction button when you reach the counter. Make the box at Beck’s Workshop, take it to Finch’s Wagon for cord, then hang it in League Hall. Walk south through the door to leave each room. The new planter stays in the Hall and the first delivery gives one Kinship Knot. The right side of each room opens a service.
+2. **Follow the light.** Change the clock while outdoors. Watch neighbors walk to their next stop and look for Rowan with his partner on their usual rounds. Evening lantern walks change with the season. The old road still ends at a guarded tunnel. Its far exit stays closed.
+3. **Pack for a walk.** Open **Bag → Folded Map** to see your last position in town. Choose **Trail camp → Cave** or **Ruins** for a practice trip. Follow the blue drop or press the three symbols in the order above the room. The gold arrow returns to camp. For keepsakes, reach the locations on a trail and open **Discoveries**. Only the earned versions pay out.
+4. **Return to the League.** Use the right shelf in League Hall. One trail pin qualifies you for Rowan’s rematch and four qualify you for his three-part final. After winning both, earn the four carvings on the cedar shield in order. Beck, Nia, Finch and Rowan require 4, 10, 18 and 26 pins. The earlier story challenges stay complete.
+5. **Play a relay.** Open **Bag → Leather Journal → Post office → Lantern Relay**. On one screen, Gold uses WASD and Blue uses the arrows. Each lights three matching lanterns and then steps onto the matching ring on the bridge. Two rows of touch controls work too.
+
+### Linking two players
+
+**Link two tabs** uses a temporary card. Open the game twice in the same browser under the same origin. Paste the card into the second tab’s partner box and choose **Join relay**. On a direct network connection, choose **Host a relay**. The other player pastes the invitation, chooses **Join relay**, and returns the reply. The host pastes it and chooses **Accept reply**. The session ends when a player leaves.
+
+Only exchange direct network cards with a trusted person. They may disclose local network addresses. The game does not use a central relay, account, camera or microphone. Some local files, networks and browsers block this connection. Shared-screen controls work offline. The relay does not award progress or transfer companions.
+
+### Development checks
+
+Use the repository root for a rebuild. Run `npm test` and check `tools/test_east_lane.mjs` for the new route, seasonal, reward, co-op and League checks. The three new PNG masters are `east-lane.png`, `starter-rest.png` and `stone-paths.png` in `assets/handheld-world/cohesive-v3`. Keep the original frame bounds in `illustratedAssets.js` and `PathArt.js`. The 35 × 38 outdoor grid applies after the tour. Expanding east preserves the original coordinates and the south fork.
+
+The desktop browser playthrough covered the four-stop errand, both puzzles, local controls and a 38-move two-tab win with reset and disconnect. Check two physical devices for the direct connection. Check frame pacing on a physical phone and on the player’s computer. The generated route variations share two room designs. Per-species poses for the entire roster, commercial sound production, public matchmaking and permanent player-to-player transfers remain outside this build.
+
+## V12.2 South Tunnel
+
+Choose **Free exploration** on a fresh save or **Continue** after Rowan’s tour. Select **Places → South Tunnel** and follow the walk to the arch. Press **E** or **Enter tunnel** there. You can also click the arch to walk in. The red roof on the west fork belongs to Mill House.
+
+Mara and Pax stand under the lanterns outside. Inside, follow the sound of your footsteps up the stone passage to Iris and Sol. Tap a guard to talk or the yellow **NOT OPEN YET** tape to read the notice. The sunlit road beyond it is closed. Walk down through the double arrow to return to the lane.
+
+When the next area is playable, connect the far crossing in `SOUTH_TUNNEL` to its own route and return point. Update the tape, guard lines, sign, guest visit and collision tests together. Keep the current south exit connected to Sunkist Lane.
+
+## V12.1 Desktop walking
+
+Hold the **arrow keys** or **WASD** to walk. Press another direction to turn immediately, or click a destination. Hold the D-pad to keep moving. Press **E** to interact or **B** to open the leather backpack. Opening a panel, losing window focus or leaving the room cancels held movement.
+
+Start with **Options → Town effects → Light** if the lane stutters. Light keeps the people, companions, time of day, interactions and all story events. It pauses swaying foliage, ripples, smoke and footprints, reduces snow and rain particles, and hides drifting leaves and fireflies. Choose **Full** to restore those details. Full is the default.
+
+Keep the previous HTML file while trying this one. Some browsers give each file path a separate practice save. Use **Continue** when it is offered. **Free exploration** opens the town on a fresh practice slot.
+
+### Desktop verification
+
+Sunkist uses a 135 ms step for held controls and click paths. The actor and camera move together between tile positions. Draw order changes once per crossed row. The old depth experiment keeps its original sampling. Screen readers and single taps can still move one tile at a time. The browser paints only the visible part of each prop and skips offscreen wind. Combat retains its hit flashes.
+
+The navigation and depth tests cover input cancellation, turns, doorways and 80 simulated camera and character steps across both effects settings. For a manual check, walk up the main road with the arrows, return with S, then try clicking a destination and turning halfway there. Check that the companion follows, the bag opens and the player stops before an obstacle. At 6 pm, repeat the walk with Light and check the lanterns and the gathering near Quest Fitness.
+
+Four 1.53-second keyboard runs in desktop Chrome gave 12 steps apiece with median step intervals of 133–136 ms. These are input and movement measurements. The remote browser also stalled during a minimal moving-square control, so this check cannot establish a reliable frame rate on a player's computer.
+
+## V12 Living Sunkist Lane
+
+Read the [development bible](LIVING_DEVELOPMENT_BIBLE.md). Choose **Free exploration** from a fresh start or **Continue** for a previous local save. Tap the clock in the top left. Set the time to **Noon**, choose **Clear** and walk west to the pond. Try **6 pm** outside the gym or **Midnight** near the north bank. Reset with **Use local time and seasonal weather**.
+
+Open **Bag → Journal → Field guide** for all thirteen topics. **Around town** has news, people and the market. The Play from the beginning and Battle Rowan chapters preserve the original loss, bedroom, house walkthrough, bench, walking tour and Garden Cottage. Changing chapters after confirmation replaces this browser’s practice slot.
+
+Run `npm run test:living` for the seven new suites and `npm test` for the complete check. The local adventure simulates distance. Sunkist Post uses hand-carried cards for trusted friends.
+
+## Play
+
+Open the downloaded **Companion_Quest_South_Tunnel.html** in a desktop browser. It embeds the game and its art and audio, so the first load can take a moment. A file preview that disables scripts will not run the game. For development, use the URL below. Practice progress stays in separate local storage when the browser permits it. The normal adventure, fitness records and cloud saves are separate. If you move or rename the HTML file, your browser may treat it as a new save.
+
+- **Battle Rowan** starts the first spar at Quest Fitness. Shale is the first evolution of Pebblepup. He starts at level 5 with 78 Resolve. His guard and slower meter make his strength visible. The opening loss is intentional. Finish the dialogue to sleep and wake up in your own bed automatically.
+- **Wake up at home** starts the same morning. Coach Maple calls. Tap the dialogue to walk through both floors and learn what the furniture does. You can read at your own pace. The walkthrough leaves your meals, habits and inventory untouched.
+- After the call, step through the front door when you’re ready. Rowan spots you from the bench. He and Shale guide you around town, suggest the trails, then walk into Garden Cottage. Control returns outside.
+- **Free exploration** skips the guided opening. Rowan and Shale live in the world. Their locations and activities follow the hour. Meet them at the pond for lunch and at the gym courtyard in the evening. Tap either of them or speak from an adjacent tile. Their passing comments do not interrupt movement.
+- **Play from the beginning** lets you create your own character and meet your companion.
+- **Continue** appears when there is a Sunkist chapter to resume. Starting another chapter replaces that practice save after confirmation.
+
+Tap a destination to walk. Use the on-screen actions to talk or interact. Select **Bag** or press **B** to open the nine-pocket town backpack. Switch camera views to see more of a room or follow your character closely.
+
+## Move Learner
+
+Open **Move Learner** on the title screen to use the active companion from your Sunkist save. The first visit on a new save starts a free exploration sample with three companions. In the world, open **Team** and choose a companion’s **Move Learner**. Quest Fitness also has a direct menu entry.
+
+1. Try **Practice battle** to spar with Shale. You can simulate a timed move here. This advances that companion’s rotation, with no changes to XP, health, inventory, story or activity history.
+2. After the tour, enter Quest Fitness. From the title screen’s learner you can also choose **Gym** and **Train at the gym**. Open the gym menu, then **Shelf sessions** and **Strength Circuit**. A completed circuit teaches Flint Flash, Oak Stomp, Fox Retreat and Oak Guard to a partner who has none of those moves.
+3. Actual training in this chapter uses the separate Sunkist log. Completed Forge blocks, unskipped Coach Maple stages and saved cardio sessions also teach moves. The library covers 214 gym movements with 47 distinct bodyweight exercises. Multiple moves can use the same exercise. Alternative versions of a routine step share one lesson. Repeat completions never add a duplicate.
+4. In **Team**, select a second companion's learner, open **Gym**, and teach an unlocked move. A lesson remains available for every teammate. The **Manuals** tab spends a trail manual only after confirmation.
+5. **Next turn** displays the four upcoming choices with base damage. Charms can change damage and later trail sections can increase the workout. The battle preview shows these effects. **Learned** collects every move, including the family signature and level unlocks.
+
+Each level adds two damage and either one rep or two timed seconds. Only this workload bonus caps at ten extra reps or twenty extra seconds. Evolution and trail effects still apply. For example, before evolution, Push-Up Press changes from 10 reps for 18 damage at level 1 to 12 reps for 22 damage at level 3. Lunge Lash, Core Crunch, High-Knee Rush and Burpee Blast unlock at levels 3, 5, 7 and 10.
+
+Confirming an attack rotates all four offered moves to the back. Every move appears equally often across a complete cycle with a stable move list. With five moves, one new choice appears each turn. With eight or more, all four change. New lessons join the front, and each companion saves its own order between battles. Cancelling, swapping, using items or leaving the battle preserves that order. Rowan’s first story contest uses its original Push-Up Press script.
+
+## Development
+
+Use the complete project with its original assets. From the root, install dependencies with Node 22. Use a recent Python 3 with Pillow and NumPy for the art checks.
+
+```sh
+npm ci
+npm --prefix server ci
+npm run dev -- --port 4173
+```
+
+Open `http://localhost:4173/?sunkist=1`. The default URL retains the standard adventure. The earlier pixel-depth lab remains available at `?pixelDepth=1`. The [Sunkist Lane link](https://zlipson1999.github.io/companion-Quest/?sunkist=1) opens this practice chapter directly.
+
+```sh
+npm test
+# To run only the new move and chapter tests
+npm run test:moves
+npm run build
+node tools/package-review.mjs dist ../Companion_Quest_South_Tunnel.html
+```
+
+The chapter tests check the save boundary. The world navigation lifecycle test checks the bench, walking tour, cottage entrance order and the indoor visit. The web image packer verifies the original and encoded pixel data. Keep the art masters when updating a build.

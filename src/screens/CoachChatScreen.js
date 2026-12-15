@@ -33,7 +33,7 @@ function Bubble({ role, text, companion }) {
   }
   return (
     <View style={{ alignSelf: 'flex-start', maxWidth: '86%', marginBottom: space.sm, flexDirection: 'row', alignItems: 'flex-end' }}>
-      <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={28} style={{ marginRight: 6, marginBottom: 4 }} />
+      <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={28} style={{ marginRight: 6, marginBottom: 4 }} />
       <FieldCard tone="paper" pad={10} style={{ flexShrink: 1 }}>
         <PixelText size="small" color={palette.windowText} style={{ lineHeight: 16 }}>
           {text}

@@ -39,6 +39,11 @@ import { DEFAULT_BODY_WEIGHT_LB, formatClock } from '../state/cardioMaths';
 import { saveGame } from '../state/storage';
 import { trailEndpointState, trailEncounterLandmark } from '../state/trailJourney';
 import BagScreen from './BagScreen';
+import TrailCampScreen from './TrailCampScreen';
+import { FieldMarkers, SkyTint } from '../components/WildernessArt';
+import { WeatherFront } from '../components/LaneWeather';
+import { survey, weatherHour } from '../state/wildernessReducer';
+import { cue } from '../audio/livingSound';
 
 export default function RouteScreen({ params = {} }) {
   useKeepAwake();
@@ -69,8 +74,20 @@ export default function RouteScreen({ params = {} }) {
 
   const onWeb = Platform.OS === 'web';
   const practice = isPracticeMode();
+  const exploring = !!(state.meta?.sunkistChapter && practice && companion);
+  const wild = exploring ? survey(state) : null;
+  const [campPage, setCampPage] = useState('Camp');
+  const [footprint, setFootprint] = useState(null);
+  const here = wild?.stops.find((s) => s.id === footprint);
+  const invitation = exploring && state.meta.lane?.hike === 'invited';
+  const stepSound = useRef(0);
+  const climateContext = wild ? {
+    hour: weatherHour(wild.clock),
+    unusual: !!wild.notes.cave || ['rain', 'storm'].includes(wild.clock.weather),
+  } : {};
   const [message, setMessage] = useState(
-    practice
+    exploring ? invitation ? 'Rowan is waiting with his partner at camp.' : 'Tap a marker or open Camp. Your first discovery is 0.05 mi ahead.'
+      : practice
       ? 'Follow the path into the woods. The trail ends at a clearing.'
       : Platform.OS === 'web'
       ? 'A browser can show the trail. It cannot walk it. Open this on a phone — real steps are the only input.'
@@ -113,7 +130,21 @@ export default function RouteScreen({ params = {} }) {
   const trailRef = useRef(route);
   trailRef.current = route;
 
+  // Only the visible feet, never a future distance batch, announce a marker.
+  const wildRef = useRef(null);
+  wildRef.current = wild;
   const onTravelFrame = useCallback((frame) => {
+    const land = wildRef.current;
+    if (land && frame.active && land.route.id === frame.routeId) {
+      const near = land.stops.find((site) => site.reached && frame.miles + 1e-6 >= site.miles && frame.miles - site.miles < 0.044);
+      setFootprint(near?.id || null);
+      if (!sheetOpen && !endingSession && Math.abs(frame.miles - stepSound.current) > 0.0026) {
+        stepSound.current = frame.miles;
+        const ground = land.clock.weather === 'snow' ? 'snow' : ['arid','coast'].includes(land.route.edge) ? 'sand'
+          : ['stone','alpine'].includes(land.route.edge) ? 'stone' : 'grass';
+        cue('step', ground);
+      }
+    }
     displayedTravel.current = frame;
     const pending = pendingEncounter.current;
     if (!pending) return;
@@ -148,6 +179,7 @@ export default function RouteScreen({ params = {} }) {
       encMiRef.current += dM;
       const current = trailRef.current;
       const ctx = encounterContext(state, {
+        ...climateContext,
         sessionMiles: encMiRef.current,
         trailId: current.id,
         bond: companion.bond,
@@ -237,6 +269,7 @@ export default function RouteScreen({ params = {} }) {
 
   const running = practice ? trailMoving : moving || dist.running;
   const sceneEncounterContext = companion ? encounterContext(state, {
+    ...climateContext,
     sessionMiles: encMiRef.current,
     trailId: route.id,
     bond: companion.bond,
@@ -349,6 +382,27 @@ export default function RouteScreen({ params = {} }) {
     encTimer.current = setTimeout(() => toBattle(battle), 550);
   };
 
+  const makeCamp = (page = 'Camp') => {
+    if (!exploring || endingSession || busyRef.current) return;
+    setPracticeWalking(false);
+    setPracticeBurst(false);
+    if (burstTimer.current) clearTimeout(burstTimer.current);
+    setCampPage(page);
+    setSheet('camp');
+    cue('page');
+  };
+  const inspect = (place, canVisit) => {
+    if (busyRef.current) return;
+    if (canVisit) makeCamp(place.id);
+    else setMessage(place.title + ' at ' + formatMiles(place.miles) + '. Keep walking to reach it.');
+  };
+  const sideBattle = (battle) => {
+    if (endingSession || busyRef.current) return;
+    busyRef.current = true;
+    setSheet(null);
+    playSfx('encounter');
+    toBattle(battle);
+  };
   const trailPanel = (
     <CardioConsole
       // The trail is not a machine. Left unset this defaulted to 'treadmill',
@@ -449,10 +503,12 @@ export default function RouteScreen({ params = {} }) {
             <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: trailMoving ? tokens.growth : tokens.disabledInk }} />
             <PixelText size="small" color={tokens.textOnDarkDim}>{trailMoving ? 'Walking together' : dist.running ? 'GPS connected' : 'At your own pace'}</PixelText>
           </View> : null}
+          {exploring ? <HudButton label="Trail camp" icon="compass" caption={width >= 340 ? 'Camp' : undefined}
+            disabled={endingSession || busyRef.current} onPress={() => makeCamp()} /> : null}
           <HudButton label="Open backpack" icon="bag" caption={wide ? 'Bag' : undefined}
             disabled={endingSession || busyRef.current}
             onPress={() => { if (!endingSession && !busyRef.current) setSheet('backpack'); }} />
-          <HudButton label="Journal" icon="book" caption={width >= 390 ? 'Journal' : undefined}
+          <HudButton label="Journal" icon="book" caption={width >= (exploring ? 480 : 390) ? 'Journal' : undefined}
             onPress={() => setSheet('journal')} />
         </HudPanel>
 
@@ -464,7 +520,17 @@ export default function RouteScreen({ params = {} }) {
             playerGender={state.playerGender} playerOutfit={state.playerOutfit} companion={companion} keeper={keeper} tone={route.stageTone || route.id}
             routeId={route.id} progressMiles={sceneProgressMiles} trailMiles={route.miles}
             encounterAtMiles={encounterAtMiles} encounterProgress={encMeter} endpointState={endpointState}
-            onArrivalChange={setVisuallyArrived} onTravelFrame={onTravelFrame} />
+            onArrivalChange={setVisuallyArrived} onTravelFrame={onTravelFrame}
+            renderSites={wild ? (layout, frame) => <FieldMarkers layout={layout} frame={frame} sites={wild.stops}
+              kit={wild.kit} cleared={wild.notes.tree} onInspect={inspect} /> : undefined} />
+          {wild ? <>
+            <SkyTint clock={wild.clock} />
+            <WeatherFront {...wild.clock} width={sceneSize.width} height={sceneSize.height} />
+            {!busyRef.current && !endingSession && (here?.reached || invitation) ? <View style={{ position: 'absolute', left: 10, bottom: 10 }}>
+              <PixelButton size="small" icon="compass" tone="gold" label={here?.reached ? here.title : 'Tea with Rowan'}
+                onPress={() => makeCamp(here?.reached ? here.id : 'Camp')} />
+            </View> : null}
+          </> : null}
           {companion ? <View pointerEvents="none" style={{ position: 'absolute', left: 8, top: 8, width: landscape ? 144 : 164 }}>
             <CompanionStatus companion={companion} compact />
           </View> : null}
@@ -546,6 +612,9 @@ export default function RouteScreen({ params = {} }) {
         </View>
       </View>
 
+      {sheet === 'camp' ? <Modal visible animationType="fade" onRequestClose={() => setSheet(null)}>
+        <TrailCampScreen params={{ site: campPage }} onClose={() => setSheet(null)} onChallenge={sideBattle} />
+      </Modal> : null}
       {sheet === 'backpack' ? <Modal visible animationType="fade" onRequestClose={() => setSheet(null)}>
         <BagScreen onClose={() => setSheet(null)} />
       </Modal> : null}

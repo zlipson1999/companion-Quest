@@ -64,6 +64,7 @@ function mount(initialState, width, height = 780) {
     react: { __esModule: true, default: React, ...React },
     'react-native': { View: 'View', ScrollView: 'ScrollView', useWindowDimensions: () => ({ width, height }) },
     '../components': components,
+    '../components/FieldJournal': {},
     '../components/InventorySlot': { __esModule: true, default: 'InventorySlot' },
     '../components/TrailManualMark': { __esModule: true, default: 'TrailManualMark' },
     '../components/InterfaceGlyph': { __esModule: true, default: 'InterfaceGlyph' },
@@ -174,6 +175,7 @@ for (const [width, height] of [[360, 640], [390, 780], [768, 780], [1280, 800], 
 const frameExports = {};
 const frameReact = { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }), useState: (value) => [value, () => {}] };
 const frameDependencies = {
+  '../state/useReducedMotion': { __esModule:true, default:()=>false },
   react: { __esModule: true, default: frameReact, ...frameReact },
   'react-native': { View: 'View', Pressable: 'Pressable', ScrollView: 'ScrollView', StyleSheet: { absoluteFillObject: {} } },
   './PixelText': { __esModule: true, default: 'PixelText' }, './PixelSprite': { __esModule: true, default: 'PixelSprite' },

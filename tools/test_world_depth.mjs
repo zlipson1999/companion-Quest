@@ -8,6 +8,7 @@ import { runInNewContext } from 'node:vm';
 import { transformSync } from '@babel/core';
 import { DOWNSTAIRS, BEDROOM, GYM, HUB, isWalkable } from '../src/data/maps.js';
 import * as frame from '../src/data/worldFrame.js';
+import { WALK_STEP_MS } from '../src/state/worldNavigation.js';
 import * as depth from '../src/data/worldDepth.js';
 import { CARDIO_MACHINES } from '../src/data/cardioMachines.js';
 import { EXERCISE_CYCLE_MS } from '../src/data/cardioExercise.js';
@@ -77,7 +78,7 @@ function load(file, react, dependencies) {
     plugins: ['@babel/plugin-transform-react-jsx', '@babel/plugin-transform-modules-commonjs'],
   }).code);
   const exports = {};
-  runInNewContext(compiled.get(file), { exports,
+  runInNewContext(compiled.get(file), { exports, window: {},
     require: (name) => name === 'react' ? { __esModule: true, default: react, ...react }
       : name in dependencies ? dependencies[name] : assert.fail(file + ': missing dependency ' + name),
     setTimeout: () => 1, clearTimeout: () => {}, setInterval: () => 1, clearInterval: () => {},
@@ -117,7 +118,7 @@ assert.equal(nodes(expandKitchen(baselineCounter)).filter((node) => node.props.t
 assert.equal(nodes(expandKitchen(labCounter)).filter((node) => node.props.testID === 'kitchen-source-unit').length, 2,
   'The actual IllustratedObjects branch renders both original cabinet units');
 
-function actorRuntime(enabled) {
+function actorRuntime(enabled, review = false, lightTown = false) {
   const slots = [], positions = [], timings = [];
   let cursor = 0, queue = [], dirty = false, disposed = false, lateWrites = 0, input, output;
   const changed = (before, after) => !before || after.some((value, index) => !Object.is(value, before[index]));
@@ -157,11 +158,16 @@ function actorRuntime(enabled) {
     './PixelSprite': { __esModule: true, default: 'PixelSprite' }, '../data/characterArt': { illustratedArtFor: () => ({ aspect: 1.5 }) },
     '../theme': { tokens: { accent: '#598A75' } }, '../data/outfits': { outfitPalette: () => [] },
     '../data/characters': { playerSprite: () => 'hero_woman_down', coachSprite: () => 'coach', rowanSprite: () => 'rowan' },
-    '../state': { useGame: () => ({ state: { playerGender: 'woman', playerOutfit: 'pace' } }), useCompanion: () => null },
+    '../state/sunkistReview': { isSunkistReview: () => review },
+    './LaneWeather': { LaneGround:'LaneGround', LanternSky:'LanternSky', Footprints:'Footprints', WeatherFront:'WeatherFront' },
+    './LivingMotion': { LifePose:'LifePose', useExerciseCadence: () => 0 },
+    '../audio/livingSound': { cue: () => {} },
+    '../state/livingClock': { worldClock: () => ({ dayKey:'2026-12-15', weather:'rain', season:'summer', period:'dusk' }) },
+    '../state': { useGame: () => ({ state: { meta: review ? { sunkistChapter:'free' } : {}, settings:{ lightTown }, playerGender: 'woman', playerOutfit: 'pace' } }), useCompanion: () => null },
     '../data/follower': { restingSpot: () => ({ x: 0, y: 0 }) },
     '../data/cardioMachines': { CARDIO_MACHINES }, '../data/cardioExercise': { EXERCISE_CYCLE_MS },
     '../data/maps': { isWalkable }, '../state/useReducedMotion': { __esModule: true, default: () => false },
-    '../state/worldNavigation': { tileForWorldPress: () => null }, '../data/worldFrame': frame, '../data/worldDepth': depth,
+    '../state/worldNavigation': { WALK_STEP_MS, tileForWorldPress: () => null }, '../data/worldFrame': frame, '../data/worldDepth': depth,
   });
   const render = (next = input) => { input = next; cursor = 0; dirty = false; queue = []; output = module.default(input); return output; };
   const flush = () => {
@@ -172,7 +178,7 @@ function actorRuntime(enabled) {
     }
     assert.fail('The actual actor hooks must settle');
   };
-  render({ map: HUB, player: { x: 1, y: 6, facing: 'down' }, tileSize: 20, depthExperiment: enabled }); flush();
+  render({ map: HUB, player: { x: 1, y: 6, facing: 'down' }, tileSize: 20, viewport:review ? { width:260, height:220 } : undefined, depthExperiment: enabled }); flush();
   return { positions, timings, render: (player) => { render({ ...input, player }); return flush(); },
     emit: (point) => { positions[0].emit(point); return flush(); }, output: () => output,
     unmount: () => { disposed = true; slots.forEach((slot) => slot.cleanup?.()); }, lateWrites: () => lateWrites };
@@ -222,6 +228,26 @@ assert.equal(unchanged.actorDepth, 85);
 assert.equal(unchanged.shadow, false);
 assert.equal(baseline.positions[0].listeners.size, 0, 'The default path adds no animation listener');
 baseline.unmount();
+for (const light of [false, true]) {
+  const desktop = actorRuntime(false, true, light);
+  const find = name => nodes(desktop.output()).find(n => n.type === name);
+  for (let i = 0; i < 40; i++) {
+    const y = 7 - (i % 2);
+    desktop.render({ x:1, y, facing:y === 7 ? 'down' : 'up' });
+    const trainer = nodes(desktop.output()).find(n => n.props.testID === 'sunkist-trainer').props.style;
+    const camera = find('Animated.View').props.style.flat().find(style => style?.transitionProperty === 'transform');
+    assert.equal(camera.transitionDuration, WALK_STEP_MS + 'ms');
+    assert.equal(trainer.transitionDuration.split(',')[0], camera.transitionDuration);
+    assert.equal(trainer.transform[1].translateY, 20 * y);
+    assert.equal(find('IllustratedObjects').props.wind, !light);
+    assert.equal(find('IllustratedTerrain').props.still, light);
+    for (const layer of ['LanternSky', 'LaneGround', 'WeatherFront']) assert.equal(find(layer).props.light, light);
+  }
+  assert.equal(desktop.timings.length, 0, 'No JS player or camera tween for Sunkist desktop');
+  assert.equal(desktop.positions[0].listeners.size, 0, 'No per-frame player subscription');
+  desktop.unmount();
+}
+console.log('PASS 80 Sunkist steps with matched camera and actor timing, Full and Light town effects');
 assert.equal(JSON.stringify([DOWNSTAIRS, BEDROOM, GYM, HUB]), mapsBefore, 'The A/B experiment cannot mutate the authored world');
 
 console.log('PASS actual actor/prop renderers share rendered-Y depth and occlusion through a 120ms forward/reverse step');

@@ -1,5 +1,8 @@
 # Companion Quest — The Game Bible
 
+For V14 Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate.
+
+
 > **Release gate: IP separation and title clearance.** This document is a
 > design record, not legal clearance. Before commercial release, qualified
 > counsel must clear the product title, source-identifier risk, copyright,
@@ -108,7 +111,7 @@ src/
   state/       GameContext (reducer, save), leveling, evolution, history,
                recovery, economy (Quest Credits), cardioMaths (console numbers),
                useDistance, stepDetector, storage
-  screens/     Router + 34 screens (§4), plus useCardio (the one path real
+  screens/     Router + 44 screens (§4), plus useCardio (the one path real
                distance takes into the game) and placeMemory (where you were
                standing in each place)
   components/  shared component registry and specialised renderers (§9)
@@ -175,7 +178,7 @@ the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
 stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 34, registered in `screens/Router.js`)
+## 4. Screens (all 44, registered in `screens/Router.js`)
 
 Router holds the `SCREENS` map, `navigate(name, params)`, `toBattle(params)`
 (which normally plays the `BattleTransition` flash/wipe first), a `TOWN_BGM` set — every
@@ -223,11 +226,21 @@ clears it.
 | `workout` | WorkoutScreen | 35 preset routines in `data/workouts.js`. Stations can open them by ID. The Green Warm-Up uses a checklist and logs a completed warm-up in the daily history. MapleSessionScreen runs the separate first-session routine. |
 | `townWellness` | TownWellnessScreen | The Sunkist Lane Wellness Board reads today's hydration, Green Warm-Up and stillness logs and points to their town stations. |
 | `rest` | HomeRestScreen | your house (15×17 downstairs, 13×15 bedroom); the bed sleeps (`HEAL_FULL`) |
-| `cottage` | GardenCottageScreen | community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
+| `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Its exit to the future road is blocked by caution tape. The three open tiles at the bottom return to the guarded entrance. |
+| `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
 | `reception` | ReceptionScreen | the desk (gym `N`): arrival records the day's first check-in; the Quest Ledger buys quests with Quest Credits, shows checklists and turns finished quests in for their Token (§5.6b). The Phone holds the full attendance record |
 | `index` | IndexScreen | Creature Index: owned/seen/silhouetted-unknown |
 | `bag` | BagScreen | items, use effects (heal/xp/bond) |
 | `party` | PartyScreen | team of ≤6, swap active |
+| `laneLife` | LaneLifeScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `buddy` | BuddyScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `homestead` | HomesteadScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `legacy` | LegacyScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `clubhouse` | ClubhouseScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `trailCamp` | TrailCampScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `post` | PostOfficeScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `almanac` | AlmanacScreen | [Sunkist Lane](SUNKIST_REVIEW.md) |
+| `moveLearner` | MoveLearnerScreen | Sunkist Lane gym lessons, teammate teaching, trail manuals and four rotating choices. Practice against Shale reuses BattleScreen. |
 | `habits` / `habit` | HabitsScreen / HabitLogScreen | module hub + per-module log (§7) |
 | `forge` / `forgeEdit` | ForgeScreen / ForgeEditScreen | plan list/detail/session runner; builder (§7.4) |
 | `formcheck` | FormCheckScreen | front camera as a MIRROR + cue ticker; explicitly NOT pose analysis; session state rides through `params.resume` |
@@ -814,10 +827,16 @@ milestone count) → `toBattle` flash → BattleScreen.
 - **Moves are real exercises** (`data/exercises.js`, `data/battleMoves.js`).
   Sproutle opens with Root Reach (Bird Dog), Emberkit with Ember Press (Wall
   Push-Up), and Drip with Ripple Step (Standing Knee Raise). Each family
-  keeps its signature across evolution. The four choices include a signature,
+  keeps its signature across evolution. In the classic game the four choices include a signature,
   a hold, and rotating exercise slots. One rotating slot draws from taught
   moves if the companion knows any. Choices are set when the battle opens.
   Rowan's scripted contest uses Push-Up Press.
+- **Sunkist Lane move rotation** uses the full list of signature, gym,
+  level and manual moves. Each companion saves its own order and offers
+  four distinct options per attack. Confirming advances all four. Cancelling,
+  swapping and opening a new encounter leave the order alone. Each level adds
+  one rep or two seconds, capped at ten bonus reps or twenty bonus seconds.
+  See [Sunkist Lane](SUNKIST_REVIEW.md) for the gym and training battle.
 - **Shared learnset**: pushups/squats/jacks/plank at Lv1, lunges Lv3, situps
   Lv5, highknees Lv7, burpees Lv10. Level-ups announce new shared moves.
   Damage is `power + 2·(level−1)` before charm effects. Evolution Tier II

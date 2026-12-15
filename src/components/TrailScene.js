@@ -42,7 +42,7 @@ export function TrailParty({ layout, motion, playerGender, playerOutfit, compani
       {companion ? <View testID="trail-companion" style={{ position: 'absolute', left: followerPoint.x, top: followerPoint.y, width: 0, height: 0 }}>
         <ContactShadow width={companionSize * 0.7} color={shadowColor} />
         <View style={{ position: 'absolute', left: -companionSize / 2, top: -companionSize, width: companionSize, height: companionSize, justifyContent: 'flex-end' }}>
-          <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette}
+          <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette}
             size={companionSize} bob={false} walking={walking} locomotion facing={arrival.companionFacing} gaitCycle={(cycle + 1) % 4}
             accessibilityLabel={companion.creature.name + ' following the trail'} />
         </View>
@@ -86,11 +86,12 @@ export function TrailDestination({ layout, frame, keeper, group = 'forest' }) {
   </View>;
 }
 
-function TrailWorld({ layout, motion, group, playerGender, playerOutfit, companion, keeper }) {
+function TrailWorld({ layout, motion, group, playerGender, playerOutfit, companion, keeper, renderSites }) {
   const { frame } = motion;
   return (
     <>
       <TrailGround layout={layout} frame={frame} group={group} />
+      {renderSites?.(layout, frame)}
       <TrailDestination layout={layout} frame={frame} keeper={keeper} group={group} />
       <TrailParty layout={layout} motion={motion} playerGender={playerGender} playerOutfit={playerOutfit} companion={companion} group={group} />
     </>
@@ -100,20 +101,20 @@ function TrailWorld({ layout, motion, group, playerGender, playerOutfit, compani
 export default function TrailScene({
   width, height, moving, playerGender, playerOutfit, companion, keeper, tone = 'maple',
   routeId = tone, progressMiles = 0, trailMiles = 1.5,
-  endpointState = 'walking', onArrivalChange, onTravelFrame, renderOptions,
+  endpointState = 'walking', onArrivalChange, onTravelFrame, renderOptions, renderSites,
 }) {
   const group = TRAIL_SCENE_GROUPS[tone] || (TRAIL_BIOMES[tone] ? tone : 'forest');
   const layout = useMemo(() => finiteTrailLayout({ width, height, trailMiles, routeId, group }), [width, height, trailMiles, routeId, group]);
   const rendering = renderOptions?.snapCamera
     ? { ...renderOptions, dpr: renderOptions.dpr ?? PixelRatio.get() } : renderOptions;
-  return <View testID="finite-trail-scene" pointerEvents="none"
+  return <View testID="finite-trail-scene" pointerEvents={renderSites ? 'box-none' : 'none'}
     style={{ position: 'absolute', left: 0, top: 0, width, height, overflow: 'hidden', backgroundColor: trailBiome(group).ground }}>
     <ScrollingTrail key={routeId} layout={layout} progressMiles={progressMiles} moving={moving} endpointState={endpointState}
       onArrivalChange={onArrivalChange} onTravelFrame={onTravelFrame}>
       {(motion) => {
         const frame = trailRenderFrame(layout, motion.frame, rendering);
         const renderedMotion = frame === motion.frame ? motion : { ...motion, frame };
-        return <TrailWorld layout={layout} motion={renderedMotion} group={group}
+        return <TrailWorld layout={layout} motion={renderedMotion} group={group} renderSites={renderSites}
           playerGender={playerGender} playerOutfit={playerOutfit} companion={companion} keeper={keeper} />;
       }}
     </ScrollingTrail>

@@ -1,29 +1,51 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Platform } from 'react-native';
-import { pathToTile, typingIn, worldWalkTarget, WORLD_KEYS } from './worldNavigation';
+import { pathToTile, typingIn, worldWalkTarget, WALK_STEP_MS, WORLD_KEYS } from './worldNavigation';
 
-export default function useWorldNavigation({ map, player, onMove, onInteract, enabled }) {
+export default function useWorldNavigation({ map, player, onMove, onInteract, enabled, smoothWalk = false }) {
   const scene = [map.id, map.visualId, map.cols, map.rows].join(':');
   const refs = useRef({ player, onMove, onInteract, enabled, scene });
   refs.current = { player, onMove, onInteract, enabled, scene };
   const timer = useRef(null);
   const generation = useRef(0);
+  const held = useRef(null);
   const mounted = useRef(false);
   const [target, setTarget] = useState(null);
   const stop = useCallback(() => {
     generation.current += 1;
     if (timer.current != null) clearInterval(timer.current);
     timer.current = null;
+    held.current = null;
   }, []);
   const cancel = useCallback(() => {
     stop();
     setTarget(null);
   }, [stop]);
-  const move = useCallback((dir) => {
-    if (!mounted.current || refs.current.scene !== scene || !refs.current.enabled) return;
+  // Tap paths and held inputs share one cancellable clock. A fresh press
+  // always takes its first step immediately, even during a quick turn.
+  // A key held across a doorway never repeats into the next room.
+  const hold = useCallback((dir, key) => {
+    if (!mounted.current || refs.current.scene !== scene || !refs.current.enabled) return undefined;
+    const keys = key ? held.current?.keys || new Map() : null;
+    if (keys) keys.set(key, dir);
     cancel();
-    refs.current.onMove(dir);
-  }, [cancel, scene]);
+    const run = generation.current;
+    held.current = { dir, keys };
+    const release = () => { if (run === generation.current) stop(); };
+    const step = () => {
+      if (run !== generation.current || !mounted.current || refs.current.scene !== scene || !refs.current.enabled) return;
+      if (refs.current.onMove(held.current.dir) === false) release();
+    };
+    timer.current = setInterval(step, WALK_STEP_MS);
+    step();
+    return release;
+  }, [cancel, scene, stop]);
+  const move = useCallback((dir, repeat = false) => {
+    if (!mounted.current || refs.current.scene !== scene || !refs.current.enabled) return undefined;
+    if (repeat === true) return hold(dir);
+    cancel();
+    return refs.current.onMove(dir);
+  }, [cancel, hold, scene]);
   const walkTo = useCallback((x, y) => {
     if (!mounted.current || refs.current.scene !== scene || !refs.current.enabled) return;
     cancel();
@@ -43,9 +65,9 @@ export default function useWorldNavigation({ map, player, onMove, onInteract, en
     };
     // Register before the immediate first step: an interaction may synchronously
     // leave this screen, and its cleanup must be able to cancel the timer too.
-    timer.current = setInterval(step, 175);
+    timer.current = setInterval(step, smoothWalk ? WALK_STEP_MS : 175);
     step();
-  }, [map, scene, cancel]);
+  }, [map, scene, cancel, smoothWalk]);
 
   useLayoutEffect(() => {
     // Invalidate before another paint/input, including floors with matching
@@ -57,25 +79,37 @@ export default function useWorldNavigation({ map, player, onMove, onInteract, en
 
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined' || !enabled) return undefined;
-    let last = 0;
     const handle = (event) => {
       if (!mounted.current || refs.current.scene !== scene || !refs.current.enabled) return;
-      if (event.altKey || event.ctrlKey || event.metaKey || typingIn(event.target)) return;
+      if (event.altKey || event.ctrlKey || event.metaKey || event.key === 'Tab' || typingIn(event.target)) {
+        if (held.current) stop();
+        return;
+      }
       const dir = WORLD_KEYS[event.key] || WORLD_KEYS[event.key.toLowerCase()];
       if (dir) {
         event.preventDefault();
-        if (Date.now() - last < 135) return;
-        last = Date.now();
-        move(dir);
+        const key = event.key.toLowerCase();
+        if (!event.repeat && !held.current?.keys?.has(key)) hold(dir, key);
       } else if ((event.key === 'e' || event.key === 'E' || event.key === ' ') && !event.repeat && event.target.tagName !== 'BUTTON') {
         event.preventDefault();
         cancel();
         if (refs.current.onInteract) refs.current.onInteract();
       }
     };
+    const releaseKey = (event) => {
+      const current = held.current;
+      if (!current?.keys?.delete(event.key.toLowerCase())) return;
+      if (!current.keys.size) stop();
+      else current.dir = Array.from(current.keys.values()).pop();
+    };
     window.addEventListener('keydown', handle);
+    window.addEventListener('keyup', releaseKey);
     window.addEventListener('blur', cancel);
-    return () => { window.removeEventListener('keydown', handle); window.removeEventListener('blur', cancel); };
-  }, [enabled, scene, move, cancel]);
+    return () => {
+      window.removeEventListener('keydown', handle);
+      window.removeEventListener('keyup', releaseKey);
+      window.removeEventListener('blur', cancel);
+    };
+  }, [enabled, scene, hold, stop, cancel]);
   return { move, walkTo, target, cancel };
 }

@@ -11,6 +11,7 @@ import InventorySlot from '../components/InventorySlot';
 import TrailManualMark from '../components/TrailManualMark';
 import InterfaceGlyph from '../components/InterfaceGlyph';
 import BackpackFrame, { BackpackPocket, BackpackSectionTitle, BackpackWell, EmptyInventorySlot, packColors } from '../components/BackpackFrame';
+import FieldJournal, { FIELD_POCKETS, PageTurn } from '../components/FieldJournal';
 import { backpackLayout } from '../components/backpackLayout';
 import { gymCheckInStats, useGame, useCompanion, useParty } from '../state';
 import { useNav } from './navContext';
@@ -105,8 +106,9 @@ export default function BagScreen({ onClose } = {}) {
   const companion = useCompanion();
   const party = useParty();
   const { navigate, goBack, back } = useNav();
-  const [pocket, setPocket] = useState(() => Object.keys(state.discoveredCharms || {}).length ? 'gear' : 'food');
-  const [toast, setToast] = useState('Select an item to take a closer look.');
+  const field = !!state.meta?.sunkistChapter && !onClose;
+  const [pocket, setPocket] = useState(() => field ? 'journal' : Object.keys(state.discoveredCharms || {}).length ? 'gear' : 'food');
+  const [toast, setToast] = useState(field ? 'Your journal opens to the latest page.' : 'Select an item to take a closer look.');
   const [selectedFoodId, setSelectedFoodId] = useState(null);
   const [selectedCharmId, setSelectedCharmId] = useState(null);
   const [selectedBadgeId, setSelectedBadgeId] = useState(null);
@@ -471,6 +473,10 @@ export default function BagScreen({ onClose } = {}) {
   };
 
   const renderPocket = () => {
+    if (field && pocket === 'front') return renderFood();
+    if (field && pocket === 'badges') return <><FieldJournal page="badges" />{renderBadges()}</>;
+    if (field && FIELD_POCKETS.some(p => p.id === pocket)) return <FieldJournal page={pocket}
+      open={id => switchPocket(POCKETS.find(p => p.id === id))} />;
     if (pocket === 'phone') return renderPhone();
     if (pocket === 'badges') return renderBadges();
     if (pocket === 'gear') return renderGear();
@@ -485,7 +491,7 @@ export default function BagScreen({ onClose } = {}) {
     playSfx('cursor');
     setPocket(next.id);
     setManualRecipient(null);
-    setToast(next.id === 'phone' ? 'Your records come from the work you have logged.' : 'Select an item to take a closer look.');
+    setToast(field ? next.sub : next.id === 'phone' ? 'Your records come from the work you have logged.' : 'Select an item to take a closer look.');
     scrollRef.current?.scrollTo({ y: 0, animated: false });
   };
 
@@ -508,17 +514,18 @@ export default function BagScreen({ onClose } = {}) {
           <PixelText size="tiny" color={tokens.textOnDark} style={{ fontSize: wide ? 12 : 10 }}>Quest Credits</PixelText>
         </View>
       </View>}
+      living={field}
       navigation={<View style={{ width: wide ? railWidth : '100%', flexShrink: 0 }}>
         {wide && !shortLandscape ? <PixelText size="tiny" color={tokens.textOnDark} style={{ marginBottom: 7, letterSpacing: 1, fontWeight: '800' }}>YOUR POCKETS</PixelText> : null}
         <View style={{ flexDirection: wide && !shortLandscape ? 'column' : 'row', flexWrap: wide && !shortLandscape ? 'nowrap' : 'wrap', margin: -2 }}>
-          {POCKETS.map((entry) => <View key={entry.id} style={{ width: wide && !shortLandscape ? '100%' : `${100 / pocketColumns}%`, padding: 2 }}>
-            <BackpackPocket label={entry.label} shortLabel={shortLandscape ? entry.railLabel : entry.shortLabel} sublabel={entry.sub} icon={entry.icon} spriteKey={entry.sprite}
-              compact={!wide || shortLandscape} stacked={shortLandscape} selected={entry.id === pocket} onPress={() => switchPocket(entry)} />
+          {(field ? FIELD_POCKETS : POCKETS).map((entry) => <View key={entry.id} style={{ width: wide && !shortLandscape ? '100%' : `${100 / (field && !shortLandscape ? 3 : pocketColumns)}%`, padding: 2 }}>
+            <BackpackPocket stitch={field?entry.id:null} label={entry.label} shortLabel={shortLandscape ? entry.railLabel : entry.shortLabel} sublabel={entry.sub} icon={entry.icon} spriteKey={entry.sprite}
+              compact={!wide || shortLandscape} stacked={shortLandscape} selected={entry.id === pocket || (field && (pocket === 'phone' ? entry.id === 'training' : POCKETS.some(p => p.id === pocket) && pocket !== 'badges' && entry.id === 'main'))} onPress={() => switchPocket(entry)} />
           </View>)}
         </View>
         {wide && !shortLandscape && companion ? <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: packColors.brassDark, paddingTop: 10 }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={52} />
+            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={52} />
             <View style={{ flex: 1 }}><PixelText size="small" color={tokens.textOnDark} style={{ fontWeight: '800' }}>{companion.creature.name}</PixelText>
               <PixelText size="tiny" color={tokens.textOnDarkDim}>{`Level ${companion.level} · Bond ${companion.bond}`}</PixelText></View>
           </View>
@@ -539,7 +546,11 @@ export default function BagScreen({ onClose } = {}) {
         </View>
       </View>}>
       <ScrollView ref={scrollRef} key={pocket} showsVerticalScrollIndicator contentContainerStyle={{ padding: shortLandscape ? 10 : wide ? 16 : 10, paddingBottom: shortLandscape ? 10 : 16 }} style={{ flex: 1 }}>
-        {renderPocket()}
+        {field ? <PageTurn name={pocket}>
+          {!FIELD_POCKETS.some(p => p.id === pocket) && <PixelButton size="small" tone="gold" label="Back to compartments"
+            style={{ marginBottom: 10 }} onPress={() => switchPocket(FIELD_POCKETS[pocket === 'phone' ? 4 : 1])} />}
+          {renderPocket()}
+        </PageTurn> : renderPocket()}
       </ScrollView>
     </BackpackFrame>
   </Screen>;

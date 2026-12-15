@@ -27,7 +27,28 @@ for name, atlas in atlases.items():
         assert image.mode == 'RGBA', f'{name}: real transparent alpha is required'
         assert image.size == (atlas['width'], atlas['height'])
         alpha = np.asarray(image.getchannel('A'))
-        assert np.mean(alpha == 0) > 0.35, f'{name}: props must be isolated, without a solid plate'
+        # The tunnel's broad grassy silhouette has a one-level alpha fringe.
+        # Keep the same area requirement and check real cutouts in the frame,
+        # so an opaque rectangle with generous outer padding cannot pass.
+        if name == 'eastLane':
+            assert np.mean(alpha == 0) > 0.32 and np.mean(alpha <= 1) > 0.35
+            for row in range(2):
+                for col in range(2):
+                    tile = alpha[627*row:627*(row+1),627*col:627*(col+1)]
+                    assert np.mean(tile == 0) > 0.22 and np.mean(tile > 210) > 0.45
+                    assert tile[:8].max() < 25 and tile[-8:].max() < 25
+                    assert tile[:, :8].max() < 25 and tile[:, -8:].max() < 25
+        elif name == 'southTunnel':
+            assert np.mean(alpha == 0) > 0.30, f'{name}: missing transparent background'
+            assert np.mean(alpha <= 1) > 0.35, f'{name}: tunnel must be isolated'
+            x, y, w, h = sprites[name]['frame']
+            crop = alpha[y:y + h, x:x + w]
+            assert np.mean(crop == 0) > 0.15, f'{name}: solid plate inside portal frame'
+            assert np.mean(crop >= 230) > 0.65, f'{name}: portal body is translucent'
+            for corner in (crop[:h // 8, :w // 8], crop[:h // 8, -(w // 8):]):
+                assert np.mean(corner <= 1) > 0.90, f'{name}: hill has a filled upper corner'
+        else:
+            assert np.mean(alpha == 0) > 0.35, f'{name}: props must be isolated, without a solid plate'
         alphas[name] = alpha
 minimum_padding = 1000
 for name, sprite in sprites.items():

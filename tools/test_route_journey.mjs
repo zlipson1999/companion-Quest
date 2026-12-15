@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { transformSync } from '@babel/core';
+import * as wilderness from '../src/state/wildernessReducer.js';
 import * as routes from '../src/data/routes.js';
 import * as pacing from '../src/data/route.js';
 import * as journey from '../src/state/trailJourney.js';
@@ -81,6 +82,11 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
     '../components': { ...components, TOP_INSET: 12 },
     '../components/PixelHud': { HudButton: 'HudButton', HudPanel: 'HudPanel' },
     '../components/TrailScene': { __esModule: true, default: 'TrailScene' },
+    './TrailCampScreen': { __esModule: true, default: 'TrailCampScreen' },
+    '../components/WildernessArt': { FieldMarkers: 'FieldMarkers', SkyTint: 'SkyTint' },
+    '../components/LaneWeather': { WeatherFront: 'WeatherFront' },
+    '../state/wildernessReducer': wilderness,
+    '../audio/livingSound': { cue() {} },
     './BagScreen': { __esModule: true, default: 'BagScreen' },
     '../theme': { palette: {}, tokens: {}, space: {} },
     '../state': { useGame: () => ({ state, dispatch }), useCompanion: () => companion },
@@ -147,6 +153,7 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
     },
     button: findButton,
     press: (label) => { const button = findButton(label); assert.ok(button, `Button is reachable: ${label}`); assert.ok(!button.props.disabled); const result = button.props.onPress(); render(); return result; },
+    camp: () => find('TrailCampScreen')?.props,
     closeBackpack: () => { find('BagScreen').props.onClose(); render(); },
     backpackOpen: () => Boolean(find('BagScreen')),
     pressAction: (label) => { const button = find('TrailAction', label); assert.ok(button, `Action is reachable: ${label}`); const result = button.props.onPress(); render(); return result; },
@@ -364,3 +371,22 @@ console.log('ok   legacy completed saves, battle returns and the next unlocked t
 console.log('ok   finale waits for visual arrival and carries the measured scenery rectangle into battle');
 console.log('ok   every trail supplies its exact waiting Keeper and companion before arrival; challenging them preserves those identities');
 console.log('ok   ordinary discoveries wait for rendered travel, preserve accepted miles, and cancel safely on journal/background/session/route changes');
+
+const wildFixture = fixture({ miles: 0 });
+wildFixture.meta = { practice: true, sunkistChapter: 'free' };
+wildFixture.party = [{ id: 'sproutle', xp: 0, bond: 0 }];
+wildFixture.activeIndex = 0;
+const hike = mount(wildFixture);
+assert.equal(typeof hike.scene().renderSites, 'function');
+hike.press('Trail camp');
+assert.equal(hike.camp().params.site, 'Camp');
+hike.camp().onClose();
+hike.travel(0);
+hike.accept(0.05);
+assert.ok(!hike.button('Abandoned camp'));
+hike.travel(0.05);
+hike.press('Abandoned camp');
+assert.equal(hike.camp().params.site, 'tent');
+assert.equal(hike.state().trails.progress.maple.miles, 0.05);
+hike.dispose();
+console.log('ok   trail camp opens from the HUD, and the shelter appears after the walking animation reaches it');

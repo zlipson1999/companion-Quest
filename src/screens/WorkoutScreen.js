@@ -1,14 +1,17 @@
 // Workouts module: pick a real routine, do it, and log it for XP + bond.
 
 import React, { useRef, useState } from 'react';
-import { ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { Screen, DialogueBox, PixelText, PixelButton, PixelSprite, FieldCard, TrailAction } from '../components';
 import { palette, space } from '../theme';
 import { useGame, useCompanion } from '../state';
 import { levelFromXp } from '../state/leveling';
 import { useNav } from './navContext';
 import { playSfx } from '../audio';
+import { movesLearnedBetween } from '../data/exercises';
 import { WORKOUTS } from '../data/workouts';
+import { workoutGymIds } from '../data/gymMoves';
+import { learnGymMoves, pendingGymMoves } from '../state/gymLearning';
 import { pacingForGoal } from '../data/route';
 import { workoutComplete, levelUpLine } from '../coach';
 
@@ -32,13 +35,15 @@ export default function WorkoutScreen({ params = {} }) {
   const completionStarted = useRef(false);
 
   const workout = selected ? WORKOUTS.find((w) => w.id === selected) : null;
-  const readyToLog = workout && (!workout.checklist || stepsDone.length === workout.steps.length);
+  const checklist = workout && (workout.checklist || state.meta.sunkistChapter);
+  const readyToLog = workout && workout.steps.length > 0 && (!checklist || stepsDone.length === workout.steps.length);
+
+  const sessionXp = (routine) => Math.round((routine.reward.xp || 0) * (pacingForGoal(state.goalId).workoutXpMult || 1));
 
   const complete = () => {
     if (!readyToLog || completionStarted.current) return;
     completionStarted.current = true;
-    const mult = pacingForGoal(state.goalId).workoutXpMult || 1;
-    const gainedXp = Math.round((workout.reward.xp || 0) * mult);
+    const gainedXp = sessionXp(workout);
     // The iron is reachable before pairing. The session still happened —
     // COMPLETE_WORKOUT already no-ops companion XP on an empty party —
     // but the dialogue used to read companion.creature and throw.
@@ -48,6 +53,8 @@ export default function WorkoutScreen({ params = {} }) {
       // counts as six rather than as one.
       payload: { workoutId: workout.id, reward: workout.reward, sets: workout.steps.length },
     });
+    // Maple runs independently and credits only her completed stages.
+    if (!workout.guided) learnGymMoves(state, dispatch, workoutGymIds(workout.id));
     playSfx('heal');
     const lines = companion
       ? [
@@ -63,6 +70,11 @@ export default function WorkoutScreen({ params = {} }) {
       if (afterLevel > companion.level) {
         playSfx('levelup');
         lines.push({ speaker: 'Narration', text: levelUpLine(companion.creature.name, afterLevel) });
+        if (state.meta.sunkistChapter) {
+          for (const move of movesLearnedBetween(companion.level, afterLevel)) {
+            lines.push({ speaker: 'Coach Maple', text: companion.creature.name + ' learned ' + move.name + '! It’s in your rotation now.' });
+          }
+        }
       }
     }
     setResultLines(lines);
@@ -74,7 +86,7 @@ export default function WorkoutScreen({ params = {} }) {
       <Screen style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {companion ? (
-            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
+            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
           ) : (
             <PixelText
               size="tiny"
@@ -88,12 +100,13 @@ export default function WorkoutScreen({ params = {} }) {
             </PixelText>
           )}
         </View>
-        <DialogueBox lines={resultLines} onComplete={pinned ? goBack : () => navigate('hub')} />
+        <DialogueBox lines={resultLines} onComplete={pinned || (state.meta.sunkistChapter && back.to === 'gym') ? goBack : () => navigate('hub')} />
       </Screen>
     );
   }
 
   if (phase === 'detail' && workout) {
+    const lessons = workout.guided ? [] : pendingGymMoves(state, workoutGymIds(workout.id));
     return (
       <Screen style={{ padding: space.md }}>
         <PixelText size="heading" color={palette.secondary} align="center" style={{ marginVertical: space.sm }}>
@@ -109,11 +122,21 @@ export default function WorkoutScreen({ params = {} }) {
                 ~{workout.minutes} min
               </PixelText>
             </View>
-            {workout.checklist ? <PixelText size="tiny" color={palette.windowTextDim} style={{ marginBottom: 10 }}>
-              Do each movement, then check it off.
+            {lessons.length ? <View style={{ marginBottom: 12 }}>
+              <PixelText size="small" color={palette.primaryDark}>
+                {companion.creature.name} can learn {lessons.length} {lessons.length === 1 ? 'move' : 'moves'}
+              </PixelText>
+              <PixelText size="tiny" color={palette.accentDark} style={{ marginTop: 4, lineHeight: 15 }}>
+                {lessons.map((move) => move.name).join(' · ')}
+              </PixelText>
+            </View> : null}
+            {checklist ? <PixelText size="tiny" color={palette.windowTextDim} style={{ marginBottom: 10 }}>
+              {state.meta.sunkistChapter
+                ? `Check off each step, then log your session. ${stepsDone.length}/${workout.steps.length}`
+                : 'Do each movement, then check it off.'}
             </PixelText> : null}
-            {workout.steps.map((s, i) => workout.checklist ? (
-              <TrailAction key={s} label={s} tone="paper" selected={stepsDone.includes(i)}
+            {workout.steps.map((s, i) => checklist ? (
+              <TrailAction key={i} label={s} tone="paper" selected={stepsDone.includes(i)}
                 sublabel={stepsDone.includes(i) ? 'Done' : undefined} style={{ marginBottom: 7 }}
                 onPress={() => setStepsDone((done) => done.includes(i) ? done.filter((step) => step !== i) : [...done, i])} />
             ) : (
@@ -129,7 +152,7 @@ export default function WorkoutScreen({ params = {} }) {
           </FieldCard>
           <FieldCard tone="ink" pad={12} style={{ marginTop: space.sm }}>
             <PixelText size="tiny" color={palette.secondary}>
-              Reward: +{workout.reward.xp} XP, +{workout.reward.bond} bond
+              +{sessionXp(workout)} XP · +{workout.reward.bond} bond
             </PixelText>
           </FieldCard>
         </ScrollView>
@@ -141,7 +164,7 @@ export default function WorkoutScreen({ params = {} }) {
             style={{ flex: 1, marginRight: 6 }}
             onPress={() => (pinned ? goBack() : setPhase('list'))}
           />
-          <PixelButton label={workout.checklist ? 'Log Warm-Up' : 'I Did It!'}
+          <PixelButton label={workout.checklist ? 'Log Warm-Up' : checklist ? 'Log Session' : 'I Did It!'}
             disabled={!readyToLog} tone="gold" style={{ flex: 1, marginLeft: 6 }} onPress={complete} />
         </View>
       </Screen>
@@ -157,25 +180,31 @@ export default function WorkoutScreen({ params = {} }) {
         Sessions already written. Real work, so {companion ? companion.creature.name : 'your companion'} grows from it.
       </PixelText>
       <ScrollView showsVerticalScrollIndicator={false}>
-        {WORKOUTS.filter((w) => !w.guided).map((w) => (
-          <View key={w.id} style={{ marginBottom: space.sm }}>
-            <FieldCard tone="paper" pad={12}>
-              <View onTouchEnd={() => { playSfx('confirm'); setSelected(w.id); setStepsDone([]); setPhase('detail'); }}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                  <PixelText size="body" color={palette.windowText}>
-                    {w.name}
+        {WORKOUTS.filter((w) => !w.guided).map((w) => {
+          const count = pendingGymMoves(state, workoutGymIds(w.id)).length;
+          return (
+            <View key={w.id} style={{ marginBottom: space.sm }}>
+              <FieldCard tone="paper" pad={12}>
+                <Pressable accessibilityRole="button" onPress={() => { playSfx('confirm'); setSelected(w.id); setStepsDone([]); setPhase('detail'); }}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                    <PixelText size="body" color={palette.windowText} style={{ flex: 1, marginRight: space.sm }}>
+                      {w.name}
+                    </PixelText>
+                    <PixelText size="tiny" color={palette.accentDark}>
+                      {w.intensity}
+                    </PixelText>
+                  </View>
+                  <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 8, lineHeight: 14 }}>
+                    {w.description}  ·  +{sessionXp(w)} XP
                   </PixelText>
-                  <PixelText size="tiny" color={palette.accentDark}>
-                    {w.intensity}
-                  </PixelText>
-                </View>
-                <PixelText size="tiny" color={palette.windowTextDim} style={{ marginTop: 8, lineHeight: 14 }}>
-                  {w.description}  ·  +{w.reward.xp} XP
-                </PixelText>
-              </View>
-            </FieldCard>
-          </View>
-        ))}
+                  {count ? <PixelText size="tiny" color={palette.primaryDark} style={{ marginTop: 8 }}>
+                    {count} new {count === 1 ? 'move' : 'moves'} for {companion.creature.name}
+                  </PixelText> : null}
+                </Pressable>
+              </FieldCard>
+            </View>
+          );
+        })}
       </ScrollView>
       {/* The weights offer both: take one off the shelf, or write your own.
           Sending the player back to the hub to find the Forge made the rack a

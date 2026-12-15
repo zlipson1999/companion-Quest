@@ -1,3 +1,5 @@
+import { PATHS } from '../data/combatArts';
+import { restoreMoves } from './moveLearning';
 // Load a save through every version gate. Isolated from the React provider
 // so a Node fixture can walk a v1 blob without Metro.
 
@@ -146,6 +148,10 @@ export function hydrateSave(saved) {
   // hand out an evolution nobody trained for.
   merged.party = (party || []).map((m) => ({
     ...m,
+    // Migrate only generated names. Keep the immutable growth diary and custom names.
+    ...(m.id === 'cairnhound' && m.pathName === 'Shale' ? { pathName: 'Shaloper' } : {}),
+    ...(m.id === 'monolithound' && ['Granitusk', 'Cairnheart', 'Cragrunner', 'Cairn'].includes(m.pathName)
+      ? { pathName: PATHS[m.growthPath]?.hound || 'Cairnine' } : {}),
     evo: m.evo || 0,
     behaviors: {
       hydrations: 0, workouts: 0, sleeps: 0, recoveries: 0,
@@ -255,5 +261,5 @@ export function hydrateSave(saved) {
     merged.stats.daysActive += 1;
   }
   merged.meta.lastPlayedDate = todayKey();
-  return grantKeeperManuals(merged);
+  return restoreMoves(grantKeeperManuals(merged));
 }

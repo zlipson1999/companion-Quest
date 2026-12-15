@@ -10,10 +10,14 @@ import { palette, space, tokens, scale } from '../theme';
 import { useGame, useCompanion, useParty } from '../state';
 import { levelFromXp } from '../state/leveling';
 import { useNav } from './navContext';
+import { forgetSpot } from './placeMemory';
+import { isSunkistReview } from '../state/sunkistReview';
 import useReducedMotion from '../state/useReducedMotion';
 import { playSfx } from '../audio';
+import { PATHS as HALL_PATHS } from '../data/combatArts';
 import { ENCOUNTERS } from '../data/obstacles';
-import { getCreature } from '../data/creatures';
+import { familyOf, getCreature } from '../data/creatures';
+import { FIELD_NOTES, PATH_NOTES } from '../data/fieldNotes';
 import { getItem } from '../data/items';
 import { playerSprite, wardenSprite } from '../data/characters';
 import { outfitPalette } from '../data/outfits';
@@ -25,10 +29,14 @@ import TrailClearingStage from '../components/TrailClearingStage';
 import TrailBattlePane from '../components/TrailBattlePane';
 import { HudPanel } from '../components/PixelHud';
 import { isGrownForm } from '../data/wild';
+import CombatBloom from '../components/CombatBloom';
+import { cue } from '../audio/livingSound';
+import { attackPlan, counterAfter, FRESH_TACTICS, ARTS, PACES, RANKS, stanceText } from '../data/combatArts';
+import { sparDamage } from '../data/rowanSpar';
 import { canEvolve } from '../state/evolution';
 import { evolveChecklist } from '../state/companionLife';
 import { movesLearnedBetween } from '../data/exercises';
-import { battleMoveRound, battleMovesFor, TRAIL_MANUALS, trailBattleDifficulty } from '../data/battleMoves';
+import { battleMoveRound, battleMovesFor, nextBattleMoves, TRAIL_MANUALS, trailBattleDifficulty } from '../data/battleMoves';
 import { CHARM_BY_ID } from '../data/charms';
 import {
   charmArrivalHeal, charmOutgoingMult, charmIncoming,
@@ -96,11 +104,26 @@ function DamagePop({ pop, color }) {
 }
 
 export default function BattleScreen({ params }) {
+  // A relay gets fresh opponent health, animation and dialogue state at each
+  // hand-off. Companion Resolve and each saved rotation carry across bouts.
+  const [bout, setBout] = useState(0);
+  const current = params.lineup?.[bout];
+  return <BattleRound key={bout} params={current ? { ...params, ...current, bout } : params}
+    onRelay={() => setBout((i) => i + 1)} />;
+}
+
+function BattleRound({ params, onRelay }) {
   useKeepAwake();
   const { state, dispatch } = useGame();
   const companion = useCompanion();
   const party = useParty();
-  const { navigate } = useNav();
+  const { navigate, goBack } = useNav();
+  const drill = !!params.movePractice;
+  const rotating = !!state.meta.sunkistChapter && !params.sparIntro;
+  const [postures, setPostures] = useState({});
+  const stance = postures[party.activeIndex] || FRESH_TACTICS;
+  const [sparks, setSparks] = useState(null);
+  const pace = PACES.find(([id]) => id === companion?.movePace) || PACES[0];
   const windowSize = useWindowDimensions();
   const compactActions = windowSize.width < 620 || windowSize.height < 500;
   const [sceneSize, setSceneSize] = useState({
@@ -117,7 +140,11 @@ export default function BattleScreen({ params }) {
     trailBattleDifficulty(params.routeId, state.trails.progress[params.routeId]?.miles));
   const baseTarget = resolveTarget(params);
   const target = { ...baseTarget, hp: Math.round(baseTarget.hp * difficulty.resolveMult) };
-  const wild = params.opponent || getCreature(target.targetId);
+  const foe = params.opponent || getCreature(target.targetId);
+  const wild = params.hall ? {...foe,name:HALL_PATHS[params.path]?.hound || 'Cairn'}
+    : params.trainer === 'Rowan' || params.sparIntro || drill || params.rowanStage
+      ? { ...foe, name: ({ cairnhound: 'Shale', monolithound: 'Cairn' })[foe.id] || foe.name }
+      : foe;
   const returnTo = params.from === 'route' ? 'route' : params.from === 'gym' ? 'gym' : 'hub';
   const knots = state.bag.knot || 0;
   const teamFull = party.members.length >= 6;
@@ -137,12 +164,21 @@ export default function BattleScreen({ params }) {
     : { hp: 1, note: null };
 
   const [wildHp, setWildHp] = useState(target.hp);
-  const [companionHp, setCompanionHp] = useState(() => arrival.hp);
+  const [companionHp, setCompanionHp] = useState(() => drill && companion ? companion.maxHp : arrival.hp);
   const [phase, setPhase] = useState('message');
   const [lines, setLines] = useState(() => {
     if (!companion) {
       return [{ speaker: 'Narration', text: 'Meet Coach Maple in the gym — then the trail has someone to stand with you.' }];
     }
+    if (params.hall) return [{speaker:params.trainer,text:params.opening}];
+    if (params.rowanStage) return [{ speaker: 'Rowan', text: params.rowanStage === 'mid'
+      ? 'Same floor. Same two friends. Shale and I have been waiting for this rematch.'
+      : [
+        'Three partners, one match. My first team broke up here after a loss. Shale was the only one who stayed.',
+        'We learned to trust each other again on the trails. Bower, your turn!',
+        'You know that stance. Shale grew into Cairn. One last round, right where we started.',
+      ][params.bout] }];
+    if (drill) return [{ speaker: 'Rowan', text: 'Try your new techniques on Shale. Your moves rotate here. XP, mastery, health and workout logs stay as they were.' }];
     const arrivalNote = arrival.note ? [{ speaker: 'Narration', text: arrival.note }] : [];
     const intro = params.regionalWarden && params.trainerBattle
       ? wardenTrainerLines(companion.creature.name, params.trainer || 'Warden', wild.name, params.trainerLine)
@@ -161,15 +197,22 @@ export default function BattleScreen({ params }) {
     sparIntro: params.sparIntro,
     extraReps: difficulty.extraReps,
   })));
-  const battleMoves = partyMoves[party.activeIndex] || [];
+  const battleMoves = rotating ? nextBattleMoves(companion, difficulty) : partyMoves[party.activeIndex] || [];
+  const confirmed = useRef(false);
+  // Fast text skipping should never open a second turn before the first
+  // counter and its Resolve changes have finished.
+  const settledAt = useRef(0);
+  const currentMember = useRef(companion);
+  currentMember.current = companion;
   useEffect(() => {
-    if (partyMoves.length && !params.sparIntro) dispatch({ type: 'ADVANCE_BATTLE_MOVES', payload: { round } });
-  }, [dispatch, params.sparIntro, partyMoves, round]);
+    if (!rotating && partyMoves.length && !params.sparIntro) dispatch({ type: 'ADVANCE_BATTLE_MOVES', payload: { round } });
+  }, [dispatch, params.sparIntro, partyMoves, rotating, round]);
   const getMove = (id) => battleMoves.find((m) => m.id === id) || null;
   const selected = getMove(selectedMove);
   const [wildHit, setWildHit] = useState(0);
   const [companionHit, setCompanionHit] = useState(0);
   const [wildLunge, setWildLunge] = useState(0);
+  const [pushing, setPushing] = useState(false);
   const [companionLunge, setCompanionLunge] = useState(0);
   const [wildPop, setWildPop] = useState({ id: 0, amount: 0 });
   const [compPop, setCompPop] = useState({ id: 0, amount: 0 });
@@ -210,7 +253,10 @@ export default function BattleScreen({ params }) {
   const handleSayComplete = () => {
     const t = thenRef.current;
     thenRef.current = () => setPhase('menu');
-    if (t) t();
+    if (!t) return;
+    const remaining = settledAt.current - Date.now();
+    if (remaining > 0) later(remaining, t);
+    else t();
   };
 
   useEffect(() => {
@@ -218,7 +264,17 @@ export default function BattleScreen({ params }) {
     if (selected?.kind !== 'hold' || hold <= 0) return undefined;
     const id = setTimeout(() => setHold((h) => h - 1), 1000);
     return () => clearTimeout(id);
-  }, [phase, selectedMove, selected, hold]);
+  }, [phase, selectedMove, selected?.kind, hold]);
+
+  const close = rotating && (companionHp <= (companion?.maxHp || 0) * 0.3 || wildHp <= target.hp * 0.25);
+  useEffect(() => {
+    if (!rotating) return undefined;
+    cue(close ? 'low' : 'normal');
+    return () => cue('normal');
+  }, [close, rotating]);
+  useEffect(() => {
+    if (rotating) cue('cry', wild.id);
+  }, [rotating, wild.id]);
 
   if (!companion) {
     return (
@@ -228,11 +284,13 @@ export default function BattleScreen({ params }) {
     );
   }
 
-  const finish = () => navigate(returnTo);
+  const finish = () => drill ? goBack() : navigate(returnTo);
 
   const maybeEvolve = (level, done) => {
     const creature = getCreature(companion.id);
-    if (canEvolve(companion, creature, level)) {
+    if (rotating && canEvolve(currentMember.current, creature, level)) {
+      say([{ speaker: 'Coach Maple', text: creature.name + ' is ready to grow! Choose Growth under Mastery in the Move Learner when you’re ready.' }], done);
+    } else if (!rotating && canEvolve(companion, creature, level)) {
       const evolved = getCreature(creature.evolvesTo);
       const evo = evolveLines(creature.name, evolved.name);
       say([evo[0], evo[1]], () => {
@@ -253,46 +311,83 @@ export default function BattleScreen({ params }) {
         (m) => ({ speaker: 'Narration', text: `${companion.creature.name} learned ${m.name}!` })
       );
       say([{ speaker: 'Narration', text: levelUpLine(companion.creature.name, afterLevel) }, ...learned], () => maybeEvolve(afterLevel, done));
+    } else if (rotating && !canEvolve(companion, companion.creature, beforeLevel)) {
+      maybeEvolve(afterLevel, done);
     } else {
       done();
     }
   };
 
-  const wildCounter = () => 4 + Math.floor(target.hp / 15) + Math.floor(Math.random() * 4) + difficulty.counterBonus;
+  const wildCounter = () => (params.hall && params.path==='power' ? 8 : 4) + Math.floor(target.hp / 15) + Math.floor(Math.random() * 4) + difficulty.counterBonus;
 
   const startMove = (moveId) => {
     const move = getMove(moveId);
+    if (!move) return;
+    confirmed.current = false;
     setSelectedMove(moveId);
-    setHold(move.kind === 'hold' ? move.target : 0);
+    setHold(!drill && move.kind === 'hold' ? move.target : 0);
     setPhase('doing');
+  };
+
+  // Previews and hits share the same charm calculation. The new catalog
+  // already includes level damage. Classic moves still add it at impact.
+  const powerFor = (move, plan = rotating ? attackPlan(move, companion, stance) : null) => {
+    const base = rotating ? move.power + plan.bonus : move.power + (companion.level - 1) * 2;
+    const mult = charmOutgoingMult(charmId, {
+      hold: (move.fullKind || move.kind) === 'hold',
+      moveIndex: charmRef.current.moves,
+      bond: companion.bond,
+    });
+    const hit = Math.round(base * mult);
+    if (params.hall && params.path==='guard') return Math.max(1,hit-3);
+    if (params.hall && params.path==='swift' && charmRef.current.moves%3===2) return Math.max(1,Math.ceil(hit/2));
+    return Math.max(1, hit);
   };
 
   const confirmMove = () => {
     const move = getMove(selectedMove);
-    dispatch({ type: 'LOG_EXERCISE', payload: { id: move.movementId || move.id, kind: move.kind, target: move.target, routeId: params.routeId } });
-    // The worn charm shapes the confirmed move: Trail Spark / Steady Cord on
-    // the first, Momentum Feather per streak, Breath Bell on holds, Focus
-    // Stone / Form Ribbon / Kinship Thread on all of them. One charm worn,
-    // so nothing stacks.
-    const base = move.power + Math.floor((companion.level - 1) * 2);
-    const outMult = charmOutgoingMult(charmId, {
-      hold: move.kind === 'hold',
-      moveIndex: charmRef.current.moves,
-      bond: companion.bond,
-    });
-    const dmg = Math.max(1, Math.round(base * outMult));
+    if (!move || confirmed.current || hold > 0 || phase !== 'doing') return;
+    confirmed.current = true;
+    const plan = rotating ? attackPlan(move, companion, stance, Math.random()) : null;
+    if (plan) {
+      setPostures((prev) => ({ ...prev, [party.activeIndex]: plan.next }));
+      if (!drill) dispatch({ type: 'COMBAT_USE', payload: {
+        memberIndex: party.activeIndex, memberId: companion.id, moveId: move.id, turn: companion.moveTurn || 0,
+        routeId: params.routeId, extraReps: difficulty.extraReps,
+      } });
+    }
+    if (rotating) dispatch({ type: 'ADVANCE_MOVE_HAND', payload: {
+      memberIndex: party.activeIndex, memberId: companion.id, offered: battleMoves.map((m) => m.id),
+    } });
+    if (!drill) dispatch({ type: 'LOG_EXERCISE', payload: { id: move.movementId || move.id, kind: move.kind, target: move.target, routeId: rotating ? null : params.routeId } });
+    const power = powerFor(move, plan);
     charmRef.current.moves += 1;
-    // Rowan's push-up contest is a LESSON, not a fight you can win: Pebblepup
-    // has months on a first-morning companion, so it never quite goes down,
-    // and after a few honest turns it puts you down instead. Losing is the
-    // point - it is what sends you home to learn the other half of the game.
+    // Only the opening contest has a guard. The pop and the meter must
+    // agree even when the scripted minimum Resolve limits a hit.
     const scripted = !!params.sparIntro;
-    const newWildHp = scripted ? Math.max(1, wildHp - dmg) : Math.max(0, wildHp - dmg);
+    const dmg = scripted ? sparDamage(power, wildHp, params.stoneGuard) : power;
+    const newWildHp = Math.max(0, wildHp - dmg);
+    if (rotating) settledAt.current = Date.now() + (newWildHp ? 810 : move.skill.rank >= 4 ? 1200 : 440);
     // Hydration Bead pays its sip the moment the movement is done — before
     // any counter lands, and before a victory is banked.
-    const sipped = clamp(companionHp + charmAfterMoveHeal(charmId), 0, companion.maxHp);
+    const sipped = clamp(companionHp + charmAfterMoveHeal(charmId) + (plan?.heal || 0), 0, companion.maxHp);
+    const promotion = plan && !drill && move.skill.next === move.skill.count + 1
+      ? [{ speaker: 'Coach Maple', text: move.name + ' reached ' + RANKS[move.skill.rank + 1][0] + '!' }] : [];
+    const field = (companion.id === 'monolithound' && PATH_NOTES[companion.growthPath])
+      || FIELD_NOTES[familyOf(companion.id)[0]];
+    const hitText = plan ? [
+      move.name + (plan.critical ? ' crit!' : '!') + ' −' + dmg + ' Resolve.',
+      sipped > companionHp ? '+' + (sipped - companionHp) + ' recovered.' : '',
+      stanceText(plan.next),
+      move.source === 'signature' && field ? field[1] : '',
+    ].filter(Boolean).join(' ') : '';
+    if (plan && (move.skill.rank >= 3 || plan.critical)) {
+      setSparks({ key: charmRef.current.moves, tint: ARTS[move.art][2], finish: !newWildHp && move.skill.rank >= 4 });
+    }
     if (sipped !== companionHp) later(300, () => setCompanionHp(sipped));
     setCompanionLunge((n) => n + 1);
+    setPushing(true);
+    later(290, () => setPushing(false));
     later(140, () => {
       setWildHp(newWildHp);
       setWildHit((h) => h + 1);
@@ -300,6 +395,22 @@ export default function BattleScreen({ params }) {
       playSfx('hit');
     });
 
+    if (drill) {
+      const counter = newWildHp ? Math.min(counterAfter(plan, wildCounter()), sipped) : 0;
+      if (counter) {
+        later(650, () => setWildLunge((n) => n + 1));
+        later(790, () => {
+          setCompanionHp(sipped - counter);
+          setCompanionHit((h) => h + 1);
+          setCompPop((p) => ({ id: p.id + 1, amount: counter }));
+        });
+      }
+      const done = !newWildHp || counter >= sipped;
+      const feedback = !newWildHp ? 'That’s the round! Let’s see what comes up next.'
+        : done ? 'Good round. Let’s regroup at the Move Learner.' : (counter ? 'Shale counters for ' + counter + '.' : 'A clean block!');
+      say([{ speaker: 'Rowan', text: hitText + ' ' + feedback }], done ? finish : () => setPhase('menu'));
+      return;
+    }
     if (newWildHp <= 0) {
       later(430, () => setWildFaint(true));
       const beforeLevel = companion.level;
@@ -311,11 +422,17 @@ export default function BattleScreen({ params }) {
       const shellNote = shellHeal && standingHp > sipped
         ? [{ speaker: 'Narration', text: `${charmName} hums — ${companion.creature.name} recovers ${standingHp - sipped} Resolve.` }]
         : [];
+      const extras = [...promotion, ...shellNote];
+      if (params.rowanStage && params.lineup[params.bout + 1]) {
+        dispatch({ type: 'SET_HP', payload: { hp: standingHp } });
+        say([{ speaker: 'Rowan', text: wild.name + ' is out. Keep your rhythm for the next round!' }, ...extras], onRelay);
+        return;
+      }
       if (target.isCompanion) {
         const half = Math.max(6, Math.floor(target.xp / 2));
         const afterXp = companion.xp + half;
         dispatch({ type: 'WIN_BATTLE', payload: { xp: half, bond: 0, targetId: target.targetId, companionHp: standingHp } });
-        say([{ speaker: companion.creature.name, text: moveLanded(companion.creature.name, move) }, ...companionFledLines(wild.name), ...shellNote], () =>
+        say([{ speaker: companion.creature.name, text: moveLanded(companion.creature.name, move) }, ...companionFledLines(wild.name), ...extras], () =>
           runLevelEvolveThen(beforeLevel, afterXp, finish)
         );
       } else {
@@ -344,13 +461,23 @@ export default function BattleScreen({ params }) {
           },
         });
         playSfx('victory');
-        if (firstPin) {
+        if (params.rowanStage) {
+          dispatch({ type: 'COMBAT_ROWAN', payload: { stage: params.rowanStage } });
+          dispatch({ type: 'LANE_ROWAN_RESULT', payload: { stage: params.rowanStage, result: 'win' } });
+          const words = params.rowanStage === 'final'
+            ? ['Remember that first morning? You couldn’t even get Shale to take a step back.', 'Look at you now.']
+            : ['I felt the floor move. You two beat Shale!', 'When you clear four trails, meet my whole team here.'];
+          say([...words.map((text) => ({ speaker: 'Rowan', text })), ...extras], () => runLevelEvolveThen(beforeLevel, afterXp, finish));
+        } else if (params.hall) {
+          dispatch({type:'COMBAT_HALL',payload:{hall:params.hall}});
+          say([{speaker:params.trainer,text:params.after},...extras],()=>runLevelEvolveThen(beforeLevel,afterXp,finish));
+        } else if (firstPin) {
           say(
-            [...pinLines(params.trainer || wild.name, params.pinName || 'Quest Pin', params.nextTrail), ...manualLine, ...shellNote],
+            [...pinLines(params.trainer || wild.name, params.pinName || 'Quest Pin', params.nextTrail), ...manualLine, ...extras],
             () => runLevelEvolveThen(beforeLevel, afterXp, finish)
           );
         } else {
-          say([...victoryLines(companion.creature.name, wild.name, target.xp), ...manualLine, ...shellNote], () => runLevelEvolveThen(beforeLevel, afterXp, finish));
+          say([...victoryLines(companion.creature.name, wild.name, target.xp), ...manualLine, ...extras], () => runLevelEvolveThen(beforeLevel, afterXp, finish));
         }
       }
       return;
@@ -368,7 +495,7 @@ export default function BattleScreen({ params }) {
     let charmNotes = [];
     if (!scripted) {
       const inc = charmIncoming(charmId, counter, charmRef.current.hits, charmName);
-      counter = inc.dmg;
+      counter = counterAfter(plan, inc.dmg);
       charmRef.current.hits += 1;
       if (inc.note) charmNotes.push({ speaker: 'Narration', text: inc.note });
     }
@@ -389,13 +516,23 @@ export default function BattleScreen({ params }) {
     });
     say(
       [
-        { speaker: companion.creature.name, text: moveLanded(companion.creature.name, move) },
+        params.stoneGuard
+          ? { speaker: 'Coach Maple', text: [
+              `${wild.name} plants his paws. Your first push takes ${dmg} Resolve off his guard.`,
+              `You made him shift his weight! That cost him ${dmg} more Resolve.`,
+              `One last push! ${wild.name} slides back a step and loses ${dmg} Resolve.`,
+            ][sparRound - 1] }
+          : { speaker: companion.creature.name, text: hitText || moveLanded(companion.creature.name, move) },
         scripted
           ? { speaker: 'Rowan', text: sparRound >= 3
-              ? 'And... down! Pebblepup barely broke a sweat.'
-              : `Not bad! But Pebblepup has months on you two. (-${counter})` }
-          : { speaker: 'Narration', text: `${wild.name} pushes back! Your resolve dips. (-${counter})` },
-        ...charmNotes,
+              ? `And time! ${wild.name} takes this one.`
+              : params.stoneGuard
+                ? (sparRound === 1
+                  ? `Watch his feet. Here comes the counter! (−${counter})`
+                  : `He’s still steady. Can you hang on for one more? (−${counter})`)
+                : `Not bad! But ${wild.name} has months on you two. (-${counter})` }
+          : { speaker: 'Narration', text: !counter ? (plan?.dodge ? 'You dodged the counter!' : 'Your guard blocked the counter!') : `${wild.name} pushes back! Your resolve dips. (-${counter})` },
+        ...promotion, ...charmNotes,
       ],
       () => {
         if (newCompHp <= 0) {
@@ -546,19 +683,35 @@ export default function BattleScreen({ params }) {
 
   const doDefeat = () => {
     playSfx('lowhp');
+    if (params.rowanStage) dispatch({ type: 'LANE_ROWAN_RESULT', payload: { result: 'loss', stage: params.rowanStage } });
     dispatch({ type: 'LOSE_BATTLE', payload: { targetId: target.targetId } });
     // Losing the push-up contest IS the intro's ending: Rowan sends you home,
     // the contest is marked done (he got what he wanted), and the house tour
     // picks up the story - rest and food are the half of training the gym
     // cannot teach.
     if (params.sparIntro) {
+      const firstNight = isSunkistReview() && !state.meta.homeTourDone;
       dispatch({ type: 'MARK_META', payload: { sparDone: true } });
+      if (firstNight) dispatch({ type: 'HEAL_FULL' });
       say(
         [
-          { speaker: 'Rowan', text: 'Good contest! Nobody beats Pebblepup on day one - that is months of showing up, not talent.' },
-          { speaker: 'Coach Maple', text: 'And that is the last lesson of your first morning: losing to yesterday’s work is how you find tomorrow’s. Go home - eat something real, and sleep. I will show you how.' },
+          { speaker: 'Rowan', text: params.stoneGuard
+            ? `That last push got him moving! It took ${wild.name} and me months to learn how to hold our ground.`
+            : `Good contest! Nobody beats ${wild.name} on day one - that is months of showing up, not talent.` },
+          { speaker: 'Coach Maple', text: firstNight
+            ? 'You two gave it everything. Let’s get you home to bed. Rowan will be by in the morning.'
+            : 'And that is the last lesson of your first morning: losing to yesterday’s work is how you find tomorrow’s. Go home - eat something real, and sleep. I will show you how.' },
         ],
-        () => navigate('rest')
+        () => {
+          if (firstNight) {
+            // The first morning starts in bed, even if the player visited
+            // a different room before the contest.
+            forgetSpot('home:floor');
+            forgetSpot('home:downstairs');
+            forgetSpot('home:upstairs');
+          }
+          navigate('rest');
+        }
       );
       return;
     }
@@ -591,7 +744,7 @@ export default function BattleScreen({ params }) {
   const keeperHeight = clearingFrame?.keeper.height ?? keeperSize * (illustratedArtFor(keeperSprite)?.aspect || HUMAN_WORLD_ASPECT);
   const leftCenter = layout.ally.x;
   const rightCenter = layout.enemy.x;
-  const encounterLabel = params.warden ? (params.regionalWarden ? 'Warden challenge' : 'Keeper challenge')
+  const encounterLabel = params.hall ? 'Cedar shield · '+params.hall+'/4' : params.rowanStage ? (params.rowanStage === 'mid' ? 'Rowan’s rematch' : 'League final · ' + (params.bout + 1) + '/3') : params.warden ? (params.regionalWarden ? 'Warden challenge' : 'Keeper challenge')
     : params.opponent || params.trainerBattle ? 'Training together'
       : target.isCompanion ? 'A new companion' : 'Trail challenge';
   const cardStyle = (position) => ({
@@ -619,9 +772,11 @@ export default function BattleScreen({ params }) {
         />
         <StatusPlate
           name={wild.name}
+          level={params.hall || params.stoneGuard || drill || params.rowanStage ? params.level : undefined}
+          resolveDuration={params.stoneGuard && !reduceMotion ? 560 : undefined}
           hp={wildHp}
           maxHp={target.hp}
-          tag={params.trainer ? (spacious ? `${params.trainer}'s` : 'rival') : params.opponent ? 'sparring' : target.isCompanion ? 'wild' : isGrownForm(wild.id) ? 'grown' : 'obstacle'}
+          tag={params.rowanStage ? 'Rowan · ' + (params.bout + 1) + '/' + params.lineup.length : params.stoneGuard || drill ? 'Rowan’s partner' : params.trainer ? (spacious ? `${params.trainer}'s` : 'rival') : params.opponent ? 'sparring' : target.isCompanion ? 'wild' : isGrownForm(wild.id) ? 'grown' : 'obstacle'}
           tagColor={target.isCompanion ? palette.hpHigh : palette.danger}
           showNumbers
           compact={compactStatus}
@@ -686,10 +841,10 @@ export default function BattleScreen({ params }) {
               <Platform width={creatureSize * 0.96} tone={stageTone} />
             </View>}
           <PixelSprite
-            spriteKey={companion.creature.sprite}
+            growthPath={companion.growthPath} spriteKey={companion.creature.sprite}
             palette={companion.creature.palette}
             size={creatureSize}
-            locomotion
+            walking={pushing} gaitCycle={0} locomotion
             facing={clearingFrame ? clearingFrame.player.facing : 'up'}
             flip={false}
             bob={!clearingFrame && !companionFaint}
@@ -713,7 +868,7 @@ export default function BattleScreen({ params }) {
               <Platform width={enemySize * 0.96} tone={stageTone} />
             </View>}
           <PixelSprite
-            spriteKey={wild.sprite}
+            growthPath={params.hall ? params.path : undefined} spriteKey={wild.sprite}
             palette={wild.palette}
             size={enemySize}
             bob={!clearingFrame && !wildFaint}
@@ -723,8 +878,9 @@ export default function BattleScreen({ params }) {
             fainting={wildFaint}
             accessibilityLabel={wild.name}
             flip={!clearingFrame}
-            facing="down"
+            facing={clearingFrame ? 'left' : 'down'}
           />
+          {sparks ? <CombatBloom key={sparks.key} tint={sparks.tint} size={enemySize} finish={sparks.finish} /> : null}
           <DamagePop pop={wildPop} color={palette.secondary} />
         </Animated.View>
       </View>
@@ -737,7 +893,7 @@ export default function BattleScreen({ params }) {
     bottom = (
       <View style={{ padding: space.md }}>
         <PixelText size="tiny" color={palette.windowTextDim} style={{ marginBottom: 6 }}>
-          Choose a move — then do it for real!
+          {rotating ? stanceText(stance) || 'Pick a technique. All four rotate after a hit.' : isSunkistReview() ? 'Choose a move to practice with your companion.' : 'Choose a move — then do it for real!'}
         </PixelText>
         <Menu
           tone="cream"
@@ -745,19 +901,25 @@ export default function BattleScreen({ params }) {
           options={battleMoves.map((m) => ({
             label: m.name,
             value: m.id,
-            sublabel: m.kind === 'hold' ? `${m.target}s ${m.exercise}` : `${m.target} ${m.exercise}`,
+            sublabel: rotating
+              ? m.exercise + '\n' + m.target + (m.kind === 'hold' ? 's' : ' reps') + ' · ' + powerFor(m) + ' dmg\n' + ARTS[m.art][0] + ' · ' + m.skill.name
+              : m.kind === 'hold' ? `${m.target}s ${m.exercise}` : `${m.target} ${m.exercise}`,
           }))}
           onSelect={(opt) => startMove(opt.value)}
         />
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 7, marginTop: space.sm }}>
-          {params.sparIntro || params.warden ? null : (
+          {rotating && !drill ? <PixelButton label={'Pace · ' + pace[1]} tone="plain" size="small"
+            style={{ flexGrow: 1, flexBasis: '42%' }} onPress={() => setPhase('pace')} /> : null}
+          {drill ? (
+            <PixelButton label="End practice" tone="plain" sound="cancel" style={{ flex: 1 }} onPress={goBack} />
+          ) : params.sparIntro || params.warden ? null : (
             <PixelButton label="Flee" tone="plain" sound="cancel" style={{ flexGrow: 1, flexBasis: '42%', minWidth: 110 }} onPress={flee} />
           )}
-          {params.sparIntro ? null : (
+          {params.sparIntro || drill ? null : (
             <PixelButton label="Backpack" icon="bag" tone="dark" sound="cursor"
               style={{ flexGrow: 1, flexBasis: '42%', minWidth: 110 }} onPress={() => setPhase('items')} />
           )}
-          {party.members.length > 1 ? (
+          {!drill && party.members.length > 1 ? (
             <PixelButton label="Rotate" icon="party" tone="dark" sound="cursor" style={{ flexGrow: 1, flexBasis: '42%', minWidth: 110 }} onPress={() => setPhase('swap')} />
           ) : null}
           {target.isCompanion ? (
@@ -766,6 +928,16 @@ export default function BattleScreen({ params }) {
         </View>
       </View>
     );
+  } else if (phase === 'pace') {
+    bottom = <View style={{ padding: space.md, gap: 8 }}>
+      <PixelText size="small">Damage, mastery and trail progress stay the same.</PixelText>
+      <Menu options={PACES.map(([value, label, sublabel]) => ({ value, label, sublabel }))}
+        onSelect={(option) => {
+          dispatch({ type: 'COMBAT_PACE', payload: { pace: option.value } });
+          setPhase('menu');
+        }} />
+      <PixelButton label="Back" tone="plain" onPress={() => setPhase('menu')} />
+    </View>;
   } else if (phase === 'items') {
     bottom = (
       <HudPanel style={{ margin: space.sm, padding: space.md }}>
@@ -814,9 +986,17 @@ export default function BattleScreen({ params }) {
       <View style={{ padding: space.md }}>
         <FieldCard tone="paper" pad={14} style={{ marginBottom: space.sm }}>
           <PixelText size="body" color={palette.windowText} style={{ lineHeight: 22 }}>
-            {movePrompt(move)}
+            {rotating
+              ? move.exercise + ' · ' + move.target + (move.kind === 'hold' ? ' seconds' : ' reps') + ' · ' + powerFor(move) + ' damage'
+              : isSunkistReview() ? 'Try this move in practice. No workout will be recorded in your main journey.' : movePrompt(move)}
           </PixelText>
-          {move.kind === 'hold' ? (
+          {rotating ? <PixelText size="small" color={tokens.successOnPaper} style={{ marginTop: 6 }}>
+            {move.art} · {attackPlan(move, companion, stance).description}
+          </PixelText> : null}
+          {rotating ? <PixelText size="small" color={palette.windowTextDim} style={{ marginTop: 8 }}>
+            {drill ? 'Preview this attack without doing or logging the exercise.' : move.blurb}
+          </PixelText> : null}
+          {!drill && move.kind === 'hold' ? (
             <PixelText size="title" color={hold > 0 ? palette.accentDark : palette.success} align="center" style={{ marginTop: 14, fontSize: 52, lineHeight: 60 }}>
               {hold > 0 ? `${hold}` : 'GO!'}
             </PixelText>
@@ -824,7 +1004,7 @@ export default function BattleScreen({ params }) {
         </FieldCard>
         <View style={{ flexDirection: 'row' }}>
           <PixelButton label="Cancel" tone="plain" sound="cancel" style={{ flex: 1, marginRight: 6 }} onPress={() => setPhase('menu')} />
-          <PixelButton label={holdReady ? 'Confirm' : 'Hold...'} icon={holdReady ? 'check' : undefined} tone="gold" disabled={!holdReady} style={{ flex: 1, marginLeft: 6 }} onPress={confirmMove} />
+          <PixelButton label={holdReady ? (drill ? 'Try move' : rotating ? 'Done' : isSunkistReview() ? 'Try move' : 'Confirm') : 'Hold...'} icon={holdReady ? 'check' : undefined} tone="gold" disabled={!holdReady} style={{ flex: 1, marginLeft: 6 }} onPress={confirmMove} />
         </View>
       </View>
     );
@@ -863,7 +1043,7 @@ export default function BattleScreen({ params }) {
           <View>
             <HudPanel textured style={{ paddingHorizontal: space.md, paddingVertical: compactActions ? 8 : 12 }}>
               <PixelText size={compactActions ? 'heading' : 'title'} color={tokens.textOnDark}>
-                {phase === 'menu' ? 'Your next move' : phase === 'doing' && move ? move.name : phase === 'items' ? 'From your bag' : phase === 'swap' ? 'Your Circle' : phase === 'morph' ? 'Growing together' : encounterLabel}
+                {phase === 'menu' ? 'Your next move' : phase === 'doing' && move ? move.name : phase === 'pace' ? 'Workout pace' : phase === 'items' ? 'From your bag' : phase === 'swap' ? 'Your Circle' : phase === 'morph' ? 'Growing together' : encounterLabel}
               </PixelText>
             </HudPanel>
             {bottom}

@@ -14,10 +14,10 @@ import { useGame } from '../state';
 
 export const CONTROL_MODES = [
   { id: 'stick', name: 'Stick', blurb: 'Hold and lean to walk.' },
-  { id: 'dpad', name: 'D-Pad', blurb: 'One tap per square.' },
+  { id: 'dpad', name: 'D-Pad', blurb: 'Tap for one step or hold to walk.' },
 ];
 
-export default function MoveControl({ onMove, hint, style, compact = false }) {
+function MoveControl({ onMove, hint, style, compact = false }) {
   const { state } = useGame();
   const mode = (state.settings && state.settings.control) || 'dpad';
 
@@ -32,3 +32,6 @@ export default function MoveControl({ onMove, hint, style, compact = false }) {
     </View>
   );
 }
+
+// The map moves under the controls. Keep an active press intact across steps.
+export default React.memo(MoveControl);

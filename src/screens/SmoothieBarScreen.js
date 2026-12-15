@@ -138,7 +138,7 @@ export default function SmoothieBarScreen() {
       <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: space.sm }}>
         {companion ? (
           <PixelSprite
-            spriteKey={companion.creature.sprite}
+            growthPath={companion.growthPath} spriteKey={companion.creature.sprite}
             palette={companion.creature.palette}
             size={30}
             bob

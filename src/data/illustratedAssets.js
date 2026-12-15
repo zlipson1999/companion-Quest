@@ -2,6 +2,16 @@
 // runtime surfaces and props use measured, reference-led pixel atlases.
 
 export const ILLUSTRATED_ATLASES = {
+  eastLane: { source: require('../../assets/handheld-world/cohesive-v3/east-lane.png'),
+    columns:2, rows:2, width:1254, height:1254,
+    frames:[[16,36,593,543],[637,39,601,541],[32,682,563,529],[637,642,607,585]],
+    contentBounds:[[3,3,587,537],[3,3,595,535],[3,3,557,523],[3,3,601,579]], bottomInsets:[3,3,3,3] },
+  southTunnel: { source: require('../../assets/handheld-world/cohesive-v3/south-tunnel.png'),
+    columns:1, rows:1, width:1774, height:887,
+    frames:[[12,80,1750,726]], contentBounds:[[3,3,1744,720]], bottomInsets:[3] },
+  millHouse: { source: require('../../assets/handheld-world/cohesive-v3/mill-house.png'),
+    columns:1, rows:1, width:1327, height:1186,
+    frames:[[69,108,1186,952]], contentBounds:[[3,3,1180,946]], bottomInsets:[3] },
   lanePlantings: { source: require('../../assets/handheld-world/cohesive-v3/lane-plantings.png'),
     columns: 3, rows: 2, width: 1536, height: 1024,
     columnEdges: [0, 512, 1024, 1536], rowEdges: [0, 512, 1024],
@@ -151,7 +161,7 @@ const NATURE = [
 ];
 
 export const ILLUSTRATED_SPRITES = {};
-for (const [atlas, names] of [['laneHome', ['cottage']], ['laneFitness', ['fitnessHall']], ['gardenCottage', ['gardenCottage']],
+for (const [atlas, names] of [['eastLane',['pottingShed','workshop','caravan','leagueHall']],['southTunnel',['southTunnel']], ['millHouse',['millHouse']], ['laneHome', ['cottage']], ['laneFitness', ['fitnessHall']], ['gardenCottage', ['gardenCottage']],
   ['lanePlantings', ['laneFernClump', 'laneBlossoms', 'laneCattails', 'laneLilies', 'laneGroundcover', 'laneMarigolds']],
   ['laneFixtures', ['laneBroadleaf', 'lanePine', 'laneWildflowers', 'laneReeds', 'laneSign', 'laneLantern',
     'laneMailbox', 'laneFence', 'laneTrailGate', 'laneWellnessBoard', 'laneTap', 'laneStretchRail',
@@ -219,7 +229,7 @@ export function isIllustratedCode(mapId, code) {
 // collision or interaction. Adjacent parts of one sofa/desk/bar are one object,
 // and the two bed cells keep one image with the feet over the second cell.
 export function illustratedObjects(map) {
-  const objects = (map.furnishings || []).map((item) => ({ ...item }));
+  const objects = (map.furnishings || []).filter(item => !item.drawnSeparately).map((item) => ({ ...item }));
   const seen = new Set();
   for (const object of objects) {
     for (let y = object.y; y < object.y + object.height; y += 1) {

@@ -1,5 +1,5 @@
 // A compact, tactile directional cross. Every key remains a 46px target.
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import Triangle from './Triangle';
 import { tokens, palette } from '../theme';
@@ -7,10 +7,28 @@ import { playSfx } from '../audio';
 
 function Pad({ dir, onMove }) {
   const [focused, setFocused] = useState(false);
+  const release = useRef(null);
+  const pressed = useRef(false);
+  const stop = () => {
+    if (typeof release.current === 'function') release.current();
+    release.current = null;
+  };
+  useEffect(() => stop, []);
   return (
     <Pressable accessibilityRole="button" accessibilityLabel={`Move ${dir}`}
-      onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-      onPress={() => { playSfx('cursor'); onMove(dir); }}
+      onFocus={() => setFocused(true)} onBlur={() => { stop(); setFocused(false); }}
+      delayPressIn={0}
+      onPressIn={() => {
+        pressed.current = true;
+        playSfx('cursor');
+        release.current = onMove(dir, true);
+      }}
+      onPressOut={stop}
+      onPress={() => {
+        // A screen reader can activate the button without a pointer down.
+        if (!pressed.current) { playSfx('cursor'); onMove(dir); }
+        pressed.current = false;
+      }}
       style={({ pressed }) => ({ width: 46, height: 46, margin: 1,
         backgroundColor: pressed ? palette.primary : tokens.surfaceRaised,
         borderWidth: 2, borderBottomWidth: 4, borderRadius: 3,

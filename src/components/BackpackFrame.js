@@ -1,7 +1,8 @@
-// The pack is a real interface: stitched leather surrounds six pockets and a
+// The pack is a real interface: stitched leather surrounds the pockets and a
 // recessed inventory. These code-native fittings use the game's own materials.
 import React, { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import useReducedMotion from '../state/useReducedMotion';
 import PixelText from './PixelText';
 import PixelSprite from './PixelSprite';
 import InterfaceGlyph from './InterfaceGlyph';
@@ -11,6 +12,22 @@ import { tokens } from '../theme';
 import { packColors } from '../theme/packColors';
 
 export { packColors } from '../theme/packColors';
+
+function OpenBuckle({ side, top }) {
+  const reduce = useReducedMotion();
+  const value = React.useRef(new Animated.Value(0)).current;
+  React.useEffect(() => {
+    if (reduce) { value.setValue(1); return undefined; }
+    const unlock = Animated.spring(value,{toValue:1,friction:6,tension:85,useNativeDriver:true});
+    unlock.start();
+    return () => unlock.stop();
+  }, [value, reduce]);
+  return <Animated.View pointerEvents="none" style={{position:'absolute',[side]:0,top,zIndex:4,
+    transform:[{translateY:value.interpolate({inputRange:[0,1],outputRange:[-16,0]})},
+      {rotate:value.interpolate({inputRange:[0,1],outputRange:[side === 'left' ? '-16deg' : '16deg','0deg']})}]}}>
+    <Buckle side={side} top={0} />
+  </Animated.View>;
+}
 
 function Buckle({ side, top }) {
   return <View pointerEvents="none" style={{ position: 'absolute', [side]: -5, top, width: 20, height: 32,
@@ -22,7 +39,7 @@ function Buckle({ side, top }) {
   </View>;
 }
 
-export default function BackpackFrame({ children, header, footer, navigation, wide = false, compact = false, railWidth = 196, style }) {
+export default function BackpackFrame({ children, header, footer, navigation, wide = false, compact = false, railWidth = 196, living = false, style }) {
   return <View style={[{ flex: 1, minHeight: 0, paddingTop: compact ? 6 : 11 }, style]}>
     <View pointerEvents="none" style={{ position: 'absolute', top: 0, alignSelf: 'center', width: 88, height: 27,
       borderWidth: 6, borderBottomWidth: 0, borderColor: packColors.leatherLight, borderRadius: 3,
@@ -36,7 +53,7 @@ export default function BackpackFrame({ children, header, footer, navigation, wi
       {['left', 'right'].map((side) => <React.Fragment key={side}>
         <View pointerEvents="none" style={{ position: 'absolute', [side]: -3, top: 60, bottom: 40, width: 13,
           backgroundColor: packColors.leatherDark, borderWidth: 2, borderColor: packColors.edge }} />
-        <Buckle side={side} top={100} />
+        {living ? <OpenBuckle side={side} top={100} /> : <Buckle side={side} top={100} />}
         <Buckle side={side} top="72%" />
       </React.Fragment>)}
       {header}
@@ -53,8 +70,9 @@ export default function BackpackFrame({ children, header, footer, navigation, wi
   </View>;
 }
 
-export function BackpackPocket({ label, shortLabel, sublabel, spriteKey, icon, selected, compact, stacked = false, onPress }) {
+export function BackpackPocket({ stitch, label, shortLabel, sublabel, spriteKey, icon, selected, compact, stacked = false, onPress }) {
   const [focused, setFocused] = useState(false);
+  const Stitch=stitch ? require('./Needlework').Stitch : null;
   const active = selected || focused;
   return <Pressable accessibilityRole="button" accessibilityState={{ selected }} accessibilityLabel={`${label}. ${sublabel}`}
     onPress={onPress} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
@@ -66,7 +84,7 @@ export function BackpackPocket({ label, shortLabel, sublabel, spriteKey, icon, s
       flexDirection: stacked ? 'column' : 'row', alignItems: 'center', gap: stacked ? 3 : compact ? 5 : 9 }]}>
     <View pointerEvents="none" style={{ position: 'absolute', left: 3, right: 3, top: 2, height: 1, backgroundColor: active ? packColors.brass : packColors.leatherLight }} />
     <View style={{ width: compact ? 22 : 34, height: stacked ? 20 : compact ? 28 : 38, alignItems: 'center', justifyContent: 'center' }}>
-      {spriteKey ? <PixelSprite spriteKey={spriteKey} size={stacked ? 22 : compact ? 26 : 34} />
+      {Stitch ? <Stitch id={stitch} s={stacked?22:compact?24:32}/> : spriteKey ? <PixelSprite spriteKey={spriteKey} size={stacked ? 22 : compact ? 26 : 34} />
         : <InterfaceGlyph name={icon} color={active ? tokens.accent : tokens.textOnDarkDim} size={stacked ? 19 : compact ? 21 : 26} />}
     </View>
     <View style={{ flex: stacked ? undefined : 1, minWidth: 0 }}>
@@ -75,6 +93,7 @@ export function BackpackPocket({ label, shortLabel, sublabel, spriteKey, icon, s
       </PixelText>
       {!compact ? <PixelText color={tokens.textOnDarkDim} size="tiny" style={{ marginTop: 3, fontSize: 11 }}>{sublabel}</PixelText> : null}
     </View>
+    {selected && <View pointerEvents="none" style={{ position:'absolute', left:2, right:2, top:3, bottom:2, borderWidth:1, borderStyle:'dashed', borderColor:packColors.stitch, opacity:0.8 }}/>}
     {selected && !compact ? <View style={{ width: 4, height: 20, backgroundColor: tokens.accent }} /> : null}
   </Pressable>;
 }

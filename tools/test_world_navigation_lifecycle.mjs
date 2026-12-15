@@ -5,10 +5,18 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { transformSync } from '@babel/core';
 import * as navigation from '../src/state/worldNavigation.js';
+import * as homestead from '../src/data/homestead.js';
+import * as livingClockHome from '../src/state/livingClock.js';
+import * as homeWalk from '../src/state/homeWalk.js';
 import * as maps from '../src/data/maps.js';
 import { HOME_TRAIL_MANUAL } from '../src/data/battleMoves.js';
 import { canCollectHomeManual } from '../src/state/trailManuals.js';
+import * as neighbours from '../src/data/neighbours.js';
+import * as laneReducer from '../src/state/laneReducer.js';
+import * as laneClock from '../src/state/livingClock.js';
+import * as roundsData from '../src/data/rowanRounds.js';
 import * as lane from '../src/data/laneRoutine.js';
+import * as rowanSpar from '../src/data/rowanSpar.js';
 
 const compiled = new Map();
 function source(file) {
@@ -21,7 +29,7 @@ function source(file) {
 
 // Layout and passive effects are separate so a test can deliver an old
 // callback after render, before commit, and again after effect cleanup.
-function runtime() {
+function runtime(clock = Date) {
   const slots = [], timers = [], listeners = new Map();
   let cursor = 0, dirty = false, disposed = false, postUnmountWrites = 0;
   let component, input, output, layouts = [], effects = [];
@@ -92,7 +100,7 @@ function runtime() {
         './worldNavigation': navigation, ...dependencies,
       };
       runInNewContext(source(file), {
-        exports,
+        exports, Date: clock,
         require: (name) => { assert.ok(name in modules, file + ': unexpected dependency ' + name); return modules[name]; },
         setTimeout: (fn, ms) => addTimer(fn, ms, false), clearTimeout: clear,
         setInterval: (fn, ms) => addTimer(fn, ms, true), clearInterval: clear,
@@ -132,6 +140,21 @@ function walking(props = {}) {
   const initial = { map: floorA, player: start, enabled: true, onMove: (dir) => calls.push(dir), ...props };
   host.mount(useNavigation, initial);
   return { host, calls, initial };
+}
+
+{
+  const { host, calls } = walking({ smoothWalk: true });
+  host.current().walkTo(4, 1);
+  const path = host.active()[0];
+  assert.equal(path.ms, navigation.WALK_STEP_MS);
+  host.fire(path);
+  const release = host.current().move('down', true);
+  assert.equal(host.active()[0].ms, path.ms);
+  host.fire(path, true);
+  release();
+  assert.deepEqual(calls, ['right', 'right', 'down']);
+  assert.equal(host.active().length, 0);
+  host.unmount();
 }
 
 for (const [map, landing] of [[maps.DOWNSTAIRS, maps.DOWNSTAIRS.anchors.fromStairs], [maps.BEDROOM, maps.BEDROOM.spawn]]) {
@@ -256,20 +279,40 @@ for (const [map, landing] of [[maps.DOWNSTAIRS, maps.DOWNSTAIRS.anchors.fromStai
   assert.equal(old.schedule(() => actions.push('unmounted'), 120), false);
 }
 
-function room(file, entries = [], props = {}, meta = {}) {
+function room(file, entries = [], props = {}, meta = {}, { review = false, companion = null } = {}) {
   const host = runtime(), spots = new Map(entries), visits = [], dispatches = [];
+  const state = { meta, party: companion ? [companion] : [], stats: { distanceMi: 0 } };
+  const dispatch = (action) => {
+    dispatches.push(action);
+    if (action.type === 'MARK_META') state.meta = { ...state.meta, ...action.payload };
+  };
   const useTransition = host.load('state/useWorldTransition.js');
   const useResidents = host.load('state/useLaneResidents.js', { '../data/laneRoutine': lane, '../data/maps': maps });
+  const useRounds = host.load('state/useRowanRounds.js', {
+    '../data/laneRoutine': lane, '../data/maps': maps, '../data/rowanRounds': roundsData, './laneReducer': laneReducer,
+  });
+  const useNeighbours = host.load('state/useNeighbours.js', {
+    '../data/laneRoutine': lane, '../data/neighbours': neighbours, '../data/maps': maps,
+    './laneReducer': laneReducer, './livingClock': laneClock,
+  });
   const Screen = host.load('screens/' + file, {
+    '../data/neighbours': neighbours,
+    '../state/useNeighbours': { __esModule: true, default: useNeighbours },
+    '../state/useRowanRounds': { __esModule: true, default: useRounds },
     '../components': Object.fromEntries(['Screen', 'WorldScreen', 'DialogueBox', 'CompanionStatus'].map((name) => [name, name])),
     '../theme': { palette: {}, screen: {}, space: { md: 12 }, tokens: {} },
-    '../state': { useGame: () => ({ state: { meta, stats: { distanceMi: 0 } }, dispatch: (action) => dispatches.push(action) }), useCompanion: () => null },
-    '../state/practice': { isPracticeMode: () => false },
+    '../state': { useGame: () => ({ state, dispatch }), useCompanion: () => companion },
+    '../state/practice': { isPracticeMode: () => review },
+    '../state/sunkistReview': { isSunkistReview: () => review },
+    '../state/homeWalk': homeWalk,
+    '../data/homestead': homestead,
+    '../state/livingClock': livingClockHome,
     '../state/useWorldTransition': { __esModule: true, default: useTransition },
     '../state/useLaneResidents': { __esModule: true, default: useResidents },
     './navContext': { useNav: () => ({ navigate: (name, params) => visits.push({ name, params }) }) },
     '../audio': { playSfx() {} },
     '../data/maps': maps,
+    '../data/rowanSpar': rowanSpar,
     '../data/battleMoves': { HOME_TRAIL_MANUAL },
     '../state/trailManuals': { canCollectHomeManual },
     './placeMemory': {
@@ -289,7 +332,7 @@ function room(file, entries = [], props = {}, meta = {}) {
       if (proceed === false) break;
     }
   };
-  return { host, spots, visits, dispatches, walk };
+  return { host, spots, visits, dispatches, walk, state };
 }
 
 {
@@ -565,6 +608,191 @@ for (const [floorId, map, nextMap] of [['downstairs', maps.DOWNSTAIRS, maps.BEDR
   host.unmount();
 }
 
+function checkGuidedTour({ host, state, visits, dispatches }) {
+  const { HUB, isWalkable, tileAt, triggerForCode } = maps;
+  const { SUNKIST_TOUR: LANE_TOUR, sameLaneTile, laneDistance } = lane;
+  const stops = [], entered = [];
+  const advance = () => {
+    assert.equal(host.active().length, 1, 'One automatic guide cue at a time');
+    const metaBefore = state.meta;
+    host.fire(host.active()[0]); host.flush();
+    if (state.meta !== metaBefore) host.render(); // Reflect context updates caused by layout effects.
+  };
+  let previous = HUB.anchors.fromHouse;
+  assert.deepEqual(host.current().props.player, previous);
+  for (const [i, frame] of LANE_TOUR.entries()) {
+    const { player, townResidents, objective, showControl, onMove } = host.current().props;
+    assert.doesNotMatch(objective, /Maple called|first session/i);
+    assert.equal(townResidents?.length || 0, frame.actors.length);
+    townResidents?.forEach((actor, index) => {
+      assert.equal(actor.id, frame.actors[index].id);
+      if (actor.id !== 'rowan') {
+        assert.equal(actor.name, 'Shale');
+        assert.equal(actor.spriteKey, 'cairnhound');
+      }
+      assert.ok(sameLaneTile(actor, frame.actors[index]), actor.id + ' follows the route at step ' + i);
+      assert.ok(!sameLaneTile(player, actor), 'The player never overlaps a guide');
+      if (actor.entering) {
+        assert.ok(sameLaneTile(actor, HUB.anchors.cottageDoor));
+        entered.push(actor.id);
+      }
+    });
+    const following = i >= 2 && frame.actors.length && !frame.leaving;
+    assert.equal(laneDistance(previous, player), following ? 1 : 0, 'One tile per step, no teleporting');
+    if (following) assert.ok(sameLaneTile(player, LANE_TOUR[i - 1].actors[1]), 'Follow Shale’s footsteps');
+    assert.ok(isWalkable(HUB, player.x, player.y));
+    assert.ok(!triggerForCode(tileAt(HUB, player.x, player.y)), 'No accidental doorway or trail exits');
+    previous = player;
+    if (!frame.actors.length) break;
+    assert.equal(state.meta.townTourDone, false, 'Both guides have to go inside first');
+    assert.equal(showControl, false);
+    assert.equal(onMove('up'), false, 'Directional input is locked while following the guides');
+    if (frame.label) {
+      stops.push(frame.label);
+      if (i === 0) {
+        assert.ok(townResidents[0].seated, 'Rowan is waiting at the house');
+        advance();
+        assert.ok(host.current().props.townResidents[0].guide, 'Rowan notices the player');
+      }
+      advance();
+      const dialogue = host.current().props.dialogue.props;
+      assert.equal(dialogue.lines[0].speaker, 'Rowan');
+      for (const { text } of dialogue.lines) assert.doesNotMatch(text, /Pebblepup/i);
+      if (frame.label === 'Garden Cottage') {
+        assert.ok(dialogue.lines.at(-1).text.endsWith('Why don’t you start by exploring the trails?'));
+      } else if (i > 0) assert.equal(dialogue.lines[0].text, frame.text);
+      assert.equal(host.active().length, 0, 'Wait for the player to finish reading at ' + frame.label);
+      dialogue.onComplete(); host.flush();
+    }
+    advance();
+  }
+  assert.deepEqual(stops, ['Home', 'Wellness Board', 'Pond Bench', 'Pond Tap', 'Stretch Green', 'Garden Fountain', 'Garden Cottage']);
+  assert.deepEqual(entered, ['rowan', 'cairnhound']);
+  assert.equal(dispatches.filter((action) => action.payload?.townTourDone).length, 1);
+  assert.equal(state.meta.townTourDone, true);
+  assert.ok(state.meta.rowanStartedAt);
+  assert.equal(host.active().length, 1, 'Only the community clock remains');
+  assert.ok(host.active()[0].ms > 30000, 'Rowan is home long enough for a visit');
+  assert.equal(host.current().props.showControl, true);
+  assert.match(host.current().props.objective, /trail/i);
+  host.current().props.onMove('left'); host.flush();
+  assert.equal(host.current().props.player.x, previous.x - 1, 'Walking resumes outside the cottage');
+  assert.deepEqual(visits, [], 'There was no redirect to another screen');
+  host.unmount();
+}
+
+// Inspect the rendered player position, furniture and words independently of
+// the scripted route. A series of cards shown from bed is not a walking tour.
+function checkMorningWalk({ host, visits, dispatches, state }) {
+  const { BEDROOM, DOWNSTAIRS, isWalkable, tileAt } = maps;
+  const directions = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+  const waking = host.current().props;
+  assert.equal(waking.map.visualId, BEDROOM.visualId);
+  assert.equal(waking.player.inBed, true);
+  assert.deepEqual([waking.player.x, waking.player.y], [BEDROOM.anchors.bed.x, BEDROOM.anchors.bed.y]);
+  assert.ok(waking.dialogue, 'A conversation begins in bed without a click on furniture');
+  const stops = [];
+  let previous = null;
+  for (let tick = 0; !host.current().props.showControl; tick++) {
+    assert.ok(tick < 150, 'The walkthrough finishes at the front door');
+    const { map, player, dialogue, onMove, tourTarget } = host.current().props;
+    const { x, y } = player;
+    assert.equal(state.meta.homeTourDone, false);
+    assert.equal(onMove('up'), false, 'Movement stays locked while walking or reading');
+    if (!player.inBed) assert.ok(isWalkable(map, x, y), 'Walk around the furniture');
+    if (previous && !previous.player.inBed) {
+      if (previous.map.visualId === map.visualId) {
+        assert.ok(lane.laneDistance(previous.player, player) <= 1, 'Only one walking tile per frame');
+      } else {
+        assert.equal(map.visualId, DOWNSTAIRS.visualId);
+        const landing = DOWNSTAIRS.anchors.fromStairs;
+        assert.deepEqual([x, y], [landing.x, landing.y], 'Arrive at the foot of the stairs');
+      }
+    }
+    previous = { map, player };
+    const metaBefore = state.meta;
+    if (dialogue) {
+      const { lines, onComplete } = dialogue.props;
+      const [dx, dy] = directions[player.facing];
+      const code = player.inBed ? 'bed' : tileAt(map, x + dx, y + dy);
+      if (!player.inBed) assert.deepEqual(tourTarget, { x: x + dx, y: y + dy }, 'Highlight the fixture the player faces');
+      const words = lines.map((line) => line.text).join(' ');
+      assert.ok(words.length > 15, 'Each stop explains an activity');
+      stops.push({ code, words });
+      assert.equal(host.active().length, 0, 'Dialogue waits for Continue');
+      if (code === 'k' || code === 'F') {
+        // Mount with only serialized story data, as on a full browser reload.
+        const resumed = room('HomeRestScreen.js', [], {}, JSON.parse(JSON.stringify(state.meta)),
+          { review: true, companion: state.party[0] });
+        const restart = resumed.host.current().props;
+        assert.equal(restart.map.visualId, map.visualId);
+        assert.deepEqual(restart.player, player);
+        assert.deepEqual(restart.dialogue.props.lines, lines);
+        assert.equal(restart.showControl, false);
+        restart.dialogue.props.onComplete(); resumed.host.flush();
+        const queuedStep = resumed.host.active()[0];
+        assert.ok(queuedStep, 'Continue resumes the walk from the saved stop');
+        resumed.host.unmount();
+        resumed.host.fire(queuedStep, true);
+        assert.equal(resumed.host.postUnmountWrites(), 0);
+        assert.deepEqual(resumed.dispatches, [], 'A discarded walkthrough cannot overwrite a newer save');
+      }
+      onComplete();
+    } else {
+      assert.equal(host.active().length, 1, 'One automatic step between conversations');
+      host.fire(host.active()[0]);
+    }
+    host.flush();
+    if (state.meta !== metaBefore) host.render();
+  }
+  const expected = [
+    ['bed', /rest|resolve|sleep/i], ['P', /clothes|outfit/i], ['o', /index/i],
+    ['k', /habit/i], ['v', /week/i], ['s', /downstairs|stairs/i],
+    ['o', /cookbook|recipe/i], ['F', /meal/i], ['a', /meal/i],
+    ['v', /week/i], ['f', /meditat|quiet/i], ['o', /cookbook|recipe/i],
+    ['f', /meditat|quiet/i], ['D', /door|outside/i],
+  ];
+  assert.deepEqual(stops.map(({ code }) => code), expected.map(([code]) => code));
+  stops.forEach(({ words }, i) => assert.match(words, expected[i][1]));
+  assert.equal(/trail manual/i.test(stops[3].words), !state.meta.trailManualCollected,
+    'Explain the manual only while it is available at the desk');
+  const { map, player, dialogue } = host.current().props;
+  assert.equal(map.visualId, DOWNSTAIRS.visualId);
+  assert.deepEqual([player.x, player.y], [7, 15]);
+  assert.equal(dialogue, null);
+  assert.equal(host.active().length, 0);
+  assert.equal(state.meta.homeTourDone, true);
+  assert.equal(state.meta.townTourDone, false);
+  assert.equal(state.meta.sunkistHomeStop, null);
+  assert.equal(state.meta.sunkistAtDoor, true, 'Reloading must wait for the player to leave the house');
+  assert.ok(dispatches.every((action) => action.type === 'MARK_META'),
+    'No log, manual pickup or duplicate healing during the walkthrough');
+  assert.deepEqual(visits, [], 'Leaving the house remains the player’s choice');
+}
+
+for (const trailManualCollected of [false, true]) {
+  const meta = { sunkistChapter: 'gym', coachIntroDone: true, sparDone: true, homeTourDone: false, townTourDone: false, trailManualCollected };
+  const companion = { creature: { name: 'Sproutle' } };
+  const review = { review: true, companion };
+  const home = room('HomeRestScreen.js', [], {}, meta, review);
+  const { host, spots, visits, walk, state } = home;
+  checkMorningWalk(home);
+  assert.equal(canCollectHomeManual(state), !trailManualCollected);
+  walk(maps.DOWNSTAIRS.anchors.door);
+  assert.equal(host.active().length, 1);
+  host.fire(host.active()[0]); host.flush();
+  assert.deepEqual(visits.map(({ name }) => name), ['hub']);
+  assert.equal(state.meta.sunkistAtDoor, false);
+  host.unmount();
+
+  checkGuidedTour(room('HubScreen.js', spots, {}, state.meta, review));
+
+  const normal = room('HomeRestScreen.js', [], {}, meta, { companion }).host;
+  assert.equal(normal.current().props.showControl, false);
+  assert.equal(normal.current().props.dialogue.props.lines[0].speaker, 'Coach Maple', 'Regular saves retain the home lesson');
+  normal.unmount();
+}
+
 {
   const { host, visits, walk } = room('HomeIntroScreen.js');
   const upstairsMove = host.current().props.onMove;
@@ -585,3 +813,307 @@ for (const [floorId, map, nextMap] of [['downstairs', maps.DOWNSTAIRS, maps.BEDR
 console.log('PASS click-path cancellation across floor renders, replacement, disabled input and unmount');
 console.log('PASS single scene-bound departures, queued timer rejection and immediate input locks');
 console.log('PASS actual town/intro/home handlers: repeat stairs, correct landings, wardrobe cleanup and sleep return');
+console.log('PASS review morning: in-bed wake-up, 14 stops, reloading on both floors, playable exit and Rowan tour with or without the manual');
+console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seven stops, trail invitation, cottage entry order and return to free play');
+
+{
+  const meta = { sunkistChapter:'gym', sparDone:true, homeTourDone:true, townTourDone:true, rowanHome:true };
+  const indoor = room('GardenCottageScreen.js', [], {}, meta, { review:true });
+  const { host,walk } = indoor;
+  const inside = host.current().props;
+  assert.equal(inside.townResidents.length,2);
+  const partner = inside.townResidents.find((actor) => actor.id === 'cairnhound');
+  assert.equal(partner.name, 'Shale');
+  assert.equal(partner.spriteKey, 'cairnhound');
+  for (const { id } of inside.townResidents) {
+    const npc = host.current().props.townResidents.find(actor => actor.id === id);
+    host.current().props.onResidentApproach(npc.x, npc.y);
+    walk(npc);
+    assert.equal(host.current().props.dialogue.props.lines[0].speaker,npc.name);
+    host.current().props.dialogue.props.onComplete();
+    host.flush();
+  }
+  host.unmount();
+  const outside = room('HubScreen.js',[],{},meta,{ review:true });
+  assert.equal(outside.host.current().props.townResidents,null);
+  outside.host.unmount();
+  console.log('PASS cottage visit, both conversations and no duplicate residents');
+}
+
+
+{
+  let now = 5000;
+  for (const [place, map] of [['cottage', maps.GARDEN_COTTAGE], ['gym', maps.GYM], ['hub', maps.HUB]]) {
+    const host = runtime({ now: () => now });
+    const hook = host.load('state/useRowanRounds.js', {
+      '../data/laneRoutine': lane, '../data/maps': maps, '../data/rowanRounds': roundsData, './laneReducer': laneReducer,
+    });
+    const meta = { sunkistChapter: 'morning', townTourDone: true, rowanStartedAt: now };
+    const playerRef = { current: { x: -1, y: -1 } };
+    host.mount(hook, { meta, map, place, playerRef });
+    const route = roundsData.ROWAN_ROUNDS;
+    for (let i = 0; i < route.length; i++) {
+      const f = route[i];
+      const residents = host.current();
+      assert.equal(!!residents.actors, f.place === place);
+      assert.equal(residents.lines, null, 'Passing conversations never seize control');
+      if (f.place === place) assert.deepEqual(residents.actors.map(a => a.id), f.actors.map(a => a.id));
+      if (place === 'gym' && f.place === place && f.label === 'Free Weights' && f.pause > 2000) {
+        const coach = f.actors[0];
+        playerRef.current = { x: coach.x + 1, y: coach.y, facing:'left' };
+        host.render();
+        assert.equal(host.current().action.verb, 'Talk to Rowan');
+        host.current().action.onPress(); host.flush();
+        assert.equal(host.current().lines[0].text, f.text);
+        assert.equal(host.active().length, 0);
+        now += 12000;
+        host.current().finishTalk(); host.flush();
+        playerRef.current = { x: -1, y: -1 };
+      }
+      assert.equal(host.active().length, 1);
+      const t = host.active()[0];
+      now += t.ms;
+      host.fire(t); host.flush();
+      if (f.place !== place && route[(i + 1) % route.length].place !== place) {
+        assert.ok(host.current() === residents, 'Remote movement does not render the current room');
+      }
+    }
+    const late = host.active()[0];
+    host.unmount();
+    host.fire(late, true);
+    assert.equal(host.postUnmountWrites(), 0);
+  }
+  console.log('PASS one Rowan and Shale across three rooms, a complete route, optional gym conversation and timer cleanup');
+}
+
+{
+  const meta = { practice: true, sunkistChapter: 'free', townTourDone: true, homeTourDone: true,
+    sparDone: true, homestead: { expanded: true, guest: 'rowan', owned: ['chest'], layout: { nook: 'chest' } } };
+  const { host, visits, walk } = room('HomeRestScreen.js', [], {}, meta,
+    { review: true, companion: { id: 'sproutle', creature: { name: 'Sproutle' } } });
+  const cross = () => {
+    assert.equal(host.active().length, 1);
+    host.fire(host.active()[0]);
+    host.flush();
+  };
+  assert.ok(host.current().props.menu.some((entry) => entry.value === 'room'));
+  walk({ x: 6, y: 6 });
+  assert.equal(host.current().props.dialogue.props.lines[0].speaker, 'Rowan');
+  host.current().props.dialogue.props.onComplete();
+  host.flush();
+  walk(homestead.BAY_DOOR);
+  cross();
+  assert.equal(host.current().props.map.visualId, 'home-sunroom');
+  walk(homestead.SUNROOM.anchors.door);
+  cross();
+  assert.equal(host.current().props.map.visualId, 'home-downstairs');
+  assert.deepEqual([host.current().props.player.x, host.current().props.player.y], [12,6]);
+  walk({ x: 1, y: 9 });
+  cross();
+  assert.equal(visits[0].name, 'bag');
+  host.unmount();
+  console.log('PASS home guest conversations, garden arch, sunroom, return tile and a placed chest');
+}
+
+{
+  const meta = { practice: true, sunkistChapter: 'free', townTourDone: true, homeTourDone: true,
+    sparDone: true, almanac: { hour: 15 }, lane: { met: { beck: 1 } } };
+  const town = room('HubScreen.js', [], {}, meta, { review: true });
+  const nia = town.host.current().props.townResidents.find(a => a.id === 'nia');
+  assert.ok(nia);
+  town.host.current().props.onResidentApproach(nia.x, nia.y);
+  town.walk(nia);
+  assert.equal(town.host.current().props.dialogue.props.lines[0].speaker, 'Nia');
+  assert.equal(town.dispatches.at(-1).payload.id, 'nia');
+  town.host.current().props.dialogue.props.onComplete();
+  town.host.flush();
+  const late = town.host.active();
+  town.host.unmount();
+  late.forEach(t => town.host.fire(t, true));
+  assert.equal(town.host.postUnmountWrites(), 0);
+  const cottage = room('GardenCottageScreen.js', [], {}, meta, { review: true });
+  cottage.walk({ x: 1, y: 7 });
+  assert.equal(cottage.dispatches.at(-1).type, 'LANE_BOARDS');
+  cottage.host.unmount();
+  const mill = room('GardenCottageScreen.js', [], { params: { mill: true } },
+    { ...meta, almanac: { hour: 22 }, lane: { moved: true } }, { review: true });
+  assert.equal(mill.host.current().props.map.visualId, 'mill-house');
+  const kit = mill.host.current().props.townResidents.find(a => a.id === 'kit');
+  mill.host.current().props.onResidentApproach(kit.x, kit.y);
+  mill.walk(kit);
+  assert.equal(mill.host.current().props.dialogue.props.lines[0].speaker, 'Kit');
+  mill.host.unmount();
+  console.log('PASS garden conversation, timer cancellation, collecting bridge planks and a night visit at Mill House');
+}
+
+{
+  const { LANE_MAP, SOUTH_TUNNEL } = neighbours;
+  const { tunnelDoor, fromTunnel, millDoor, fromMill } = LANE_MAP.anchors;
+  const meta = { practice: true, sunkistChapter: 'free', townTourDone: true, homeTourDone: true,
+    sparDone: true, almanac: { hour: 0 } };
+  const enter = (file, entries = [], params = {}) => room(file, entries, { params }, meta, { review: true });
+  const scene = ({ host }) => host.current().props;
+  const depart = ({ host, visits, walk }, target, destination) => {
+    // Rowan may already have a timer. Only fire the new departure callback.
+    const active = host.active();
+    walk(target);
+    const scheduled = host.active().filter(t => !t.interval && !active.includes(t));
+    assert.equal(scheduled.length, 1, 'Exactly one departure from ' + host.current().props.map.visualId);
+    host.fire(scheduled[0]);
+    assert.equal(visits.length, 1);
+    assert.equal(visits[0].name, destination);
+    host.unmount();
+    return visits[0].params;
+  };
+  const inspect = (place, target) => {
+    place.walk(target);
+    const { player, dialogue, map } = scene(place);
+    const dx = player.facing === 'left' ? -1 : player.facing === 'right' ? 1 : 0;
+    const dy = player.facing === 'up' ? -1 : player.facing === 'down' ? 1 : 0;
+    const station = maps.interactionFrom(map, player.x + dx, player.y + dy, player);
+    assert.ok(dialogue && station?.words, 'A walk ends facing an interactive post');
+    assert.equal(dialogue.props.lines.map(line => line.text).join('\n'), station.words);
+    assert.equal(place.visits.length, 0, 'Reading a notice or speaking to a guard never leaves the room');
+    dialogue.props.onComplete();
+    place.host.flush();
+    assert.ok(!scene(place).dialogue);
+    return station.words;
+  };
+  const town = enter('HubScreen.js');
+  const sign = LANE_MAP.furnishings.find(f => f.name === 'signpost' && f.y > maps.HUB.anchors.cottageDoor.y);
+  assert.match(inspect(town, sign), /South Tunnel/i);
+  for (const post of LANE_MAP.guards) assert.equal(inspect(town, post), post.interaction.words);
+  depart(town, { x: tunnelDoor.x, y: tunnelDoor.y - 2 }, 'tunnel');
+
+  const inside = enter('SouthTunnelScreen.js');
+  assert.ok(lane.sameLaneTile(scene(inside).player, SOUTH_TUNNEL.spawn));
+  for (const post of SOUTH_TUNNEL.guards) assert.equal(inspect(inside, post), post.interaction.words);
+  assert.match(inspect(inside, SOUTH_TUNNEL.anchors.barrier), /NOT OPEN YET/);
+  // Repeated forward input after dismissing the notice still cannot cross.
+  const stop = scene(inside).player;
+  assert.equal(stop.y, SOUTH_TUNNEL.anchors.barrier.y + 1);
+  assert.equal(scene(inside).onMove('up'), false);
+  inside.host.flush();
+  assert.ok(lane.sameLaneTile(stop, scene(inside).player));
+  assert.equal(inside.visits.length, 0);
+  scene(inside).dialogue.props.onComplete();
+  inside.host.flush();
+
+  for (const x of [4, 3, 5]) {
+    const passage = x === 4 ? inside : enter('SouthTunnelScreen.js');
+    depart(passage, { x, y: SOUTH_TUNNEL.anchors.return.y }, 'hub');
+    assert.ok(lane.sameLaneTile(passage.spots.get('hub'), fromTunnel));
+  }
+  const back = enter('HubScreen.js', inside.spots);
+  assert.ok(lane.sameLaneTile(scene(back).player, fromTunnel));
+  const millParams = depart(back, millDoor, 'cottage');
+  assert.ok(millParams.mill);
+  const mill = enter('GardenCottageScreen.js', back.spots, millParams);
+  depart(mill, scene(mill).map.anchors.door, 'hub');
+  assert.ok(lane.sameLaneTile(mill.spots.get('hub'), fromMill));
+  console.log('PASS South Tunnel walk, both guard pairs, repeated tape interaction, all return lanes and the relocated mill');
+}
+
+{
+  const { host, calls, initial } = walking();
+  const fireKey = (name, key, repeat = false, tagName = 'DIV') => {
+    const event = { key, target: { tagName }, repeat, preventDefault() {} };
+    host.listeners.get(name).forEach(fn => fn(event));
+  };
+  const press = (key, ...params) => fireKey('keydown', key, ...params);
+  const lift = key => fireKey('keyup', key);
+  press('ArrowRight');
+  const old = host.active()[0];
+  assert.equal(old.ms, 135);
+  press('ArrowRight',true);
+  host.fire(old);
+  press('w');
+  host.fire(old,true);
+  assert.deepEqual(calls,['right','right','up'],'A quick turn is accepted even before the OS repeat delay');
+  lift('w');
+  host.fire(host.active()[0]);
+  assert.deepEqual(calls,['right','right','up','right'],'The earlier direction remains held');
+  lift('ArrowRight');
+  assert.equal(host.active().length,0);
+  press('a'); lift('a'); press('a'); lift('a');
+  assert.deepEqual(calls.slice(4),['left','left'],'Fast individual presses survive');
+  press('s',false,'INPUT');
+  press('s',false,'TEXTAREA');
+  assert.equal(calls.length,6);
+  press('s');
+  const beforeBlur = host.active()[0];
+  host.listeners.get('blur').forEach(fn=>fn());
+  host.fire(beforeBlur,true);
+  press('s',true);
+  assert.equal(host.active().length,0,'A held key cannot start walking on refocus');
+  assert.equal(calls.length,7);
+  press('w');
+  const oldKey = host.active()[0];
+  host.render({...initial,map:floorB});
+  host.fire(oldKey,true);
+  press('w',true);
+  assert.equal(calls.length,8,'An OS repeat cannot move the player on a new floor');
+  press('ArrowDown');
+  const keyboard = host.active()[0];
+  host.current().walkTo(4,1);
+  lift('ArrowDown');
+  host.fire(keyboard,true);
+  assert.equal(host.active().length,1);
+  assert.equal(host.active()[0].ms,175,'Tap path takes priority over a held key');
+  host.unmount();
+  assert.equal(host.active().length,0);
+  assert.equal(host.listeners.get('keyup').size,0);
+
+  const blocked = walking({ onMove: () => false });
+  blocked.host.current().move('right',true);
+  assert.equal(blocked.host.active().length,0,'A blocked step or door ends repeat');
+  blocked.host.unmount();
+  console.log('PASS immediate keyboard turns, controlled repeat, release, focus, path takeover and room cancellation');
+}
+
+{
+  const { host, calls } = walking();
+  const buttons = runtime();
+  const Dpad = buttons.load('components/Dpad.js', {
+    './Triangle':{ __esModule:true, default:'Triangle' }, '../theme':{ tokens:{}, palette:{} },
+    '../audio':{ playSfx:()=>{} },
+  });
+  const dpad = Dpad({onMove:host.current().move,compact:true});
+  const up = dpad.children[0];
+  const key = buttons.mount(up.type,up.props).props;
+  key.onPressIn();
+  assert.deepEqual(calls,['up'],'Button takes a step on press, before release');
+  const late = host.active()[0];
+  key.onPressOut(); key.onPress();
+  host.fire(late,true);
+  assert.deepEqual(calls,['up'],'Tap release and stale repeat do not double-step');
+  key.onPressIn();
+  host.fire(host.active()[0]);
+  host.fire(host.active()[0]);
+  key.onPressOut(); key.onPress();
+  assert.equal(calls.length,4);
+  assert.equal(host.active().length,0);
+  key.onPress();
+  assert.equal(calls.length,5,'Assistive activation works without a pointer press');
+  key.onPressIn();
+  buttons.unmount();
+  assert.equal(host.active().length,0,'D-pad removal cancels repeat');
+  host.unmount();
+  console.log('PASS D-pad press, one-step tap, hold, assistive activation, unmount');
+}
+
+{
+  const meta = { practice:true, sunkistChapter:'free', townTourDone:true, almanac:{hour:0}, rowanStartedAt:1 };
+  const laneAtNight = room('HubScreen.js',[],{},meta,{review:true});
+  const { host } = laneAtNight;
+  const first = host.current();
+  const local = host.active().find(t=>t.interval);
+  assert.equal(first.props.townResidents.length,1);
+  assert.equal(first.props.townResidents[0].name,'Glim');
+  host.fire(local);host.flush();
+  assert.ok(host.current() === first,'Motionless residents keep the current screen intact');
+  host.fire(local);host.flush();
+  assert.ok(host.current() !== first,'Movement resumes at the next step');
+  host.unmount();
+  console.log('PASS motionless neighbors preserve the current room');
+}

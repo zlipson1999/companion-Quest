@@ -6,12 +6,13 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, View } from 'react-native';
+import CombatBloom from './CombatBloom';
 import PixelSprite from './PixelSprite';
 import PixelText from './PixelText';
 import { motion, tokens, scale } from '../theme';
 import useReducedMotion from '../state/useReducedMotion';
 
-export default function GrowthCeremony({ fromCreature, toCreature, checks, onDone }) {
+export default function GrowthCeremony({ fromCreature, toCreature, checks, onDone, tint }) {
   const fade = useRef(new Animated.Value(1)).current;
   const doneRef = useRef(onDone);
   doneRef.current = onDone;
@@ -27,7 +28,7 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
     }
     fade.setValue(1);
     setShown('from');
-    const hold = motion.ceremony;
+    const hold = tint ? 1280 : motion.ceremony;
     const anim = Animated.sequence([
       Animated.timing(fade, { toValue: 0.12, duration: hold, useNativeDriver: true }),
       Animated.timing(fade, { toValue: 1, duration: hold, useNativeDriver: true }),
@@ -40,12 +41,12 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
       clearTimeout(swap);
       anim.stop();
     };
-  }, [reduce, fromCreature, toCreature, fade]);
+  }, [reduce, fromCreature, toCreature, fade, tint]);
 
   if (!fromCreature || !toCreature) return null;
   const creature = shown === 'to' ? toCreature : fromCreature;
   return (
-    <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 140, padding: 16, borderWidth: 2, borderColor: tokens.frameLight, borderRadius: scale.radius.panel, backgroundColor: tokens.surfaceRaised }} accessibilityRole="summary">
+    <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 140, padding: 16, borderWidth: 2, borderColor: tokens.frameLight, borderRadius: scale.radius.panel, backgroundColor: tint && shown === 'to' ? '#183733' : tokens.surfaceRaised }} accessibilityRole="summary">
       {checks && checks.length ? (
         <View style={{ marginBottom: scale.gap.sm, alignItems: 'center' }}>
           {checks.map((row) => (
@@ -55,8 +56,9 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
           ))}
         </View>
       ) : null}
-      <Animated.View style={{ opacity: fade }}>
-        <PixelSprite spriteKey={creature.sprite} palette={creature.palette} size={96} />
+      <Animated.View style={{ opacity: fade, transform: tint && !reduce ? [{ scale: fade.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }) }] : undefined }}>
+        {tint && shown === 'to' ? <CombatBloom tint={tint} size={120} finish /> : null}
+        <PixelSprite growthPath={creature.growthPath} spriteKey={creature.sprite} palette={creature.palette} size={96} />
       </Animated.View>
       <PixelText size="tiny" color={tokens.textOnDark} style={{ marginTop: scale.gap.sm }} align="center">
         {reduce

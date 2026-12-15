@@ -8,11 +8,11 @@ import BarFill from './BarFill';
 import { HudPanel } from './PixelHud';
 import { palette, tokens } from '../theme';
 
-function Bar({ ratio, color, height, track }) {
+function Bar({ ratio, color, height, track, duration = 350 }) {
   const anim = useRef(new Animated.Value(ratio)).current;
   useEffect(() => {
-    Animated.timing(anim, { toValue: ratio, duration: 350, useNativeDriver: false }).start();
-  }, [ratio, anim]);
+    Animated.timing(anim, { toValue: ratio, duration, useNativeDriver: false }).start();
+  }, [ratio, anim, duration]);
   return <BarFill ratioAnim={anim} color={color} height={height} trackColor={track} style={{ flex: 1 }} />;
 }
 
@@ -21,6 +21,7 @@ export default function StatusPlate({
   level,
   hp,
   maxHp,
+  resolveDuration,
   xpInto,
   xpNeeded,
   showNumbers = false,
@@ -49,7 +50,7 @@ export default function StatusPlate({
         <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ lineHeight: 16 }}>Resolve</PixelText>
         {showNumbers ? <PixelText size="tiny" color={tokens.textOnDark} style={{ lineHeight: 16, fontWeight: '700' }}>{Math.max(0, Math.round(hp))}/{maxHp}</PixelText> : null}
       </View>
-      <View style={{ flexDirection: 'row' }}><Bar ratio={ratio} color={hpColor} height={8} track={tokens.surfaceSunken} /></View>
+      <View style={{ flexDirection: 'row' }}><Bar ratio={ratio} duration={resolveDuration} color={hpColor} height={8} track={tokens.surfaceSunken} /></View>
       {mine ? <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 5, gap: 6 }}>
         {!compact ? <PixelText size="tiny" color={tokens.info} style={{ lineHeight: 16 }}>Growth</PixelText> : null}
         <Bar ratio={xpNeeded > 0 ? Math.max(0, Math.min(1, xpInto / xpNeeded)) : 0} color={palette.xp} height={5} track={tokens.surfaceSunken} />

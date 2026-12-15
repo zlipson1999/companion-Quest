@@ -27,6 +27,7 @@ import { MAX_WEIGHT, WEIGHT_STEP, beatsRecord, formatRecord, formatSet, unitLabe
 import { loadOf } from '../state/recovery';
 import { useRecovery } from '../state';
 import { getMovement } from '../data/movements';
+import { learnGymMoves, loggedForgeIds, pendingGymMoves } from '../state/gymLearning';
 import { MUSCLES } from '../data/muscles';
 import { useNav } from './navContext';
 import { playSfx } from '../audio';
@@ -73,7 +74,7 @@ function LiveStepper({ label, value, onChange, step = 1, min = 0, max = 999, zer
 // personal record — is what you actually did, so the numbers here are editable
 // and start at whatever the plan asked for. Ticking a block off without touching
 // them means "as written", which is the common case.
-function BlockRow({ block, performed, index, done, onToggle, onForm, onEdit, pr, last, units }) {
+function BlockRow({ block, performed, index, done, onToggle, onForm, onEdit, pr, last, units, lesson }) {
   const mv = getMovement(block.movementId);
   if (!mv) return null;
   const changed = performed.amount !== block.amount || weightOf(performed) !== weightOf(block);
@@ -96,6 +97,11 @@ function BlockRow({ block, performed, index, done, onToggle, onForm, onEdit, pr,
             edge — small enough that hitting it was luck rather than aim. */}
         <PixelButton label="Mirror" tone="dark" size="small" onPress={onForm} style={{ paddingVertical: 11, paddingHorizontal: 14, minWidth: 76 }} />
       </View>
+      {lesson ? (
+        <PixelText size="tiny" color={palette.primaryDark} style={{ marginTop: 8, lineHeight: 14 }}>
+          Log this block to teach {lesson.name}.
+        </PixelText>
+      ) : null}
 
       <View style={{ flexDirection: 'row', justifyContent: 'space-around', marginTop: 10 }}>
         <LiveStepper
@@ -227,6 +233,7 @@ export default function ForgeScreen({ params }) {
     const entry = sessionEntry(performed, done, todayKey(), load, preview.reward.xp);
     const newPrs = prsSetBy(modState, entry);
     dispatch({ type: 'MODULE_PATCH', payload: { moduleId: FORGE_ID, patch: recordSession(modState, entry) } });
+    learnGymMoves(state, dispatch, loggedForgeIds(entry));
 
     const lines = [
       {
@@ -278,7 +285,9 @@ export default function ForgeScreen({ params }) {
         evo: (companion.evo || 0) + pointsFor('session') + pointsFor('pr', newPrs.length),
       };
       const creature = getCreature(companion.id);
-      if (canEvolve(projected, creature, after)) {
+      if (state.meta.sunkistChapter && canEvolve(projected, creature, after)) {
+        lines.push({ speaker: 'Coach Maple', text: 'You can choose a new form in the Move Learner, or grow later.' });
+      } else if (canEvolve(projected, creature, after)) {
         const next = getCreature(creature.evolvesTo);
         const evoLines = evolveLines(creature.name, next.name);
         lines.push(evoLines[0], evoLines[2]);
@@ -319,7 +328,7 @@ export default function ForgeScreen({ params }) {
       <Screen style={{ padding: space.md, justifyContent: 'flex-end' }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           {companion ? (
-            <PixelSprite spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
+            <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette} size={110} bob />
           ) : (
             <PixelText
               size="tiny"
@@ -375,6 +384,7 @@ export default function ForgeScreen({ params }) {
             <BlockRow
               key={`${b.movementId}-${i}`}
               block={b}
+              lesson={pendingGymMoves(state, [b.movementId])[0]}
               performed={performedBlock(b, i)}
               index={i}
               done={!!checked[i]}

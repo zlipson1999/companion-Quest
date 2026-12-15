@@ -1,5 +1,7 @@
 import { furnishingAt, interactionAt, isWalkable, tileAt, triggerForCode } from '../data/maps';
 
+// Keep the Sunkist camera, walking poses, and repeat clock in step.
+export const WALK_STEP_MS = 135;
 export const WORLD_KEYS = {
   ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
   w: 'up', s: 'down', a: 'left', d: 'right',
@@ -10,7 +12,7 @@ const DIRECTIONS = [['up', 0, -1], ['right', 1, 0], ['down', 0, 1], ['left', -1,
 // carry only client coordinates; subtract the hit target's CURRENT rectangle
 // so the animated camera offset, page scrolling and CSS scaling are included.
 // currentTarget is the full-map Pressable, never a child sprite or DOM node.
-export function tileForWorldPress(event, { tileSize, cols, rows }) {
+export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
   if (!(tileSize > 0 && cols > 0 && rows > 0)) return null;
   const native = event && event.nativeEvent ? event.nativeEvent : {};
   const target = event && event.currentTarget;
@@ -26,11 +28,22 @@ export function tileForWorldPress(event, { tileSize, cols, rows }) {
     }
   }
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= cols * tileSize || y >= rows * tileSize) return null;
-  return { x: Math.floor(x / tileSize), y: Math.floor(y / tileSize) };
+  const column = x / tileSize;
+  const row = y / tileSize;
+  // The 18 × 31 guard sprite stands on a 20 px tile. Its cap extends
+  // over the arch or barrier behind it, which has its own interaction.
+  const guard = guards?.find(g => Math.abs(column - g.x - 0.5) <= 0.45 && row >= g.y - 0.55 && row < g.y);
+  if (guard) return { x: guard.x, y: guard.y };
+  return { x: Math.floor(column), y: Math.floor(row) };
 }
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
+  // A tap on the sunlit road beyond the tape goes to the notice itself.
+  if (map.id === 'tunnel' && target.y < 3) {
+    const halfWidth = target.y === 2 ? 2 : 1; // The tape reaches both posts.
+    if (Math.abs(target.x - map.anchors.barrier.x) <= halfWidth) return map.anchors.barrier;
+  }
   if (map.id === 'hub' && !isWalkable(map, target.x, target.y)) {
     const building = map.buildings?.find(({ footprint }) => footprint
       && target.x >= footprint.x && target.x < footprint.x + footprint.width

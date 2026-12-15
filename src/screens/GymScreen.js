@@ -19,10 +19,13 @@ import {
   newActivityConfirmation, confirmActivityInterval, confirmSessionActivity,
 } from '../state/cardioSession';
 import { getCardioMachine } from '../data/cardioMachines';
+import { cardioGymId } from '../data/gymMoves';
+import { learnGymMoves, pendingGymMoves, savedCardioIds } from '../state/gymLearning';
 import { cardioCredits } from '../state/economy';
 import { CARDIO_LOGGABLE_SEC } from '../state/cardioHistory';
 import { useNav } from './navContext';
 import { SPAR_PARAMS } from './SparIntroScreen';
+import { SUNKIST_PARTNER } from '../data/rowanSpar';
 import { playSfx } from '../audio';
 import { GYM, GYM_STATIONS, HUB, furnishingAt, mapWithout, isWalkable, tileAt, triggerForCode, interactionForCode } from '../data/maps';
 import { recallSpot, rememberSpot } from './placeMemory';
@@ -35,7 +38,13 @@ import { breakdownSince, formatBreakdown } from '../data/exercises';
 import { getWorkout } from '../data/workouts';
 import { isPracticeMode } from '../state/practice';
 import PracticeCardioControls from '../components/PracticeCardioControls';
+import useRowanRounds from '../state/useRowanRounds';
 import useWorldTransition from '../state/useWorldTransition';
+import { cue } from '../audio/livingSound';
+import { worldClock } from '../state/livingClock';
+import { FLOOR_INTERACTIONS, STATIONS, GYM_GUIDE } from '../data/clubLife';
+import useGymFloor from '../state/useGymFloor';
+import StationPanel from '../components/StationPanel';
 
 // Scoped to the session by being a component: expo's hook cannot be called
 // conditionally, and a phone that sleeps halfway through a run on the deck is
@@ -51,6 +60,16 @@ const MENU = [
   { label: 'Trails', value: 'route', sublabel: 'real miles, Wardens' },
   { label: 'Team', value: 'party', sublabel: 'companions' },
   { label: 'Options', value: 'options', sublabel: 'settings' },
+];
+const SUNKIST_MENU = [
+  ...MENU.slice(0, 2),
+  { label: 'Move Learner', value: 'moveLearner', sublabel: 'battle moves from gym training' },
+  ...MENU.slice(2),
+];
+
+const CLUB_MENU = [
+  { label: 'Clubhouse', value: 'clubhouse', sublabel: 'Maple challenges, weekly plan, rooms and monthly Cup' },
+  ...SUNKIST_MENU,
 ];
 
 // Maple's tour of her own floor. She WALKS to each station and explains it
@@ -158,12 +177,44 @@ function pathBetween(map, from, to) {
   return path;
 }
 
+// Walk beside Rowan where the aisle is open. On a turn, his last step is
+// always a safe fallback. Keep the landing and the player's own tile clear.
+function gymPartner(at, player, previous) {
+  const dx = at.facing === 'up' || at.facing === 'down' ? 1 : 0;
+  const dy = 1 - dx;
+  const adjacent = [
+    { x: at.x + dx, y: at.y + dy },
+    { x: at.x - dx, y: at.y - dy },
+  ];
+  const free = adjacent.find(({ x, y }) => (x !== player.x || y !== player.y) && tileAt(GYM, x, y) === '.');
+  const spot = free || previous;
+  return spot && { x: spot.x, y: spot.y, facing: at.facing, stepMs: 200,
+    id: SUNKIST_PARTNER.id, name: SUNKIST_PARTNER.name, spriteKey: SUNKIST_PARTNER.sprite };
+}
+
+const ROWAN_CHALLENGE = [
+  { speaker: 'Rowan', text: SPAR_PARAMS.stoneGuard
+    ? `Meet ${SUNKIST_PARTNER.name}! When we started training, he was a Pebblepup. You should’ve seen the day he evolved.`
+    : 'Hold up — nobody bonds on my turf without a contest. Pebblepup has been working with me all morning.' },
+  { speaker: 'Rowan', text: 'Push-up contest. Right here, right now. Show me what you two are made of!' },
+];
+
 export default function GymScreen() {
   const { state, dispatch } = useGame();
   const practice = isPracticeMode();
-  // Rowan is here for his challenge and then he has done his session and
-  // gone. Coach stays — she keeps the place.
-  const map = state.meta.sparDone ? mapWithout(GYM, ['A']) : GYM;
+  // After the spar, remove his fixed tile. Rowan can return on his rounds.
+  const clubOpen = !!(state.meta.sunkistChapter && state.meta.sparDone && state.meta.townTourDone && state.party?.length);
+  const [setCode, setStation] = useState(null);
+  const [training, setTraining] = useState(false);
+  const closeSet = () => { setTraining(false); setStation(null); };
+  const map = useMemo(() => {
+    const floor = state.meta.sparDone ? mapWithout(GYM, ['A']) : GYM;
+    if (!clubOpen) return floor;
+    return { ...floor, interactions: { ...floor.interactions, ...FLOOR_INTERACTIONS,
+      L: { screen: 'clubhouse', label: 'Lockers · bag, clothing and companion gear', verb: 'Open lockers', params: { tab: 'Gear' } },
+      Z: { screen: 'clubhouse', label: 'Training schedule and records', verb: 'Plan week', params: { tab: 'Week' } },
+    } };
+  }, [clubOpen, state.meta.sparDone]);
   const companion = useCompanion();
   const { navigate, toBattle } = useNav();
   const transition = useWorldTransition(GYM.visualId);
@@ -333,7 +384,8 @@ export default function GymScreen() {
       const path = route.slice(0, -1);      // stop beside you, not on you
       const last = path.length ? path[path.length - 1] : from;
       const face = target.x > last.x ? 'right' : target.x < last.x ? 'left' : target.y > last.y ? 'down' : 'up';
-      setRush({ at: { ...from, facing: 'down' }, path, face, talking: path.length === 0 });
+      const at = { ...from, facing: path.length ? 'down' : face };
+      setRush({ at, path, face, talking: path.length === 0, partner: SPAR_PARAMS.stoneGuard && gymPartner(at, target) });
     }, 900);
     return () => clearTimeout(t);
   }, []);   // eslint-disable-line react-hooks/exhaustive-deps
@@ -346,16 +398,13 @@ export default function GymScreen() {
         const [next, ...rest] = cur.path;
         const dirTo = next.x > cur.at.x ? 'right' : next.x < cur.at.x ? 'left' : next.y > cur.at.y ? 'down' : 'up';
         const arrived = rest.length === 0;
-        return { ...cur, at: { x: next.x, y: next.y, facing: arrived ? cur.face : dirTo }, path: rest, talking: arrived };
+        const at = { x: next.x, y: next.y, facing: arrived ? cur.face : dirTo };
+        return { ...cur, at, path: rest, talking: arrived,
+          partner: SPAR_PARAMS.stoneGuard && gymPartner(at, playerRef.current, cur.at) };
       });
     }, 200);
     return () => clearTimeout(t);
   }, [rush]);
-
-  const ROWAN_CHALLENGE = [
-    { speaker: 'Rowan', text: 'Hold up — nobody bonds on my turf without a contest. Pebblepup has been working with me all morning.' },
-    { speaker: 'Rowan', text: 'Push-up contest. Right here, right now. Show me what you two are made of!' },
-  ];
 
   // Leaving the app mid-session pauses it. The phone keeps counting steps with
   // the screen off, but it cannot tell whether you are still on the machine,
@@ -433,6 +482,7 @@ export default function GymScreen() {
   const bodyWeight = state.settings.bodyWeightLb || DEFAULT_BODY_WEIGHT_LB;
   const liveKcal = cardio ? sessionKcal(cardio, metrics, bodyWeight) : 0;
   const liveCredits = cardio ? cardioCredits(cardio.activeSeconds) : 0;
+  const [cardioLesson] = cardio ? pendingGymMoves(state, [cardioGymId(cardio.machineId)]) : [];
 
   const stepOn = (code, at, kind) => {
     const m = getCardioMachine(kind);
@@ -574,6 +624,7 @@ export default function GymScreen() {
     // way off the summary rather than a save — the button says as much.
     if (record) {
       dispatch({ type: 'COMPLETE_CARDIO', payload: record });
+      learnGymMoves(state, dispatch, savedCardioIds(state, record));
       playSfx(record.creditsAwarded > 0 ? 'victory' : 'confirm');
     } else {
       playSfx('cancel');
@@ -581,11 +632,17 @@ export default function GymScreen() {
     leaveMachine();
   };
 
+  const rounds = useRowanRounds({ place: 'gym', meta: state.meta, map, state, dispatch, playerRef, paused: !!(tour || rush || !draftReady || setCode) });
+  const floor = useGymFloor({ state, player, rounds, enabled: clubOpen && !tour && !rush && draftReady, paused: !!(rounds?.lines || setCode),
+    meet: (trainer) => transition.schedule(() => navigate('clubhouse', { tab: 'Arena', trainer }), 80) });
+  const greetings = worldClock(state).hour === 9
+    ? 'Maple just opened the gym. Check the Clubhouse for her challenges.'
+    : 'Use a station or meet a trainer on the gym floor.';
   const move = (dir) => {
     // On the deck you are on the deck. Getting off is the button, the way it is
     // the bar on a real one. While Maple is showing you her floor, the floor
     // is hers — and when Rowan is marching over, you hold your ground.
-    if (!draftReady || cardio || done || tour || rush || transition.isBlocked()) return false;
+    if (setCode || rounds?.lines || !draftReady || cardio || done || tour || rush || transition.isBlocked()) return false;
     const { x, y } = playerRef.current;
     const nx = dir === 'left' ? x - 1 : dir === 'right' ? x + 1 : x;
     const ny = dir === 'up' ? y - 1 : dir === 'down' ? y + 1 : y;
@@ -597,6 +654,10 @@ export default function GymScreen() {
       // answer. Anything else in the room is just a wall.
       const station = interactionForCode(code, map);
       setFacingStation(station);
+      if (clubOpen && station) {
+        cue('equipment', station.cardio || code);
+        if (STATIONS[code]) { setStation(code); return false; }
+      }
       if (station && station.cardio) {
         stepOn(code, { x: nx, y: ny }, station.cardio);
         return false;
@@ -633,6 +694,8 @@ export default function GymScreen() {
       return false;
     }
 
+    if (floor && !floor.canPass({ x: nx, y: ny })) return false;
+    if (rounds && !rounds.makeRoom({ x: nx, y: ny })) return false;
     apply({ x: nx, y: ny, facing: dir });
     setFacingStation(null);
     const trigger = triggerForCode(code);
@@ -657,8 +720,13 @@ export default function GymScreen() {
   return (
     <WorldScreen
       map={tour ? tourMap : rush ? mapWithout(GYM, ['A']) : map}
-      player={player}
+      player={training ? { ...player, pose: 'exercise' } : player}
       walker={tour ? tour.coach : rush ? { ...rush.at, kind: 'rowan' } : null}
+      townResidents={!tour && rush?.partner ? [rush.partner] : floor ? [...(rounds?.actors || []), ...floor.actors] : rounds?.actors}
+      residentAction={rounds?.action || floor?.action} onResidentApproach={(x, y) => {
+        rounds?.approach?.(x, y);
+        floor?.approach(x, y);
+      }}
       onMove={move}
       place="Quest Fitness"
       objective={
@@ -669,7 +737,9 @@ export default function GymScreen() {
           : rush
             ? 'Rowan is coming over'
             : cardio
-            ? practice
+            ? cardioLesson
+              ? `${machine.name} practice — save a session to teach ${cardioLesson.name}`
+              : practice
               ? `${machine.name} practice — sample activity is saved separately`
               : cardio.phase === 'paused'
               ? `${machine.name} paused — paused time earns nothing`
@@ -688,17 +758,18 @@ export default function GymScreen() {
                     ? 'Head home — how you eat, sleep and live counts too'
                     : state.meta.homeTourDone && !state.meta.mapleSessionDone
                       ? 'Maple called you in — walk up to her for your first guided session'
-                      : 'Find a station in the guide, or walk up to equipment to use it'
+                      : clubOpen ? greetings : 'Find a station in the guide, or walk up to equipment to use it'
       }
-      menu={!draftReady || cardio || done || tour || rush ? [] : MENU}
-      stationGuide={GYM_STATIONS}
+      menu={!draftReady || cardio || done || tour || rush || setCode ? [] : clubOpen ? CLUB_MENU : state.meta.sunkistChapter ? SUNKIST_MENU : MENU}
+      stationGuide={clubOpen ? GYM_GUIDE : GYM_STATIONS}
       onSelect={(item) => {
         if (item.value === 'hub') rememberSpot('hub', HUB.anchors.fromGym);
         navigate(item.value);
       }}
-      showControl={draftReady && !cardio && !done && !tour && !rush}
+      showControl={draftReady && !setCode && !cardio && !done && !tour && !rush}
       dialogue={
-        tour && tour.talking ? (
+        rounds?.lines ? <DialogueBox lines={rounds.lines} onComplete={rounds.finishTalk} />
+        : tour && tour.talking ? (
           <DialogueBox key={tour.stop} lines={TOUR_STOPS[tour.stop].lines} onComplete={advanceTour} />
         ) : rush && rush.talking ? (
           <DialogueBox
@@ -771,7 +842,7 @@ export default function GymScreen() {
           onManual={(key, value) => setDone((cur) => setManual(cur, key, value))}
           onSave={saveSession}
         />
-      ) : null}
+      ) : setCode ? <StationPanel code={setCode} close={closeSet} onActive={setTraining} /> : null}
       status={
         tour || rush ? (
           <CompanionStatus companion={companion} stats={state.stats} />

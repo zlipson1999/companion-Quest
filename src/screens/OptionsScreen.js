@@ -20,6 +20,7 @@ export default function OptionsScreen() {
   const sfxOn = !state.settings.muted;
   const bgmOn = !state.settings.bgmMuted;
   const control = state.settings.control || 'dpad';
+  const lightTown = !!state.settings.lightTown;
   const units = state.settings.units || 'lb';
 
   const toggleSfx = () => {
@@ -57,6 +58,20 @@ export default function OptionsScreen() {
           />
         ))}
       </FieldCard>
+
+      {state.meta?.sunkistChapter ? (
+        <FieldCard tone="ink" title="Town effects" style={{ marginTop: space.md }}
+          caption="Light keeps the town, neighbors and lighting. It pauses the breeze, smoke and ripples, and reduces weather effects.">
+          <View style={{ flexDirection: 'row', gap: space.sm }}>
+            {['Full', 'Light'].map((name, index) => {
+              const selected = lightTown === (index === 1);
+              return <TrailAction key={name} label={name} selected={selected}
+                tone={selected ? 'primary' : 'quiet'} style={{ flex: 1 }}
+                onPress={() => dispatch({ type: 'SET_SETTING', payload: { key: 'lightTown', value: index === 1 } })} />;
+            })}
+          </View>
+        </FieldCard>
+      ) : null}
 
       <FieldCard tone="paper" title="Weight units" caption="A label only. Switching does not reinterpret a saved plan." style={{ marginTop: space.md }}>
         <View style={{ flexDirection: 'row' }}>

@@ -4,6 +4,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { View } from 'react-native';
+import { EAST } from '../data/eastLane';
 import { NavContext, PLACE_LABELS } from './navContext';
 import { useGame } from '../state';
 import { playBgm, setMuted, setBgmMuted } from '../audio';
@@ -11,6 +12,19 @@ import BattleTransition from '../components/BattleTransition';
 import { PixelText } from '../components';
 import { palette, space } from '../theme';
 
+import { ScoutedHour } from '../state/useDaylight';
+import { worldClock } from '../state/livingClock';
+import { getRoute } from '../data/routes';
+import { isSunkistReview } from '../state/sunkistReview';
+import { conduct, listenForSound } from '../audio/livingSound';
+import LaneLifeScreen from './LaneLifeScreen';
+import BuddyScreen from './BuddyScreen';
+import HomesteadScreen from './HomesteadScreen';
+import LegacyScreen from './LegacyScreen';
+import ClubhouseScreen from './ClubhouseScreen';
+import TrailCampScreen from './TrailCampScreen';
+import PostOfficeScreen from './PostOfficeScreen';
+import AlmanacScreen from './AlmanacScreen';
 import TitleScreen from './TitleScreen';
 import IntroScreen from './IntroScreen';
 import OutfitSelectScreen from './OutfitSelectScreen';
@@ -27,8 +41,12 @@ import CookbookScreen from './CookbookScreen';
 import SmoothieBarScreen from './SmoothieBarScreen';
 import RouteScreen from './RouteScreen';
 import BattleScreen from './BattleScreen';
+import MoveLearnerScreen from './MoveLearnerScreen';
+import GymLessonNotice from '../components/GymLessonNotice';
+import { rowanSparFor } from '../data/rowanSpar';
 import WorkoutScreen from './WorkoutScreen';
 import HomeRestScreen from './HomeRestScreen';
+import SouthTunnelScreen from './SouthTunnelScreen';
 import GardenCottageScreen from './GardenCottageScreen';
 import ReceptionScreen from './ReceptionScreen';
 import IndexScreen from './IndexScreen';
@@ -47,7 +65,23 @@ import OptionsScreen from './OptionsScreen';
 import WorldMapScreen from './WorldMapScreen';
 import LoadingScreen from './LoadingScreen';
 
+function MovePractice() {
+  const spar = rowanSparFor(true);
+  return <BattleScreen params={{ ...spar, sparIntro: false, stoneGuard: false, movePractice: true }} />;
+}
+
 const SCREENS = {
+  laneLife: LaneLifeScreen,
+  buddy: BuddyScreen,
+  homestead: HomesteadScreen,
+  legacy: LegacyScreen,
+  clubhouse: ClubhouseScreen,
+  trailCamp: TrailCampScreen,
+  post: PostOfficeScreen,
+  almanac: AlmanacScreen,
+
+  movePractice: MovePractice,
+  moveLearner: MoveLearnerScreen,
   title: TitleScreen,
   intro: IntroScreen,
   outfit: OutfitSelectScreen,
@@ -67,6 +101,7 @@ const SCREENS = {
   workout: WorkoutScreen,
   rest: HomeRestScreen,
   cottage: GardenCottageScreen,
+  tunnel: SouthTunnelScreen,
   reception: ReceptionScreen,
   index: IndexScreen,
   bag: BagScreen,
@@ -89,13 +124,13 @@ const SCREENS = {
 // just kept playing over the walk.
 const TOWN_BGM = new Set([
   'title', 'intro', 'outfit', 'homeIntro', 'goal', 'pairing', 'sparIntro', 'mapleSession', 'cookbook', 'smoothiebar', 'hub', 'gym', 'route', 'rest', 'workout', 'reception', 'index', 'bag', 'friends', 'board',
-  'party', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world', 'wardrobe', 'cottage', 'townWellness',
+  'party', 'moveLearner', 'coach', 'options', 'habits', 'habit', 'forge', 'forgeEdit', 'formcheck', 'week', 'world', 'wardrobe', 'cottage', 'tunnel', 'townWellness',
 ]);
 
 // Somewhere you can WALK AROUND. Arriving at one is a fresh context rather than
 // a step deeper, so it clears the trail behind it: what matters from inside the
 // Forge is that you came from the gym, not everywhere you had been before that.
-const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro', 'cottage']);
+const PLACES = new Set(['hub', 'gym', 'rest', 'route', 'title', 'homeIntro', 'cottage', 'tunnel']);
 
 // Only places get named on a back button. Anywhere else it is just "Back",
 // because "Back to the movement picker" is worse than saying nothing.
@@ -113,11 +148,31 @@ export default function Router() {
     }
   }, [hydrated, route, state.settings]);
 
+  const chapter = isSunkistReview();
+  const [, pulse] = useState(0);
+  useEffect(() => {
+    if (!chapter) return undefined;
+    const off = listenForSound();
+    const timer = setInterval(() => pulse((n) => n + 1), 30000);
+    return () => { clearInterval(timer); off?.(); };
+  }, [chapter]);
+  const clock = worldClock(state);
+  const region = getRoute(state.trails.activeId).regionId;
   useEffect(() => {
     if (!route) return;
-    if (route.name === 'battle') playBgm('battle');
+    if (chapter) {
+      const name = route.name;
+      const scene = ['battle', 'movePractice'].includes(name) ? 'battle-' + (route.params?.trainer || (name === 'movePractice' ? 'Rowan' : region))
+        : ['route','trailCamp','world'].includes(name) ? 'trail-' + region
+          : ['gym','clubhouse','forge','workout','mapleSession'].includes(name) ? 'gym'
+            : ['rest','homestead','homeIntro','wardrobe'].includes(name) ? 'home'
+              : name === 'cottage' ? 'garden' : name === 'tunnel' ? 'tunnel' : 'lane';
+      conduct(scene, { night: clock.night, weather: clock.weather }, state.settings);
+      return;
+    }
+    if (route.name === 'battle' || route.name === 'movePractice') playBgm('battle');
     else if (TOWN_BGM.has(route.name)) playBgm('town');
-  }, [route]);
+  }, [route, chapter, clock.night, clock.weather, region, state.settings]);
 
   // Every screen used to hardcode where its Back button went, which is why the
   // Forge sent you to Town whether you had walked in from the gym or opened it
@@ -125,7 +180,11 @@ export default function Router() {
   // over the worst case. The router knows the answer; the screens should not
   // have to guess it.
   const nav = useMemo(() => {
-    const backTo = stack.length ? stack[stack.length - 1].name : 'hub';
+    const previous = stack[stack.length - 1];
+    const backTo = previous?.name || 'hub';
+    const returnLabel = backTo === 'cottage'
+      ? (previous.params?.mill ? 'Mill House' : EAST[previous.params?.east]?.label || PLACE_LABELS.cottage)
+      : PLACE_LABELS[backTo];
     return {
       route,
       navigate: (name, params = {}) => {
@@ -147,7 +206,7 @@ export default function Router() {
       },
       back: {
         to: backTo,
-        label: PLACE_LABELS[backTo] ? `Back to ${PLACE_LABELS[backTo]}` : 'Back',
+        label: returnLabel ? `Back to ${returnLabel}` : 'Back',
       },
       toBattle: (params = {}) => {
         // The Keeper is already standing with us on this ledge. Preserve that
@@ -175,7 +234,10 @@ export default function Router() {
             </PixelText>
           </View>
         ) : null}
-        <Active params={route.params || {}} />
+        <ScoutedHour.Provider value={chapter ? state.meta.almanac?.hour : null}>
+          <Active params={route.params || {}} />
+        </ScoutedHour.Provider>
+        {state.meta.sunkistChapter ? <GymLessonNotice lesson={state.meta.lastGymLesson} /> : null}
         {pendingBattle ? (
           <BattleTransition
             onDone={() => {

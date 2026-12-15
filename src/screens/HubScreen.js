@@ -15,7 +15,10 @@ import { playSfx } from '../audio';
 import { HUB, TOWN_PLACES, isWalkable, tileAt, triggerForCode, interactionAt, interactionFrom } from '../data/maps';
 import { recallSpot, rememberSpot } from './placeMemory';
 import useWorldTransition from '../state/useWorldTransition';
+import useRowanRounds from '../state/useRowanRounds';
 import useLaneResidents from '../state/useLaneResidents';
+import useNeighbours from '../state/useNeighbours';
+import { LANE_MAP, BRIDGE_MAP, LANE_PLACES } from '../data/neighbours';
 
 const MENU = [
   { label: 'Trails', value: 'world', sublabel: 'regions, pins, Wardens' },
@@ -32,27 +35,37 @@ export const TRAIL_ARRIVAL_STEP_MS = 180;
 export default function HubScreen({ params = {} }) {
   const { state, dispatch } = useGame();
   const companion = useCompanion();
-  const { navigate } = useNav();
+  const { navigate, toBattle } = useNav();
   const transition = useWorldTransition(HUB.visualId);
 
   const arrivingFromTrail = params.entry === 'trail';
+  const escort = Boolean(isPracticeMode() && state.meta.sunkistChapter);
   const tourReady = state.meta.sparDone && state.meta.homeTourDone;
   const townTourDone = state.meta.townTourDone;
+  const alive = !!(escort && state.meta.practice && townTourDone);
+  const map = alive ? (state.meta.lane?.bridge ? BRIDGE_MAP : LANE_MAP) : HUB;
   const spawn = tourReady && !townTourDone ? HUB.anchors.fromHouse : { ...HUB.spawn, facing: 'down' };
   const [player, setPlayer] = useState(() => arrivingFromTrail
     ? TRAIL_ARRIVAL_STEPS[0]
-    : recallSpot('hub', spawn, (s) => isWalkable(HUB, s.x, s.y))
+    : escort && tourReady && !townTourDone ? spawn : recallSpot('hub', spawn, (s) => isWalkable(map, s.x, s.y))
   );
   const [arrivalLocked, setArrivalLocked] = useState(arrivingFromTrail);
+  const [notice, setNotice] = useState(null);
   const [facingThing, setFacingThing] = useState(null);
   const playerRef = useRef(player);
-  const residents = useLaneResidents({
-    available: tourReady && !arrivalLocked, toured: townTourDone, player, playerRef,
+  const rounds = useRowanRounds({ place: 'hub', meta: state.meta, map, state, dispatch, playerRef, paused: arrivalLocked || !!notice });
+  const guidedResidents = useLaneResidents({
+    available: tourReady && !arrivalLocked && !rounds, toured: townTourDone, player, playerRef, escort, onWalk: (position) => apply(position),
   });
-  const tourFinished = residents.finished;
+  const residents = rounds || guidedResidents;
+  const neighbors = useNeighbours({ enabled: alive && !arrivalLocked, paused: !!notice, state, dispatch, playerRef, map, rounds, navigate, toBattle });
+  const talking = notice || residents.lines || neighbors.lines;
+  const faces = neighbors.actors.length ? [...(residents.actors || []), ...neighbors.actors] : residents.actors;
+  const choices = alive ? [{ label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
+  const tourFinished = guidedResidents.finished;
   useLayoutEffect(() => {
-    if (tourFinished && !townTourDone) dispatch({ type: 'MARK_META', payload: { townTourDone: true } });
-  }, [dispatch, tourFinished, townTourDone]);
+    if (tourFinished && !townTourDone) dispatch({ type: 'MARK_META', payload: escort ? { townTourDone: true, rowanStartedAt: Date.now() } : { townTourDone: true } });
+  }, [dispatch, escort, tourFinished, townTourDone]);
   const apply = (np) => {
     playerRef.current = np;
     setPlayer(np);
@@ -73,28 +86,33 @@ export default function HubScreen({ params = {} }) {
   }, [arrivingFromTrail]);
 
   const move = (dir) => {
-    if (arrivalLocked || residents.lines || transition.isBlocked()) return false;
+    if (residents.guiding || arrivalLocked || talking || transition.isBlocked()) return false;
     const { x, y } = playerRef.current;
     const nx = dir === 'left' ? x - 1 : dir === 'right' ? x + 1 : x;
     const ny = dir === 'up' ? y - 1 : dir === 'down' ? y + 1 : y;
-    if (!isWalkable(HUB, nx, ny)) {
+    if (!isWalkable(map, nx, ny)) {
       apply({ x, y, facing: dir });
       // The lane has things on it now, and the same rule applies outdoors as
       // in: what you walk into is what you use. Some of them only have
       // something to SAY — a signpost that opened a menu would be a menu — so
       // the label goes to the ribbon and nothing is navigated.
-      const thing = interactionFrom(HUB, nx, ny, { x, y });
-      setFacingThing(thing || (interactionAt(HUB, nx, ny) ? { label: 'Walk around to the open side to use it.' } : null));
+      const thing = interactionFrom(map, nx, ny, { x, y });
+      setFacingThing(thing || (interactionAt(map, nx, ny) ? { label: 'Walk around to the open side to use it.' } : null));
+      if (thing?.words) {
+        setNotice([{ speaker:thing.label, text:thing.words }]);
+        return false;
+      }
       if (thing && thing.screen) {
         playSfx('confirm');
         transition.schedule(() => navigate(thing.screen, thing.params || {}), 140);
       }
       return false;
     }
-    if (!residents.makeRoom({ x: nx, y: ny })) return false;
+    if (!residents.makeRoom({ x: nx, y: ny }) || !neighbors.makeRoom({ x: nx, y: ny })) return false;
     apply({ x: nx, y: ny, facing: dir });
     setFacingThing(null);
-    const trigger = triggerForCode(tileAt(HUB, nx, ny));
+    if (alive) neighbors.passLamp({ x: nx, y: ny });
+    const trigger = triggerForCode(tileAt(map, nx, ny));
     if (trigger) {
       playSfx('confirm');
       transition.schedule(() => navigate(trigger), 130);
@@ -103,8 +121,10 @@ export default function HubScreen({ params = {} }) {
   };
 
   const objective = arrivalLocked ? 'Leaving the trail — partial progress saved'
-    : facingThing ? facingThing.label : residents.objective || (!companion
+    : facingThing ? facingThing.label : residents.objective || (alive && neighbors.objective) || (!companion
     ? 'Walk with the stick. Meet Coach Maple inside Quest Fitness'
+    : escort && townTourDone ? 'Meet the neighbors or follow the north gate to the trails'
+    : escort && state.meta.sparDone && !state.meta.homeTourDone ? 'Rest in your bed upstairs, then meet Rowan outside'
     : state.meta.homeTourDone && !state.meta.mapleSessionDone
       ? 'Maple called — she is waiting at Quest Fitness with your first session'
       : isPracticeMode()
@@ -115,19 +135,22 @@ export default function HubScreen({ params = {} }) {
 
   return (
     <WorldScreen
-      map={HUB}
+      map={map}
       player={player}
       onMove={move}
       place="Sunkist Lane"
       objective={objective}
       status={<CompanionStatus companion={companion} stats={state.stats} />}
-      menu={arrivalLocked || residents.lines ? [] : MENU}
-      stationGuide={TOWN_PLACES}
-      showControl={!arrivalLocked && !residents.lines}
-      townResidents={residents.actors}
-      residentAction={residents.action}
+      menu={residents.guiding || arrivalLocked || talking ? [] : choices}
+      stationGuide={residents.guiding ? [] : alive ? LANE_PLACES : TOWN_PLACES}
+      showControl={!residents.guiding && !arrivalLocked && !talking}
+      townResidents={faces}
+      residentAction={residents.action || neighbors.action} onResidentApproach={(x, y) => {
+        rounds?.approach(x, y);
+        neighbors.approach(x, y);
+      }}
       prominentObjective={Boolean(residents.objective)}
-      dialogue={residents.lines ? <DialogueBox lines={residents.lines} onComplete={residents.finishTalk} /> : null}
+      dialogue={talking ? <DialogueBox lines={talking} onComplete={notice ? () => setNotice(null) : residents.lines ? residents.finishTalk : neighbors.finishTalk} /> : null}
       onSelect={(item) => navigate(item.value)}
     />
   );
