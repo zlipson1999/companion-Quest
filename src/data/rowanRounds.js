@@ -49,10 +49,10 @@ function route() {
     [[7, 16], [9, 16], [9, 15]], 7200, 'left');
   walk('hub', 'Home',
     'Remember that first morning I waved you over? I still stop by this bench to see who’s up for a walk.',
-    [[9, 12], [6, 12], [6, 10]], 6300, 'left');
+    [[9, 12], [6, 12]], 6300, 'up');
   walk('hub', 'Trail Gate',
     `I always wave to the folks heading up Maple Trail. ${partner.name} likes to send them off with a howl.`,
-    [[10, 10], [10, 2], [11, 2]], 7600, 'up');
+    [[6, 11], [7, 11], [7, 12], [10, 12], [10, 2], [11, 2]], 7600, 'up');
   walk('hub', 'Quest Fitness',
     'Time to see Coach Maple! She likes to hear how we’re getting on out on the trails.',
     [[11, 12], [16, 12], [gym.x, gym.y]]);

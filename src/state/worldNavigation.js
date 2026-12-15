@@ -12,7 +12,7 @@ const DIRECTIONS = [['up', 0, -1], ['right', 1, 0], ['down', 0, 1], ['left', -1,
 // carry only client coordinates; subtract the hit target's CURRENT rectangle
 // so the animated camera offset, page scrolling and CSS scaling are included.
 // currentTarget is the full-map Pressable, never a child sprite or DOM node.
-export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
+export function tileForWorldPress(event, { tileSize, cols, rows, guards, targets }) {
   if (!(tileSize > 0 && cols > 0 && rows > 0)) return null;
   const native = event && event.nativeEvent ? event.nativeEvent : {};
   const target = event && event.currentTarget;
@@ -30,6 +30,10 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
   if (!Number.isFinite(x) || !Number.isFinite(y) || x < 0 || y < 0 || x >= cols * tileSize || y >= rows * tileSize) return null;
   const column = x / tileSize;
   const row = y / tileSize;
+  if(targets){
+    const at=paintedTarget(targets,column, row);
+    if(at)return at;
+  }
   // The 18 × 31 guard sprite stands on a 20 px tile. Its cap extends
   // over the arch or barrier behind it, which has its own interaction.
   const guard = guards?.find(g => Math.abs(column - g.x - 0.5) <= 0.45 && row >= g.y - 0.55 && row < g.y);
@@ -37,11 +41,27 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards }) {
   return { x: Math.floor(column), y: Math.floor(row) };
 }
 
+// A roof, counter or seat owns only its painted silhouette. Blank space
+// between structures and paths alongside them must not turn into portals.
+function paintedTarget(targets,column,row){
+  const x=column*1254/35,y=row*1254/35;
+  for(const {shape,at} of targets){
+    let hit=false;
+    for(let i=0,j=shape.length-2;i<shape.length;j=i,i+=2){
+      const a=shape[i+1],b=shape[j+1];
+      if((a>y)!==(b>y)&&x<shape[i]+(shape[j]-shape[i])*(y-a)/(b-a))hit=!hit;
+    }
+    if(hit)return at;
+  }
+  return null;
+}
+
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
   if(map.id==='district' && !isWalkable(map,target.x,target.y)){
-    const roof=map.roofs.find(r=>target.x>=r.x0 && target.x<r.x1 && target.y>=r.y0 && target.y<=r.y1);
-    if(roof)return roof.door;
+    if(furnishingAt(map,target.x,target.y))return target;
+    // The original press already resolved the exact painted outline.
+    // Re-testing the tile center would capture empty space next to an awning.
     if(target.y===34 && Math.abs(target.x-17)<=1)return {x:17,y:34};
   }
   if (map.id === 'caverns') {

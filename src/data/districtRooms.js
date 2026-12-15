@@ -22,12 +22,6 @@ const rooms={
   'alder-research':['Check your sightings at the desk and inspect the lens table.',
     ['bookshelf',1,1,2,1,'Field guide'],['desk',4,2,3,1,'Dr. Ines'],['bookshelf',8,1,2,1,'Survey archive','Moonpearl facets cast a double reflection at Mirror Lake.'],
     ['diningTable',2,5,2,2,'Lens table'],['pottedFern',9,8,1,1,'Salt fern','A leaf unfurls as a drop of seawater hits it.'],['storageChest',7,6,2,1,'Sample case']],
-  'alder-market':['Trade sea glass at the counter or browse supplies.',
-    ['storageChest',1,2,2,1,'Knot basket'],['herbPots',4,1,2,1,'Sea mint','This mint thrives in cracks between the quay stones.'],
-    ['diningTable',7,3,2,2,'Quayside goods'],['reception',1,6,3,1,'Orla’s counter'],['storageChest',8,8,2,1,'Water crates']],
-  'pinecross-market':['Bring pinecones to Remy for fruit and travelling supplies.',
-    ['herbPots',2,2,2,1,'Pine shoots','These seedlings came from the first grove replanted after the flood.'],
-    ['reception',6,3,3,1,'Remy’s counter'],['coffeeTable',1,5,2,1,'Knot bundles'],['storageChest',6,7,2,1,'Apple crates'],['pottedFern',1,8,1,1,'Forest fern','Three sets of prints lead back towards the lodge.']],
   'alder-beacon':['Fit the polished glass at the lamp. Use the log for a clue.',
     ['floorLamp',5,2,1,1,'Beacon lens'],['bookshelf',1,2,2,1,'Lightkeeper log','Short, short, long. A small shape rises in the foam every time the beacon shines.'],
     ['desk',7,5,3,1,'Sol’s controls'],['storageChest',1,7,2,1,'Spare wicks','Each wick is braided from three strands.'],['floorLamp',8,8,1,1,'Signal lamp']],
@@ -67,7 +61,7 @@ for(const [i,[id,info]] of Object.entries(villageLife).entries()){
 }
 function makeRoom(id,f,order){
   const host=f.interaction,key=id+'-'+host.kind;
-  const [objective,...layout]=rooms[key]||taxi(id==='alder');
+  const [objective,...layout]=rooms[key];
   const grid=['WWHHWWWHHWW', ...Array(9).fill('W.........W'), 'WWWWWXWWWWW'];
   const furnishings=[],stations=[],actors=[];
   const block=(x,y,w,h)=>{
@@ -96,4 +90,4 @@ function makeRoom(id,f,order){
     stations:[{heading:host.label,stations}]};
 }
 export const venues=Object.fromEntries(Object.entries({...DISTRICTS,...villages}).map(([id,map])=>[id,Object.fromEntries(
-  map.furnishings.slice(0,map.regional?4:6).map((f,i)=>[f.interaction.kind,makeRoom(id,f,i)]))]));
+  map.furnishings.filter(f=>map.regional?f.interaction.kind!=='exit':f.interaction.inside).map((f,i)=>[f.interaction.kind,makeRoom(id,f,i)]))]));

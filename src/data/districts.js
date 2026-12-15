@@ -1,54 +1,70 @@
 import { whereabouts, onJourney } from './travel';
 import { caveBattle } from './glimmerdeep';
 
-const services={
+// The fourth and fifth stops in each panorama are open stalls and a bench.
+// Only solid façades with a threshold can lead indoors. Coordinates for the
+// clickable silhouettes are measured on the 1254 × 1254 source paintings.
+const streets={
   alder:[
-    ['gym','Harbor Gym',7,10,'Captain Lio','Cardio circuits and endurance training'],
-    ['inn','Bluebell Inn',18,10,'Bea','Rest your team and mark this stop'],
-    ['research','Tide Observatory',29,10,'Dr. Ines','Identify rare companions and check sightings'],
-    ['market','Quayside Market',6,19,'Orla','Trade sea glass for supplies'],
-    ['taxi','Lane Taxi',17,19,null,'Visited towns only'],
-    ['beacon','Lighthouse',29,20,'Sol','Restore the signal and call a rare visitor'],
+    ['gym','Harbor Gym',7,10,'Captain Lio','Cardio circuits and endurance training',[25,147,165,142,260,28,366,142,439,145,438,342,41,342]],
+    ['inn','Bluebell Inn',18,10,'Bea','Rest your team and mark this stop',[492,150,540,98,760,92,822,158,821,364,492,364]],
+    ['research','Tide Observatory',29,10,'Dr. Ines','Identify rare companions and check sightings',[914,194,955,180,971,97,1052,37,1147,97,1160,184,1216,214,1212,333,915,333]],
+    ['market','Quayside Market',6,19,'Orla','Trade sea glass at the fruit stall',[46,559,107,521,343,521,409,608,390,708,73,708]],
+    ['bench','Harbor bench',17,19,null,'Sit in the shade facing the fishing pier',[577,639,681,639,681,705,577,705]],
+    ['beacon','Lighthouse',29,20,'Sol','Restore the signal and call a rare visitor',[994,510,1114,510,1111,562,1218,579,1218,672,1091,698,1055,741,1001,725,991,577]],
     ['pier','Fishing Pier',7,33,null,'Cast a line and wait for a bite'],
   ],
   pinecross:[
-    ['lodge','Pine Ranger Lodge',6,10,'Ranger Jules','Training and forest tracking'],
-    ['inn','Fircone Inn',17,10,'Fern','Rest your team and mark this stop'],
-    ['mill','Watermill',28,10,'Ida','Restore the signal gear'],
-    ['market','Forager’s Market',7,20,'Remy','Trade pinecones for supplies'],
-    ['taxi','Lane Taxi',16,20,null,'Visited towns only'],
-    ['signal','Signal Cabin',26,20,'Eli','Send a whistle across the valley'],
-    ['timber','Timber yard',12,25,null,'Collect wood for the watermill'],
+    ['lodge','Pine Ranger Lodge',6,10,'Ranger Jules','Training and forest tracking',[57,244,102,135,233,55,354,116,411,260,359,315,273,349,229,374,194,344,57,322]],
+    ['inn','Fircone Inn',17,10,'Fern','Rest your team and mark this stop',[444,205,499,75,708,68,777,233,769,351,621,373,466,336]],
+    ['mill','Watermill',28,10,'Ida','Restore the signal gear',[820,238,993,62,1106,187,1092,349,1030,373,981,349,975,300,828,300]],
+    ['market','Forager’s Market',7,20,'Remy','Buy supplies under the mushroom awning',[82,576,194,482,349,551,379,676,356,727,98,729]],
+    ['bench','Pine bench',16,20,null,'Sit beside the mountain stream',[548,665,625,665,625,724,548,724]],
+    ['signal','Signal Cabin',26,20,'Eli','Send a whistle across the valley',[804,626,899,542,991,463,1103,595,1084,710,949,737,820,698]],
+    ['timber','Timber yard',10,26,null,'Collect wood for the watermill',[108,875,258,879,404,946,407,1002,176,1059,68,979]],
+    ['lumber','Mill lumber',25,10,null,'Check the curing boards',[844,318,954,318,954,376,844,376]],
   ],
 };
+const benches={
+  alder:{center:17.58,foot:19.38,buddy:{x:18,y:20,facing:'left'},message:'You hear the ropes tap the masts below the quay.'},
+  pinecross:{center:16.34,foot:19.86,buddy:{x:17,y:20,facing:'left'},message:'The wheel turns slowly. The waterfall fills the pauses.'},
+};
 function district(id) {
-  // 35 cells match the painted street widths. Keep roof hit areas
-  // separate from the door tile so tapping a roof still walks to its sill.
-  const port=id==='alder', tiles=Array.from({length:35},()=>Array(35).fill('W'));
+  const port=id==='alder',tiles=Array.from({length:35},()=>Array(35).fill('W'));
   const open=(x,y,w,h)=>{for(let j=y;j<y+h;j++)tiles[j].fill('.',x,x+w);};
-  open(1,11,port?33:31,2);
-  open(port?22:20,12,port?1:2,10);
+  // Keep feet on the cobbles. The front of the lower block obscures the
+  // far pavement, and neither flower beds nor tree tops are walkable.
+  open(1,11,port?33:31,1);
   open(1,21,port?33:28,1);
-  open(15,22,5,1);
-  open(port?17:16,22,2,13);
-  if(port){open(6,22,3,12);open(9,24,2,1);open(4,24,2,1);open(5,20,3,1);open(15,20,5,1);}
-  else{open(12,23,5,3);open(13,26,3,2);}
-  const servicesHere=services[id],fixtures=[],stations=[],actors=[],roofs=[];
-  const add=(kind,label,x,y,name,detail,order)=>{
-    tiles[y][x]='W';
-    const south=kind==='pier'||kind==='exit';
-    const approach=kind==='timber'?{x:x+1,y}:{x,y:y+(south?-1:1)};
-    const interaction={kind,label,verb:name?'Talk to '+name:kind==='exit'?'Leave town':kind==='taxi'?'Call a taxi':'Visit '+label,detail,name};
-    fixtures.push({name:kind,x,y,width:1,height:1,drawnSeparately:true,code:'W',interaction});
+  if(port){
+    open(21,12,2,4);open(22,16,1,5);open(21,20,1,1);
+    open(2,20,9,1);open(16,20,3,1);open(23,20,2,1);
+    open(16,22,3,12);
+    open(6,22,3,12);open(9,24,2,1);open(4,24,2,1);
+  }else{
+    open(20,12,1,9);open(17,20,3,1);
+    open(15,22,4,1);open(16,23,2,11);
+    open(11,23,5,3);open(11,26,4,1);
+  }
+  const furnishings=[],stations=[],targets=[];
+  function add(kind,label,x,y,name,detail,shape){
+    const approach=kind==='timber'?{x:x+1,y}:{x,y:y+(['pier','exit'].includes(kind)?-1:1)};
+    const inside=['gym','inn','research','beacon','lodge','mill','signal'].includes(kind);
+    const verb=inside?'Enter '+label:kind==='bench'?'Sit on the bench':kind==='market'?'Shop with '+name:
+      kind==='exit'?'Leave town':kind==='pier'?'Fish from the pier':kind==='timber'?'Gather cedar':'Inspect lumber';
+    const interaction={kind,label,verb,detail,name,inside};
+    if(kind==='bench')interaction.seat=benches[id];
+    if(kind==='lumber')interaction.words='The boards are still drying. Ida keeps the spare cedar by the chopping block, south of the market.';
+    if(kind==='exit'||kind==='pier')tiles[y][x]='W';
+    if(tiles[y][x]!== 'W'||tiles[approach.y][approach.x]!=='.')throw Error('Check approach to '+label);
+    furnishings.push({name:kind,x,y,width:1,height:1,drawnSeparately:true,code:'W',approach,interaction});
     stations.push({label,detail,at:{x,y},approach});
-    if(name)actors.push({id:kind,name,x,y,kind:'resident',kit:['hero_woman','hero_man','hero_nonbinary'][order%3],facing:'down',pose:order===0?'exercise':'talk'});
-    if(order<6)roofs.push({x0:Math.floor(order%3*35/3),x1:Math.floor((order%3+1)*35/3),y0:order<3?1:13,y1:y,door:{x,y}});
-  };
-  servicesHere.forEach((s,i)=>add(...s,i));
-  add('exit',port?'Glimmerdeep meadow':'Pinecross road',17,34,null,'Leave by the south road',7);
-  tiles[34][port?18:16]='W';
-  return {id:'district',visualId:id,cols:35,rows:35,grid:tiles.map(r=>r.join('')),interactions:{},roofs,
-    actors,furnishings:fixtures,spawn:{x:17,y:32,facing:'up'},stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};
+    if(shape)targets.push({shape,at:{x,y}});
+  }
+  streets[id].forEach(s=>add(...s));
+  add('exit',port?'Glimmerdeep meadow':'Pinecross road',17,34,null,'Leave by the south road');
+  return {id:'district',visualId:id,cols:35,rows:35,grid:tiles.map(r=>r.join('')),interactions:{},targets,
+    furnishings,spawn:{x:17,y:32,facing:'up'},stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};
 }
 export const DISTRICTS={alder:district('alder'),pinecross:district('pinecross')};
 export const wares={alder:[['water','Spring Water',2],['knot','Kinship Knot',5]],pinecross:[['apple','Crisp Apple',2],['knot','Kinship Knot',5]]};

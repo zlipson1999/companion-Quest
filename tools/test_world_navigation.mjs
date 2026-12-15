@@ -75,7 +75,13 @@ for (const { door, footprint } of HUB.buildings) {
   assert.deepEqual(worldWalkTarget(HUB, { x: footprint.x, y: footprint.y }), door,
     'A tap on the building walks to the actual door');
 }
-for (const [x, y, route] of [[8, 14, 'townWellness'], [7, 20, 'habit'], [8, 17, 'habit'], [17, 19, 'habit'], [6, 22, 'workout'], [7, 22, 'workout']]) {
+for (const [x,y] of [[8,17],[17,19],[18,19]]) {
+  const bench=interactionAt(HUB,x,y);
+  assert.equal(bench.screen,undefined,'Sit in town first');
+  assert.equal(bench.seat.meditate,true,'Meditation remains available from the seat');
+  assert.ok(pathToTile(HUB,HUB.spawn,{x,y}).length);
+}
+for (const [x, y, route] of [[8, 14, 'townWellness'], [7, 20, 'habit'], [6, 22, 'workout'], [7, 22, 'workout']]) {
   assert.equal(interactionAt(HUB, x, y)?.screen, route);
   assert.ok(pathToTile(HUB, HUB.spawn, { x, y }).length, `Town station ${x},${y} must be reachable`);
 }

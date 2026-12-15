@@ -35,9 +35,9 @@ const LANE_SPRITES = {
 const LANE_PLANTINGS = [
   ['laneFernClump', 7.3, 3.1, 1.6], ['laneGroundcover', 13.3, 3.4, 1.65],
   ['laneFernClump', 1.65, 8.6, 1.65], ['laneBlossoms', 2.05, 10.35, 1.3],
-  ['laneGroundcover', 7.65, 10.75, 1.51], ['laneMarigolds', 7.9, 11.25, 0.95],
+  ['laneGroundcover', 8.46, 10.77, .94], ['laneMarigolds', 8.28, 10.95, 0.73],
   ['laneFernClump', 13.25, 10.65, 1.55], ['laneGroundcover', 19.4, 10.65, 1.76],
-  ['laneMarigolds', 19.05, 11.07, 1.06], ['laneFernClump', 21.1, 12.4, 1.76],
+  ['laneMarigolds', 19.55, 10.86, 1.06], ['laneFernClump', 21.55, 10.99, 1.42],
   ['laneCattails', 3.35, 15.55, 1.37], ['laneCattails', 2.45, 17.2, 1.34],
   ['laneLilies', 4.35, 17.04, 1.06], ['laneLilies', 5.45, 19.35, 0.78],
   ['laneCattails', 2.85, 19.7, 1.35], ['laneCattails', 4.25, 20.8, 1.23],
@@ -48,8 +48,22 @@ const LANE_PLANTINGS = [
   ['laneGroundcover', 20.24, 19.95, 1.58], ['laneBlossoms', 21.45, 20.9, 1.24],
   ['laneFernClump', 6.15, 26.25, 1.8], ['laneGroundcover', 6.93, 26.63, 1.55],
   ['laneMarigolds', 12.45, 26.8, 1.03], ['laneGroundcover', 21.2, 26.78, 1.69],
-  ['laneBlossoms', 21.9, 27.65, 1.31],
+  ['laneBlossoms', 21.92, 26.84, .93],
 ];
+
+// A narrow herb border outside the greenhouse, a work yard around the
+// mill and low flowers at the public hall. No planting crosses a sill.
+const EAST_BORDERS=[
+  ['laneGroundcover',25.47,6.97,1.38],['laneMarigolds',26.22,7.03,1.08],
+  ['laneFernClump',31.7,7.56,1.29],['laneBlossoms',30.93,7.21,1.08],
+  ['laneGroundcover',25.03,14.6,1.22],['laneFernClump',31.76,14.82,1.32],
+  ['laneGroundcover',24.97,23.86,1.06],['laneMarigolds',31.81,24.49,1.04],
+  ['laneFernClump',25.25,31.88,1.47],['laneBlossoms',31.73,32.27,1.4],
+  ['laneMarigolds',27.45,34.64,1.32],['laneBlossoms',26.43,34.35,1.08],
+  ['laneGroundcover',4.68,30.87,1.19],['laneFernClump',1.17,30.67,1.14],
+  ['laneGroundcover',6.56,33.99,1.3],['laneFernClump',14.35,33.93,1.1],
+];
+const OPEN_LANE_PLANTINGS=[...LANE_PLANTINGS,...EAST_BORDERS];
 
 const LANE_FOOTPATHS = [
   [[9.25, 20.55], [8.46, 20.55], [7.59, 19.63], [7.55, 17.05], [7.67, 16.05], [8.21, 15.62], [9.28, 15.62]],
@@ -173,8 +187,8 @@ const Breeze = memo(function Breeze({ name, width, height, style, delay = 0 }) {
   </Animated.View>;
 });
 
-function LanePlantings({ s, wind }) {
-  return LANE_PLANTINGS.map(([name, x, y, span]) => {
+function LanePlantings({ s, wind, extended }) {
+  return (extended?OPEN_LANE_PLANTINGS:LANE_PLANTINGS).map(([name, x, y, span]) => {
     const [, , inkWidth, inkHeight] = ILLUSTRATED_SPRITES[name].contentBounds;
     const width = span * s;
     const height = width * inkHeight / inkWidth;
@@ -193,6 +207,12 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   if (paving !== map) for (const { x, y } of map.guards) {
     const row = paving.grid[y];
     paving.grid[y] = row.slice(0, x) + '#' + row.slice(x + 1);
+  }
+  if(map.guards && town){
+    for(const item of map.furnishings)if(item.interaction?.seat){
+      const {x,y,width}=item;
+      paving.grid[y]=paving.grid[y].slice(0,x)+'#'.repeat(width)+paving.grid[y].slice(x+width);
+    }
   }
   const path = surfaceShape(paving, PATH_CODES, s);
   const water = surfaceShape(map, new Set(['~']), s);
@@ -544,8 +564,8 @@ function GroundContacts({ map, s, indoor }) {
 // out. Keep it behind anyone walking across the front path or the doorstep.
 function PorchSeat({ map, s, depthExperiment }) {
   const door = map.anchors.houseDoor;
-  const left = door.x + 1.02;
-  const foot = door.y + 1.88;
+  const left = door.x + 1.1;
+  const foot = door.y + 1.94;
   const width = s * 1.5;
   return <View pointerEvents="none" testID="sunkist-porch-bench" style={{
     position: 'absolute', left: left * s, top: (foot - 1.25) * s, width, height: s * 1.25,
@@ -794,7 +814,7 @@ export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSi
   const terrain = terrainFor(map);
   return <View pointerEvents="none" style={[{ width: map.cols * s, height: map.rows * s, backgroundColor: terrain.base }, style]}>
     {terrain.indoor ? <IndoorGround map={map} s={s} /> : <OutdoorGround map={map} s={s} terrain={terrain} sunkist={sunkist} />}
-    {map.id === 'hub' && !map.regional ? <LanePlantings s={s} wind={sunkist && !still} /> : null}
+    {map.id === 'hub' && !map.regional ? <LanePlantings s={s} extended={!!map.guards} wind={sunkist && !still} /> : null}
     <GroundContacts map={map} s={s} indoor={terrain.indoor} />
     {showStructures && terrain.indoor ? <IndoorWalls map={map} s={s} /> : null}
     {showStructures && showBuildings ? <IllustratedStructures map={map} tileSize={s} player={player} /> : null}

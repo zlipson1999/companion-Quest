@@ -59,18 +59,29 @@ places.forEach(([name,label,y,detail,sprite,verb,words,screen,service],index) =>
 });
 export function eastRow(row,y) {
   const line=[...row,...'...........T'];
+  // Paved front court for the seat. The front steps at (5,9) retain
+  // their own landing, and the mail path stays open on the left.
+  if(y===10){line[6]='+';line[7]='+';}
+  if(y===11)line[7]='#';
   if(y===19)line[20]='!';
   if(y===0||y===37) return row+'T'.repeat(12);
-  for(const x of [24,33]) line[x]= y%4===1?'T':y%5===0?',':'.';
-  line[23]=line[24]='#';
+  line[33]=[3,5,11,13,20,22,28,30,35].includes(y)?'T':y%3===1?',':'.';
+  // The east street begins at the greenhouse and ends at the hall.
+  if(y>=7 && y<=33)line[23]=line[24]='#';
+  if(y<7||y>33){line[23]=y%2?',':'T';line[24]=y===6||y===34?',':'.';}
   for(const b of eastBuildings){
     const d=y-b.door.y;
     if(d>=-3&&d<=0) for(let x=25;x<=31;x++)line[x]=d?'h':'H';
-    if(d===1||d===2) for(let x=24;x<=32;x++)line[x]='#';
+    if(d===1)for(let x=24;x<=30;x++)line[x]='#';
+    if(d===2)for(let x=24;x<=31;x++)line[x]='#';
     if(d===2){line[32]='!';line[26]='!';}
     if(d===3){line[29]=',';line[31]='T';}
   }
-  if([1,12,21,28,35].includes(y)) for(let x=21;x<=24;x++)line[x]='#';
+  // Continuous cross streets between the gym and workshop, and the
+  // two cottage gardens. Lamps mark the curb instead of the walking line.
+  if(y===11)for(let x=18;x<23;x++)line[x]='#';
+  if(y===12)for(let x=21;x<=24;x++)line[x]='#';
+  if(y===27||y===28)for(let x=16;x<=24;x++)line[x]='#';
 
   return line.join('');
 }

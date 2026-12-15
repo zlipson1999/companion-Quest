@@ -85,7 +85,7 @@ const FieldAction = memo(function FieldAction({ label, accent, narrow, actions }
     onPress={() => actions.current.press()} style={{ paddingHorizontal: narrow ? 6 : 12 }} />;
 });
 
-export default function WorldScreen({ map, player, onMove, place, objective, menu = [], onSelect, status, dialogue,
+export default function WorldScreen({ map, player, onMove:advance, place, objective:goal, menu = [], onSelect, status, dialogue,
   showControl = true, walker, playerActivity, worldOverlay, stationGuide = [], townResidents, residentAction, onResidentApproach, tourTarget, prominentObjective = false }) {
   const { navigate } = useNav();
   const { width, height } = useWindowDimensions();
@@ -98,6 +98,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
   const sideWidth = landscape ? (review && width >= 900 ? 306 : 260) : wide ? 320 : 0;
   const indoor = map.id === 'home' || map.id === 'gym';
   const outdoor = map.id === 'hub';
+  const townGuide = outdoor || map.id === 'district';
   const townConversation = outdoor && Boolean(dialogue);
   const stackedExercise = map.id === 'gym' && Boolean(worldOverlay) && !wide;
   const compactTown = outdoor && !wide && height < 740;
@@ -107,10 +108,26 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
   const [viewMode, setViewMode] = useState('default');
   const [avail, setAvail] = useState(null);
   useEffect(() => { setViewMode('default'); }, [map.id, map.cols, map.rows, place]);
+  // A bench is a rest pose in this world. Keep the pathfinder on its
+  // landing, never put the seat or a temporary pose in a saved return spot.
+  const [rest,sit]=useState(null);
+  const seat=rest?.map===map&&rest.x===player.x&&rest.y===player.y?rest.seat:null;
+  const objective=seat?seat.message:goal;
+  const onMove=dir=>{
+    if(!townGuide)return advance(dir);
+    const [dx,dy]=DIRS[dir];
+    const thing=interactionFrom(map,player.x+dx,player.y+dy,player);
+    if(seat)sit(null);
+    if(thing?.seat){
+      if(!seat)sit({map,x:player.x,y:player.y,seat:thing.seat});
+      return false;
+    }
+    return advance(dir);
+  };
   const neighbor = canExplore && residentAction ? { thing: residentAction } : null;
   const facingNeighbor = neighbor && DIRS[player.facing]
     && residentAction.x === player.x + DIRS[player.facing][0] && residentAction.y === player.y + DIRS[player.facing][1];
-  const reach = canExplore ? (residentAction?.priority || facingNeighbor ? neighbor : reachableThing(map, player, guidedStation) || neighbor) : null;
+  const reach = canExplore && seat ? {thing:{verb:'Stand up',label:seat.message,onPress:()=>sit(null)}} : canExplore ? (residentAction?.priority || facingNeighbor ? neighbor : reachableThing(map, player, guidedStation) || neighbor) : null;
   const navigation = useWorldNavigation({ map, player, onMove, smoothWalk: review, enabled: canExplore && !panel,
     onInteract: reach ? reach.thing.onPress || (() => onMove(reach.dir)) : null });
   const { walkTo } = navigation;
@@ -168,6 +185,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
   const veil = outdoor && !review ? veilFor(phase) : null;
   const select = (item) => { navigation.cancel(); setPanel(null); if (onSelect) onSelect(item); };
   const chooseStation = (station) => {
+    if(seat)sit(null);
     pendingApproach.current = station.approach;
     setGuidedStation(station);
     if (viewMode === 'map') setViewMode('default');
@@ -186,7 +204,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
         <PixelText size={shortLandscape ? 'tiny' : 'small'} color={tokens.textOnDarkDim} numberOfLines={shortLandscape ? 1 : 2}>
           {reach && !prominentObjective ? reach.thing.label : objective}
         </PixelText>}
-      {fullJournal && reach ? <PixelText size="small" color={tokens.textOnDark}
+      {fullJournal && reach && !seat ? <PixelText size="small" color={tokens.textOnDark}
         style={{ marginTop: 10 }}>{reach.thing.label}</PixelText> : null}
       {dialogue ? <View style={{ marginTop: townConversation ? 0 : 12 }}>{dialogue}</View> : null}
       {wide && (fullJournal || !canExplore) && status ? <View style={{ marginTop: 12 }}>{status}</View> : null}
@@ -199,7 +217,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
     </View>
   );
 
-  const guideLabel = outdoor ? 'Places' : 'Stations';
+  const guideLabel = townGuide ? 'Places' : 'Stations';
   const routeButton = navigation.target ? { label: 'Stop walking', onPress: navigation.cancel }
     : reach ? { label: reach.thing.verb || 'Interact', onPress: interact }
       : stationGuide.length ? { label: guideLabel, onPress: () => setPanel('stations') }
@@ -213,13 +231,15 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
       ...(review ? { backgroundColor: '#243b31' } : {}) }}>
       <MoveControl onMove={navigation.move} compact={review ? shortLandscape || (!wide && height < 740) : compactTown} />
       <View style={{ flex: 1, maxWidth: 180 }}>
-        {!wide && status ? <View style={{ marginBottom: compactTown ? 3 : 6 }}>{status}</View> : null}
+        {!wide && status && !seat?.meditate ? <View style={{ marginBottom: compactTown ? 3 : 6 }}>{status}</View> : null}
         {review ? <FieldAction label={routeButton.label} accent={!!reach && !navigation.target}
           actions={actions} narrow={landscape || width < 355} /> :
-        <TrailAction label={reach ? (reach.thing.verb || 'Interact') : outdoor ? 'Places' : 'Explore'}
-          tone={reach || outdoor ? 'primary' : 'quiet'}
+        <TrailAction label={reach ? (reach.thing.verb || 'Interact') : townGuide ? 'Places' : 'Explore'}
+          tone={reach || townGuide ? 'primary' : 'quiet'}
           style={landscape ? { paddingHorizontal: 6 } : undefined}
-          disabled={!reach && !outdoor} onPress={reach ? interact : outdoor ? () => setPanel('stations') : undefined} />}
+          disabled={!reach && !townGuide} onPress={reach ? interact : townGuide ? () => setPanel('stations') : undefined} />}
+        {seat?.meditate ? <TrailAction label="Meditate" tone="quiet" style={{marginTop:4}}
+          onPress={()=>{navigation.cancel();navigate('habit',{moduleId:'meditation'});}}/> : null}
         {(review ? fullJournal : !landscape && !compactTown) && Platform.OS === 'web' ? <PixelText size="tiny" color={tokens.textOnDarkDim} align="center"
           numberOfLines={1} style={{ marginTop: 4, fontSize: 11 }}>
           Arrows · E to interact
@@ -234,7 +254,7 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
         backgroundColor: review ? (outdoor ? '#21392A' : '#191812') : outdoor ? '#303925' : indoor ? '#193D50' : tokens.surfaceRaised }}>
         {review ? <SunkistHUD title={placeTitle} detail={placeDetail} width={avail?.w || width - sideWidth}
           inset={landscape ? 4 : TOP_INSET - 4} enabled={canExplore} panel={panel}
-          onBag={openBackpack} outdoor={outdoor} zoomIn={zoomIn} toggleView={toggleView} viewLabel={viewLabel}
+          onBag={openBackpack} outdoor={townGuide} zoomIn={zoomIn} toggleView={toggleView} viewLabel={viewLabel}
           onGuide={stationGuide.length ? () => setPanel('stations') : null}
           onMenu={menu.length ? () => setPanel('menu') : null} /> :
         <HudPanel testID="world-location-hud" textured style={{ flexDirection: 'row', alignItems: 'center',
@@ -247,8 +267,8 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
           </View>
           {showControl ? <HudButton label="Open backpack" icon="bag" caption={width >= 390 && !stationGuide.length ? 'Bag' : undefined}
             onPress={openBackpack} /> : null}
-          {showControl && stationGuide.length ? <HudButton label={outdoor ? 'Find a place in town' : 'Find a station'} icon="compass"
-            caption={width >= 390 && !landscape ? (outdoor ? 'Places' : 'Stations') : undefined} onPress={() => setPanel('stations')} /> : null}
+          {showControl && stationGuide.length ? <HudButton label={townGuide ? 'Find a place in town' : 'Find a station'} icon="compass"
+            caption={width >= 390 && !landscape ? (townGuide ? 'Places' : 'Stations') : undefined} onPress={() => setPanel('stations')} /> : null}
           <HudButton label={viewLabel}
             icon={zoomIn ? 'zoomIn' : 'zoomOut'} onPress={toggleView} />
           {menu.length && (!wide || landscape) ? <MenuButton onPress={() => setPanel('menu')} /> : null}
@@ -257,10 +277,10 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
           const { width: w, height: h } = e.nativeEvent.layout;
           if (w && h && (!avail || avail.w !== w || avail.h !== h)) setAvail({ w, h });
         }} style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
-          <TileMap map={map} player={player} tileSize={tile} fit={fit}
+          <TileMap map={map} player={seat?{...player,seat}:player} tileSize={tile} fit={fit}
             viewport={viewport} cameraEdgeShare={review && outdoor ? 0.42 : townView ? 0.19 : 0.5}
             walker={walker} townResidents={townResidents} groundedActors={outdoor || cavern}
-            onBuddyPress={review && canExplore ? () => { navigation.cancel(); navigate('buddy'); } : undefined}
+            onBuddyPress={review && canExplore && !seat ? () => { navigation.cancel(); navigate('buddy'); } : undefined}
             playerActivity={playerActivity} onTilePress={canExplore && (!review || !panel) ? pressTile : undefined} tourTarget={tourTarget} highlightTile={navigation.target} />
           {veil && veil.opacity > 0 ? <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: veil.color, opacity: Math.min(veil.opacity, 0.2) }} /> : null}
           {worldOverlay && !stackedExercise ? <View pointerEvents="box-none" style={{ position: 'absolute', left: 12, bottom: 12, width: '80%', maxWidth: 400, maxHeight: '90%' }}>
@@ -288,10 +308,10 @@ export default function WorldScreen({ map, player, onMove, place, objective, men
             borderTopLeftRadius: 12, borderTopRightRadius: 12, borderTopWidth: 2, borderColor: tokens.frameLight,
             ...(review ? { width: '100%', maxWidth: 560, alignSelf: 'center' } : {}) }}>
             <PixelText size="heading" color={tokens.textOnDark} style={{ marginBottom: 12 }}>
-              {panel === 'stations' ? (outdoor ? 'Places in town' : 'Find a station') : 'Your journey'}
+              {panel === 'stations' ? (townGuide ? 'Places in town' : 'Find a station') : 'Your journey'}
             </PixelText>
             {panel === 'stations' ? <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginBottom: 10 }}>
-              {outdoor ? 'Pick a place to walk up to it.' : 'Pick a station to walk up to it.'}
+              {townGuide ? 'Pick a place to walk up to it.' : 'Pick a station to walk up to it.'}
             </PixelText> : null}
             <ScrollView>
               {outdoor && panel === 'stations' ? <TrailAction label="Show complete town map" icon="compass"

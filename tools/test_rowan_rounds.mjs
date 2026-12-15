@@ -5,6 +5,7 @@ import { laneDistance, sameLaneTile } from '../src/data/laneRoutine.js';
 import { SUNKIST_PARTNER as partner } from '../src/data/rowanSpar.js';
 import { ROWAN_ROUNDS as loop, FREE_ROUND_INDEX, walkAroundPlayer } from '../src/data/rowanRounds.js';
 
+import { LANE_MAP, LANE_PLACES } from '../src/data/neighbours.js';
 const maps = { cottage: GARDEN_COTTAGE, hub: HUB, gym: GYM };
 const expectedDoors = ['X$', 'dX', 'Xd', '$X'];
 const duration = (frames) => frames.reduce((total, frame) => total + frame.pause, 0);
@@ -42,6 +43,10 @@ for (const [i, frame] of loop.entries()) {
   for (const actor of actors) {
     const { x, y, id } = actor;
     assert.ok(isWalkable(map, x, y), where);
+    if(place==='hub'){
+      assert.ok(isWalkable(LANE_MAP,x,y),'Walked into furniture at '+where);
+      if(pause>340)assert.ok(!LANE_PLACES.some(g=>g.stations.some(s=>sameLaneTile(s.approach,actor))),'Blocked a landing at '+where);
+    }
     assert.ok(['left', 'right', 'up', 'down'].includes(actor.facing), where);
     assert.equal(actor.stepMs, 300);
     assert.equal(actor.name, id === 'rowan' ? 'Rowan' : partner.name);

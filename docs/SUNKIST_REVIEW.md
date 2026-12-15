@@ -1,11 +1,19 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V23 Beyond the pass**
+**December 15, 2026 · V23.1 Beyond the pass**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
 
 ## V23 · Beyond the pass
 
-Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi desks respect the cave crossing and the towns you have actually visited.
+### V23.1 · Sitting outside
+
+In Sunkist Lane, open **Places** after Rowan’s tour and choose **Porch bench**, **Pond Bench** or **Garden Bench**. Sit to stay in the scene with your companion. **Stand up** or walk away to leave. The benches by the pond and fountain offer **Meditate** as a separate choice. The road east from Quest Fitness leads to the Potting Shed and the workshop. The road beside Garden Cottage joins the wagon and League Hall.
+
+In [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) and [Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross), the seats overlook the pier and the stream. Shop with Orla or Remy right at the stall. For a ride, choose **Lane Taxi** from the town menu or use your phone in the bag.
+
+### Exploring each town
+
+Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi routes respect the cave crossing and the towns you have actually visited.
 
 | Town | People and places | What to try |
 | --- | --- | --- |
@@ -17,7 +25,7 @@ Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap 
 | [Amberwick](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=amberwick) | Vale at Finish Line Studio and Alba at Cider Press | Press the harvest and bring back a trail photograph. |
 | [Ringhaven](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=ringhaven) | Sela at Signal Library and Ori at Chart Room | Guide a boat through the roots and decide who carries the signal book. |
 
-The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 28 walkable rooms in total.
+The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 24 walkable rooms in total. Two market counters and two sheltered benches stay outdoors.
 
 ### Discoveries and combat
 

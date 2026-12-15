@@ -480,11 +480,19 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V23 Beyond the pass**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V23.1 Beyond the pass**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
 
 ## V23 · Beyond the pass
 
-Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi desks respect the cave crossing and the towns you have actually visited.
+### V23.1 · Sitting outside
+
+In Sunkist Lane, open **Places** after Rowan’s tour and choose **Porch bench**, **Pond Bench** or **Garden Bench**. Sit to stay in the scene with your companion. **Stand up** or walk away to leave. The benches by the pond and fountain offer **Meditate** as a separate choice. The road east from Quest Fitness leads to the Potting Shed and the workshop. The road beside Garden Cottage joins the wagon and League Hall.
+
+In [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) and [Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross), the seats overlook the pier and the stream. Shop with Orla or Remy right at the stall. For a ride, choose **Lane Taxi** from the town menu or use your phone in the bag.
+
+### Exploring each town
+
+Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap a roof or use the compass, then walk through the doorway. Inside, speak to the host or examine the furniture. Leave by the south door to return to the same street. Inns restore the party and mark a return point. Taxi routes respect the cave crossing and the towns you have actually visited.
 
 | Town | People and places | What to try |
 | --- | --- | --- |
@@ -496,7 +504,7 @@ Every town now has walkable streets. In **Town stops**, choose **Explore**. Tap 
 | [Amberwick](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=amberwick) | Vale at Finish Line Studio and Alba at Cider Press | Press the harvest and bring back a trail photograph. |
 | [Ringhaven](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=ringhaven) | Sela at Signal Library and Ori at Chart Room | Guide a boat through the roots and decide who carries the signal book. |
 
-The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 28 walkable rooms in total.
+The direct links start fresh and keep the ongoing journey separate. For a continuing save, use [Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1). Open **Town stops** to start a local errand. Each has two endings and pays eight credits once. In the four eastern villages, the craft rooms give a daily job. A spring water or apple goes into the bag after the correct sequence. The six towns outside Sunkist have 24 walkable rooms in total. Two market counters and two sheltered benches stay outdoors.
 
 ### Discoveries and combat
 
@@ -629,7 +637,7 @@ The player loses to Rowan’s evolved Pebblepup at Quest Fitness. Coach Maple ge
 | V15 Quest Fitness | Stations, demonstrations, records, routines, gear, trainers and Cup | Check movement previews and test each console on native devices. |
 | V16 Wilderness | 260 discovery slots, 52 base rooms and 52 hidden galleries, fishing and camp | Verify outdoor distance on device. |
 | V17 Adventure Journal | Nine embroidered pockets, folding map, notes, pin history and guide | Test text scaling on more phone sizes. |
-| V18 Living World | Seven walkable towns, 28 additional rooms, seven errands, weather and 64-bar arrangements | Check the sound mix on phone speakers. |
+| V18 Living World | Seven walkable towns, 24 additional rooms and four outdoor stops, seven errands, weather and 64-bar arrangements | Check the sound mix on phone speakers. |
 | V19 The Companion League | Rematch, relay, evolved field partner and four cedar shield matches | Test late-game difficulty with returning players. |
 | V20 Connected Adventures | Cards, visits, loans, clubs, relay and permanent account trades | Deploy the account service and test recovery on two physical devices. |
 

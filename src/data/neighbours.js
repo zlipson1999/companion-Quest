@@ -41,7 +41,12 @@ const anchors = { ...HUB.anchors,
   tunnelDoor: { x:10, y:33 }, fromTunnel: { x:10, y:34, facing:'down' },
 };
 export const millDoor = p => sameLaneTile(p, anchors.millDoor);
-export const LANE_PLACES = [...TOWN_PLACES, {heading:'East lane',stations:eastStations}, { heading:'South road', stations:[
+const porch={x:6,y:10,width:2,height:1,code:'+',name:'parkBench',visualHeight:1.08,
+  approach:{x:6,y:11},interaction:{kind:'bench',label:'Porch bench',verb:'Sit on the bench',
+    seat:{center:6.85,foot:10.91,buddy:{x:7,y:11,facing:'left'},message:'From here you can see the gym and the path down to the pond.'}}};
+export const LANE_PLACES = [...TOWN_PLACES,{heading:'Outside home',stations:[
+  {label:'Porch bench',detail:'Rest where Rowan waited for you',at:{x:porch.x,y:porch.y},approach:porch.approach}
+]}, {heading:'East lane',stations:eastStations}, { heading:'South road', stations:[
   { label:'South Tunnel', at:anchors.tunnelDoor, approach:anchors.fromTunnel, detail:'Glimmerdeep Caves → Alder Reach' },
   { label:'Mill House', at:anchors.millDoor, approach:anchors.fromMill, detail:'Learn Kit’s cave call' },
 ] }];
@@ -69,7 +74,7 @@ export const LANE_MAP = {
     { name:'southTunnel', label:'SOUTH TUNNEL', door:anchors.tunnelDoor, x:6.2, y:30, width:8.6, height:4,
       entryArt:{ width:1744, height:720, footX:867 }, footprint:{x:7,y:30,width:8,height:4}, apron:2.32 },
   ],
-  furnishings:[...HUB.furnishings, ...eastDoors,
+  furnishings:[...HUB.furnishings, porch, ...eastDoors,
     doorway(anchors.millDoor, anchors.fromMill, { label:'Mill House', verb:'Visit Mill House', screen:'cottage', params:{mill:true} }),
     doorway(anchors.tunnelDoor, anchors.fromTunnel, { label:'South Tunnel', verb:'Enter tunnel', screen:'tunnel' }),
     { x:10,y:29,code:'i',name:'signpost',width:1,height:1,visualHeight:1.4,approach:{x:10,y:28},

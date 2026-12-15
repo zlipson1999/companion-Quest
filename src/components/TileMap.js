@@ -452,7 +452,7 @@ const Follower = React.memo(function Follower({ player, map, s, grounded, depthE
           bob={false}
           locomotion
           facing={walking ? facing : waiting?.facing || facing}
-          accessibilityLabel={`${companion.creature.name}, ${waiting ? 'resting beside the machine' : 'following you'}`}
+          accessibilityLabel={`${companion.creature.name}, ${player.seat?'sitting beside you':waiting ? 'resting beside the machine' : 'following you'}`}
         />
       </View>
       </LifePose>
@@ -544,7 +544,8 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
     };
   }, [pose, activityActive, activityCycle, exerciseMs, legacyPose]);
 
-  const gesture = living && !pose && !walkFrame ? player.pose : null;
+  const seat=player.seat;
+  const gesture = seat ? 'sit' : living && !pose && !walkFrame ? player.pose : null;
   const exerciseFoot = useExerciseCadence(!reducedMotion && gesture === 'exercise');
 
   const drive = useMemo(() => legacyPose && activityCycle.interpolate({
@@ -614,15 +615,16 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   ))), [map, s, grounded, depthExperiment]);
 
   // The mounted character faces the equipment's visible working direction.
-  const facing = pose ? pose.facing : (player.facing || 'down');
+  const facing = seat?(seat.facing||'down'):pose ? pose.facing : (player.facing || 'down');
   const spriteKey = playerSprite(
     state.playerGender,
     facing,
-    legacyPose ? activityFrame : walkFrame || exerciseFoot
+    seat ? 0 : legacyPose ? activityFrame : walkFrame || exerciseFoot
   );
 
   const costume = useMemo(() => outfitPalette(playerOutfit, playerGender, spriteKey), [playerOutfit, playerGender, spriteKey]);
   const Understory = map.id==='district' ? require('./DistrictArt').default : map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
+  const Edge=map.id==='district'?require('./DistrictArt').DistrictEdge:null;
   const tunnel = map.id === 'tunnel' || !!Understory;
   const TunnelArt = map.guards ? require('./TunnelArt').default : null;
   const Finish = sunkistReview && !depthExperiment && (map.id === 'home' || map.id === 'gym')
@@ -644,7 +646,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
       {outside ? <LaneGround light={light} hour={clock.hour} map={map} s={s} bridge={bridge} weather={clock.weather} period={clock.period} season={clock.season} /> : null}
       {outside && !light ? <Footprints x={player.x} y={player.y} s={s} surface={surface}/> : null}
       {Finish ? <Finish map={map} tileSize={s} layer="floor" /> : null}
-      {Understory ? null : <><IllustratedStructures paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment} porchSeat={Boolean(porch)} />
+      {Understory ? null : <><IllustratedStructures paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment} porchSeat={Boolean(porch&&!map.guards&&townResidents?.some(r=>r.id==='rowan'))} />
       <IllustratedObjects paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment}
         machineMotion={machineMotion} wind={outside && !light} still={light} /></>}
       {Finish ? <Finish map={map} tileSize={s} layer="foreground" /> : null}
@@ -660,7 +662,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
           player reads as the one in front. */}
       <Follower webMotion={webMotion} player={player} map={map} s={s} grounded={grounded} depthExperiment={depthExperiment}
         residents={townResidents} onSpeaking={setBuddySpeaking} enabled={living && !!onTilePress && !playerActivity && !tourTarget} tile={buddyTile}
-        waiting={playerActivity?.companionSpot} />
+        waiting={seat?.buddy || playerActivity?.companionSpot} />
       {bed ? <WakingPlayer bed={bed} spriteKey={spriteKey} outfit={playerOutfit} s={s} depthExperiment={depthExperiment} />
         : exerciseMs ? null : <Animated.View testID={webMotion ? 'sunkist-trainer' : undefined}
         style={{
@@ -675,19 +677,20 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
             : [{ translateX: pos.x }, { translateY: pos.y }],
         }}
       >
-        {grounded && !pose ? <ContactShadow s={s} /> : null}
-        <Animated.View testID={pose ? 'cardio-training-player' : undefined} style={machineStance}>
-          <LifePose s={s} walker pose={gesture}>
+        {grounded && !pose && !seat ? <ContactShadow s={s} /> : null}
+        <Animated.View testID={pose ? 'cardio-training-player' : undefined} style={seat?{left:(seat.center-player.x-.5)*s,top:(seat.foot-player.y-1)*s}:machineStance}>
+          <LifePose s={s} walker={seat?.facing!=='up'} pose={gesture}>
           <WorldSprite
             spriteKey={spriteKey}
             palette={costume}
             outfit={state.playerOutfit}
-            backpack={!pose?.seated}
+            backpack={!pose?.seated&&!seat}
             size={widthForHeight(spriteKey, s * (pose?.height || 1.6))}
           />
           </LifePose>
         </Animated.View>
       </Animated.View>}
+      {Edge?<Edge map={map} s={s} period={clock?.period}/>:null}
       {outside ? <LanternSky light={light} map={map} s={s} weather={clock.weather} period={clock.period}
         festival={state.meta.lane?.festival?.day === clock.dayKey ? state.meta.lane.festival : null} /> : null}
       {highlightTile ? (
@@ -707,7 +710,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
           accessibilityRole="button"
           accessibilityLabel="Choose a place to walk in the world"
           onPress={(event) => {
-            const tile = tileForWorldPress(event, { tileSize: s, cols: map.cols, rows: map.rows, guards: map.guards });
+            const tile = tileForWorldPress(event, { tileSize: s, cols: map.cols, rows: map.rows, guards: map.guards, targets:map.targets });
             if (tile && onBuddyPress && buddyTile.current?.x === tile.x && buddyTile.current?.y === tile.y &&
                 !townResidents?.some((r) => r.x === tile.x && r.y === tile.y) && !'DsGd$X'.includes(map.grid[tile.y]?.[tile.x])) {
               onBuddyPress();

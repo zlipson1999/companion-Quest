@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import {villages,localShift,villageLife} from '../src/data/roadVillages.js';
 import {venues} from '../src/data/districtRooms.js';
-import {isWalkable,interactionAt} from '../src/data/maps.js';
-import {pathToTile} from '../src/state/worldNavigation.js';
+import {DISTRICTS} from '../src/data/districts.js';
+import {LANE_MAP,BRIDGE_MAP,LANE_PLACES} from '../src/data/neighbours.js';
+import {isWalkable,interactionAt,interactionFrom,tileAt} from '../src/data/maps.js';
+import {pathToTile,tileForWorldPress,worldWalkTarget} from '../src/state/worldNavigation.js';
 import {eyelines} from '../src/data/eyelines.js';
 import { readCharacterArt } from './read-character-art.mjs';
 const {illustratedArtFor:fieldArtFor}=readCharacterArt();
@@ -13,7 +15,7 @@ for(const [k,[color,y,r,...eyes]] of Object.entries(eyelines)){
   assert.ok(color.startsWith('#')&&r>0&&y<h&&eyes.every(x=>x>0&&x<w),k);
 }
 for(const [name,list] of Object.entries(venues)){
-  assert.equal(Object.keys(list).length,villages[name]?4:6);
+  assert.equal(Object.keys(list).length,4,name);
   for(const room of Object.values(list)){
     assert.ok(isWalkable(room,5,9)&&isWalkable(room,5,10));
     assert.ok(room.furnishings.some(f=>f.interaction.kind===room.venue));
@@ -25,7 +27,71 @@ for(const [name,list] of Object.entries(venues)){
     }
   }
 }
-console.log('PASS 177 face rigs and station paths in 28 interiors');
+console.log('PASS 177 face rigs and station paths in 24 interiors');
+// Check the artwork and the last step separately. A path that merely gets
+// near a wall must never activate a door at the side of the wall.
+const stepDelta={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function checkLanding(map,start,f){
+  const buddy=f.interaction.seat?.buddy;
+  if(buddy){
+    assert.ok(isWalkable(map,buddy.x,buddy.y),f.name+' needs a safe spot for the companion');
+    assert.ok(buddy.x!==f.approach.x||buddy.y!==f.approach.y,f.name+' must leave room to stand');
+  }
+  const directions=pathToTile(map,start,{x:f.x,y:f.y});
+  const bump=directions.pop();
+  let {x,y}=start;
+  for(const dir of directions){
+    const [dx,dy]=stepDelta[dir];
+    x+=dx;y+=dy;
+    assert.ok(isWalkable(map,x,y));
+  }
+  assert.deepEqual({x,y},f.approach,f.name);
+  const [dx,dy]=stepDelta[bump];
+  assert.equal(interactionFrom(map,x+dx,y+dy,{x,y}),f.interaction);
+  assert.equal(interactionFrom(map,x+dx,y+dy,{x:x+1,y}),null);
+}
+const targetsInArt={
+  alder:[[626,669,'bench'],[230,625,'market'],[656,324,'inn'],[270,298,'gym'],[1075,285,'research'],[1054,660,'beacon']],
+  pinecross:[[584,690,'bench'],[895,345,'lumber'],[1035,340,'mill'],[241,655,'market'],[962,650,'signal'],[226,298,'lodge']]
+};
+for(const [id,map] of Object.entries(DISTRICTS)){
+  assert.deepEqual(Object.keys(venues[id]).sort(),map.furnishings.filter(f=>f.interaction.inside).map(f=>f.name).sort());
+  for(const f of map.furnishings) {
+    checkLanding(map,map.spawn,f);
+    if(f.interaction.seat)assert.ok(!f.interaction.inside&&!f.interaction.screen);
+  }
+  for(const [x,y,kind] of targetsInArt[id]){
+    for(const side of [630,1254,2016]){
+      const hit=tileForWorldPress({nativeEvent:{locationX:x*side/1254,locationY:y*side/1254}},{...map,tileSize:side/map.cols});
+      const target=worldWalkTarget(map,hit);
+      assert.equal(interactionAt(map,target.x,target.y)?.kind,kind,id+' '+x+','+y);
+    }
+  }
+}
+for(const map of [LANE_MAP,BRIDGE_MAP]){
+  const seats=map.furnishings.filter(f=>f.code==='+');
+  assert.equal(seats.length,3);
+  for(const f of seats){
+    assert.ok(LANE_PLACES.some(group=>group.stations.some(s=>s.at.x===f.x&&s.at.y===f.y)));
+    assert.ok(f.interaction.seat&&!f.interaction.screen);
+    checkLanding(map,map.anchors.fromHouse,f);
+    for(let x=f.x;x<f.x+f.width;x++){
+      assert.equal(isWalkable(map,x,f.y),false);
+      assert.deepEqual(worldWalkTarget(map,{x,y:f.y}),{x,y:f.y});
+      assert.equal(interactionAt(map,x,f.y).kind,'bench');
+    }
+  }
+  // Flood only the cobbles, not the grass. Both sides of the lane and every
+  // front step should remain connected even before the pond bridge opens.
+  const queue=[[5,10]],road=new Set(['5,10']);
+  for(const [x,y] of queue)for(const [dx,dy] of Object.values(stepDelta)){
+    const next=[x+dx,y+dy];
+    if(tileAt(map,...next)!=='#'||road.has(next.join()))continue;
+    road.add(next.join());queue.push(next);
+  }
+  for(const {door} of map.buildings)if(door)assert.ok(road.has([door.x,door.y+1].join()),JSON.stringify(door));
+}
+console.log('PASS five outdoor seats, stall and lumber taps, door approaches, and paved routes from home');
 import {scripts} from '../src/data/moveScripts.js';
 import {choreography,motionPath,leaders,duelStats} from '../src/data/duels.js';
 import {chapters} from '../src/data/chorus.js';

@@ -8,7 +8,7 @@ import {WorldScreen,FieldCard,TrailAction,PixelButton,CompanionStatus} from '../
 import {useGame,useCompanion} from '../state';
 import {useNav} from './navContext';
 import {recallSpot,rememberSpot} from './placeMemory';
-import {isWalkable,interactionAt} from '../data/maps';
+import {isWalkable,interactionFrom} from '../data/maps';
 import {whereabouts} from '../data/travel';
 import {DISTRICTS,localToken,signalKeys,wares,waterfrontBattle} from '../data/districts';
 import {worldClock} from '../state/livingClock';
@@ -38,10 +38,10 @@ export default function DistrictScreen(){
     const walk=isWalkable(map,x,y);
     me.current={x:walk?x:p.x,y:walk?y:p.y,facing:dir};place(me.current);if(!room)rememberSpot(id,me.current);
     if(walk)return true;
-    const d=interactionAt(map,x,y);
+    const d=interactionFrom(map,x,y,p);
     if(!d)return false;
     busy.current=true;
-    if(!room && venues[id][d.kind]){switchMap(venues[id][d.kind]);return false;}
+    if(!room && venues[id]?.[d.kind]){switchMap(venues[id][d.kind]);return false;}
     playSfx('confirm');
     if(d.kind==='exit'){navigate(port?'caverns':'station');return false;}
     if(d.kind==='taxi'){navigate('taxi');return false;}
@@ -66,7 +66,7 @@ export default function DistrictScreen(){
     face(false);
   };
   const instructions={
-    memo:door?.words,
+    memo:door?.words,lumber:door?.words,
     hall:local?.objective,
     craft:worked?local?.done:local?.task,
     gym:'I race the tide from here to the lighthouse. Pick a training session or meet my team.',
@@ -100,8 +100,8 @@ export default function DistrictScreen(){
       menu={room?[{label:'Back outside',value:'street',sublabel:town.name},{label:'Bag',value:'bag'}]:[{label:'Town stops',value:'station',sublabel:'Trails and roads'},{label:'The Missing Chorus',value:'story'},{label:'Lane Taxi',value:'taxi'}]}
       onSelect={item=>item.value==='street'?switchMap(null):navigate(item.value)}/>
     {door && <Modal visible transparent animationType="fade" onRequestClose={close}>
-      <View style={{flex:1,backgroundColor:'#11202ac2',justifyContent:'center',alignItems:'center',padding:16}}>
-        <ScrollView style={{width:'100%',maxWidth:530,maxHeight:'95%',flexGrow:0}}>
+      <View style={{flex:1,backgroundColor:room?'#11202ac2':'#11202a2a',justifyContent:room?'center':'flex-end',alignItems:'center',padding:16}}>
+        <ScrollView style={{width:'100%',maxWidth:530,maxHeight:room?'95%':'46%',flexGrow:0}}>
           <FieldCard title={door.label+(door.name?' · '+door.name:'')} caption={instructions[kind]}>
             <View style={{gap:9}}>
               {!!text && <FieldCard tone="paper" pad={10} caption={text}/>}
@@ -139,7 +139,7 @@ export default function DistrictScreen(){
               {(kind==='lodge' && book.tracked!==day || slots&&!ready&&(port?book.lens:book.gear)) && [...new Set(rhythm)].map(note=>option(note,()=>sequence(note)))}
               {kind==='lodge' && book.tracked===day && <FieldCard tone="paper" caption="You tracked the forest visitor today. Come back tomorrow."/>}
               {slots && ready && option('Answer the call',()=>face(true),!companion)}
-              <PixelButton label={room?"Back to the room":"Back to the street"} tone="gold" onPress={close}/>
+              <PixelButton label={room?'Back to the room':kind==='market'?'Leave the stall':'Keep walking'} tone="gold" onPress={close}/>
             </View>
           </FieldCard>
         </ScrollView>
