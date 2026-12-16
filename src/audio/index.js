@@ -1,6 +1,7 @@
 export {
   initAudio,
   playSfx,
+  pressWithSound,
   playBgm,
   stopBgm,
   setMuted,

@@ -84,7 +84,17 @@ export function isBgmMuted() {
   return bgmMuted;
 }
 
+// Prefer an item's own sound to the generic button if both fire on one tap.
+let cueSerial = 0;
+export function pressWithSound(sound, press, event) {
+  const before = cueSerial;
+  const result = press?.(event);
+  if (sound && before === cueSerial) playSfx(sound);
+  return result;
+}
+
 export async function playSfx(name) {
+  cueSerial++;
   if (muted || !ready) return;
   const sound = sfx[name];
   if (!sound) return;

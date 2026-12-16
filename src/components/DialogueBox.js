@@ -8,6 +8,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
+import useReducedMotion from '../state/useReducedMotion';
 import FieldCard from './FieldCard';
 import PixelText from './PixelText';
 import { tokens, scale } from '../theme';
@@ -24,7 +25,8 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
   const safeLines = lines && lines.length ? lines : [{ speaker: '', text: '' }];
   const line = safeLines[Math.min(li, safeLines.length - 1)];
   const full = line.text || '';
-  const typing = shown < full.length;
+  const reduce = useReducedMotion();
+  const typing = !reduce && shown < full.length;
 
   useEffect(() => {
     completedRef.current = false;
@@ -35,6 +37,7 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
   useEffect(() => {
     setShown(0);
     const text = safeLines[Math.min(li, safeLines.length - 1)].text || '';
+    if (reduce || !text) { setShown(text.length); return; }
     let i = 0;
     intervalRef.current = setInterval(() => {
       i += 1;
@@ -50,7 +53,7 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [li, lines]);
+  }, [li, lines, reduce]);
 
   const handlePress = () => {
     if (completedRef.current) return;
@@ -85,12 +88,12 @@ export default function DialogueBox({ lines, onComplete, speed = 30, style }) {
       <FieldCard tone="paper" accent={tokens.selectionEdge} title={speaker || undefined} pad={compact ? 12 : 16}>
         <View style={{ minHeight: compact ? 44 : 88 }}>
           <PixelText size="body" color={tokens.textOnPaper} style={{ lineHeight: 22 }}>
-            {full.slice(0, shown)}
+            {reduce ? full : full.slice(0, shown)}
           </PixelText>
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginTop: compact ? 8 : 14, paddingTop: compact ? 8 : 12, borderTopWidth: 1, borderColor: tokens.sheetEdge }}>
           <PixelText size="tiny" color={tokens.textOnPaperDim} style={{ flex: 1 }}>
-            {safeLines.length > 1 ? `${li + 1} of ${safeLines.length}` : 'Tap this card'}
+            {safeLines.length > 1 ? `${li + 1} of ${safeLines.length}` : 'Tap to advance'}
           </PixelText>
           <View style={{ minHeight: 44, paddingHorizontal: 16, justifyContent: 'center', borderRadius: scale.radius.small, borderWidth: 2, borderBottomWidth: 3, borderColor: tokens.accentDeep, backgroundColor: tokens.accent }}>
             <PixelText size="small" color={tokens.textOnPaper} style={{ fontWeight: '700' }}>{action}</PixelText>

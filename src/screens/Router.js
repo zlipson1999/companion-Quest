@@ -3,7 +3,8 @@
 // screen. Picks the initial screen once the save has hydrated.
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { View } from 'react-native';
+import { Animated, View, Platform } from 'react-native';
+import useReducedMotion from '../state/useReducedMotion';
 import { EAST } from '../data/eastLane';
 import { NavContext, PLACE_LABELS } from './navContext';
 import { useGame } from '../state';
@@ -69,6 +70,23 @@ import BoardScreen from './BoardScreen';
 import OptionsScreen from './OptionsScreen';
 import WorldMapScreen from './WorldMapScreen';
 import LoadingScreen from './LoadingScreen';
+
+// Only paper pages settle into place. Never put a permanently composited
+// animated wrapper around the world, its camera or its navigation controls.
+const pages = new Set(['story','post','legacy','almanac','buddy','party','habits','habit','index',
+  'moveLearner','wardrobe','station','taxi','friends','board','week','options','cookbook','trailCamp']);
+function OpenPage({children}){
+  const still=useReducedMotion();
+  const [amount]=useState(()=>new Animated.Value(still?1:0));
+  useEffect(()=>{
+    if(still){amount.setValue(1);return;}
+    const fx=Animated.timing(amount,{toValue:1,duration:145,useNativeDriver:Platform.OS!=='web',isInteraction:false});
+    fx.start();
+    return ()=>fx.stop();
+  },[amount,still]);
+  return <Animated.View style={{flex:1,opacity:amount.interpolate({inputRange:[0,1],outputRange:[.83,1]}),
+    transform:[{translateY:amount.interpolate({inputRange:[0,1],outputRange:[5,0]})}]}}>{children}</Animated.View>;
+}
 
 function MovePractice() {
   const spar = rowanSparFor(true);
@@ -236,6 +254,7 @@ export default function Router() {
 
   const screenName = reachableScreen(state,route.name);
   const Active = SCREENS[screenName] || TitleScreen;
+  const page = <Active key={screenName} params={screenName===route.name ? route.params || {} : {}} />;
 
   return (
     <NavContext.Provider value={nav}>
@@ -248,7 +267,7 @@ export default function Router() {
           </View>
         ) : null}
         <ScoutedHour.Provider value={chapter ? state.meta.almanac?.hour : null}>
-          <Active key={screenName} params={screenName===route.name ? route.params || {} : {}} />
+          {pages.has(screenName) ? <OpenPage key={screenName}>{page}</OpenPage> : page}
         </ScoutedHour.Provider>
         {state.meta.sunkistChapter ? <GymLessonNotice lesson={state.meta.lastGymLesson} /> : null}
         {pendingBattle ? (

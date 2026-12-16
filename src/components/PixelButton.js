@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import PixelText from './PixelText';
 import InterfaceGlyph from './InterfaceGlyph';
 import { palette, scale, tokens } from '../theme';
-import { playSfx } from '../audio';
+import { pressWithSound } from '../audio';
 import useReducedMotion from '../state/useReducedMotion';
 import TextSurfaceContext from '../theme/TextSurfaceContext';
 
@@ -24,8 +24,7 @@ export default function PixelButton({ label, onPress, tone = 'primary', disabled
     <Pressable accessibilityRole="button" accessibilityState={{ disabled }} accessibilityLabel={label}
       disabled={disabled} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} onPress={() => {
         if (disabled) return;
-        if (sound) playSfx(sound);
-        onPress && onPress();
+        pressWithSound(sound, onPress);
       }} style={({ pressed, hovered }) => [
         { backgroundColor: t.fill, borderColor: focused ? tokens.focus : t.edge, borderWidth: 2,
           borderBottomWidth: 4, borderRadius: scale.radius.small,

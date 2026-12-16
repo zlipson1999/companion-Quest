@@ -16,6 +16,8 @@ export default function PanelFinish({ paper = false, material, texture = true, s
       borderLeftColor: paper ? tokens.sheetHighlight : tokens.line,
       borderRightColor: paper ? tokens.sheetEdge : tokens.lineStrong,
       borderBottomColor: paper ? tokens.sheetEdge : tokens.lineStrong, opacity: paper ? 0.9 : 0.65 }} />
+    {studs && !material && !paper ? <View pointerEvents="none" style={{position:'absolute',left:6,right:6,top:6,bottom:6,
+      borderColor:tokens.frameLight,borderWidth:1,borderStyle:'dashed',opacity:.38}}/> : null}
     {studs ? corners.map((corner, index) => <View key={index} pointerEvents="none" style={{ position: 'absolute', ...corner,
       width: 3, height: 3, backgroundColor: paper ? tokens.accentDeep : tokens.frameLight,
       borderBottomWidth: 1, borderRightWidth: 1, borderColor: tokens.shadow, opacity: 0.8 }} />) : null}

@@ -512,6 +512,10 @@ Maple’s dock sits on the painted pond. A fish breaks the surface, rings spread
 
 The 24 regional rooms now place mats by the equipment, tile below the lens table, and use locally dyed runners and reading rugs. Hall, waiting room and inn seats let you sit with a partner and get back up on the same walkable tile. Check Pip’s nest, Bram’s watch, Alba’s apples and Ori’s chart on their working surfaces. The east lane’s greenhouse, workshop, post and gallery each have their own floor plan details and things to read. Leave the home stairs and original return landings intact. Every guided station must have a free approach and every seated buddy a free floor tile.
 
+### 8 · One set of controls for the field journal
+
+Carry the backpack’s stitching and brass into the shared controls. The book face marks headings, with larger secondary text and a diamond for selected options. A page settles over 145 ms while the world stays responsive. Reduced motion skips both the page slide and dialogue typing. Buttons prefer the item’s own effect over their default click. Verify keyboard focus, touch size, contrast, mute and the narrow portrait menu.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside
