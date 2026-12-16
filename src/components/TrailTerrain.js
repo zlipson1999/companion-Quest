@@ -33,6 +33,7 @@ function TrailLandscapeSection({ section, layout, frame }) {
       x={0} y={0} width={section.width} height={section.height} preserveAspectRatio="none"
       transform={section.mirror ? `translate(${section.width} 0) scale(-1 1)` : undefined}
       mask={section.blendSouth > 0 ? 'url(#' + id + ')' : undefined} style={pixelStyle} />
+    {Platform.OS === 'web' && layout.routeId === 'maple' && section.group === 'forest' && section.id === 'middle-2' ? <PoolSurface/> : null}
   </Svg>;
 }
 
@@ -42,4 +43,34 @@ export const TrailGround = memo(function TrailGround({ layout, frame }) {
     {visibleTrailSections(layout, frame).map((section) =>
       <TrailLandscapeSection key={section.id} section={section} layout={layout} frame={frame} />)}
   </View>;
+});
+
+// These coordinates are on the water surface in the Maple painting. The
+// movement happens entirely inside its SVG, independent of travel frames.
+const poolMotion = `
+@media (prefers-reduced-motion:no-preference) {
+ @keyframes cq-falls {from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+ @keyframes cq-pool {0%,100%{opacity:.15}50%{opacity:.72;transform:translateX(3px)}}
+ @keyframes cq-dace {0%,75%,81%,100%{opacity:0}76%{opacity:.9;transform:translate(0,0) rotate(-24deg)}
+  78%{opacity:.95;transform:translate(9px,-10px) rotate(0deg)}80%{opacity:.8;transform:translate(19px,0) rotate(34deg)}}
+ @keyframes cq-rings {0%,79%,100%{opacity:0;transform:scale(.28)}81%{opacity:.8;transform:scale(.36)}
+  95%{opacity:0;transform:scale(1.12)}}
+ .cq-falls {animation:cq-falls .78s linear infinite}
+ .cq-glint {animation:cq-pool 3.6s ease-in-out infinite}
+ .cq-dace {animation:cq-dace 9s linear infinite;transform-origin:578px 650px}
+ .cq-rings {animation:cq-rings 9s ease-out infinite;transform-origin:597px 650px}
+}`;
+const PoolSurface=memo(function PoolSurface(){
+  return <g pointerEvents="none" aria-hidden="true">
+    <style>{poolMotion}</style>
+    <path className="cq-falls" d="M649 536l-3 14 -3 11M657 536l-5 19M624 571l-5 14 -3 22M638 572l-6 15 -3 21M644 575l-6 30"
+      stroke="#d8ffff" strokeWidth="2" strokeDasharray="5 17" opacity=".59" fill="none"/>
+    <path className="cq-glint" d="M568 620h13m3 2h9m8 3h21m-69 28h12m85-20h12m-60 28h9m-43 15h16M574 635h13"
+      fill="none" stroke="#ddffff" opacity=".2" strokeWidth="1.7"/>
+    <g className="cq-dace" opacity="0"><path fill="#214844" d="M569 646l5 2q8-5 13 2q-4 5-13 1l-5 3z"/>
+      <path fill="#b2e3d8" d="M575 650q6 3 11 0q-5 5-11 0"/></g>
+    <g className="cq-rings" stroke="#c6fdfa" strokeWidth="1.3" fill="none" opacity="0">
+      <ellipse cx="597" cy="650" rx="20" ry="6"/><ellipse cx="597" cy="650" rx="12" ry="3"/>
+    </g>
+  </g>;
 });

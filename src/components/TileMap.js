@@ -474,7 +474,8 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
     npc.smallTalk && !npc.entering && (!best || distance(npc) < distance(best)) ? npc : best, null);
   const living = !!(sunkistReview && state.meta?.sunkistChapter);
   const clock = living && worldClock(state);
-  const outside = living && map.id === 'hub' && !map.regional;
+  const outside = living && map.id === 'hub';
+  const openAir = outside || (living && map.id==='district');
   const reducedMotion = useReducedMotion();
   const light = living && (!!state.settings?.lightTown || reducedMotion);
   const bridge = outside && !!state.meta.lane?.bridge;
@@ -701,7 +702,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
       </Animated.View>}
       {Edge?<Edge map={map} s={s} period={clock?.period}/>:null}
       {outside ? <LanternSky light={light} map={map} s={s} weather={clock.weather} period={clock.period}
-        festival={state.meta.lane?.festival?.day === clock.dayKey ? state.meta.lane.festival : null} /> : null}
+        festival={!map.regional && state.meta.lane?.festival?.day === clock.dayKey ? state.meta.lane.festival : null} /> : null}
       {highlightTile ? (
         <View
           pointerEvents="none"
@@ -735,7 +736,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   return (
     <View style={[{ width: viewport.width, height: viewport.height, overflow: 'hidden' }, style]}>
       {world}
-      {outside ? <WeatherFront light={light} width={viewport.width} height={viewport.height} night={clock.night} season={clock.season} weather={clock.weather}/> : null}
+      {openAir ? <WeatherFront light={light} width={viewport.width} height={viewport.height} night={clock.night} season={clock.season} weather={clock.weather}/> : null}
     </View>
   );
 }

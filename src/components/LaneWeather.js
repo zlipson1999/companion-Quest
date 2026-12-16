@@ -21,6 +21,7 @@ const skies = Platform.OS === 'web' && StyleSheet.create({
     '0%': {opacity:0,transform:'translate(0,50%)'}, '20%':{opacity:.92}, '80%':{opacity:.9},
     '100%':{opacity:0,transform:'translate(18px,calc(50% - 25px))'},
   }},
+  water: {animationKeyframes:{'0%,100%':{opacity:.18,transform:'translateX(-1px)'},'52%':{opacity:.78,transform:'translateX(2px)'}}},
   current: { animationKeyframes:{
     '0%':{opacity:.18,transform:'translateX(0)'}, '50%':{opacity:.7},
     '100%':{opacity:.18,transform:'translateX(5%)'},
@@ -53,22 +54,22 @@ export const WeatherFront = memo(function WeatherFront({ weather, season, night,
   const rain = wet(weather);
   const snow = weather === 'snow';
   const fireflies = !rain && !snow && night && season !== 'winter';
-  const leaves = !rain && !snow && !night && (season === 'spring' || season === 'autumn');
+  const leaves = !rain && !snow && !night && season !== 'winter';
   const visible = rain || snow || (!light && (leaves || fireflies));
   const ms = !visible ? 0 : rain ? (weather === 'storm' ? 660 : 980) : snow ? 5700 : 8400;
   const { phase, reduced } = useLoop(ms);
   if (!visible || reduced || !width || !height) return null;
-  const count = Math.min(light ? 48 : 170, Math.max(14, Math.round(width*height*(light ? .32 : 1)/(rain ? 3600 : snow ? 6100 : 24000))));
+  const count = Math.min(leaves?18:light ? 48 : 120, Math.max(leaves?5:14, Math.round(width*height*(light ? .32 : 1)/(rain ? 3600 : snow ? 6100 : 24000))));
   const drift = rain ? -height*.21 : leaves ? 62 : 18;
   const w = width + Math.abs(drift)*2;
   const h = height;
-  const color = rain ? '#b4e6fe' : snow ? '#fff' : fireflies ? '#f5f693' : season === 'spring' ? '#ffd6dc' : '#f9a146';
+  const color = rain ? '#b4e6fe' : snow ? '#fff' : fireflies ? '#f5f693' : season === 'spring' ? '#ffd6dc' : season==='summer'?'#accc5f':'#f9a146';
   const sheet = series(count, i => {
     const x = ((i*97+11)%191)/191 * w;
     const y = ((i*i*13+i*71+17)%337)/337 * h;
     const opacity = (i%3+1)*(rain ? .13 : .25);
     return rain ? <Path key={i} d={'M'+x+' '+y+'l-2.25 10.5'} stroke={color} opacity={opacity} strokeWidth={1.15} /> :
-      leaves ? <Path key={i} d={'M'+x+' '+y+'h3v2h3v2h-5z'} fill={color} opacity={opacity}/> :
+      leaves ? <Path key={i} d={'M'+x+' '+y+'q5 -2 7 3q-5 2 -7 -3'} fill={color} opacity={opacity}/> :
       <Rect key={i} x={x} y={y} width={i%2+2} height={i%2+2} fill={color} opacity={opacity}/>;
   });
   return <View pointerEvents="none" style={{ ...fill, overflow:'hidden' }}>
@@ -130,7 +131,11 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
   const { phase:current, reduced } = useLoop(3400);
   const w = s*map.cols;
   const h = s*map.rows;
-  const cast = period === 'dawn' ? 1 : period === 'dusk' ? -1 : .42;
+  const cast = period==='night'?.18:Math.max(-1,Math.min(1,(12-(hour??12))/6));
+  const reflections=[];
+  if(map.regional) map.grid.forEach((row,y)=>[...row].forEach((tile,x)=>{
+    if(tile==='~' && (x+3*y)%3===1)reflections.push([x+.28,y+.48]);
+  }));
   const rain = wet(weather);
   return <View pointerEvents="none" style={{ ...fill }}>
     <Svg width={w} height={h} viewBox={'0 0 '+map.cols+' '+map.rows} style={fill}>
@@ -142,8 +147,23 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
         if (rain && puddleAt(tile,x,y)) return <Ellipse key={x+'-'+y} cx={x+.54} cy={y+.72} rx={.43} ry={.118} fill="#78acc8" stroke="#c9e9ea" strokeWidth=".022" opacity=".56"/>;
         return null;
       }))}
-      <Path d="M3.34 16.22l1.9 -.89 .93 .37 .58 .89 -1.53 -.28 -1.3 .35zM2.2 18l.62 .54 .32 1.08 -.28 .22 -.52 -.67z" fill="#173f41" opacity=".19"/>
+      {worldBuildingLayouts(map).map(b=>{
+        const end=b.y+b.height-.19;
+        const lean=cast*b.height*.32;
+        const edge=lean<0?b.x+.6:b.x+b.width-.6;
+        return <Path key={b.name} fill="#1c2924" opacity={rain?.1:.22}
+          d={'M'+edge+' '+(end-1.8)+' l'+lean+' .78 v1.1 l'+(-lean)+' -.08Z'}/>;
+      })}
+      {!map.regional && <Path d="M3.34 16.22l1.9 -.89 .93 .37 .58 .89 -1.53 -.28 -1.3 .35zM2.2 18l.62 .54 .32 1.08 -.28 .22 -.52 -.67z" fill="#173f41" opacity=".19"/>}
     </Svg>
+    {map.regional ? <Motion style={[{position:'absolute',left:0,top:s*20,width:w,height:4*s,opacity:.4},
+      skies ? !light && !reduced && [skies.water,repeat(3700)] :
+      {opacity:current.interpolate({inputRange:[0,.5,1],outputRange:[.22,.7,.22]})}]}>
+      <Svg width={w} height={4*s} viewBox={'0 20 '+map.cols+' 4'}>
+        {reflections.map(([x,y])=><Path key={x+'-'+y} d={'M'+x+' '+y+'h.18l.06 -.05h.21m-.3 .14h.14'}
+          fill="none" stroke={period==='night'?'#f4d38d':'#c2efea'} strokeWidth=".052"/>)}
+      </Svg>
+    </Motion> : <>
     <Motion style={[{ position:'absolute',left:2.6*s,top:15.65*s,width:4.1*s,height:4.3*s,opacity:.18 },
       skies ? !light && !reduced && [skies.current, repeat(3400)] : { opacity:current.interpolate({ inputRange:[0,.5,1], outputRange:[.18,.7,.18] }),
       transform:[{ translateX:current.interpolate({ inputRange:[0,1], outputRange:[0,s*.2] }) }] }]}>
@@ -154,6 +174,7 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
       </Svg>
     </Motion>
     {(hour === 12 || hour === 13) && <Picnic s={s}/>}
+    </>}
     {bridge ? <TimberBridge s={s}/> : null}
   </View>;
 });

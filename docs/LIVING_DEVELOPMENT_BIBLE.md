@@ -504,6 +504,10 @@ Each partner remembers the first care choice on up to seven separate days. Two m
 
 Technique trails reach the target at the damage beat. A small push follows the strike, the target recoils, and counters shift the focus back. Guards shorten the recoil. Gauges remain fixed. Terrain sets spray, grit or leaves. A companion’s form and branch determine its growth orbit, with a family motif, angle, number of shapes and rise. Reduced motion skips the camera and rings. Check the two Resolve changes in the Move Learner practice spar against Shale.
 
+### 6 · Water, weather and light
+
+Maple’s dock sits on the painted pond. A fish breaks the surface, rings spread at the landing and streaks of foam travel down the falls. Regional streets carry their weather into the scene with moving foliage, smoke, leaves, wet reflections and directional shadows. The clock sets the light. Reduced motion holds the scene still. Check the dock at 0.10 mi and a snowy evening in Fenlight.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside
