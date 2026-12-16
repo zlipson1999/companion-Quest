@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V24 ships 145 image files including the two Maple Trail sections and regional discovery atlas. The [art kit](ART_KIT.md) describes the current
+V25 ships 148 image files including the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 

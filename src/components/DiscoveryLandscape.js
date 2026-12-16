@@ -1,18 +1,16 @@
 import React from 'react';
 import { Image, View } from 'react-native';
+import { waysideRow } from '../data/waysides';
 import { TRAIL_MAP_GROUPS } from '../data/trailMapGeometry';
 
 const scenes = require('../../assets/handheld-world/waysides/pools.jpg');
 const column = { tent: 0, fish: 1, market: 2, ruins: 3 };
-const climate = { snow: 1, alpine: 1, 'ice-cavern': 1, arid: 2, volcanic: 2, geothermal: 2,
-  petrified: 2, coast: 3, mangrove: 3, wetland: 3 };
-
 export const hasLandscape=site=>column[site]!=null;
 
 // Stay inside the painted frame at fractional pixel densities.
 export default function DiscoveryLandscape({ route, site, phase = 0, thumbnail = false, children }) {
   if (column[site] == null) return null;
-  const row = climate[TRAIL_MAP_GROUPS[route.id]] || 0;
+  const row = waysideRow(TRAIL_MAP_GROUPS[route.id]);
   const rings = phase === 3 ? [42, 28, 12] : phase === 2 ? [34, 20] : phase === 1 ? [16] : [];
   return <View pointerEvents="none" testID={'landscape-' + site}
     style={{ width: thumbnail ? 64 : '100%', maxWidth: 430, alignSelf: 'center', aspectRatio: 1.56,

@@ -1,7 +1,9 @@
 // The follower has actual road behind the entrance, even when the accepted
 // route starts midway around a bend. Only accepted distance moves the party.
 import { finiteTrailPosition } from './finiteTrail.js';
+import { landmarks } from './waysides.js';
 
+const stops = Object.values(landmarks);
 const FOLLOW_GAP = 47;
 const ENTRANCE_GAP = 80;
 const ENTRANCE_JOIN = 100;
@@ -35,12 +37,14 @@ export function trailFollowingParty(layout, frame) {
   let gap = FOLLOW_GAP + (onEntranceRoad ? (ENTRANCE_GAP - FOLLOW_GAP) * ease : 0);
   // Turn towards the actual dock, firepit, cart and threshold. Ease the
   // contact point forward on the path using distance, never a wall clock.
-  let interest=0;
-  if(layout.routeId==='maple' && layout.group==='forest'){
-    const away=Math.min(...[.058,.108,.208,1.04].map(m=>Math.abs(m-frame.miles)));
-    const u=Math.max(0,1-away/.012);
-    interest=u*u*(3-2*u);
-  }
+  const maple = layout.routeId === 'maple' && layout.group === 'forest';
+  const entry = layout.map.sections.at(-1);
+  const nearby = layout.map.wayside || maple
+    ? stops.find(stop => Math.abs(stop.miles - frame.miles) < .012) : null;
+  const away = nearby ? Math.abs(nearby.miles - frame.miles)
+    : maple ? Math.abs(1.04 - frame.miles) : Infinity;
+  const u = Math.max(0, 1 - away / .012);
+  const interest = u * u * (3 - 2 * u);
   gap-=interest*17;
   const behind = gap - frame.distance;
   const follower = onEntranceRoad && behind > 0 ? entranceContact(entrance, behind)
@@ -48,10 +52,17 @@ export function trailFollowingParty(layout, frame) {
   // Degenerate short views can still end at the native painting's edge. Keep
   // their bounded entrance stance rather than placing feet outside the map.
   const stance = onEntranceRoad ? 0 : Math.max(0, 1 - Math.pow(Math.min(1, frame.distance / FOLLOW_GAP), 3));
+  const companion = { x: follower.x + 29 * stance, y: follower.y };
+  let companionFacing = follower.facing;
+  if (interest > .5) {
+    companionFacing = nearby ? facingNorth({
+      x: entry.mirror ? entry.width - nearby.x : nearby.x,
+      y: entry.top + nearby.y,
+    }, companion) : 'up';
+  }
   return {
-    investigating:interest>.5,
+    investigating: interest > .5,
     player: { x: frame.x - 20 * stance, y: frame.y },
-    companion: { x: follower.x + 29 * stance, y: follower.y },
-    companionFacing: interest>.5?'up':follower.facing,
+    companion, companionFacing,
   };
 }

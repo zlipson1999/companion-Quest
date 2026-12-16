@@ -480,13 +480,38 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V24 The world comes alive**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V25 Trailheads and town stops**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+## V25 · Trailheads and town stops
+
+### What the player sees
+
+Start any of the 26 trails and follow the bends. The same path carries the player, their companion and the four early landmarks. Keep their distances stable for existing saves.
+
+| Distance | Landmark | What to look for |
+| --- | --- | --- |
+| 0.05 mi | Abandoned camp | A canvas shelter, stacked wood and a cold stone fire ring |
+| 0.10 mi | Fishing pool | A small timber dock below the falls. Follow the ripples to fish. |
+| 0.20 mi | Merchant | A covered wagon pulled off the inside bend |
+| 0.30 mi | Fallen tree | A trunk on the shoulder leaves the road clear |
+
+The four trailhead paintings cover forest, mountain snow, dry canyon and coastal mangroves. Each has a matching discovery view. The path may be mirrored. The companion turns toward the local landmark on arrival and rejoins the walking line as the player moves on. The forest sun gate still belongs to Maple. The other ruins appear in their discovery views.
+
+Preserve the original sixteen regional landscapes and keeper clearings beyond the trailheads. Lay out entire bends between the entrance and the clearing. Scale each bend uniformly about the centre line and keep 6,000 world pixels per mile along the traced curve. Do not grant progress from a camera change, a party animation or a screen resize.
+
+On narrow screens, show the full trail name with a compact distance and rep count. Retain accessible names for the camp, bag and journal icons. Inside the Potting Shed, workshop, wagon and League Hall, point to the two services actually in the room. Keep the window box errand at the central workbench. League entry stays on the right even if the player has never collected mint.
+
+### Playthrough checks
+
+Use the [browser walkthrough](../tools/qa/walkthrough.py) against a local export. Follow the first loss into the player's bed, the home tour, Rowan's bench and Garden Cottage. Test the camp repair and catch a fish on Maple. Open each regional building from the street, leave through its door, then try the two local seal matches. Ride from Ringhaven toward Sunkist, change at Alder Reach and cross the caves on foot. The saved eastern stop must survive.
+
+Fight all trail keepers, the seven story leaders, both gym rematches and the four League opponents. Check the finished shield after a reload. The harness creates separate practice checkpoints from the opening save. The reducer supplies distance, exercise credit, rest, puzzle results and prior progression between browser checks. It never touches player accounts. Device sensors, camera, cloud sync and hardware performance still require separate device testing.
 
 ## V24 · The world comes alive
 
 ### 1 · Maple Trail and field discoveries
 
-Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. The campsite portrait and discovery thumbnails use the same artwork. Fish by reading the rings on the water or advance them by hand. Other trails keep their existing walking panoramas. Keep labels in the guide and journal.
+Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. The campsite portrait and discovery thumbnails use the same artwork. Fish by reading the rings on the water or advance them by hand. V25 adds the first four landmarks to the other walking panoramas. Keep labels in the guide and journal.
 
 ### 2 · Walkable streets
 

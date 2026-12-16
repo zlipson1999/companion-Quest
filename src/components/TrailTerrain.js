@@ -33,13 +33,14 @@ function TrailLandscapeSection({ section, layout, frame }) {
       x={0} y={0} width={section.width} height={section.height} preserveAspectRatio="none"
       transform={section.mirror ? `translate(${section.width} 0) scale(-1 1)` : undefined}
       mask={section.blendSouth > 0 ? 'url(#' + id + ')' : undefined} style={pixelStyle} />
-    {Platform.OS === 'web' && routeId === 'maple' && section.group === 'forest' && section.id === 'middle-2' ? <PoolSurface/> : null}
+    {Platform.OS === 'web' && (section.id.startsWith('entry-') || (routeId === 'maple' && section.group === 'forest' && section.id === 'middle-2')) ?
+      <g transform={section.mirror ? 'translate(1024 0) scale(-1 1)' : undefined}><PoolSurface/></g> : null}
     </>;
   },[routeId,id,section]);
   return <Svg testID={'trail-landscape-section-' + section.id}
     width={section.width * layout.scaleX} height={section.height * layout.scaleY}
     viewBox={`0 0 ${section.width} ${section.height}`} pointerEvents="none"
-    style={{ position: 'absolute', left: frame.translateX,
+    style={{ position: 'absolute', left: frame.translateX + (layout.worldWidth - section.width) * layout.scaleX / 2,
       top: (section.top - frame.cameraY) * layout.scaleY }}>
     {painting}
   </Svg>;

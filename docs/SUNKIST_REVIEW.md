@@ -1,5 +1,5 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V24 The world comes alive**
+**December 16, 2026 · V25 Trailheads and town stops**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
 
@@ -8,6 +8,12 @@ This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef10
 From **Trails → The Grove → Maple Trail**, choose **Explore farther**. Watch the named stop beside the walking controls change to **Visit now** when you reach the abandoned camp at 0.05 mi. Use it to enter the camp, then resume the walk to reach the fishing pool at 0.10 mi. Find earlier stops in **Camp → Discoveries**.
 
 Look for the stool by the old firepit, watch for ripples at the dock and follow the trail to the wagon. There are 16 discovery scenes across four climates for camps, fishing, trade and ruins. Your partner may investigate a stop without triggering a battle.
+
+## Check the other trailheads
+
+Use **Town stops** and select a local trail. Compare Needle-Snow Pass in Fenlight, Suncrack Trail in Alder Reach and the coast at Saltglass Strand with Maple Trail. The first four stops are at 0.05, 0.10, 0.20 and 0.30 miles. Watch where your companion looks when you reach each one. Open the stop to compare its surroundings with the walking view. Closing it should put both characters back at the same spot.
+
+On narrow screens, long names can take two lines. Camp, bag and journal still have named controls. In the four east-lane interiors the room directions always describe the left and right stations. Use the centre table to follow the window box errand.
 
 ## League Hall
 

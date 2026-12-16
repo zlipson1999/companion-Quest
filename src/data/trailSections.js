@@ -2,6 +2,7 @@
 // accepted miles into the same small painting. The original destination stays
 // at its authored coordinates so the approach and final battle share a place.
 import { TRAIL_SECTION_GEOMETRY } from './trailSectionGeometry.js';
+import { landmarks, waysideRow, waysideRows } from './waysides.js';
 import { roundedTrailPath } from './trailPath.js';
 
 export const TRAIL_WORLD_PIXELS_PER_MILE = 6000;
@@ -22,6 +23,38 @@ function centerAt(points, y) {
   return points[points.length - 1][0];
 }
 
+// The wayside bend contains the entire camp, dock, cart and log. Its
+// southern bank is slightly lower than the original forest road.
+const bank = {640:6,680:12,720:20,760:23,800:24,840:24,880:21,920:16,960:10,1000:5};
+const bend = roundedTrailPath(TRAIL_SECTION_GEOMETRY.forest.points.map(([x,y]) =>
+  ({ x, y: y + (bank[y] || 0) }))).points.map(({x,y}) => [x,y]);
+
+// Measure down from the centre of the 64 px overlap, stopping at the
+// camp contact on the painted bank, then allow 0.05 mi for the walk in.
+function approachLength() {
+  const campY = 847;
+  const road = bend.filter(([, y]) => y < campY).reverse();
+  road.push([centerAt(bend, campY), campY]);
+  let length = landmarks.tent.miles * TRAIL_WORLD_PIXELS_PER_MILE - TRAIL_SECTION_OVERLAP / 2;
+  for (let i = 1; i < road.length; i++) {
+    length += Math.hypot(road[i][0] - road[i - 1][0], road[i][1] - road[i - 1][1]);
+  }
+  return length;
+}
+const BEND_APPROACH = approachLength();
+
+// The last straight 32 px at each end join under the overlap. Reserve the
+// first regional plane next to the clearing, then fit whole bends between
+// that plane and the trailhead. Zoom evenly in both axes around the road.
+// Distance is still measured along the actual curve, including the joins.
+function fitBends(remaining, nativeLength) {
+  const arc = remaining - BEND_APPROACH;
+  const count = Math.floor(arc / (nativeLength - TRAIL_SECTION_OVERLAP) + 1e-9);
+  if (count < 1) return null;
+  const scale = (arc / count + TRAIL_SECTION_OVERLAP) / nativeLength;
+  return scale > 1.25 ? null : { count, scale };
+}
+
 export function extendTrailMap(original, trailMiles, routeId) {
   original = { ...original, ...roundedTrailPath(original.points) };
   const desiredLength = Math.max(original.length, trailMiles * TRAIL_WORLD_PIXELS_PER_MILE);
@@ -34,10 +67,10 @@ export function extendTrailMap(original, trailMiles, routeId) {
   };
 
   const native = TRAIL_SECTION_GEOMETRY[original.group] || TRAIL_SECTION_GEOMETRY.forest;
-  const source = { ...native, points: roundedTrailPath(native.points.map(([x, y]) => ({ x, y }))).points.map(({ x, y }) => [x, y]) };
-  const sourceScale = original.width / source.width;
-  const height = source.height * sourceScale;
-  const stride = height - TRAIL_SECTION_OVERLAP;
+  const curve = roundedTrailPath(native.points.map(([x, y]) => ({ x, y })));
+  const source = curve.points.map(({ x, y }) => [x, y]);
+  const row = waysideRows[waysideRow(original.group)];
+  let fit;
   // Build outward from the fixed clearing. Keep a short real road behind the
   // playable start so the follower can enter in line even on a broad bend.
   const terrainLength = desiredLength + ENTRANCE_TAIL;
@@ -45,27 +78,31 @@ export function extendTrailMap(original, trailMiles, routeId) {
   let walked = original.length;
   let complete = false;
   for (let index = 0; !complete; index += 1) {
-    const top = original.height - TRAIL_SECTION_OVERLAP + index * stride;
-    const mirror = original.mirror !== (index % 2 === 1);
-    const plane = { id: 'middle-' + index, kind: 'middle', group: original.group,
-      top, width: original.width, height, mirror, blendSouth: 0 };
-    sections[sections.length - 1].blendSouth = TRAIL_SECTION_OVERLAP;
+    // Preserve the original short Maple walk and its northern sun gate.
+    if (index === 1 && trailMiles >= 2 && routeId !== 'maple') {
+      fit = fitBends(desiredLength - walked, curve.length);
+    }
+    const entry = !!fit && index === fit.count + 1;
+    const maple = routeId === 'maple' && original.group === 'forest' && index === 2;
+    const sourceScale = fit && !entry ? fit.scale : 1;
+    const width = native.width * sourceScale, height = native.height * sourceScale;
+    const previousPlane = sections[sections.length - 1];
+    const top = previousPlane.top + previousPlane.height - TRAIL_SECTION_OVERLAP;
+    const mirror = entry ? original.mirror : original.mirror !== (index % 2 === 1);
+    const plane = { id: entry ? 'entry-' + row : 'middle-' + index,
+      kind: 'middle', group: original.group, top, width, height, mirror, blendSouth: 0 };
+    previousPlane.blendSouth = TRAIL_SECTION_OVERLAP;
     sections.push(plane);
     const northY = northToSouth[northToSouth.length - 1].y;
     const southY = top + height - TRAIL_SECTION_OVERLAP / 2;
     const pointAt = ([x, y]) => ({
-      x: mirror ? original.width - x * sourceScale : x * sourceScale,
+      x: original.width / 2 + (mirror ? native.width / 2 - x : x - native.width / 2) * sourceScale,
       y: top + y * sourceScale,
     });
-    // The new bank bends south below the tent. Retrace the actual path under
-    // the party before measuring its arc, including the follower's approach.
-    const trace = routeId === 'maple' && original.group === 'forest' && index === 2
-      ? roundedTrailPath(native.points.map(([x,y]) => ({
-          x, y: y + ({640:6,680:12,720:20,760:23,800:24,840:24,880:21,920:16,960:10,1000:5}[y] || 0)
-        }))).points.map(({x,y})=>[x,y]) : source.points;
+    const trace = entry || maple ? bend : source;
     const candidates = trace.slice().reverse().map(pointAt)
       .filter(({ y }) => y > northY && y < southY);
-    candidates.push(pointAt([centerAt(source.points, (southY - top) / sourceScale), (southY - top) / sourceScale]));
+    candidates.push(pointAt([centerAt(trace, (southY - top) / sourceScale), (southY - top) / sourceScale]));
     for (const point of candidates) {
       const previous = northToSouth[northToSouth.length - 1];
       const length = distance(previous, point);
@@ -96,7 +133,7 @@ export function extendTrailMap(original, trailMiles, routeId) {
   const distances = [0];
   for (let i = 1; i < points.length; i += 1) distances.push(distances[i - 1] + distance(points[i - 1], points[i]));
   const last = sections[sections.length - 1];
-  return { ...original, points, distances, sections, entrancePoints, start: points[0],
+  return { ...original, points, distances, sections, entrancePoints, wayside: !!fit, start: points[0],
     length: distances[distances.length - 1],
     height: Math.min(last.top + last.height, Math.max(original.height, points[0].y + START_MARGIN)),
   };

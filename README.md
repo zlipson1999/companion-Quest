@@ -4,9 +4,9 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V24 The world comes alive** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V25 Trailheads and town stops** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
 
-For the new trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
+For the new trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi. All 26 routes now have a painted trailhead, with a wagon at 0.20 mi and a fallen tree at 0.30 mi. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
 
 Explore all seven towns on foot. Try the [Fenlight sanctuary](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) or [Coppervale clock works](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale). The six towns beyond the lane have 24 interiors. Sit under the shelter in Alder Reach or Pinecross and shop at the open-air stalls. In Sunkist, try the porch, pond and garden benches and follow the paved paths east. Help a local at each stop, search the trails for 52 hidden puzzle rooms, and try the new expressions in the companion gallery. See the [development bible](docs/LIVING_DEVELOPMENT_BIBLE.md#v23--beyond-the-pass) for the full tour.
 
@@ -36,7 +36,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 145 images the app
+The [image inventory](tools/current-art.json) lists the 148 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.
@@ -164,6 +164,19 @@ complete-room framing, the runtime art import graph, saves, activity accounting,
 progression, practice isolation, navigation, and backend auth/friends behavior.
 It does not replace rendered UI inspection or testing with real motion, GPS,
 camera, and account providers.
+
+### Play through an isolated local build
+
+The optional Chromium run starts a fresh Sunkist journey. It uses the real interface for the opening, rooms, battles, return trip and save reload. It simulates workouts and builds practice checkpoints between those sections. The local server listens only on loopback. The script prints a temporary folder for screenshots and practice saves.
+
+```bash
+python3 -m pip install playwright
+python3 -m playwright install chromium
+CQ_WEB_BASE_URL="" npx expo export --platform web --output-dir /tmp/cq-web
+python3 tools/qa/walkthrough.py /tmp/cq-web
+```
+
+Run just the opening with `--suite opening`. Reuse its printed folder with `--fixtures /path/to/practice --suite routes`. Other suites include `rooms`, `seals`, `story`, `home` and `league`. The route run checks 320, 390 and 1366 pixel widths. Set `CQ_CHROMIUM` to use a local Chromium executable.
 
 Focused current-art gates, also included in `npm test`:
 

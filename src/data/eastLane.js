@@ -66,7 +66,10 @@ places.forEach(([name,label,y,detail,sprite,verb,words,screen,service],index) =>
     {label:service,detail:'Right wall',at:{x:8,y:5},approach:{x:7,y:5}},
   ]}];
   const planted=index===3?{...room,furnishings:furnishings.map(p=>p.interaction?.errand===3?{...p,display:'windowBox'}:p)}:room;
-  EAST[name]={index,room,label,approach,detail,guide,planted};
+  // The workbench holds the optional planter errand. The wall stations
+  // always offer their own services, even before the first sprig of mint.
+  const objective = counter.verb + ' on the left · ' + service + ' on the right';
+  EAST[name]={index,room,label,approach,detail,guide,planted,objective};
 });
 export function eastRow(row,y) {
   const line=[...row,...'...........T'];

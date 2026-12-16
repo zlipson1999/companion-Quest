@@ -9,12 +9,13 @@ import { WILD_COMPANIONS } from '../data/wild';
 import { eligibleCompanions, encounterContext } from './companionLife';
 import { levelFromXp, maxHpFor } from './leveling';
 import { worldClock } from './livingClock';
+import { landmarks } from '../data/waysides';
 
 const waypoints = [
-  ['tent', 'Abandoned camp', 'A stitched pack hangs under a sagging canvas roof.', 0.05],
-  ['fish', 'Fishing pool', 'Watch for two ripples off the end of the dock.', 0.10],
-  ['market', 'Traveling merchant', 'Piper brings Knots in wet weather and charms after dark.', 0.20],
-  ['tree', 'Fallen tree', 'A white trail mark peeks through the broken branches.', 0.30],
+  ['tent', 'Abandoned camp', 'A stitched pack hangs under a sagging canvas roof.', landmarks.tent.miles],
+  ['fish', 'Fishing pool', 'Watch for two ripples off the end of the dock.', landmarks.fish.miles],
+  ['market', 'Traveling merchant', 'Piper brings Knots in wet weather and charms after dark.', landmarks.market.miles],
+  ['tree', 'Fallen tree', 'A white trail mark peeks through the broken branches.', landmarks.tree.miles],
   ['cave', 'Whispering cave', 'Two tunnels return your footsteps. The third carries the sound of water.', 0.39],
   ['trainer', 'Wandering trainer', 'A visitor has stopped to practice just off the path.', 0.48],
   ['pass', 'Secret shortcut', 'An old blaze on a stump points to a concealed wildlife hide.', 0.57],

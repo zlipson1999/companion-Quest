@@ -76,6 +76,7 @@ export default function RouteScreen({ params = {} }) {
   }, [measureScene, landscape, wide]);
   const [frameHeight, setFrameHeight] = useState(height);
   const [headerHeight, setHeaderHeight] = useState(0);
+  const narrowHeader = !landscape && width < 510;
   const pacing = pacingForGoal(state.goalId);
   const { route, progress } = trailOf(state.trails);
   const keeper = useMemo(() => {
@@ -537,18 +538,22 @@ export default function RouteScreen({ params = {} }) {
             {!landscape ? <PixelText size="tiny" color={tokens.accent} style={{ fontSize: 10, letterSpacing: 1.8, fontWeight: '700' }}>
               {route.region.toUpperCase()}
             </PixelText> : null}
-            <PixelText size="heading" color={tokens.textOnDark} numberOfLines={1} style={{ marginTop: landscape ? 0 : 2, fontSize: landscape ? 20 : wide ? 27 : 23 }}>
+            <PixelText size="heading" color={tokens.textOnDark} numberOfLines={landscape ? 1 : 2}
+              style={{ marginTop: landscape ? 0 : 2, fontSize: landscape ? 20 : wide ? 27 : narrowHeader && route.name.length > 13 ? 19 : 23,
+                ...(narrowHeader ? { lineHeight: 24 } : {}) }}>
               {route.name}
             </PixelText>
             {!landscape ? <PixelText size="tiny" color={tokens.textOnDarkDim} style={{ marginTop: 3 }}>
-              {formatMiles(progress.miles)} / {route.miles} mi · {progress.reps} / {route.reps} challenge reps
+              {narrowHeader
+                ? `${formatMiles(progress.miles)}/${route.miles} mi · ${progress.reps}/${route.reps} reps`
+                : `${formatMiles(progress.miles)} / ${route.miles} mi · ${progress.reps} / ${route.reps} challenge reps`}
             </PixelText> : null}
           </View>
           {wide && !landscape ? <View style={{ flexDirection: 'row', alignItems: 'center', gap: 7, marginRight: 10 }}>
             <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: trailMoving ? tokens.growth : tokens.disabledInk }} />
             <PixelText size="small" color={tokens.textOnDarkDim}>{trailMoving ? 'Walking together' : dist.running ? 'GPS connected' : 'At your own pace'}</PixelText>
           </View> : null}
-          {exploring ? <HudButton label="Trail camp" icon="compass" caption={width >= 340 ? 'Camp' : undefined}
+          {exploring ? <HudButton label="Trail camp" icon="compass" caption={width >= 420 || (width >= 340 && route.name.length <= 13) ? 'Camp' : undefined}
             disabled={endingSession || busyRef.current} onPress={() => makeCamp()} /> : null}
           <HudButton label="Open backpack" icon="bag" caption={wide ? 'Bag' : undefined}
             disabled={endingSession || busyRef.current}

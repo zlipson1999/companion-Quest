@@ -20,6 +20,7 @@ export const TRAIL_SECTION_ART = Object.freeze({
 });
 
 export function trailSectionArtFor(group, routeId, sectionId) {
+  if (entrances[sectionId]) return entrances[sectionId];
   if (routeId === 'maple' && group === 'forest') {
     if (sectionId === 'middle-2') return mapleBend;
     if (sectionId === 'middle-0') return mapleArch;
@@ -30,3 +31,10 @@ export function trailSectionArtFor(group, routeId, sectionId) {
 // These are entire terrain paintings with a matching path, never a floating prop.
 const mapleBend = {source: require('../../assets/handheld-world/waysides/maple.jpg'),width:1024,height:1536};
 const mapleArch = {source: require('../../assets/handheld-world/waysides/ruins.jpg'),width:1024,height:1536};
+
+const entrances = {
+  'entry-forest': mapleBend,
+  'entry-snow': {source: require('../../assets/handheld-world/waysides/snow.jpg'),width:1024,height:1536},
+  'entry-arid': {source: require('../../assets/handheld-world/waysides/arid.jpg'),width:1024,height:1536},
+  'entry-coast': {source: require('../../assets/handheld-world/waysides/coast.jpg'),width:1024,height:1536},
+};

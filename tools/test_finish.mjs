@@ -213,7 +213,8 @@ for(const [id,map] of Object.entries(villages)){
 }
 console.log('PASS four regional streets, daily tasks, service doors and exits');
 
-import {readFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {getCreature,familyChain} from '../src/data/creatures.js';
 const exchange=JSON.parse(readFileSync(new URL('../server/tradeSpecies.json',import.meta.url),'utf8'));
 assert.deepEqual(exchange,Object.fromEntries(WILD_COMPANION_IDS.flatMap(id=>familyChain(id).map(k=>[k,[id,getCreature(k).baseHp]]))));
@@ -232,6 +233,18 @@ import {getRoute,wardenBattle,isTrailUnlocked,trailReady} from '../src/data/rout
 import {crossing,whereabouts,localTrail,reachableScreen} from '../src/data/travel.js';
 import {chorus} from '../src/data/chorus.js';
 let journey=hydrateSave(episodeState(FRESH,createPracticeSave(FRESH,FRESH.meta.lastPlayedDate),'gym'));
+// The optional browser run branches off a real first morning. It uses
+// fresh, isolated browser contexts. Nothing is exported by default.
+const fixtures=process.env.CQ_PRACTICE_FIXTURES;
+function sample(name,data=journey) {
+  if(fixtures)writeFileSync(join(fixtures,name+'.json'),JSON.stringify(data),{flag:'wx'});
+}
+const manifest=towns.map(t=>({
+  id:t.id, tier:t.tier, name:t.name,
+  rooms:Object.values(venues[t.id] || {}).map(r=>r.label),
+  routes:t.trails.map(id=>({id,name:getRoute(id).name})),
+}));
+let activeChapter='gym';
 let checkpoints=0;
 function doAction(type,payload){
   const next=dispatch(journey,{type,payload});
@@ -239,7 +252,7 @@ function doAction(type,payload){
   journey=hydrateSave(JSON.parse(JSON.stringify(next)));
   checkpoints++;
   assert.equal(journey.meta.practice,true);
-  assert.equal(journey.meta.sunkistChapter,'gym');
+  assert.equal(journey.meta.sunkistChapter,activeChapter);
 }
 assert.equal(resumeChapter(journey),'gym');
 assert.equal(completedTrails(journey),0);
@@ -268,6 +281,16 @@ assert.equal(SUNKIST_TOUR[0].actors[1].id,spar.targetId);
 assert.ok(SUNKIST_TOUR.some(f=>f.label==='Garden Cottage'));
 assert.equal(SUNKIST_TOUR.at(-1).actors.length,0);
 doAction('MARK_META',{townTourDone:true,rowanStartedAt:Date.now()});
+if(fixtures) {
+  const outside=hydrateSave(JSON.parse(readFileSync(join(fixtures,'outside.json'),'utf8')));
+  assert.ok(outside.meta.practice && outside.meta.townTourDone && outside.meta.homeTourDone);
+  assert.equal(outside.meta.sunkistChapter,'start');
+  assert.equal(outside.stats.battlesLost,1);
+  assert.equal(completedTrails(outside),0);
+  assert.equal(resumeChapter(outside),'hub');
+  activeChapter='start';
+  journey=outside;
+}
 doAction('LEARN_GYM_MOVES',{gymIds:['squat','pushup']});
 assert.ok(journey.party[0].gymMoves.includes('gym-squat'));
 doAction('CLAIM_STARTER_PACK');
@@ -281,6 +304,7 @@ function beatRowan(stage){
   const bout=rowanRematch(journey);
   assert.equal(bout.rowanStage,stage);
   assert.equal(bout.lineup.length,stage==='mid'?1:3);
+  sample('rematch-'+stage);
   win(bout);
   doAction('COMBAT_ROWAN',{stage});
   doAction('LANE_ROWAN_RESULT',{stage,result:'win'});
@@ -300,6 +324,7 @@ for(const town of towns){
   else if(town.tier)travel('ROAD',id);
   assert.equal(whereabouts(journey).town.id,id);
   assert.equal(reachableScreen(journey,'district'),town.tier?'district':'hub');
+  sample('town-'+id);
   doAction('ERRAND_START',{id});
   const story=chapters[town.tier];
   doAction('STORY_READ',{id:story.id});
@@ -314,6 +339,7 @@ for(const town of towns){
     assert.ok(localTrail(journey,routeId),routeId);
     if(journey.trails.activeId!==routeId)doAction('SET_TRAIL',{routeId});
     assert.ok(isTrailUnlocked(routeId,journey.trails));
+    sample('start-'+routeId);
     doAction('ADD_DISTANCE',{routeId,miles:r.miles,activity:'walk'});
     doAction('LOG_EXERCISE',{routeId,id:'squat',kind:'reps',target:r.reps});
     assert.ok(trailReady(r,journey.trails.progress[routeId]));
@@ -324,6 +350,8 @@ for(const town of towns){
       const p=underPlan(routeId,type);
       visit(type+'Deep',[[2,2],[...p.notes].reverse(),[0,2],[2,1,0]][p.kind]);
     }
+    if(fixtures)doAction('HEAL_FULL');
+    sample('challenge-'+routeId);
     win(wardenBattle(r));
     assert.ok(journey.trails.progress[routeId].pin);
     const pins=completedTrails(journey);
@@ -338,12 +366,16 @@ for(const town of towns){
   }
   if(id==='ringhaven')doAction('STORY_REPLY',{id:story.id,notes:'LSS'});
   assert.ok(chorus(journey).ready,id);
+  sample('story-'+id);
   doAction('STORY_WIN',{id:story.id,foe:story.leader.id});
   if(id!=='ringhaven')doAction('ERRAND_END',{id,answer:town.tier%2});
 }
 doAction('TRAVEL_SAVE');
+sample('return');
 travel('TAXI','sunkist');assert.equal(whereabouts(journey).town.id,'alder');
 cross(true);doAction('STORY_HOME');
+sample('league');
+sample('manifest',manifest);
 doAction('TRAVEL_TAXI',{resume:true});
 assert.equal(whereabouts(journey).town.id,'sunkist');
 cross(false);doAction('TRAVEL_TAXI',{resume:true});

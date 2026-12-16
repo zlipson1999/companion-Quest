@@ -223,7 +223,7 @@ for (const fixture of fixtures) for (const [width, height] of [[390,600], [844,2
     }
     for (const section of sections.visibleTrailSections(layout, rendered)) {
       const node = nodes.find(({ props }) => props.testID === 'trail-landscape-section-' + section.id);
-      close(node.props.style.left, rendered.translateX, 'Every terrain section shares the horizontal camera');
+      close(node.props.style.left + node.props.width / 2, rendered.translateX + layout.worldWidth * layout.scaleX / 2, 'Every terrain section shares the horizontal camera');
       close(node.props.style.top, (section.top - rendered.cameraY) * layout.scaleY, 'Terrain section registration stays exact');
       close(node.props.width, section.width * layout.scaleX, 'Image width is unchanged');
       close(node.props.height, section.height * layout.scaleY, 'Image height is unchanged');

@@ -218,7 +218,7 @@ function inspectGroundSections(ground, layout, frame) {
     assert.equal(drawn.props.viewBox, `0 0 ${section.width} ${section.height}`);
     assert.equal(image.props.testID, 'trail-connected-landscape');
     assert.equal(image.props.href, art.source, `${section.group}: each section uses its actual regional terrain painting`);
-    close(style.left, frame.translateX, 'Landscape follows the horizontal world camera');
+    close(style.left + drawn.props.width / 2, frame.translateX + layout.worldWidth * layout.scaleX / 2, 'Landscape follows the horizontal world camera');
     close(style.top, (section.top - frame.cameraY) * layout.scaleY, 'Landscape follows the vertical world camera');
     close(drawn.props.width / section.width, layout.scaleX, 'Art and feet share their horizontal scale');
     close(drawn.props.height / section.height, layout.scaleY, 'Art and feet share their vertical scale');
@@ -746,3 +746,31 @@ console.log('ok   reduced motion stops gait and animation while preserving accep
 assert.match(sectionArt.trailSectionArtFor('forest','maple','middle-2').source,/waysides\/maple.jpg$/);
 assert.match(sectionArt.trailSectionArtFor('forest','maple','middle-0').source,/waysides\/ruins.jpg$/);
 assert.match(sectionArt.trailSectionArtFor('forest','rill','middle-2').source,/forest.png$/);
+
+// These are walking contacts in the original paintings, not overlay anchors.
+// A revised middle section must never move one of these four landmarks.
+const contacts = [[.05,369,847],[.10,656,761],[.20,495,449],[.30,512,116]];
+const styles = new Set();
+for (const {id:routeId,miles:trailMiles} of ROUTES) {
+  const l = finite.finiteTrailLayout({width:390,height:580,routeId,trailMiles});
+  const entrance = l.map.sections.at(-1);
+  const art = sectionArt.trailSectionArtFor(l.group,routeId,entrance.id);
+  assert.match(art.source,/waysides\/(maple|coast|arid|snow)\.jpg$/);
+  styles.add(art.source);
+  assert.equal(l.map.sections.filter(s => s.id.startsWith('entry-')).length, routeId==='maple'?0:1);
+  assert.ok(Math.abs(l.worldLength - trailMiles * 6000) < 1e-6);
+  for (const [miles,x,y] of contacts) {
+    const frame = finite.finiteTrailFrame(l,miles);
+    assert.ok(Math.abs((entrance.mirror ? l.worldWidth - frame.x : frame.x) - x) < 2, routeId+' x '+miles);
+    assert.ok(Math.abs(frame.y - entrance.top - y) < 2, routeId+' y '+miles);
+    assert.ok(sections.visibleTrailSections(l,frame).includes(entrance));
+    const follower = party.trailFollowingParty(l,frame);
+    assert.ok(follower.investigating);
+    if(miles===.30)assert.equal(follower.companionFacing,entrance.mirror?'left':'right');
+    assert.ok(!party.trailFollowingParty(l,finite.finiteTrailFrame(l,miles+.015)).investigating);
+  }
+  assert.ok(l.map.points.every(p=>p.x > 40 && p.x < l.worldWidth-40));
+  assert.ok(l.map.sections.every(s=>s.width>=l.worldWidth && s.width<=l.worldWidth*1.25));
+}
+assert.equal(styles.size,4);
+console.log('ok   all four walking landmarks align across '+ROUTES.length+' trails, including reflected routes');
