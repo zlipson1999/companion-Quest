@@ -32,7 +32,16 @@ export function trailFollowingParty(layout, frame) {
   const onEntranceRoad = entranceLength >= ENTRANCE_GAP - 1e-6;
   const amount = Math.max(0, 1 - frame.distance / ENTRANCE_JOIN);
   const ease = amount * amount * (3 - 2 * amount);
-  const gap = FOLLOW_GAP + (onEntranceRoad ? (ENTRANCE_GAP - FOLLOW_GAP) * ease : 0);
+  let gap = FOLLOW_GAP + (onEntranceRoad ? (ENTRANCE_GAP - FOLLOW_GAP) * ease : 0);
+  // Turn towards the actual dock, firepit, cart and threshold. Ease the
+  // contact point forward on the path using distance, never a wall clock.
+  let interest=0;
+  if(layout.routeId==='maple' && layout.group==='forest'){
+    const away=Math.min(...[.058,.108,.208,1.04].map(m=>Math.abs(m-frame.miles)));
+    const u=Math.max(0,1-away/.012);
+    interest=u*u*(3-2*u);
+  }
+  gap-=interest*17;
   const behind = gap - frame.distance;
   const follower = onEntranceRoad && behind > 0 ? entranceContact(entrance, behind)
     : finiteTrailPosition(layout, layout.pixelsPerMile ? Math.max(0, frame.distance - gap) / layout.pixelsPerMile : 0);
@@ -40,8 +49,9 @@ export function trailFollowingParty(layout, frame) {
   // their bounded entrance stance rather than placing feet outside the map.
   const stance = onEntranceRoad ? 0 : Math.max(0, 1 - Math.pow(Math.min(1, frame.distance / FOLLOW_GAP), 3));
   return {
+    investigating:interest>.5,
     player: { x: frame.x - 20 * stance, y: frame.y },
     companion: { x: follower.x + 29 * stance, y: follower.y },
-    companionFacing: follower.facing,
+    companionFacing: interest>.5?'up':follower.facing,
   };
 }

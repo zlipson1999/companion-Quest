@@ -496,6 +496,10 @@ Review each street at walking scale and full map scale. Sunkist keeps its porch 
 
 A reversal passes through a profile before the next facing settles. Both walking cycles settle on the support foot within a step. When idle, trainers blink with lids fitted to their standing frames and take a side stretch. Neighbors trade different lines on later laps and turn to listen. Seated speakers keep their knees folded. Reduced motion skips the pivot, blink and stretch.
 
+### 4 · Habits shared with a companion
+
+Each partner remembers the first care choice on up to seven separate days. Two matching visits establish a visible habit in the companion book. The latest choice breaks a tie. Play invites races, rest brings a quiet pause, and petting and watching result in different greetings. Snow, shyness and storms change those responses. On Maple, your partner steps closer and looks toward the dock, camp, cart and ruins. Investigations use the traced ground without adding distance, rewards or collisions.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

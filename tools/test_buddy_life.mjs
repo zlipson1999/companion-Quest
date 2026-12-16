@@ -80,3 +80,17 @@ for (const map of [HUB,BEDROOM,DOWNSTAIRS,GARDEN_COTTAGE,GYM]) {
 }
 console.log('PASS',walks,'leashed walks across five spaces, no blocked cells, player overlap or reserved tiles');
 
+
+import { learnedHabit, fieldImpulse } from '../src/state/buddyReducer.js';
+let shared=act(start,'BUDDY_CARE',{action:'play'});
+shared=act(shared,'BUDDY_CARE',{action:'pet'});
+assert.equal(learnedHabit(shared.party[0]),null);
+const yesterday=structuredClone(shared);
+yesterday.party[0].buddy.ritualDay='earlier';
+yesterday.party[0].buddy.cared={};
+const after=hydrateSave(JSON.parse(JSON.stringify(act(yesterday,'BUDDY_CARE',{action:'play'}))));
+assert.equal(learnedHabit(after.party[0]).id,'play');
+assert.equal(learnedHabit(after.party[1]),null);
+assert.equal(fieldImpulse(after.party[0],TEMPERAMENTS[0],{weather:'clear'},1).pose,'run');
+assert.equal(fieldImpulse(after.party[0],TEMPERAMENTS[0],{weather:'storm'},1).pose,'sit');
+assert.equal(fieldImpulse(after.party[0],TEMPERAMENTS[2],{weather:'snow'},1).pose,'love');

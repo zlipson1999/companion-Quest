@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { Screen, PixelButton, PixelText, PixelSprite, FieldCard, InterfaceGlyph } from '../components';
 import { useGame, useParty } from '../state';
-import { BUDDY_ACTIONS, disposition, KEEPSAKES } from '../state/buddyReducer';
+import { learnedHabit, BUDDY_ACTIONS, disposition, KEEPSAKES } from '../state/buddyReducer';
 import { getRoute } from '../data/routes';
 import { worldClock } from '../state/livingClock';
 import { LifePose } from '../components/LivingMotion';
@@ -29,6 +29,7 @@ export default function BuddyScreen({ params = {} }) {
   const { dayKey, night } = worldClock(state);
   const { creature } = member;
   const life = member.buddy || {};
+  const habit = learnedHabit(member);
   const trait = disposition(member, index);
   const favorite = getRoute(life.favoriteTrail || 'maple');
   const selected = getRoute(state.trails?.activeId || 'maple');
@@ -64,6 +65,10 @@ export default function BuddyScreen({ params = {} }) {
             <PixelText size="tiny" color={tokens.accent} style={top}>Favorite · {BUDDY_ACTIONS[trait.favorite].label}</PixelText>
           </View>
         </View>
+      </FieldCard>
+      <FieldCard tone="paper" title="Little habits">
+        <PixelText size="small">{habit ? habit.label + ' when you pause together.' :
+          'What you do together first each day shapes how your companion greets you.'}</PixelText>
       </FieldCard>
       <FieldCard tone="paper" title={gaitOf(member).name+' · Loves '+workoutMood(trait).favorite}
         caption={creature.name+' '+gaitOf(member).line+'.'+(member.strain?' Rare form from '+member.homeChamber+'.':'')}>

@@ -44,7 +44,7 @@ export function TrailParty({ layout, motion, playerGender, playerOutfit, compani
         <View style={{ position: 'absolute', left: -companionSize / 2, top: -companionSize, width: companionSize, height: companionSize, justifyContent: 'flex-end' }}>
           <PixelSprite growthPath={companion.growthPath} spriteKey={companion.creature.sprite} palette={companion.creature.palette}
             size={companionSize} bob={false} walking={walking} locomotion facing={arrival.companionFacing} gaitCycle={(cycle + 1) % 4}
-            accessibilityLabel={companion.creature.name + ' following the trail'} />
+            accessibilityLabel={companion.creature.name + (following.investigating?' investigating the trail bank':' following the trail')} />
         </View>
       </View> : null}
     </View>

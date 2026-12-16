@@ -1,6 +1,6 @@
 import {attraction, workoutMood} from '../data/bondArts';
 import { useEffect, useRef, useState } from 'react';
-import { buddyBehavior, disposition, distance, sniffOut, puddleAt, floorIsClear, wanderPath, KEEPSAKES, companionFind } from './buddyReducer';
+import { fieldImpulse, buddyBehavior, disposition, distance, sniffOut, puddleAt, floorIsClear, wanderPath, KEEPSAKES, companionFind } from './buddyReducer';
 import { worldClock } from './livingClock';
 import { cue } from '../audio/livingSound';
 import useReducedMotion from './useReducedMotion';
@@ -33,9 +33,12 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
       const readyToFind = member.buddy?.lastFind !== clock.dayKey && (member.buddy?.finds?.length || 0) < KEEPSAKES.length;
       const favoriteGate = (member.buddy?.favoriteTrail || 'maple') === (state.trails?.activeId || 'maple');
       let mood = buddyBehavior({ trait, map, clock, player, nearby, cycle, readyToFind, favoriteGate });
+      const impulse = (map.id==='hub'||map.id==='district') && !nearby && mood!=='find'
+        && fieldImpulse(member,trait,clock,cycle);
+      if(impulse)mood=impulse.pose;
       const canRoam = !reduce && ['chase','find','run','watch','splash'].includes(mood);
       const pal=residents.find(n=>n.spriteKey && n.name && distance(n,at)<=trait.range+2);
-      if(!reduce && pal && cycle%3===1) mood='playmate';
+      if(!impulse && !reduce && pal && cycle%3===1) mood='playmate';
       let path = canRoam ? wanderPath(map, at, player, residents, trait.range, cycle + player.x + player.y) : [];
       if(mood==='playmate'){
         path=distance(at,pal)===1?[]:sniffOut(map,at,player,residents,trait.range+1,p=>distance(p,pal)===1);
@@ -45,7 +48,7 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
         path=sniffOut(map,at,player,residents,trait.range+1,p=>puddleAt(map.grid[p.y][p.x],p.x,p.y));
         if(!path.length && !puddleAt(map.grid[at.y]?.[at.x],at.x,at.y))mood='watch';
       }
-      const interest=cycle%2===0 && !nearby && !['exercise','playmate','find'].includes(mood)
+      const interest=!impulse && cycle%2===0 && !nearby && !['exercise','playmate','find'].includes(mood)
         && attraction(map,player,trait);
       if(interest){
         const home=interest.gap(at)===1;
@@ -60,7 +63,7 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
           later(() => run(i + 1), trait.pace + 30);
           return;
         }
-        let words;
+        let words=impulse?.words;
         if(mood==='inspect'&&interest.gap(path[i-1]||at)===1){
           setEvent({spot:path[i-1]||at,pose:interest.pose,words:interest.words,pace:trait.pace});
           later(()=>comeBack(i-2),interest.pose==='sleep'?4200:2300);
@@ -92,7 +95,7 @@ export function useBuddyPatrol({ enabled, member, map, player, state, dispatch, 
           mood='watch';
         }
         if (mood === 'splash') cue('water');
-        if (mood === 'celebrate') words = 'Trail time!';
+        if (!words && mood === 'celebrate') words = 'Trail time!';
         const collecting = mood === 'find';
         setEvent({ spot: path[i-1] || at, pose: mood, words, pace: trait.pace });
         function comeBack(j) {
