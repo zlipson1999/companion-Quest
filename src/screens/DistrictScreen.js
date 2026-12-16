@@ -1,4 +1,6 @@
 import {villageLife,villages} from '../data/roadVillages';
+import useStreetLife from '../state/useStreetLife';
+import { junctions, directions } from '../data/trailJunctions';
 import Errand from '../components/Errand';
 import {venues} from '../data/districtRooms';
 import {leaders,trainerBattle} from '../data/duels';
@@ -26,6 +28,12 @@ export default function DistrictScreen(){
   const [player,place]=useState(()=>recallSpot(id,map.spawn,p=>isWalkable(map,p.x,p.y)));
   const me=useRef(player),busy=useRef(false);
   const [door,setDoor]=useState(null),[text,say]=useState(''),[cast,line]=useState(null),[taps,tap]=useState(0);
+  const people=useStreetLife(town,false,me,worldClock(state).hour,!!room||!!door,a=>{
+    busy.current=true;
+    say('');
+    setDoor({kind:'neighbour',label:a.name,name:a.role,words:a.words});
+  },state.settings?.lightTown);
+  const junction=junctions[id];
   const kind=door?.kind,ready=book[signalKeys[id]];
   const switchMap=target=>{
     const spot=target?target.spawn:recallSpot(id,street.spawn,p=>isWalkable(street,p.x,p.y));
@@ -36,6 +44,7 @@ export default function DistrictScreen(){
     const p=me.current,x=p.x+(dir==='right')-(dir==='left'),y=p.y+(dir==='down')-(dir==='up');
     if(room && map.grid[y]?.[x]==='X'){switchMap(null);return false;}
     const walk=isWalkable(map,x,y);
+    if(!room&&walk&&!people.pass(p,{x,y}))return false;
     me.current={x:walk?x:p.x,y:walk?y:p.y,facing:dir};place(me.current);if(!room)rememberSpot(id,me.current);
     if(walk)return true;
     const d=interactionFrom(map,x,y,p);
@@ -43,6 +52,7 @@ export default function DistrictScreen(){
     busy.current=true;
     if(!room && venues[id]?.[d.kind]){switchMap(venues[id][d.kind]);return false;}
     playSfx('confirm');
+    if(d.kind==='junction'){navigate('junction');return false;}
     if(d.kind==='exit'){navigate(port?'caverns':'station');return false;}
     if(d.kind==='taxi'){navigate('taxi');return false;}
     setDoor(d);say('');tap(0);step([]);return false;
@@ -66,7 +76,7 @@ export default function DistrictScreen(){
     face(false);
   };
   const instructions={
-    memo:door?.words,lumber:door?.words,
+    neighbour:door?.words,memo:door?.words,lumber:door?.words,
     hall:local?.objective,
     craft:worked?local?.done:local?.task,
     gym:'I race the tide from here to the lighthouse. Pick a training session or meet my team.',
@@ -94,10 +104,11 @@ export default function DistrictScreen(){
     say('Field notes · '+Object.keys(state.dex||{}).length+' species recorded. '+(found.length?'Rare forms with you · '+found.join(', '):'Watch for Cindervein in Lantern Hollow, Moonpearl at Mirror Lake and Violetwind at Windrise Steps.'));};
   const slots=kind==='beacon'||kind==='signal';
   return <>
-    <WorldScreen key={map.visualId} map={map} player={player} onMove={move} place={room?.label||town.name} townResidents={room?map.actors:undefined}
+    <WorldScreen key={map.visualId} map={map} player={player} onMove={move} place={room?.label||town.name} townResidents={room?map.actors:people.actors}
+      residentAction={!room&&people.action} onResidentApproach={room?undefined:people.approach}
       status={<CompanionStatus companion={companion} stats={state.stats}/>} showControl={!door}
       stationGuide={map.stations} objective={room?room.objective:local?local.objective:port?'Fish at the pier, visit the observatory, then relight the beacon.':'Take cedar to the mill, then repair the mountain signal.'}
-      menu={room?[{label:'Back outside',value:'street',sublabel:town.name},{label:'Bag',value:'bag'}]:[{label:'Town stops',value:'station',sublabel:'Trails and roads'},{label:'The Missing Chorus',value:'story'},{label:'Lane Taxi',value:'taxi'}]}
+      menu={room?[{label:'Back outside',value:'street',sublabel:town.name},{label:'Bag',value:'bag'}]:[{label:'Trail junction',value:'junction',sublabel:junction.name+' · '+directions(state)},{label:'Town stops',value:'station',sublabel:'Trails and roads'},{label:'The Missing Chorus',value:'story'},{label:'Lane Taxi',value:'taxi'}]}
       onSelect={item=>item.value==='street'?switchMap(null):navigate(item.value)}/>
     {door && <Modal visible transparent animationType="fade" onRequestClose={close}>
       <View style={{flex:1,backgroundColor:room?'#11202ac2':'#11202a2a',justifyContent:room?'center':'flex-end',alignItems:'center',padding:16}}>
@@ -105,6 +116,10 @@ export default function DistrictScreen(){
           <FieldCard title={door.label+(door.name?' · '+door.name:'')} caption={instructions[kind]}>
             <View style={{gap:9}}>
               {!!text && <FieldCard tone="paper" pad={10} caption={text}/>}
+              {kind==='neighbour' && <>
+                <FieldCard tone="paper" title={junction.name} caption={directions(state)}/>
+                {option('Visit the trail junction',()=>run('junction'))}
+              </>}
               {kind==='hall' && <>
                 <Errand/>
                 {option('Read the signal book',()=>run('story'))}

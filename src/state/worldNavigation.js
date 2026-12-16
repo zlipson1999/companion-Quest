@@ -58,6 +58,18 @@ function paintedTarget(targets,column,row){
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
+  // A tap on the lintel is a tap on the opening, including the portion
+  // of the arch drawn above the base row.
+  if(map.junction) {
+    const fixture=map.furnishings.find(f=>target.x>=f.x && target.x<f.x+f.width &&
+      target.y>=f.y-Math.round(f.visualHeight)+1 && target.y<=f.y);
+    if(fixture)return {x:fixture.approach.x,y:fixture.y};
+  }
+  if(map.regional) {
+    const gate=map.furnishings.find(f=>f.name==='trailGate' && target.x>=f.x && target.x<f.x+f.width &&
+      target.y>=f.y-2 && target.y<=f.y);
+    if(gate)return {x:gate.approach.x,y:gate.y};
+  }
   if(map.id==='district' && !isWalkable(map,target.x,target.y)){
     if(furnishingAt(map,target.x,target.y))return target;
     // The original press already resolved the exact painted outline.

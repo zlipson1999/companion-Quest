@@ -6,6 +6,8 @@ import { livingJourney } from '../src/state/livingJourney.js';
 import { awardPin, ROUTE_ORDER, setActiveTrail, getRoute } from '../src/data/routes.js';
 import { towns, localTrail, taxiPlan, whereabouts, roadOpen, reachableScreen, crossing, townChallenge } from '../src/data/travel.js';
 
+import {junctions,gateDetails,directions} from '../src/data/trailJunctions.js';
+
 const seed=episodeState(FRESH,createPracticeSave(FRESH,FRESH.meta.lastPlayedDate),'free');
 let s=hydrateSave(seed);
 const core=(state,a)=>a.type==='SET_TRAIL' ? {...state,trails:setActiveTrail(state.trails,a.payload.routeId)} : state;
@@ -33,11 +35,14 @@ for(const id of crossing.slice(1,-1)) {
   assert.equal(resumeChapter(s),id==='tunnel'?'tunnel':'caverns');
   assert.equal(taxiPlan(s,'sunkist'),null);
   for(const action of ['SAVE','ROAD','TAXI']) assert.equal(act(action,'sunkist'),s);
-  for(const screen of ['hub','gym','station','route','cottage','rest','homestead']) assert.equal(reachableScreen(s,screen),resumeChapter(s));
+  for(const screen of ['hub','gym','station','junction','route','cottage','rest','homestead']) assert.equal(reachableScreen(s,screen),resumeChapter(s));
 }
 step('alder');reload();
 assert.equal(here(),'alder');
 assert.ok(!localTrail(s,'saltglass'));
+assert.equal(directions(s),'Clear Ember Grade in Pinecross');
+assert.equal(gateDetails(s,'maple'),null);
+assert.equal(reachableScreen(s,'junction'),'junction');
 assert.equal(reachableScreen(s,'route'),'caverns');
 assert.equal(reachableScreen(s,'hub'),'caverns');
 assert.equal(taxiPlan(s,'sunkist').stop.id,'alder');
@@ -65,7 +70,15 @@ for (const t of towns) {
   assert.equal(resumeChapter(s),t.id==='alder'?'caverns':t.tier?'station':'hub');
   assert.equal(s.trails.activeId,t.trails[0]);
   if (t.tier) assert.equal(set('maple'),s);
+  assert.equal(reachableScreen(s,'junction'),'junction');
+  assert.deepEqual(new Set(junctions[t.id].gates.map(g=>g.id)),new Set(t.trails));
+  assert.deepEqual(t.trails.filter(id=>gateDetails(s,id).open),[t.trails[0]]);
   for (const id of t.trails) {
+    const gate=gateDetails(s,id);
+    assert.ok(gate.open && directions(s).includes(gate.direction+' gate'));
+    assert.ok(directions(s).includes(getRoute(id).name));
+    const next=ROUTE_ORDER[ROUTE_ORDER.indexOf(id)+1];
+    if(next)assert.ok(gate.unlock.includes(getRoute(next).name));
     assert.ok(localTrail(s,id));
     s=set(id);
     assert.equal(s.trails.activeId,id);
@@ -75,7 +88,9 @@ for (const t of towns) {
     previousLevel=level.level;
     assert.equal(townChallenge(id,getRoute(id).miles).level,level.level+2);
     pin(id);
+    assert.ok(gateDetails(s,id).progress.pin);
   }
+  assert.ok(directions(s).includes(towns[t.tier+1]?.name||'League Hall'));
   sameStats();
 }
 s=act('SAVE');reload();
@@ -101,6 +116,7 @@ s={...west,meta:{...west.meta,lane:{passage:{crossed:true}}}};
 assert.equal(taxiPlan(s,'alder').stop.id,'sunkist');
 s={...west,meta:{...west.meta,townTourDone:false}};
 assert.equal(act('STEP','tunnel'),s);
+assert.equal(reachableScreen(s,'junction'),'hub');
 s=FRESH;
 assert.equal(act('SAVE'),s);
 assert.equal(act('ROAD','pinecross'),s);

@@ -1,3 +1,6 @@
+import {townById,towns} from '../data/travel.js';
+import {awardPin,setActiveTrail} from '../data/routes.js';
+
 // The compiled review copy can also be opened directly from a local file.
 // Like practice, the mode is fixed while the module is loaded.
 const review = typeof window !== 'undefined' && typeof document !== 'undefined' &&
@@ -5,7 +8,10 @@ const review = typeof window !== 'undefined' && typeof document !== 'undefined' 
 export const isSunkistReview = () => review;
 const preview = review && new URLSearchParams(window.location?.search || '').get('cave');
 const visit=review && new URLSearchParams(window.location?.search||'').get('visit');
-export const previewScene = () => visit==='story'?'story':['alder','pinecross','fenlight','coppervale','amberwick','ringhaven'].includes(visit) ? 'district' : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
+const destination=visit && townById(visit);
+const atGate=review && new URLSearchParams(window.location?.search||'').get('gates')==='1';
+export const previewScene = () => visit==='story'?'story':destination ? (atGate?'junction':destination.tier?'district':'hub')
+  : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
 export const isCavePreview = () => !!previewScene();
 
 export function episodeState(base, sample, chapter) {
@@ -27,7 +33,18 @@ export function episodeState(base, sample, chapter) {
 export function previewState(base,sample) {
   const seed=episodeState(base,sample,'free');
   if(previewScene()==='story')return seed;
-  if(previewScene()==='district')return {...seed,meta:{...seed.meta,travel:{town:visit,visited:{[visit]:true}}}};
+  // Direct visits are disposable previews. Supply predecessor clears so
+  // the player can try a local trail without changing the regular save.
+  if(destination){
+    let trails=seed.trails;
+    const visited={[visit]:true};
+    for(const t of towns.slice(0,destination.tier)){
+      visited[t.id]=true;
+      for(const id of t.trails)trails=awardPin(trails,id).trails;
+    }
+    return {...seed,trails:setActiveTrail(trails,destination.trails[0]),
+      meta:{...seed.meta,travel:{town:visit,visited}}};
+  }
   return {...seed,meta:{...seed.meta,travel:{town:'sunkist',chamber:previewScene()==='tunnel'?'tunnel':'lantern',north:true}}};
 }
 export function resumeChapter(state) {

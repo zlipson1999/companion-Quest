@@ -1,3 +1,4 @@
+import { junctions, directions } from '../data/trailJunctions';
 import {villageLife} from '../data/roadVillages';
 import Errand from '../components/Errand';
 import React, { useState, useRef } from 'react';
@@ -127,6 +128,7 @@ export default function TravelScreen() {
               <PixelButton label="Choose another stop" size="small" style={button} tone="plain" onPress={()=>choose(null)}/>
             </FieldCard>) : <>
               {town.id!=='sunkist' && <TrailAction label={'Explore '+town.name} tone="accent" sublabel={villageLife[town.id]?.objective||(town.id==='alder'?'Harbor Gym, pier and lighthouse':'Ranger lodge, mill and signal cabin')} onPress={()=>navigate('district')}/>}
+              <TrailAction label="Trail junction" tone="primary" sublabel={junctions[town.id].name+' · '+directions(state)} onPress={()=>navigate('junction')}/>
               <Errand/>
               <FieldCard tone="paper" title="Return point" caption={savedText}>
                 <View style={rows}>

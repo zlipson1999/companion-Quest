@@ -14,6 +14,7 @@ export const PLACE_LABELS = {
   caverns: 'Glimmerdeep',
   station: 'the road stop',
   district: 'the street',
+  junction: 'the trail junction',
   story: 'the signal book',
   taxi: 'the taxi stand',
   route: 'the trails',

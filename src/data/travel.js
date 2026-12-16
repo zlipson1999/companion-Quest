@@ -62,12 +62,12 @@ export function homeScreen(state) {
 }
 // A journal link, back button or old selected trail must not jump a cave.
 export function reachableScreen(state,name) {
-  if (!onJourney(state)) return name;
+  if (!onJourney(state)) return name==='junction' ? 'hub' : name;
   const {town,chamber}=whereabouts(state);
   const here=homeScreen(state);
   if(name==='district' && (chamber || town.id==='sunkist'))return here;
   if (name==='route' && !localTrail(state,state.trails.activeId)) return here==='hub' ? 'station' : here;
-  if (['station','story'].includes(name) && chamber) return here;
+  if (['station','story','junction'].includes(name) && chamber) return here;
   if (['caverns','tunnel'].includes(name) && name!==here) return here;
   if (['hub','gym','rest','cottage','homeIntro','clubhouse','homestead','laneLife','townWellness'].includes(name)
     && (town.id!=='sunkist' || chamber)) return here;

@@ -4,7 +4,9 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V25 Trailheads and town stops** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V26 Town gardens and trail gates** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+
+Walk west along the upper street in [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) to reach [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1). In your regular journey, choose **Places → Trail junction** or use Sunkist’s **Trail Gate** after Rowan’s tour. Meet 57 new outdoor neighbours and compare the local gates at the teal-roofed board. The [gate directory](docs/LIVING_DEVELOPMENT_BIBLE.md#v26--town-gardens-and-trail-gates) lists every turn.
 
 For the new trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi. All 26 routes now have a painted trailhead, with a wagon at 0.20 mi and a fallen tree at 0.30 mi. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
 
@@ -36,7 +38,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 148 images the app
+The [image inventory](tools/current-art.json) lists the 155 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

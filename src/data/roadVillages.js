@@ -101,6 +101,11 @@ function village(id,i){
   furnishings.push({name:'parkBench',code:'+',x:bx,y:by,width:2,height:1,visualHeight:1.12,approach,
     interaction:{kind:'bench',label,verb:'Sit on the bench',seat:{center:9,foot:20.93,buddy:{x:8,y:21,facing:'right'},message}}});
   stations.push({label,detail:message,at:{x:bx+1,y:by},approach});
+  const arch={x:12,y:3};
+  grid[2].fill('i',11,14);
+  furnishings.push({name:'trailGate',code:'i',x:11,y:2,width:3,height:1,visualHeight:2.4,approach:arch,
+    interaction:{kind:'junction',label:'Trail junction',verb:'Enter trail junction'}});
+  stations.push({label:'Trail junction',detail:'North end of the main street',at:{x:12,y:2},approach:arch});
   grid[24][12]='i';
   furnishings.push({name:'signpost',x:12,y:24,width:1,height:1,code:'i',approach:{x:12,y:23},interaction:{kind:'exit',label:'Town stops',verb:'Take the road'}});
   stations.push({label:'Town stops',detail:'Roads and trails',at:{x:12,y:24},approach:{x:12,y:23}});

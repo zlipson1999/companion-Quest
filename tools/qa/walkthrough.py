@@ -198,6 +198,28 @@ class Run:
         self.click(name, 'Challenge the')
         self.fight(key, lambda s: s['trails']['progress'][key]['pin'])
 
+    def junctions(self, town):
+        key = town['id']
+        self.start('town-' + key)
+        if town['tier']:
+            self.stops()
+            self.click('Explore ' + town['name'])
+        self.click('Find a place', 'Trail junction' if town['tier'] else 'Trail Gate')
+        self.click('Enter trail junction' if town['tier'] else 'Go to trails')
+        self.wait(600)
+        self.shot('entry-' + key)
+        self.click('Find a place', 'Trail board', 'Choose a trail')
+        self.wait(300)
+        self.shot('board-' + key)
+        options = self.labels()
+        for route in town['routes']:
+            assert any(v.startswith(route['name'] + ' ·') for v in options), options
+        self.click(re.escape(next(v for v in options if '· Locked' in v)))
+        assert 'Gate closed' in self.page.locator('body').inner_text()
+        self.click('Compare all trails', re.escape(next(v for v in options if '· Open' in v)), 'Enter ')
+        self.button('Explore farther').wait_for(timeout=8000)
+        print('PASS', town['name'], 'through board to first local trail', flush=True)
+
     def story(self, town):
         name = 'story-' + town['id']
         self.start(name)
@@ -292,7 +314,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('web', type=Path)
     parser.add_argument('--fixtures', type=Path, help='Reuse the practice directory from a previous run')
-    parser.add_argument('--suite', choices=['all', 'opening', 'routes', 'story', 'rooms', 'seals', 'league', 'home'], default='all')
+    parser.add_argument('--suite', choices=['all', 'opening', 'routes', 'junctions', 'story', 'rooms', 'seals', 'league', 'home'], default='all')
     parser.add_argument('--shards', type=int, default=1)
     parser.add_argument('--shard', type=int, default=0)
     args = parser.parse_args()
@@ -315,7 +337,7 @@ def main():
                 routes = [r for t in towns for r in t['routes']]
                 for route in routes[args.shard::args.shards]:
                     run.route(route)
-            for suite in ('story', 'rooms'):
+            for suite in ('junctions', 'story', 'rooms'):
                 if args.suite in ('all', suite):
                     for town in towns[args.shard::args.shards]:
                         getattr(run, suite)(town)

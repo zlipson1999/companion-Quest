@@ -134,6 +134,51 @@ console.log('PASS 52 unique hidden galleries and four puzzle rules');
 import {scoreFor,compositions} from '../src/audio/livingSound.js';
 import {phraseAt,tunes} from '../src/audio/arrangements.js';
 import {towns} from '../src/data/travel.js';
+import {junctions} from '../src/data/trailJunctions.js';
+import {streetResidents,streetStep,yieldSpace,sameSpot} from '../src/data/streetLife.js';
+
+const neighbours=new Set();
+for(const town of towns){
+  const garden=junctions[town.id];
+  for(const f of garden.furnishings){
+    checkLanding(garden,garden.spawn,f);
+    if(f.name==='trailGate'){
+      const {x,y}=worldWalkTarget(garden,{x:f.x,y:f.y-2});
+      assert.deepEqual({x,y},{x:f.approach.x,y:f.y});
+      assert.equal(interactionAt(garden,x,y).id,f.interaction.id);
+    }
+  }
+  for(const map of [DISTRICTS[town.id]||villages[town.id],garden].filter(Boolean)){
+    const walkers=h=>streetResidents(town,map===garden,h);
+    for(const a of walkers(0)){
+      neighbours.add(a.name);
+      assert.ok(a.call && a.words && a.role);
+      for(const p of a.path)assert.ok(isWalkable(map,p.x,p.y),a.name+' '+JSON.stringify(p));
+    }
+    for(let h=0;h<24;h++){
+      let actors=walkers(h);
+      for(let beat=0;beat<50;beat++){
+        const next=streetStep(actors,map.spawn,beat<3?actors[0].id:null,beat);
+        if(beat<3)assert.deepEqual(next[0],actors[0]);
+        assert.equal(new Set(next.map(a=>a.x+','+a.y)).size,actors.length);
+        next.forEach((a,i)=>{
+          const b=actors[i];
+          assert.ok(Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=1);
+        });
+        actors=next;
+      }
+    }
+    const [a]=walkers(0);
+    const from=a.path[a.step===0?1:a.step-1];
+    let swapped=yieldSpace([a],from,a);
+    assert.ok(sameSpot(swapped[0],from));
+    for(let i=0;i<3;i++)swapped=streetStep(swapped,a,null,i);
+    assert.ok(!sameSpot(swapped[0],a));
+    assert.ok(sameSpot(streetStep(swapped,{x:-1,y:-1},null,4)[0],a));
+  }
+}
+assert.equal(neighbours.size,57);
+console.log('PASS 57 neighbours, 24 starting hours, 7 garden loops, 26 archways, benches and return paths');
 import {errand,errandAction} from '../src/data/errands.js';
 import {FRESH,hydrateSave} from '../src/state/hydrate.js';
 import {createPracticeSave} from '../src/state/practice.js';

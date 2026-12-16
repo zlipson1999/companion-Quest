@@ -17,4 +17,17 @@ for (const [search,scene] of [['?sunkist=1&cave=1','caverns'],['?cave=1',null],[
   assert.equal(other.previewScene(),scene);
   assert.equal(previewScene(),'tunnel');
 }
-console.log('PASS isolated one-click tunnel and cave previews');
+const {towns,localTrail}=await import('../src/data/travel.js');
+const sample=createPracticeSave(FRESH,FRESH.meta.lastPlayedDate);
+const original=JSON.stringify(sample);
+for(const t of towns)for(const gates of [0,1]){
+  window.location.search='?sunkist=1&visit='+t.id+'&gates='+gates;
+  const preview=await import('../src/state/sunkistReview.js'+window.location.search);
+  assert.equal(preview.previewScene(),gates?'junction':t.tier?'district':'hub');
+  const state=hydrateSave(preview.previewState(FRESH,sample));
+  assert.equal(canSyncState(state),false);
+  assert.equal(state.trails.activeId,t.trails[0]);
+  assert.deepEqual(t.trails.filter(id=>localTrail(state,id)),[t.trails[0]]);
+  assert.equal(JSON.stringify(sample),original);
+}
+console.log('PASS isolated tunnel, cave, town and trail junction previews');

@@ -480,7 +480,35 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V25 Trailheads and town stops**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V26 Town gardens and trail gates**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+## V26 · Town gardens and trail gates
+
+After Rowan’s tour, the opening on each town map leads to a second walkable district. Six neighbours walk each of the six main streets beyond Sunkist. Three more walk through each of the seven gardens. That adds 57 named residents using the current trainer outfits. Tap to meet a net mender, a signal runner or a chart reader. Walkers pause at turns, wait when approached and yield on narrow paving. Indoors the existing proprietors keep their jobs.
+
+### Gate directory
+
+Walk the upper promenade from left to right. In three-gate towns the middle arch faces north. In four-gate towns the middle pair face northwest and northeast. The number in parentheses gives local unlock order. Cleared paths stay available when you return to their town.
+
+| Town | Junction | West | North or northwest | Northeast | East |
+| --- | --- | --- | --- | --- | --- |
+| Sunkist Lane | Orchard Common | Maple Trail (1) | Gale Reach (3) | — | Cairn Cut (2) |
+| Pinecross | Millrace Green | Rill Crossing (2) | Canopy Run (1) | — | Ember Grade (3) |
+| Alder Reach | Saltwind Gardens | Saltglass Strand (1) | Blackwave Traverse (2) | Glassfire Descent (4) | Suncrack Trail (3) |
+| Fenlight | Reedbank Walk | Petalwater Trail (2) | Silver Reed Walk (1) | Needle-Snow Pass (3) | Iceflower Circuit (4) |
+| Coppervale | Switchyard Square | Echo Rail (1) | Steamstone Walk (2) | Grainwheel Road (4) | Cometgrass Run (3) |
+| Amberwick | Windfall Park | Cindergrass Route (2) | Honeyfall Lane (1) | Static Ridge (3) | Heartstone Walk (4) |
+| Ringhaven | Tide Ring | Rootwater Boardwalk (1) | Giant Step Trail (2) | Bubble Archway (4) | Ringwood Path (3) |
+
+Take the Trail Gate in Sunkist, the west end of the upper street at the mill and harbour, or the north arch in the four eastern villages. The 33 × 27 gardens share a walkable lower loop, a seat for resting with a companion, a road sign and a south path back into town. Each town has its own painting. The board compares local gates by direction, terrain, mileage, repetitions, current level and next unlock. A closed arch names the prerequisite. Inspecting one never switches trails. Only entering an available route changes the active walk.
+
+### Crossing the pass
+
+Gale Reach opens Pinecross. After Ember Grade, return to Sunkist Lane and walk through South Tunnel and Glimmerdeep to Alder Reach. Explorers can cross early and meet the harbour residents. Saltglass Strand waits for Ember Grade. Each later town opens the next road on its last clear. Bubble Archway sends the player back toward League Hall. The taxi still stops at the cave.
+
+### Release checks
+
+The walking tests cover landings, all 26 gates, the 57 outdoor residents and all 24 starting hours. The travel test follows the trail order through seven towns and checks early arrival and cave restrictions. Run the browser walkthrough with `--suite junctions` to check all seven entrances, closed gates and first trail departures. Disposable previews accept `?sunkist=1&visit=alder&gates=1` and the other six town IDs. They start with the preceding towns’ clears and use the preview storage key.
 
 ## V25 · Trailheads and town stops
 

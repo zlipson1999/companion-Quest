@@ -65,7 +65,7 @@ const FieldHeader = memo(function FieldHeader({ title, detail, width, inset, ena
   const compact = width < 465;
   const tight = width < 375;
   const roomy = width >= 650;
-  const smallTitle = tight && guide && menu;
+  const smallTitle = guide && menu && (tight || (compact && title.length > 13));
   return <HudPanel testID="world-location-hud" textured style={{
     flexDirection: 'row', alignItems: 'center', backgroundColor: '#243b31',
     paddingHorizontal: tight ? 6 : compact ? 9 : 14, paddingTop: Math.max(5, inset),

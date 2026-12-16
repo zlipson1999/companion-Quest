@@ -1,5 +1,9 @@
 # Current art kit
 
+## Town garden paintings
+
+The seven JPEGs under `assets/handheld-world/junctions/` are original backgrounds generated from Companion Quest’s collision layouts and the existing mill and harbour artwork. Only the active town is drawn. Keep the image at its native 11:9 framing on a 33 × 27 grid. Residents, the player and the follower are separate actors. Check the limits of the path, arch feet, board, bench and sign on each painting before replacing it. The registry is `src/components/JunctionArt.js` and the walks are in `src/data/trailJunctions.js`.
+
 The authoritative image list is [current-art.json](../tools/current-art.json).
 Each path comes from the application import graph and carries the SHA-256
 hash of the PNG used by the game. Reference boards, previews and superseded

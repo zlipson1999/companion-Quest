@@ -62,6 +62,12 @@ function district(id) {
     if(shape)targets.push({shape,at:{x,y}});
   }
   streets[id].forEach(s=>add(...s));
+  // The western edge of the high street is already an open road in both paintings.
+  const approach={x:1,y:11};
+  const label='Trail junction';
+  furnishings.push({name:'road',x:0,y:11,code:'W',width:1,height:1,drawnSeparately:true,approach,
+    interaction:{kind:'junction',label,verb:'Enter trail junction'}});
+  stations.push({label,detail:'West end of the upper street',at:{x:0,y:11},approach});
   add('exit',port?'Glimmerdeep meadow':'Pinecross road',17,34,null,'Leave by the south road');
   return {id:'district',visualId:id,cols:35,rows:35,grid:tiles.map(r=>r.join('')),interactions:{},targets,
     furnishings,spawn:{x:17,y:32,facing:'up'},stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};

@@ -61,7 +61,7 @@ export default function HubScreen({ params = {} }) {
   const neighbors = useNeighbours({ enabled: alive && !arrivalLocked, paused: !!notice, state, dispatch, playerRef, map, rounds, navigate, toBattle });
   const talking = notice || residents.lines || neighbors.lines;
   const faces = neighbors.actors.length ? [...(residents.actors || []), ...neighbors.actors] : residents.actors;
-  const choices = alive ? [{ label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label:'The Missing Chorus', value:'story', sublabel:'Rowan’s signal book' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
+  const choices = alive ? [{ label:'Trail junction', value:'junction', sublabel:'Orchard Common · three local paths' }, { label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label:'The Missing Chorus', value:'story', sublabel:'Rowan’s signal book' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
   const tourFinished = guidedResidents.finished;
   useLayoutEffect(() => {
     if (tourFinished && !townTourDone) dispatch({ type: 'MARK_META', payload: escort ? { townTourDone: true, rowanStartedAt: Date.now() } : { townTourDone: true } });
@@ -116,6 +116,12 @@ export default function HubScreen({ params = {} }) {
     setFacingThing(null);
     if (alive) neighbors.passLamp({ x: nx, y: ny });
     const trigger = triggerForCode(tileAt(map, nx, ny));
+    if (alive && trigger==='route') {
+      rememberSpot('hub',{x,y,facing:'down'});
+      playSfx('confirm');
+      transition.schedule(()=>navigate('junction'),130);
+      return false;
+    }
     if (trigger) {
       playSfx('confirm');
       transition.schedule(() => navigate(trigger), 130);

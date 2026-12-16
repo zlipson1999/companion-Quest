@@ -1,7 +1,15 @@
 # Companion Quest • Sunkist Lane
-**December 16, 2026 · V25 Trailheads and town stops**
+**December 16, 2026 · V26 Town gardens and trail gates**
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+
+## Where to go after Rowan’s tour
+
+In Sunkist, walk to the **Trail Gate**. In Pinecross and Alder Reach, follow the upper street west to the edge. At the next four towns, follow the main street north through the arch. **Places → Trail junction** guides the walk in those six towns. The menu also opens the junction directly.
+
+At the teal-roofed **Trail board**, compare local walks or follow the paving to an arch. Check the miles, challenge reps, level and next destination before entering. The board stays available even if the trail is locked. The sign near the bench explains the road out. The south path returns to town.
+
+At [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1), go west for Saltglass Strand. Head northwest for Blackwave Traverse, east for Suncrack Trail and northeast for Glassfire Descent. Finish Glassfire Descent to open the road to Fenlight. Direct town and garden links use separate practice progress with earlier trails cleared. In a regular save, crossing Glimmerdeep early lets you explore Alder Reach. Clear Ember Grade in Pinecross before starting Saltglass Strand.
 
 ## Maple Trail
 

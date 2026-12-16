@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V25 ships 148 image files including the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
+V26 ships 155 image files including seven town garden scenes, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
@@ -178,7 +178,7 @@ the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
 stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 49, registered in `screens/Router.js`)
+## 4. Screens (all 50, registered in `screens/Router.js`)
 
 **Caverns** connects South Tunnel and the Alder Reach gate. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
 
@@ -231,7 +231,8 @@ clears it.
 | `station` | TravelScreen | Local trails, save point, town services and first visits on foot. |
 | `taxi` | TravelScreen | Phone dispatch for visited stops. Opposite-road rides end at the near cave entrance. |
 | `story` | StoryScreen | Seven chapters, migrating visitors, Vale, four champions and homecoming. |
-| `district` | DistrictScreen | Walk through Alder Reach and Pinecross and use each local service. |
+| `district` | DistrictScreen | Explore the six streets beyond Sunkist Lane, meet residents and enter their local services. |
+| `junction` | TrailJunctionScreen | Walk through a town’s outer gardens, compare local trail gates and find the next stop. |
 | `caverns` | CavernsScreen | Three crossing chambers plus Amber Vault, hidden encounters, interactive stones, the echo bell and the Alder Reach postbox. |
 | `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Walk past the lamps and crystals into Lantern Hollow. The three open tiles at the bottom return to the guarded entrance. |
 | `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
