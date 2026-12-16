@@ -167,5 +167,25 @@ ok('the hook unsubscribes', hook.includes('sub.remove'));
 ok('the hook defaults to full motion', /useState\(false\)/.test(hook),
   'so a platform that cannot answer is not silently reduced');
 
+{
+  const cleanup=[], states=[];
+  let adds=0,removes=0,notify,finish;
+  const mount = runInNewContext(hook.replace(/^import .*$/gm,'').replace('export default ','')+';useReducedMotion',{
+    useState(initial){const index=states.push(initial)-1;return [initial,v=>{states[index]=v;}];},
+    useEffect(f){cleanup.push(f());},
+    AccessibilityInfo:{
+      isReduceMotionEnabled:()=>new Promise(resolve=>{finish=resolve;}),
+      addEventListener(k,fn){adds++;notify=fn;return {remove(){removes++;}};},
+    },
+  });
+  for(let i=0;i<100;i++)mount();
+  notify(true);finish(false);await Promise.resolve();
+  ok('one motion listener serves a hundred sprites and ignores a stale first read',adds===1&&states.every(Boolean));
+  cleanup.shift()();notify(false);
+  ok('unmounted sprites stop receiving updates',states[0]&&states.slice(1).every(v=>!v)&&removes===0);
+  cleanup.forEach(f=>f());
+  ok('the last sprite releases the observer',removes===1);
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

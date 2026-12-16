@@ -21,27 +21,38 @@
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 
+// One system observer for the entire screen, even with a forest of active
+// sprites. A late promise must never undo a more recent setting change.
+const listeners = new Set();
+let current = false, generation = 0, sub;
+function change(value) {
+  generation++;
+  current = !!value;
+  for (const update of listeners) update(current);
+}
+function watch() {
+  const token = ++generation;
+  if (AccessibilityInfo.isReduceMotionEnabled) {
+    AccessibilityInfo.isReduceMotionEnabled().then(value => {
+      if (token === generation) change(value);
+    }).catch(() => {});
+  }
+  sub = AccessibilityInfo.addEventListener?.('reduceMotionChanged', change);
+}
 export default function useReducedMotion() {
   const [reduce, setReduce] = useState(false);
-
   useEffect(() => {
-    let alive = true;
-    // Guarded because not every platform implements it — react-native-web maps
-    // it to prefers-reduced-motion where the browser supports the query, and
-    // simply does not define it where it does not.
-    if (AccessibilityInfo.isReduceMotionEnabled) {
-      AccessibilityInfo.isReduceMotionEnabled().then((v) => {
-        if (alive) setReduce(!!v);
-      });
-    }
-    const sub =
-      AccessibilityInfo.addEventListener &&
-      AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => setReduce(!!v));
+    listeners.add(setReduce);
+    if (listeners.size === 1) watch();
+    setReduce(current);
     return () => {
-      alive = false;
-      if (sub && sub.remove) sub.remove();
+      listeners.delete(setReduce);
+      if (listeners.size === 0) {
+        generation++;
+        if (sub && sub.remove) sub.remove();
+        sub = undefined;
+      }
     };
   }, []);
-
-  return reduce;
+  return reduce || current;
 }

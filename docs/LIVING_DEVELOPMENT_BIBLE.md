@@ -516,6 +516,10 @@ The 24 regional rooms now place mats by the equipment, tile below the lens table
 
 Carry the backpack’s stitching and brass into the shared controls. The book face marks headings, with larger secondary text and a diamond for selected options. A page settles over 145 ms while the world stays responsive. Reduced motion skips both the page slide and dialogue typing. Buttons prefer the item’s own effect over their default click. Verify keyboard focus, touch size, contrast, mute and the narrow portrait menu.
 
+### 9 · Walking and scene loading
+
+Batch ground shadows, grass, reflections and puddles by material. Prepare prop views only in the padded camera area. Keep the trail image and join mask stable during a pan, share one motion listener and wait for Form Check to load the camera. Repeated walks north and south from the Sunkist spawn at noon in a 390 × 844 Chromium viewport ended with 1,695 page elements, down from 2,006. Both versions averaged about 59 fps here. This measures desktop Chromium, with physical phone performance still to be checked.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

@@ -490,7 +490,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const viewportHeight = viewport ? viewport.height : 0;
   const layout = useMemo(() => worldFitLayout(map, { width: viewportWidth, height: viewportHeight }), [map, viewportWidth, viewportHeight]);
   const s = fit && layout.tile > 0 ? layout.tile : tileSize;
-  const pos = useRef(new Animated.ValueXY({ x: player.x * s, y: player.y * s })).current;
+  const [pos] = useState(()=>new Animated.ValueXY({ x: player.x * s, y: player.y * s }));
   const worldW = map.cols * s;
   const worldH = map.rows * s;
 
@@ -498,7 +498,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   // follows the player but keeps the same complete bounds at camera limits.
   const cameraFor = (px, py) => fit && layout.tile > 0 ? layout.camera
     : worldCameraFor(layout.bounds, viewport, s, { x: px, y: py }, undefined, cameraEdgeShare);
-  const cam = useRef(new Animated.ValueXY(cameraFor(player.x, player.y))).current;
+  const [cam] = useState(()=>new Animated.ValueXY(cameraFor(player.x, player.y)));
   // Getting out of bed changes pose and footing, never walk across the quilt.
   const frameKey = [map.visualId || map.id, map.cols, map.rows, s, fit, viewportWidth, viewportHeight, cameraEdgeShare, Boolean(bed)].join(':');
   const grounded = map.id === 'tunnel' || groundedActors || depthExperiment || (sunkistReview && (map.id === 'home' || map.id === 'gym'));

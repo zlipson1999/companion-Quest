@@ -813,10 +813,15 @@ function Worktop({town,width,height,s}){
 export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, map, tileSize: s, player, depthExperiment = false, machineMotion, wind, still }) {
   // Keep a stable React tree for each prop. Walking only swaps the handful
   // whose opacity changes as the player's feet cross a prop's back edge.
-  const layers = useMemo(() => illustratedObjects(map).map((object) => {
+  const geometry = useMemo(() => illustratedObjects(map).map(object=>({
+    object,rect:worldObjectRect(object,map)
+  })).filter(layer=>layer.rect),[map]);
+  // Build React elements only for the padded neighbourhood. The cache has
+  // the lifetime of this camera band, never the lifetime of a whole journey.
+  const visible = useMemo(() => geometry.map(({object,rect}) => {
+    if (paintArea && beyond(paintArea,rect.x,rect.y,rect.width,rect.height)) return null;
     const look = objectPresentation(object, map);
-    const rect = worldObjectRect(object, map);
-    if (!look || !rect) return null;
+    if (!look) return null;
     const width = rect.width * s;
     const height = rect.height * s;
     const bottom = object.y + object.height;
@@ -851,11 +856,7 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
     </>;
     const layer = opacity => <View key={key} pointerEvents="none" style={{ ...base, opacity }}>{art}</View>;
     return { rect, bottom, canopy, bench:object.code==='+', x:object.x, normal:layer(1), faded:layer(.5), clear:canopy ? layer(.10) : null };
-  }).filter(Boolean), [map, s, depthExperiment, machineMotion, wind, still]);
-  // A single camera band spans several steps. Only examine the visible
-  // subset for occlusion when the player changes cells within that band.
-  const visible = useMemo(()=>!paintArea?layers:layers.filter(({rect:r})=>
-    !beyond(paintArea,r.x,r.y,r.width,r.height)),[layers,paintArea]);
+  }).filter(Boolean), [map, s, depthExperiment, machineMotion, wind, still,geometry,paintArea]);
   let visibility = '';
   for (const layer of visible) {
     // Short slats sit in front of the player's legs at the fountain.

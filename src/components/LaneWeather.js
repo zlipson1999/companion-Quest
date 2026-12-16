@@ -128,7 +128,7 @@ function TimberBridge({ s }) {
 }
 
 export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, period, season, hour, light }) {
-  const { phase:current, reduced } = useLoop(3400);
+  const { phase:current, reduced } = useLoop(light?0:3400);
   const w = s*map.cols;
   const h = s*map.rows;
   const cast = period==='night'?.18:Math.max(-1,Math.min(1,(12-(hour??12))/6));
@@ -137,16 +137,21 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
     if(tile==='~' && (x+3*y)%3===1)reflections.push([x+.28,y+.48]);
   }));
   const rain = wet(weather);
+  // Batch like-coloured ground geometry. These are background marks with
+  // no interaction and a common depth, even at full-map zoom.
+  let leaves='',shadows='',puddles='';
+  map.grid.forEach((row,y)=>[...row].forEach((tile,x)=>{
+    const seed = (x*171+y*83+17*x*y)%101;
+    if(tile==='T'||tile==='!')shadows+='M'+(x+.11)+' '+(y+.88)+'l'+(cast*1.5)+' .42h.8l'+(-cast*1.5)+' -.42z';
+    else if(tile==='.'&&seed%3===0)leaves+='M'+(x+.12)+' '+(y+.61)+'l-.04 -.12 .11 .06 .05 -.11v.17z';
+    else if(rain&&puddleAt(tile,x,y))puddles+='M'+(x+.11)+' '+(y+.72)+'a.43 .118 0 1 0 .86 0a.43 .118 0 1 0 -.86 0Z';
+  }));
   return <View pointerEvents="none" style={{ ...fill }}>
     <Svg width={w} height={h} viewBox={'0 0 '+map.cols+' '+map.rows} style={fill}>
       {weather === 'snow' ? <Rect width={map.cols} height={map.rows} fill="#d8f1f2" opacity=".38"/> : null}
-      {map.grid.flatMap((row,y) => [...row].map((tile,x) => {
-        const seed = (x*171+y*83+17*x*y)%101;
-        if (tile === 'T' || tile === '!') return <Path key={x+'-'+y} d={'M'+(x+.11)+' '+(y+.88)+'l'+(cast*1.5)+' .42h.8l'+(-cast*1.5)+' -.42z'} fill="#152521" opacity=".24"/>;
-        if (tile === '.' && seed % 3 === 0) return <Path key={x+'-'+y} d={'M'+(x+.12)+' '+(y+.61)+'l-.04 -.12 .11 .06 .05 -.11v.17z'} fill={season==='autumn' ? '#dfa047' : '#b4cb68'} opacity=".54"/>;
-        if (rain && puddleAt(tile,x,y)) return <Ellipse key={x+'-'+y} cx={x+.54} cy={y+.72} rx={.43} ry={.118} fill="#78acc8" stroke="#c9e9ea" strokeWidth=".022" opacity=".56"/>;
-        return null;
-      }))}
+      {shadows && <Path d={shadows} fill="#152521" opacity=".24"/>}
+      {leaves && <Path d={leaves} fill={season==='autumn' ? '#dfa047' : '#b4cb68'} opacity=".54"/>}
+      {puddles && <Path d={puddles} fill="#78acc8" stroke="#c9e9ea" strokeWidth=".022" opacity=".56"/>}
       {worldBuildingLayouts(map).map(b=>{
         const end=b.y+b.height-.19;
         const lean=cast*b.height*.32;
@@ -160,8 +165,8 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
       skies ? !light && !reduced && [skies.water,repeat(3700)] :
       {opacity:current.interpolate({inputRange:[0,.5,1],outputRange:[.22,.7,.22]})}]}>
       <Svg width={w} height={4*s} viewBox={'0 20 '+map.cols+' 4'}>
-        {reflections.map(([x,y])=><Path key={x+'-'+y} d={'M'+x+' '+y+'h.18l.06 -.05h.21m-.3 .14h.14'}
-          fill="none" stroke={period==='night'?'#f4d38d':'#c2efea'} strokeWidth=".052"/>)}
+        {reflections.length>0 && <Path d={reflections.map(([x,y])=>'M'+x+' '+y+'h.18l.06 -.05h.21m-.3 .14h.14').join('')}
+          fill="none" stroke={period==='night'?'#f4d38d':'#c2efea'} strokeWidth=".052"/>}
       </Svg>
     </Motion> : <>
     <Motion style={[{ position:'absolute',left:2.6*s,top:15.65*s,width:4.1*s,height:4.3*s,opacity:.18 },

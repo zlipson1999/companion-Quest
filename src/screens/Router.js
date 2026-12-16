@@ -62,7 +62,12 @@ import HabitsScreen from './HabitsScreen';
 import HabitLogScreen from './HabitLogScreen';
 import ForgeScreen from './ForgeScreen';
 import ForgeEditScreen from './ForgeEditScreen';
-import FormCheckScreen from './FormCheckScreen';
+// Importing expo-camera starts a QR worker on the web. A player walking
+// through town should never need a camera worker or its external script.
+function FormCheckScreen(props) {
+  const Mirror = require('./FormCheckScreen').default;
+  return <Mirror {...props}/>;
+}
 import WeekScreen from './WeekScreen';
 import CoachChatScreen from './CoachChatScreen';
 import FriendsScreen from './FriendsScreen';
