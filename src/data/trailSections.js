@@ -22,7 +22,7 @@ function centerAt(points, y) {
   return points[points.length - 1][0];
 }
 
-export function extendTrailMap(original, trailMiles) {
+export function extendTrailMap(original, trailMiles, routeId) {
   original = { ...original, ...roundedTrailPath(original.points) };
   const desiredLength = Math.max(original.length, trailMiles * TRAIL_WORLD_PIXELS_PER_MILE);
   const terminal = { id: 'destination', kind: 'terminal', group: original.group,
@@ -57,7 +57,13 @@ export function extendTrailMap(original, trailMiles) {
       x: mirror ? original.width - x * sourceScale : x * sourceScale,
       y: top + y * sourceScale,
     });
-    const candidates = source.points.slice().reverse().map(pointAt)
+    // The new bank bends south below the tent. Retrace the actual path under
+    // the party before measuring its arc, including the follower's approach.
+    const trace = routeId === 'maple' && original.group === 'forest' && index === 2
+      ? roundedTrailPath(native.points.map(([x,y]) => ({
+          x, y: y + ({640:6,680:12,720:20,760:23,800:24,840:24,880:21,920:16,960:10,1000:5}[y] || 0)
+        }))).points.map(({x,y})=>[x,y]) : source.points;
+    const candidates = trace.slice().reverse().map(pointAt)
       .filter(({ y }) => y > northY && y < southY);
     candidates.push(pointAt([centerAt(source.points, (southY - top) / sourceScale), (southY - top) / sourceScale]));
     for (const point of candidates) {

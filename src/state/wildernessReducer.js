@@ -12,7 +12,7 @@ import { worldClock } from './livingClock';
 
 const waypoints = [
   ['tent', 'Abandoned camp', 'A stitched pack hangs under a sagging canvas roof.', 0.05],
-  ['fish', 'Fishing pool', 'The float rises twice before the fish takes the bait.', 0.10],
+  ['fish', 'Fishing pool', 'Watch for two ripples off the end of the dock.', 0.10],
   ['market', 'Traveling merchant', 'Piper brings Knots in wet weather and charms after dark.', 0.20],
   ['tree', 'Fallen tree', 'A white trail mark peeks through the broken branches.', 0.30],
   ['cave', 'Whispering cave', 'Two tunnels return your footsteps. The third carries the sound of water.', 0.39],

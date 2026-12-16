@@ -17,7 +17,7 @@ export function finiteTrailLayout({ width, height, trailMiles, routeId = 'trail'
   width = Math.max(1, finite(width, 1));
   height = Math.max(1, finite(height, 1));
   trailMiles = Math.max(0, finite(trailMiles));
-  const map = extendTrailMap(trailMapGeometryFor(String(routeId), group), trailMiles);
+  const map = extendTrailMap(trailMapGeometryFor(String(routeId), group), trailMiles, routeId);
   // Uniform scaling preserves the painted terrain's angle and pixel grain.
   // A phone sees a connected section; larger canvases show more of the map.
   const scale = Math.max(width / map.width, height / map.height, Math.min(1, width / 520));

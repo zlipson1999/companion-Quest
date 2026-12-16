@@ -203,11 +203,17 @@ for (const quota of [1.5, 3, 8, 15, 36]) {
   close(after.distance - before.distance, 3, 'One accepted step travels three world pixels at every route length');
   assert.ok(visibleTrailSections(route, before).length <= 2, 'Long routes retain a bounded terrain render set');
 }
+// Rill mirrors the original forest, while Maple has a separately traced bank.
+const originalForest = finiteTrailLayout({width:390,height:600,routeId:'forest',trailMiles:1.5});
+for (const [miles,x,y] of [[.05,369,847],[.1,656,761],[.2,495,449]]) {
+  const feet = finiteTrailPosition(layout,miles);
+  assert.ok(Math.hypot(feet.x-x,feet.y-4416-y)<3, 'Feet must follow the new bank');
+}
 const mirror = finiteTrailLayout({ width: 390, height: 600, routeId: 'rill', trailMiles: 1.5 });
 assert.equal(mirror.map.mirror, true);
 for (const miles of [0, 0.2, 0.6, 1, 1.5]) {
-  close(finiteTrailPosition(mirror, miles).x + finiteTrailPosition(layout, miles).x, layout.worldWidth, 'Mirrored terrain and road are exactly registered');
-  close(finiteTrailPosition(mirror, miles).y, finiteTrailPosition(layout, miles).y, 'Mirroring never changes accepted distance');
+  close(finiteTrailPosition(mirror, miles).x + finiteTrailPosition(originalForest, miles).x, layout.worldWidth, 'Mirrored terrain and road are exactly registered');
+  close(finiteTrailPosition(mirror, miles).y, finiteTrailPosition(originalForest, miles).y, 'Mirroring never changes accepted distance');
 }
 
 const encounter = finiteTrailEncounter(layout, 0.35);

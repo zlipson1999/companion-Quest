@@ -19,6 +19,14 @@ export const TRAIL_SECTION_ART = Object.freeze({
   "wetland": { source: require('../../assets/handheld-world/trail-sections-v3/wetland.png'), width: 1024, height: 1536 },
 });
 
-export function trailSectionArtFor(group) {
+export function trailSectionArtFor(group, routeId, sectionId) {
+  if (routeId === 'maple' && group === 'forest') {
+    if (sectionId === 'middle-2') return mapleBend;
+    if (sectionId === 'middle-0') return mapleArch;
+  }
   return TRAIL_SECTION_ART[group] || TRAIL_SECTION_ART.forest;
 }
+
+// These are entire terrain paintings with a matching path, never a floating prop.
+const mapleBend = {source: require('../../assets/handheld-world/waysides/maple.jpg'),width:1024,height:1536};
+const mapleArch = {source: require('../../assets/handheld-world/waysides/ruins.jpg'),width:1024,height:1536};

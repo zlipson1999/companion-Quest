@@ -293,7 +293,7 @@ Brush your companion, rest after a difficult battle, switch the trail lead or ga
 
 ### Implementation and verification
 
-`RouteScreen.js` keeps the current walk mounted while its camp overlay is open. `TrailScene.js` projects markers along the existing terrain. `TrailCampScreen.js` and `WildernessArt.js` render the activities. `wildernessReducer.js` checks the active trail, distance, supplies, encounter eligibility and daily limits before saving changes.
+`RouteScreen.js` keeps the current walk mounted while its camp overlay is open. `TrailScene.js` follows the road painted into the terrain. `TrailCampScreen.js` and `WildernessArt.js` render the activities. `wildernessReducer.js` checks the active trail, distance, supplies, encounter eligibility and daily limits before saving changes.
 
 Run `tools/test_wilderness.mjs` and `tools/test_route_journey.mjs` with the project’s Node loader. Check very narrow screens, reduced motion, switching routes, a mid-walk reload and returning from battle. The Sunkist edition uses simulated steps and a separate save. Walk the cave and ruins or use the shorter text choices at earned discoveries. A route seed varies the walls in two shared templates across 26 trails. Practice at camp never dispatches a discovery reward. Each overlook stores one replaceable game portrait. No device photo, location or fitness record is required.
 
@@ -481,6 +481,12 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 ## 14   Release plan and acceptance
 
 The current build is **V23.1 Beyond the pass**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+
+## V24 · The world comes alive
+
+### 1 · Maple Trail and field discoveries
+
+Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. Fish by reading the rings on the water or advance them by hand. Other trails keep their existing walking panoramas. Keep labels in the guide and journal.
 
 ## V23 · Beyond the pass
 

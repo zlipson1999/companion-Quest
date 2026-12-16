@@ -13,7 +13,7 @@ const pixelStyle = pixelFinish(Platform.OS);
 
 function TrailLandscapeSection({ section, layout, frame }) {
   const id = 'trail-join-' + useId().replace(/[^a-zA-Z0-9]/g, '');
-  const art = section.kind === 'terminal' ? trailMapArtFor(section.group) : trailSectionArtFor(section.group);
+  const art = section.kind === 'terminal' ? trailMapArtFor(section.group) : trailSectionArtFor(section.group, layout.routeId, section.id);
   return <Svg testID={'trail-landscape-section-' + section.id}
     width={section.width * layout.scaleX} height={section.height * layout.scaleY}
     viewBox={`0 0 ${section.width} ${section.height}`} pointerEvents="none"

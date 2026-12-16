@@ -213,7 +213,7 @@ function inspectGroundSections(ground, layout, frame) {
     const images = children.filter(({ type }) => type === 'Image');
     assert.equal(images.length, 1, 'Ground, path, plants and banks remain integrated within each native landscape');
     const image = images[0], style = drawn.props.style;
-    const art = section.kind === 'terminal' ? maps.trailMapArtFor(section.group) : sectionArt.trailSectionArtFor(section.group);
+    const art = section.kind === 'terminal' ? maps.trailMapArtFor(section.group) : sectionArt.trailSectionArtFor(section.group, layout.routeId, section.id);
     assert.equal(drawn.props.testID, 'trail-landscape-section-' + section.id);
     assert.equal(drawn.props.viewBox, `0 0 ${section.width} ${section.height}`);
     assert.equal(image.props.testID, 'trail-connected-landscape');
@@ -742,3 +742,7 @@ console.log('ok   all sixteen extended environments retain native field vegetati
 console.log('ok   encounter thresholds cannot relocate scenery or add floating habitat labels; the clearing stays open');
 console.log('ok   the exact waiting Keeper and companion persist at the destination before arrival; the party enters separate clearing contacts');
 console.log('ok   reduced motion stops gait and animation while preserving accepted progress');
+
+assert.match(sectionArt.trailSectionArtFor('forest','maple','middle-2').source,/waysides\/maple.jpg$/);
+assert.match(sectionArt.trailSectionArtFor('forest','maple','middle-0').source,/waysides\/ruins.jpg$/);
+assert.match(sectionArt.trailSectionArtFor('forest','rill','middle-2').source,/forest.png$/);

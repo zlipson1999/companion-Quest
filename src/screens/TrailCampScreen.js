@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { FieldCard, PixelButton, PixelSprite, PixelText, Screen, TrailAction } from '../components';
+import DiscoveryLandscape from '../components/DiscoveryLandscape';
 import FieldRoom from '../components/FieldRoom';
 import { TrailPhotograph, Waymark } from '../components/WildernessArt';
 import { tokens, space } from '../theme';
@@ -31,16 +32,14 @@ function Fishing({ view, act }) {
     return () => clearTimeout(timer);
   }, [phase, patient, caught]);
   if (caught) return <PixelText size="body">You caught a {view.notes.catch}. The pool will settle by tomorrow.</PixelText>;
-  const status = ['Cast off the bank', 'First ripple…', 'The float dips…', 'A bite! Reel now', 'It slipped away. Cast again.'][phase];
+  const status = ['Cast off the bank', 'First ripple…', 'A second ripple…', 'A bite! Reel now', 'It slipped away. Cast again.'][phase];
   return <View style={stack}>
     <View style={{ backgroundColor: '#235365', padding: 10, borderRadius: 6, alignItems: 'center' }}>
-      <View style={{ height: 80, justifyContent: 'flex-end', paddingBottom: [7, 1, 5, 0, 7][phase] }}>
-        <Waymark id="fish" size={phase === 3 ? 80 : 70} />
-      </View>
+      <DiscoveryLandscape route={view.route} site="fish" phase={phase}/>
       <PixelText accessibilityLiveRegion="polite" size="label" color={phase === 3 ? '#ffdf78' : '#f4f5e6'}>{status}</PixelText>
     </View>
     <PixelButton size="small" tone={phase === 3 ? 'gold' : 'primary'} disabled={!patient && [1, 2].includes(phase)}
-      label={phase === 3 ? 'Reel in' : phase === 0 || phase === 4 ? 'Cast line' : patient ? 'Follow ripple' : 'Watch the float'}
+      label={phase === 3 ? 'Reel in' : phase === 0 || phase === 4 ? 'Cast line' : patient ? 'Follow ripple' : 'Watch the water'}
       onPress={() => {
         cue('water');
         if (phase === 3) act('catch', view.fish);
@@ -146,6 +145,7 @@ function Site({ stop, view, act, open, challenge, photo, credits, enter }) {
           <PixelText size="tiny" color={tokens.successOnPaper}>{stop.shortcut ? 'Reached by side path' : formatMiles(stop.miles)}</PixelText></View>
       </View>
       <PixelText size="small">{stop.hint}</PixelText>
+      {stop.id !== 'fish' || view.today('fish') ? <DiscoveryLandscape route={view.route} site={stop.id} /> : null}
       {content}
       <PixelButton tone="plain" size="small" label="All discoveries" onPress={() => open('Discoveries')} />
     </View>
