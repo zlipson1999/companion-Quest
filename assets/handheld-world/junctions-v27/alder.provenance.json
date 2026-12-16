@@ -1,0 +1,15 @@
+{
+  "title": "alder trail junction",
+  "version": "V27",
+  "generator": "Built-in image_gen",
+  "date": "2026-12-16",
+  "kind": "original environment background",
+  "prompt": "Use case: stylized-concept. Asset type: finished original environment background for a top-down handheld pixel-art adventure, square 1536 by 1536. Paint Alder Reach's Saltwind Gardens as an asymmetrical CRESCENT COASTAL PROMENADE wrapped around a large open turquoise tidal inlet in the lower-right half. Pale limestone paths and seawalls climb around its west and north rim, joining a higher sunlit terrace across the upper third. The sea connects openly to the RIGHT and BOTTOM image edges; this must feel like real coastline rather than enclosed ornamental ponds. The broad return road enters at the lower-left corner and climbs the west shoreline to the upper terrace. Four trail mouths: one exits the LEFT edge around the lower-middle through salt grasses, one exits the TOP edge near the upper-left quarter through palm shade, one exits the TOP near the upper-right through dry red cliff gardens, and one climbs at the RIGHT edge near the upper third toward ochre hills. Put clear broad stone or gravel aprons on these four routes, leave them unobstructed for live game gate sprites. A curved low seawall, tide pools visible below the west terrace, mosaic inlays at a small quiet lookout, a few palms and white flowering coastal shrubs in uneven pockets, bleached driftwood along the outer beach; no symmetrical planting beds, no paired fountains and no rectangular loop. All paths must be visually connected and wide enough for several small characters. NO gates, arches, signs, boards, benches, people, animals, characters, text, UI, border, grid or labels. Beautiful crisp detailed handheld pixel art, turquoise surf and blue cool shadows with warm golden upper-left lighting, subtle shallow facade depth but directly overhead orthographic ground map, no horizon, no isometric tilt. Full bleed.",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "registration": "35 by 35 gameplay grid; collision measured after generation; live interactive props added by JunctionArt",
+  "constraints": "Original setting. No franchise references, people or creatures. No private data. No generated user interface.",
+  "sha256": "5b71ae8e9daa6bd1a81b6a806df29be8b7ae87322049ade09872b757ba025b73",
+  "collisionSource": "src/data/junctionLayouts/west.js",
+  "review": "Viewed the source painting, traced the visible roads into separate 35 by 35 footprints, and verified all station approaches, bench companion positions and disjoint NPC patrols with flood fill."
+}

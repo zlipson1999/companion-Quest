@@ -1,6 +1,6 @@
 # Companion Quest — The Game Bible
 
-For V14 Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate.
+For the current V27 place layouts, Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate. [Continuation](CONTINUATION.md) records the source baseline and remaining release checks.
 
 
 > **Release gate: IP separation and title clearance.** This document is a
@@ -95,9 +95,38 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-V26 ships 155 image files including seven town garden scenes, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
+The current build ships 155 image files including seven individual town junction paintings, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
+
+### V27 place layouts
+
+Seven 35 × 35 trail junctions have independent paintings and measured walking
+plans in `junctionLayouts/west.js` and `junctionLayouts/east.js`. Gates, boards,
+benches and road signs are live objects with explicit approach cells. The 26
+trail IDs, 26 local gates and 57 outdoor residents remain attached to their
+existing towns and progression.
+
+The later streets use `villagePlans.js`: Fenlight is 35 × 31, Coppervale
+39 × 29, Amberwick 33 × 39 and Ringhaven 39 × 35. Each places its own arrival
+road, trail connection, four businesses, local landmark and six resident
+walks. `districtRoomPlans.js` defines 24 separate regional interiors, with
+widths from 11 to 15 cells and 11 rows. Their preserved return sill is at
+(5, 10), approached from (5, 9); the rest of each room is planned around its work.
+
+`fieldPlacePlans.js` defines 104 discovery floor plans: 26 trails × cave or
+ruins × surface or hidden gallery. Each 17 × 20 room has its own passages,
+three puzzle positions and an exit. The existing puzzle solutions and reward
+conditions still apply. `trailItineraries.js` supplies 26 named three-part
+landscape sequences. Maple keeps its dedicated opening. The camp, dock,
+merchant wagon and fallen-tree milestones stay at 0.05, 0.10, 0.20 and 0.30
+miles, and trail geometry retains 6,000 world pixels per mile. Walking around
+a town, room or gallery does not award trail distance.
+
+`tools/test_place_identity.mjs` checks collision-plan distinctness, including
+horizontal reflections, alongside approach paths, residents, exits, local
+trail ownership, puzzle solutions and mileage. These checks complement the
+rendered walkthrough; their presence alone is not a recorded test pass.
 
 ```
 src/

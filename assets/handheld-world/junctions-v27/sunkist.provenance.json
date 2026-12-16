@@ -1,0 +1,15 @@
+{
+  "title": "sunkist trail junction",
+  "version": "V27",
+  "generator": "Built-in image_gen",
+  "date": "2026-12-16",
+  "kind": "original environment background",
+  "prompt": "Use case: stylized-concept. Asset type: original finished background for a top-down handheld pixel-art adventure, square 1536 by 1536 composition. Paint Sunkist's Orchard Common: an irregular lived-in village orchard green around ONE massive crooked red-gold maple with gnarled trunk slightly left of the center. The tree canopy is a compact central island, not a screen-filling foreground tree. Three widely separated trail paths branch away from the common: a quiet footpath through the orchard in the middle-left edge, a steeper trail leaving near the upper-right quarter, and a hillside footpath departing on the lower-right edge. One return lane enters at bottom near the middle. Warm honey gravel paths are broad, clearly walkable, and wrap unevenly around the maple rather than forming a symmetrical rectangle or a cross. Keep generous clear aprons along the three departing paths so three separate interactive arches can be placed later. Include uneven orchard rows, a low dry-stone wall following the north hill, a small cider working area outside the walking paths, wildflowers, wooden fence fragments and leaf litter. A small irregular water trough belongs on the upper-left outer bank; no paired ornamental ponds. Broad continuous path surfaces leave space for walking characters and later bench, board and sign sprites; DO NOT PAINT any gates, arches, signs, boards, benches, people, characters, animals, buildings across paths, text, UI, border, grid or labels. Genuine high-detail warm handheld pixel art, crisp tiny clusters and rich textured foliage, warm upper-left sunlight and cool violet/green shadows, natural authored shapes, coherent material scale, directly overhead orthographic map with shallow front-facing object depth, no horizon and no isometric tilt. Full bleed. The setting must read as a rambling orchard green, not a formal town plaza.",
+  "sourceWidth": 1254,
+  "sourceHeight": 1254,
+  "registration": "35 by 35 gameplay grid; collision measured after generation; live interactive props added by JunctionArt",
+  "constraints": "Original setting. No franchise references, people or creatures. No private data. No generated user interface.",
+  "sha256": "03bcec25dc82cecfb5e506c8d647557fad0e82c68ac2e11bd3162cb5813e4701",
+  "collisionSource": "src/data/junctionLayouts/west.js",
+  "review": "Viewed the source painting, traced the visible roads into separate 35 by 35 footprints, and verified all station approaches, bench companion positions and disjoint NPC patrols with flood fill."
+}

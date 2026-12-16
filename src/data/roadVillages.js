@@ -1,8 +1,10 @@
 import {townById,whereabouts,onJourney} from './travel';
 import {worldClock} from '../state/livingClock';
+import {isWalkable,interactionFrom} from './maps';
+import {villagePlans} from './villagePlans';
 
-// Reuse the lane's measured doorways and route materials. The south road
-// stays clear, with two green spaces and four businesses at each crossing.
+// Work and people keep their identities when their streets expand. The
+// authored ground plans live separately from service and reward rules.
 export const villageLife={
   fenlight:{
     host:'Ivo',inn:'Reed Nest',hall:'Marsh Hide',craft:'Bird Sanctuary',keeper:'Pip',feature:'herbPots',
@@ -34,85 +36,113 @@ export const villageLife={
     log:'A water stain marks the highest tide. The boardwalk sits one hand above it.'},
 };
 const art={cottage:[1085,1122,418],pottingShed:[587,537,295],leagueHall:[601,579,300],
-  workshop:[595,535,300],caravan:[557,523,278],gardenCottage:[1232,879,485]};
-function village(id,i){
-  const info=villageLife[id],name=townById(id).name;
-  const grid=Array.from({length:25},(_,y)=>Array.from({length:25},(_,x)=>
-    x===0||x===24||y===0||y===24?'T':'.'));
+  workshop:[595,535,300],caravan:[557,523,278],gardenCottage:[1232,879,485],millHouse:[1180,946,555]};
+
+function village(id){
+  const info=villageLife[id],plan=villagePlans[id],name=townById(id).name;
+  const {cols,rows}=plan;
+  const grid=Array.from({length:rows},(_,y)=>Array.from({length:cols},(_,x)=>
+    x===0||x===cols-1||y===0||y===rows-1?plan.boundary:plan.base));
   const buildings=[],furnishings=[],stations=[];
-  const sites=[
-    ['hall',info.hall,info.host,'Hear the local story','leagueHall'],
-    ['craft',info.craft,info.keeper,'Help out today',['pottingShed','workshop','gardenCottage','workshop'][i]],
-    ['inn',info.inn,['Lark','Bo','Cora','Ren'][i],'Rest and mark a return point','cottage'],
-    ['taxi','Lane Taxi','Dispatcher','Travel to a visited stop','caravan'],
-  ];
-  // The markets grew along the water in Fenlight, a square in Coppervale,
-  // staggered orchard plots in Amberwick and a tidal inlet at Ringhaven.
-  const lots=[
-    [[5,7],[18,8],[5,16],[18,17]], [[5,7],[18,7],[5,17],[18,17]],
-    [[5,8],[18,6],[5,17],[18,16]], [[5,6],[18,8],[5,15],[18,17]],
-  ][i];
-  const plantings=[];
-  const verge=['laneCattails','laneGroundcover','laneMarigolds','laneFernClump'][i];
-  for(let y=1;y<24;y++){
-    const half=i===1&&y>=9&&y<=18?2:1;
-    for(let x=12-half;x<=12+half;x++)grid[y][x]='#';
+  function paint(code,[x,y,w,h]){
+    if(x<0||y<0||x+w>cols||y+h>rows)throw Error('Outside '+name+' ground plan');
+    for(let j=y;j<y+h;j++)grid[j].fill(code,x,x+w);
   }
-  for(const [x,y] of lots){
-    for(let j=y+1;j<=y+2;j++) grid[j].fill('#',Math.min(x-1,12),Math.max(13,x+2));
-    // Local flowers frame the steps. Never plant across the landing.
-    plantings.push([verge,x-2.3,y+1.34,1.35],['laneBlossoms',x+2.8,y+1.27,1.1]);
-  }
-  sites.forEach(([kind,label,person,detail,sprite],n)=>{
-    const [x,y]=lots[(n+i)%4],door={x,y},approach={x,y:y+1},[width,height,footX]=art[sprite];
-    const footprint={x:x-3,y:y-3,width:7,height:4};
-    for(let j=y-3;j<=y;j++)grid[j].fill('h',x-3,x+4);
+  for(const rect of plan.land||[])paint('.',rect);
+  for(const rect of plan.water||[])paint('~',rect);
+  for(const rect of [...plan.paths,...plan.extraPaths||[]])paint('#',rect);
+  for(const rect of plan.fences||[])paint('-',rect);
+
+  const services={
+    hall:[info.hall,info.host,'Hear the local story'],
+    craft:[info.craft,info.keeper,'Help out today'],
+    inn:[info.inn,plan.innkeeper,'Rest and mark a return point'],
+    taxi:['Lane Taxi','Dispatcher','Travel to a visited stop'],
+  };
+  for(const [kind,[x,y,sprite]] of Object.entries(plan.sites)){
+    const [label,person,detail]=services[kind],door={x,y},approach={x,y:y+1};
+    const [width,height,footX]=art[sprite],footprint={x:x-3,y:y-3,width:7,height:4};
+    paint('h',[footprint.x,footprint.y,footprint.width,footprint.height]);
     grid[y][x]='H';
-    grid[y][x+4]='!';
-    buildings.push({name:sprite,label,door,x:x-3,y:y-5,width:7.6,height:6,entryArt:{width,height,footX},footprint});
+    buildings.push({name:sprite,label,door,x:x-3,y:y-5,width:7.6,height:6,
+      entryArt:{width,height,footX},footprint});
     furnishings.push({name:'doorway',...door,code:'H',width:1,height:1,drawnSeparately:true,approach,
       interaction:{kind,inside:true,label,name:person,detail,verb:'Enter '+label}});
     stations.push({label,detail,at:door,approach});
-  });
-  for(let y=20;y<24;y++)for(let x=1;x<=23;x++){
-    const bank=Math.min(x,24-x);
-    if(bank>=10)continue;
-    const edge=([3,5,6,8][y-20]+(x>12?0:1));
-    if(i===0)grid[y][x]=bank<edge?'~':bank===edge?'^':'.';
-    if(i===1)grid[y][x]=y===22?'~':y===21&&bank<=7?'-':bank%3===0?'*':'.';
-    if(i===2)grid[y][x]=y%2===1 && bank%3===2?'T':bank%3===0?',':'.';
-    if(i===3)grid[y][x]=bank<edge+2?'~':bank===edge+2?'T':'.';
   }
-  for(let y=2;y<=17;y+=2)for(const x of [1,10,14,23]){
-    if(grid[y][x]==='.' && !(y===10&&x===10)) grid[y][x]=i===1&&x%2?'*':'T';
+
+  // Trees frame the working lots. They never replace paving or a doorstep.
+  for(const [x,y] of plan.trees)if(grid[y][x]==='.')grid[y][x]='T';
+  function fixture({sprite,code,x,y,width=1,height=1,visualHeight,approach,interaction,detail}){
+    if(furnishings.some(f=>x<f.x+f.width&&x+width>f.x&&y<f.y+f.height&&y+height>f.y))
+      throw Error('Overlapping '+name+' fixture: '+interaction.label);
+    paint(code,[x,y,width,height]);
+    furnishings.push({name:sprite,code,x,y,width,height,visualHeight,approach,interaction});
+    stations.push({label:interaction.label,detail,at:{x:approach.x,y:y+height-1},approach});
   }
-  if(i===0||i===3) for(const x of [2,21,4,19]){
-    plantings.push(['laneLilies',x+.4,22.75,1.05],['laneCattails',x+.4,20.95,1.13]);
-  }
-  if(i===2)for(const x of [2,5,8,16,19,22])plantings.push(['laneMarigolds',x+.35,21.1,1.12]);
-  // A pull-off beside the south road, facing the view. The neighboring
-  // companion and approach have their own clear cells on the path.
-  const bx=8, by=20, approach={x:9,y:21};
-  grid[by][bx]=grid[by][bx+1]='+';
-  grid[21].fill('#',8,12);grid[20][10]='!';
-  const label=['Birdwatch bench','Canal bench','Orchard bench','Inlet bench'][i];
-  const message=['A heron steps into its reflection.','A bell carries across the canal.',
-    'One apple drops into the grass.','The tide lifts a trail of leaves.'][i];
-  furnishings.push({name:'parkBench',code:'+',x:bx,y:by,width:2,height:1,visualHeight:1.12,approach,
-    interaction:{kind:'bench',label,verb:'Sit on the bench',seat:{center:9,foot:20.93,buddy:{x:8,y:21,facing:'right'},message}}});
-  stations.push({label,detail:message,at:{x:bx+1,y:by},approach});
-  const arch={x:12,y:3};
-  grid[2].fill('i',11,14);
-  furnishings.push({name:'trailGate',code:'i',x:11,y:2,width:3,height:1,visualHeight:2.4,approach:arch,
+  const bench=plan.bench,bx=bench.x,by=bench.y;
+  fixture({sprite:'parkBench',code:'+',x:bx,y:by,width:2,visualHeight:1.12,
+    approach:{x:bx+1,y:by+1},detail:bench.message,
+    interaction:{kind:'bench',label:bench.label,verb:'Sit on the bench',
+      seat:{center:bx+1,foot:by+.93,buddy:{x:bx,y:by+1,facing:'right'},message:bench.message}}});
+  const landmark=plan.landmark;
+  fixture({sprite:landmark.name,code:'p',...landmark,
+    approach:{x:landmark.x+Math.floor(landmark.width/2),y:landmark.y+landmark.height},
+    interaction:{kind:'memo',label:landmark.label,verb:'Inspect '+landmark.label,words:landmark.words},
+    detail:'A local landmark'});
+  const gate=plan.junction;
+  // The continuation behind the arch is visible but the sill remains the
+  // interaction boundary. Entering it opens this town's own trail district.
+  if(gate.y>0)paint('#',[gate.x-1,0,3,gate.y]);
+  fixture({sprite:'trailGate',code:'i',x:gate.x-1,y:gate.y,width:3,visualHeight:2.4,
+    approach:{x:gate.x,y:gate.y+1},detail:gate.detail,
     interaction:{kind:'junction',label:'Trail junction',verb:'Enter trail junction'}});
-  stations.push({label:'Trail junction',detail:'North end of the main street',at:{x:12,y:2},approach:arch});
-  grid[24][12]='i';
-  furnishings.push({name:'signpost',x:12,y:24,width:1,height:1,code:'i',approach:{x:12,y:23},interaction:{kind:'exit',label:'Town stops',verb:'Take the road'}});
-  stations.push({label:'Town stops',detail:'Roads and trails',at:{x:12,y:24},approach:{x:12,y:23}});
-  return {id:'hub',regional:true,visualId:id,cols:25,rows:25,anchors:{},grid:grid.map(row=>row.join('')),
-    buildings,plantings,furnishings,stations:[{heading:name,stations}],interactions:{},spawn:{x:12,y:22,facing:'up'},objective:info.objective};
+  const exit=plan.exit;
+  fixture({sprite:'signpost',code:'i',x:exit.x,y:exit.y,visualHeight:1.45,
+    approach:exit.approach,detail:exit.detail,
+    interaction:{kind:'exit',label:'Town stops',verb:'Take the road'}});
+  // A sign reached from the side still owns its exact cell in the guide.
+  stations[stations.length-1].at={x:exit.x,y:exit.y};
+  const map={id:'hub',regional:true,authoredShoreline:true,visualId:id,cols,rows,anchors:{},
+    grid:grid.map(row=>row.join('')),buildings,plantings:plan.plantings,furnishings,
+    stations:[{heading:name,stations}],interactions:{},spawn:plan.spawn,objective:info.objective,
+    residentWalks:plan.residentWalks,streetSurface:plan.surface,treeSprite:plan.treeSprite};
+  validateStreet(map);
+  return map;
 }
-export const villages=Object.fromEntries(Object.keys(villageLife).map((id,i)=>[id,village(id,i)]));
+
+function validateStreet(map){
+  const title=map.visualId,seen=new Set(),queue=[map.spawn];
+  if(!isWalkable(map,map.spawn.x,map.spawn.y))throw Error('Blocked arrival in '+title);
+  for(let i=0;i<queue.length;i++){
+    const p=queue[i],key=p.x+','+p.y;
+    if(seen.has(key))continue;
+    seen.add(key);
+    for(const [dx,dy] of [[0,-1],[1,0],[0,1],[-1,0]]){
+      const x=p.x+dx,y=p.y+dy;
+      if(isWalkable(map,x,y)&&!seen.has(x+','+y))queue.push({x,y});
+    }
+  }
+  for(const f of map.furnishings){
+    const p=f.approach;
+    if(!seen.has(p.x+','+p.y))throw Error('Unreachable '+title+' '+f.interaction.label);
+    if(![[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>interactionFrom(map,p.x+dx,p.y+dy,p)===f.interaction))
+      throw Error('Wrong landing at '+title+' '+f.interaction.label);
+    const buddy=f.interaction.seat?.buddy;
+    if(buddy&&!seen.has(buddy.x+','+buddy.y))throw Error('No companion space at '+title+' bench');
+  }
+  if(map.residentWalks.length!==6)throw Error('Six street residents belong in '+title);
+  for(const waypoints of map.residentWalks)for(let i=1;i<waypoints.length;i++){
+    const [x0,y0]=waypoints[i-1],[x1,y1]=waypoints[i];
+    if(x0!==x1&&y0!==y1)throw Error('Diagonal street patrol in '+title);
+    const length=Math.abs(x1-x0)+Math.abs(y1-y0);
+    for(let d=0;d<=length;d++){
+      const x=x0+Math.sign(x1-x0)*d,y=y0+Math.sign(y1-y0)*d;
+      if(!seen.has(x+','+y))throw Error('Resident off the street in '+title+' at '+x+','+y);
+    }
+  }
+}
+export const villages=Object.fromEntries(Object.keys(villageLife).map(id=>[id,village(id)]));
 export function localShift(state,{payload}){
   const {town,chamber}=whereabouts(state),id=town.id,info=villageLife[id];
   if(!onJourney(state)||!info||chamber||payload?.id!==id||!Array.isArray(payload.input)||

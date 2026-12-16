@@ -4,13 +4,15 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V26 Town gardens and trail gates** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V27 Distinct places** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
 
-Walk west along the upper street in [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) to reach [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1). In your regular journey, choose **Places → Trail junction** or use Sunkist’s **Trail Gate** after Rowan’s tour. Meet 57 new outdoor neighbours and compare the local gates at the teal-roofed board. The [gate directory](docs/LIVING_DEVELOPMENT_BIBLE.md#v26--town-gardens-and-trail-gates) lists every turn.
+The seven trail districts now have individual geography: a crooked maple green, a working millrace, a coastal crescent, marsh boardwalks, a canal crossing, orchard terraces and a mangrove loop. Their paintings, walking paths and resident routes belong to each place. In your regular journey, choose **Places → Trail junction** or use Sunkist’s **Trail Gate** after Rowan’s tour. Meet the 57 outdoor neighbours and compare all 26 local gates at the trail boards. The [current gate directory](docs/LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places) lists each approach.
 
-For the new trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi. All 26 routes now have a painted trailhead, with a wagon at 0.20 mi and a fallen tree at 0.30 mi. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
+Walk west along the upper street in [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) to reach [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1). Beyond the harbour, Fenlight spreads across reed islands, Coppervale crosses two canal bridges, Amberwick climbs through orchard terraces and Ringhaven wraps around a lagoon. These four streets have different sizes, arrival roads, business locations and landmarks.
 
-Explore all seven towns on foot. Try the [Fenlight sanctuary](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) or [Coppervale clock works](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale). The six towns beyond the lane have 24 interiors. Sit under the shelter in Alder Reach or Pinecross and shop at the open-air stalls. In Sunkist, try the porch, pond and garden benches and follow the paved paths east. Help a local at each stop, search the trails for 52 hidden puzzle rooms, and try the new expressions in the companion gallery. See the [development bible](docs/LIVING_DEVELOPMENT_BIBLE.md#v23--beyond-the-pass) for the full tour.
+For the trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi, then the wagon at 0.20 mi and fallen tree at 0.30 mi. All 26 trails have their own three-part landscape itinerary. Maple retains its dedicated opening; the other routes move through their selected terrain sequence after the trailhead. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
+
+Explore all seven towns on foot. Try the [Fenlight sanctuary](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) or [Coppervale clock works](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale). The six towns beyond the lane have 24 individually planned interiors, with working bays, partitions, windows and furniture arranged for each service. Sit under the shelter in Alder Reach or Pinecross and shop at the open-air stalls. In Sunkist, try the porch, pond and garden benches and follow the paved paths east. The trails contain 52 surface cave/ruin rooms and 52 hidden galleries, each with its own passage plan. See the [development bible](docs/LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places) for the full tour.
 
 After Rowan’s tour, open **The Missing Chorus** to investigate the migrations. Explore the Amber Vault, restore both towns’ signals, and challenge Vale and the regional champions. [Open the story](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=story), [visit Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) or [walk through Pinecross](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=pinecross) in a separate preview.
 
@@ -20,7 +22,7 @@ Choose **Town stops** for local trails, roads and a return point. Visit a town o
 
 Open **Companion gallery** on the title screen to compare 177 forms across 58 families. Select the family name to search the roster. For Pebblepup, switch between the evolution line and the three adult paths. Your party and progress stay unchanged.
 
-[Play guide](docs/SUNKIST_REVIEW.md) · [Development bible](docs/LIVING_DEVELOPMENT_BIBLE.md) · [Wildforms art and verification](docs/WILDFORMS.md)
+[Play guide](docs/SUNKIST_REVIEW.md) · [Development bible](docs/LIVING_DEVELOPMENT_BIBLE.md) · [Current continuation and validation status](docs/CONTINUATION.md) · [Wildforms art and verification](docs/WILDFORMS.md)
 
 Handheld pixel art gives Sunkist Lane warm timber, rich foliage, gravel walks,
 and layered woodland. Rowan guides players through town after the home
@@ -180,7 +182,7 @@ python3 tools/qa/walkthrough.py /tmp/cq-web
 
 Run just the opening with `--suite opening`. Reuse its printed folder with `--fixtures /path/to/practice --suite routes`. Other suites include `rooms`, `seals`, `story`, `home` and `league`. The route run checks 320, 390 and 1366 pixel widths. Set `CQ_CHROMIUM` to use a local Chromium executable.
 
-Focused current-art gates, also included in `npm test`:
+Focused checks for current art and place layouts:
 
 ```bash
 python3 tools/check_handheld_world.py
@@ -188,6 +190,7 @@ node --import ./tools/register-esm.mjs tools/test_world_scene_art.mjs
 node --import ./tools/register-esm.mjs tools/test_trail_landscape.mjs
 node --import ./tools/register-esm.mjs tools/test_world_frame.mjs
 node tools/test_runtime_art.mjs
+node --import ./tools/register-esm.mjs tools/test_place_identity.mjs
 ```
 
 The runtime guard follows local imports, re-exports, and literal loads from

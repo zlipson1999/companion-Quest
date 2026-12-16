@@ -1,5 +1,9 @@
 # Companion Quest
 
+Current source revision: [V27 · Distinct places](#v27--distinct-places).
+[Continuation](CONTINUATION.md) records the recovered baseline, implementation
+files and validation status for the next session.
+
 ## 00   The first five minutes
 
 Take the west path to the pond at noon. Look for a baker with an extra roll, a gardener looking for a lost companion and a pair of familiar faces from the gym. Come back after dark. The picnic has packed up. Something small is moving along the bank.
@@ -480,9 +484,122 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V26 Town gardens and trail gates**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current source revision is **V27 Distinct places**. The nine original milestone names below track areas of work. They do not imply release approval for future versions. See [Continuation](CONTINUATION.md) for the recorded checks and publication status.
+
+## V27 · Distinct places
+
+Every town, area and new playable place needs its own geography and purpose.
+The route through a place should follow its water, slopes, buildings and work.
+A player should be able to recognize it from the paths and landmarks alone.
+V27 continues from V26's expansion and replaces the repeated junction and
+street arrangements while retaining the local people, services and trail progression.
+
+### Seven trail districts
+
+Each 35 × 35 district has a separate terrain painting, collision plan and
+three resident patrols. The trail arches, board, bench and road signs are live
+objects positioned on the painted ground. The 57 outdoor residents remain:
+six on each of the six main streets beyond Sunkist, plus three in each of the
+seven trail districts. Narrow paths still allow the player and residents to pass.
+
+| Town | Trail district | Geography | Entrance from town |
+| --- | --- | --- | --- |
+| Sunkist Lane | Orchard Common | Irregular orchard paths around the crooked maple | Trail Gate after Rowan's tour |
+| Pinecross | Millrace Green | Cedar yard and waterwheel banks joined by a timber bridge | West end of the upper street |
+| Alder Reach | Saltwind Gardens | A coastal crescent with stairways to the upper terraces | West end of the upper street |
+| Fenlight | Reedbank Walk | A crooked boardwalk through reed islands and remote decks | Northwest boardwalk beyond Marsh Hide |
+| Coppervale | Switchyard Square | An offset canal crossing above the rail cut | Northeast signal rise above Clock Works |
+| Amberwick | Windfall Park | Uneven orchard terraces joined by switchbacks | Top of the west orchard climb |
+| Ringhaven | Tide Ring | A stilt loop around the old root island and stone ring | Northeast root bridge beyond the Chart Room |
+
+The gate directions below match the current board. Numbers show local unlock
+order, which can differ from the order encountered while walking around the
+district. Compare the distance, repetitions, level and next destination before
+entering. Inspecting a closed gate explains its prerequisite without changing
+the selected trail.
+
+| Town | Local trail mouths |
+| --- | --- |
+| Sunkist Lane | West orchard: Maple Trail (1); east ridge: Cairn Cut (2); northeast hill: Gale Reach (3) |
+| Pinecross | Northwest cedars: Canopy Run (1); east riverbank: Rill Crossing (2); northeast mill path: Ember Grade (3) |
+| Alder Reach | West shore: Saltglass Strand (1); north palm walk: Blackwave Traverse (2); east dry terrace: Suncrack Trail (3); northeast cliffs: Glassfire Descent (4) |
+| Fenlight | North: Silver Reed Walk (1); west: Petalwater Trail (2); northeast: Needle-Snow Pass (3); southeast: Iceflower Circuit (4) |
+| Coppervale | Southwest: Echo Rail (1); west: Steamstone Walk (2); east: Cometgrass Run (3); north: Grainwheel Road (4) |
+| Amberwick | Northwest: Honeyfall Lane (1); lower orchard: Cindergrass Route (2); east ridge: Static Ridge (3); north: Heartstone Walk (4) |
+| Ringhaven | West: Rootwater Boardwalk (1); northwest: Giant Step Trail (2); east: Ringwood Path (3); northeast: Bubble Archway (4) |
+
+The board and road sign continue to explain the next local trail or town.
+Gale Reach opens Pinecross. After Ember Grade, return through Sunkist and cross
+Glimmerdeep on foot to reach Alder Reach. Each later town's final clear opens
+the next road. After Bubble Archway, return toward League Hall. The taxi still
+stops at the cave crossing.
+
+### Four expanded streets
+
+Each eastern street now has its own dimensions, arrival road, trail entrance,
+building arrangement, landmark and six resident walks. The four business
+roles retain their existing hosts, stories and daily jobs.
+
+| Town | Grid | Street and arrival | Local landmark |
+| --- | --- | --- | --- |
+| Fenlight | 35 × 31 | Timber walks connect reed islands from the south causeway | Heron roost beside Marsh Hide |
+| Coppervale | 39 × 29 | Two bridges join the canal banks; the freight road enters from the east | First freight chest near the working yard |
+| Amberwick | 33 × 39 | Three long turns climb the orchard from the southeast harvest road | Mira's three-apple tree |
+| Ringhaven | 39 × 35 | A boardwalk surrounds the lagoon, with a branch to the quiet root island; arrival is at the west dock | The first root marked with generations of high water |
+
+### Rooms shaped by their work
+
+The six regional towns contain 24 individual interior plans. Room widths vary
+from 11 to 15 cells; windows, internal partitions, staff and furnishings follow
+the service. The observatory separates its lens work from the archive, the mill
+leaves room for the gear bench, the sanctuary protects its nesting bay, and the
+cider press separates washing from bottling. Each inn and taxi office has its
+own arrangement. The familiar south doorway and return landing remain consistent
+so leaving a room returns to its actual street entrance.
+
+Each trail also has four separate discovery plans: a surface cave, surface
+ruins, a lower cave gallery and an inner ruin court. That is 104 passage layouts
+across 26 trails. Their puzzle positions and approach routes are part of the
+individual plan. Existing puzzle rules, first-clear rewards and rehearsal
+restrictions still apply. Shared regional materials keep the caves and ruins
+part of the same world.
+
+### Trails that change as you travel
+
+`trailItineraries.js` defines a named three-part landscape itinerary for each
+of the 26 trails. Canopy passes from old roots to a flooded grove and a clearing;
+Saltglass moves through shore, saltmarsh and bluff; Needle-Snow climbs from
+pines through snowline stairs to a cloud saddle. Each route selects its own
+terrain sequence after the opening. Maple retains its dedicated crooked-maple,
+spring-bank and sun-gate opening.
+
+The camp at 0.05 mi, fishing dock at 0.10 mi, merchant wagon at 0.20 mi and fallen
+tree at 0.30 mi stay at the same distances. The traced trail keeps 6,000 world
+pixels per mile. These visual changes preserve trail IDs, saved progress,
+Keeper and Warden order, exercise accounting and the separation of practice
+from the standard journey.
+
+### Check the places on foot
+
+Run `node --import ./tools/register-esm.mjs tools/test_place_identity.mjs`.
+It compares collision footprints, including horizontal reflections, and checks
+station approaches, resident paths, local gates, room exits, puzzle solutions
+and the distance scale. Follow with the existing navigation, travel, wilderness,
+interior and campaign checks plus web and Android exports.
+
+In the rendered game, enter and leave all seven junctions, use each board and
+bench, approach every gate, and return to the correct town. Walk each expanded
+street from its arrival point into all four businesses and out again. Inspect
+the narrow boardwalks, bridge decks, stairs and sea edges at normal walking
+scale. Compare regional rooms and discoveries with different floor plans,
+repeat a return after reloading an existing save, and check narrow-screen
+controls and reduced motion. Record actual results in [Continuation](CONTINUATION.md)
+before calling the revision verified or published.
 
 ## V26 · Town gardens and trail gates
+
+This section records the earlier V26 arrangement. The V27 directory and
+individual plans above govern the current geography.
 
 After Rowan’s tour, the opening on each town map leads to a second walkable district. Six neighbours walk each of the six main streets beyond Sunkist. Three more walk through each of the seven gardens. That adds 57 named residents using the current trainer outfits. Tap to meet a net mender, a signal runner or a chart reader. Walkers pause at turns, wait when approached and yield on narrow paving. Indoors the existing proprietors keep their jobs.
 

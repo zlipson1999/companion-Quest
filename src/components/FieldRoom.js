@@ -9,6 +9,7 @@ import { WorldMaterial, IllustratedSprite } from './IllustratedWorld';
 import { MaterialPattern } from './WorldSurface';
 import DialogueBox from './DialogueBox';
 import WorldScreen from './WorldScreen';
+import {trailTheme} from '../data/trailWorld';
 
 const signs=[
   'M4 13l3 -2 4 2 4 -2 2 1M4 9l3 -2 4 2 4 -2 2 1',
@@ -18,24 +19,33 @@ const signs=[
 const pos=(x,y,w,h)=>({position:'absolute',left:x,top:y,width:w,height:h});
 export const Understory=memo(function Understory({map,s}){
   const {cave,seed,goals}=map;
-  const width=11*s,height=12*s;
+  const width=map.cols*s,height=map.rows*s;
+  const terrain=trailTheme(map.biome);
+  const cold=['snow','ice-cavern','alpine'].includes(map.biome);
+  const shore=['coast','wetland','mangrove'].includes(map.biome);
   const id='glow'+seed;
   const blocks=[];
-  const lamps=cave?[[1,7],[9,7],[2,9],[8,9]]:[[0,7],[10,7],[2,8],[8,8]];
+  const lamps=map.lamps;
   let ridges='';
   map.grid.forEach((line,y)=>[...line].forEach((cell,x)=>{
     if(cell!=='W'||goals.some(g=>g.x===x&&g.y===y))return;
     ridges+='M'+(x*s)+' '+(y*s)+'h'+s+'v'+s+'h-'+s+'z';
+    // Only the exposed rock lip needs sprites. Deep solid rock stays one
+    // continuous material instead of hundreds of overlapping prop images.
+    if(![[0,-1],[1,0],[0,1],[-1,0]].some(([dx,dy])=>'.X'.includes(map.grid[y+dy]?.[x+dx]||'W')))return;
     const v=(17*x+y*13+seed)%9;
-    const name=cave ? v===3?'moss_rocks':v%3?'rock_wall':'laneRocks' :
-      v===3?'laneFernClump':v%2?'moss_rocks':'rock_wall';
+    const name=cold?(v%3?'snowRock':'iceSpire'):shore?(v%3?'moss_rocks':'mangroveRoots'):
+      ['arid','volcanic','geothermal'].includes(map.biome)?(v%3?'volcanicBasalt':'mineralVent'):
+      cave ? v===3?'moss_rocks':v%3?'rock_wall':'laneRocks' :
+        v===3?'laneFernClump':v%2?'moss_rocks':'rock_wall';
     blocks.push(<View key={x+'-'+y} style={pos(x*s,y*s,s,s)}>
       <IllustratedSprite name={name} width={s*1.4} height={s*1.42} style={pos(-s*.2,-s*.31,s*1.4,s*1.42)}/>
       {v<2?<IllustratedSprite name={cave?'mushrooms':'laneBlossoms'} width={s*.68} height={s*.56} style={pos(s*.14,s*.39,s*.68,s*.56)}/>:null}
     </View>);
   }));
   return <View pointerEvents="none" style={{...pos(0,0,width,height),overflow:'hidden',backgroundColor:'#292434'}}>
-    <WorldMaterial material={cave?'earth':'lanePaving'} width={width} height={height} pitch={s*4}/>
+    <WorldMaterial material={cave?terrain.groundTexture:'lanePaving'} width={width} height={height} pitch={s*4}/>
+    <View style={{...pos(0,0,width,height),backgroundColor:terrain.ground+'55'}}/>
     <Svg width={width} height={height} style={pos(0,0,width,height)}>
       <Defs><MaterialPattern id={id+'-stone'} material={cave?'masonry':'laneGrass'} pitch={s*3.75}/></Defs>
       <Path d={ridges} fill={'url(#'+id+'-stone)'} />
@@ -43,12 +53,12 @@ export const Understory=memo(function Understory({map,s}){
     </Svg>
     {blocks}
     <View style={{...pos(0,0,width,height),backgroundColor:map.color?map.color+'68':cave?'#16133988':'#1135213f'}}/>
-    <Svg width={width} height={height} style={pos(0,0,width,height)} viewBox="0 0 220 240">
+    <Svg width={width} height={height} style={pos(0,0,width,height)} viewBox={'0 0 '+map.cols*20+' '+map.rows*20}>
       <Defs><RadialGradient id={id}><Stop offset="0%" stopColor="#ffdb7a" stopOpacity=".83"/><Stop offset="100%" stopColor="#ffad23" stopOpacity="0"/></RadialGradient></Defs>
-      {lamps.map(([x,y])=><Ellipse key={x} cx={x*20+10} cy={y*20-3} rx="35" ry="32" fill={'url(#'+id+')'}/>)}
-      <Path d="M101 207l9 6 9 -6v5l-9 6 -9 -6z" fill="#fee895" stroke="#3c2814"/>
+      {lamps.map(([x,y])=><Ellipse key={x+'-'+y} cx={x*20+10} cy={y*20-3} rx="35" ry="32" fill={'url(#'+id+')'}/>)}
+      <Path transform={'translate('+map.exit.x*20+' '+map.exit.y*20+')'} d="M1 7l9 6 9 -6v5l-9 6 -9 -6z" fill="#fee895" stroke="#3c2814"/>
     </Svg>
-    {lamps.map(([x,y])=><IllustratedSprite key={x} name="laneLantern" width={s} height={s*1.48} style={pos(x*s,(y-.5)*s,s,s*1.48)}/>)}
+    {lamps.map(([x,y])=><IllustratedSprite key={x+'-'+y} name="laneLantern" width={s} height={s*1.48} style={pos(x*s,(y-.5)*s,s,s*1.48)}/>)}
     {goals.map(({x,y,index})=>{
       const lit=map.completed||((map.deep||!cave)&&map.sequence.includes(glyphs[index]));
       const spring=cave && map.source===index;
@@ -97,8 +107,8 @@ export default function FieldRoom({type,view,act,leave,rehearsal=false}){
   }
   if(deep)return <Underway view={view} type={type} act={act} leave={leave} rehearsal={rehearsal}/>;
   return <WorldScreen menu={completed?[{label:'Enter hidden gallery',value:'deep',sublabel:'A second puzzle beyond the seals'}]:[]}
-    onSelect={()=>open(true)} map={map} player={player} place={(map.cave?'Whispering cave':'Ancient ruins')+(rehearsal?' — Practice':'')}
+    onSelect={()=>open(true)} map={map} player={player} place={map.placeTitle+(rehearsal?' — Practice':'')}
     onMove={move} prominentObjective showControl={!lines} objective={completed?'Open the menu for the hidden gallery or walk down to the gold arrow.':map.cave?'Find the blue spring. Walk down to leave.':view.runes.join(' › ')+'  ·  '+sequence.length+'/3. Walk down to leave.'}
     dialogue={lines?<DialogueBox lines={lines} onComplete={()=>say(null)}/>:null}
-    stationGuide={[{heading:completed?'Back to camp':map.cave?'Find the blue spring':view.runes.join(' › '),stations:[...map.goals.map(g=>({label:g.interaction.label,at:{x:g.x,y:g.y},approach:{x:g.x,y:g.y+(g.y===1?1:-1)}})),{label:'Back to camp',at:map.exit,approach:map.spawn}]}]} />;
+    stationGuide={[{heading:completed?'Back to camp':map.cave?'Find the blue spring':view.runes.join(' › '),stations:[...map.goals.map(g=>({label:g.interaction.label,at:{x:g.x,y:g.y},approach:g.approach})),{label:'Back to camp',at:map.exit,approach:map.spawn}]}]} />;
 }

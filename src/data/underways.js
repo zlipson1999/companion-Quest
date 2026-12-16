@@ -1,5 +1,6 @@
 import {ROUTE_ORDER} from './routes';
 import {glyphs} from './fieldRooms';
+import {fieldPlace} from './fieldPlacePlans';
 const types=[
   ['Sluice chamber','Fill the pool to six. Wave adds two, Leaf drains one and Sun adds three. Overflow empties it.','#165e94'],
   ['Echo court','Ring the four carved notes in reverse order.','#744586'],
@@ -10,22 +11,14 @@ export function underPlan(routeId,type){
   const number=ROUTE_ORDER.indexOf(routeId)+(type==='cave'?0:26);
   const kind=number%4;
   const [title,hint,color]=types[kind];
-  const grid=['WWWWWWWWWWW',...'123456789'.split('').map(()=> 'W.........W'),'W....X....W','WWWWWWWWWWW'].map(r=>[...r]);
-  const goals=[1,5,9].map((x,index)=>{
-    const y=1;
-    grid[y][x]='W';
-    return {x,y,height:1,width:1,index,code:'W',name:'seal',drawnSeparately:true,
+  const place=fieldPlace(routeId,type,true);
+  const goals=place.seals.map(({x,y,approach},index)=>{
+    return {x,y,height:1,width:1,index,code:'W',name:'seal',drawnSeparately:true,approach,
       interaction:{label:glyphs[index],verb:'Turn '+glyphs[index]}};
   });
-  // Breakwaters with offset openings. Keep the banks and central gallery open.
-  for(let i=0;i<3;i++){
-    const gap=(number>>i*2)%4;
-    for(let n=0;n<4;n++)if(n!==gap)grid[3+2*i][2+2*n]='W';
-  }
-  for(let i=0;i<3;i++)if(number&(1<<i))grid[8][2+i*3]='W';
   const notes=[number%3, (number+1)%3,(number+Math.floor(number/4))%3,(number+2)%3];
-  return {id:'fieldRoom',visualId:'deep-'+routeId+'-'+type,deep:true,cols:11,rows:12,seed:number+120,cave:type==='cave',
-    kind,title,color,hint,notes,grid:grid.map(r=>r.join('')),goals,furnishings:goals,spawn:{x:5,y:9,facing:'up'},exit:{x:5,y:10},interactions:{}};
+  return {...place,id:'fieldRoom',visualId:'deep-'+routeId+'-'+type,deep:true,seed:number+120,cave:type==='cave',
+    kind,title:place.placeTitle+' · '+title,color,hint,notes,goals,furnishings:goals,interactions:{}};
 }
 export function mechanism(plan,history){
   let value=0,done=false;

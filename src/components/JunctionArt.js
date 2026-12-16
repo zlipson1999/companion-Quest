@@ -2,16 +2,16 @@ import React, {memo} from 'react';
 import {Image, Platform} from 'react-native';
 import {pixelFinish} from '../data/artDirection';
 
-// One texture per square. All people, walking targets, weather and the
-// time-of-day wash are live layers shared with the rest of the town.
+// Each place has its own terrain painting and measured navigation plan.
+// The gates, board, bench and road signs are live, depth-sorted objects.
 const paintings={
-  sunkist:require('../../assets/handheld-world/junctions/sunkist.jpg'),
-  pinecross:require('../../assets/handheld-world/junctions/pinecross.jpg'),
-  alder:require('../../assets/handheld-world/junctions/alder.jpg'),
-  fenlight:require('../../assets/handheld-world/junctions/fenlight.jpg'),
-  coppervale:require('../../assets/handheld-world/junctions/coppervale.jpg'),
-  amberwick:require('../../assets/handheld-world/junctions/amberwick.jpg'),
-  ringhaven:require('../../assets/handheld-world/junctions/ringhaven.jpg'),
+  sunkist:require('../../assets/handheld-world/junctions-v27/sunkist.png'),
+  pinecross:require('../../assets/handheld-world/junctions-v27/pinecross.png'),
+  alder:require('../../assets/handheld-world/junctions-v27/alder.png'),
+  fenlight:require('../../assets/handheld-world/junctions-v27/fenlight.png'),
+  coppervale:require('../../assets/handheld-world/junctions-v27/coppervale.png'),
+  amberwick:require('../../assets/handheld-world/junctions-v27/amberwick.png'),
+  ringhaven:require('../../assets/handheld-world/junctions-v27/ringhaven.png'),
 };
 const pixel=pixelFinish(Platform.OS);
 export default memo(function JunctionArt({map,s}){

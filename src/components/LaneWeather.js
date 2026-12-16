@@ -161,10 +161,10 @@ export const LaneGround = memo(function LaneGround({ s, map, weather, bridge, pe
       })}
       {!map.regional && <Path d="M3.34 16.22l1.9 -.89 .93 .37 .58 .89 -1.53 -.28 -1.3 .35zM2.2 18l.62 .54 .32 1.08 -.28 .22 -.52 -.67z" fill="#173f41" opacity=".19"/>}
     </Svg>
-    {map.regional ? <Motion style={[{position:'absolute',left:0,top:s*20,width:w,height:4*s,opacity:.4},
+    {map.regional ? <Motion style={[{position:'absolute',left:0,top:0,width:w,height:h,opacity:.4},
       skies ? !light && !reduced && [skies.water,repeat(3700)] :
       {opacity:current.interpolate({inputRange:[0,.5,1],outputRange:[.22,.7,.22]})}]}>
-      <Svg width={w} height={4*s} viewBox={'0 20 '+map.cols+' 4'}>
+      <Svg width={w} height={h} viewBox={'0 0 '+map.cols+' '+map.rows}>
         {reflections.length>0 && <Path d={reflections.map(([x,y])=>'M'+x+' '+y+'h.18l.06 -.05h.21m-.3 .14h.14').join('')}
           fill="none" stroke={period==='night'?'#f4d38d':'#c2efea'} strokeWidth=".052"/>}
       </Svg>

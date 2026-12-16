@@ -659,6 +659,8 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
       {Understory ? null : <><IllustratedStructures paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment} porchSeat={Boolean(porch&&!map.guards&&townResidents?.some(r=>r.id==='rowan'))} />
       <IllustratedObjects paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment}
         machineMotion={machineMotion} wind={outside && !light} still={light} /></>}
+      {map.junction ? <IllustratedObjects paintArea={paintArea} map={map} tileSize={s}
+        player={renderedPlayer} depthExperiment={depthExperiment} still={light} contacts /> : null}
       {Finish ? <Finish map={map} tileSize={s} layer="foreground" /> : null}
       {people}
       {/* Interior cutaway walls already frame their floor. */}

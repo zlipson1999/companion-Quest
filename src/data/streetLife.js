@@ -1,5 +1,7 @@
 // These neighbours stay outside. The owners of shops and inns are still at
 // their counters. Each walk is a return trip between two points on real paving.
+import {junctions} from './trailJunctions';
+import {villages} from './roadVillages';
 const locals={
   sunkist:[
     ['June','Orchard hand','Keep the windfalls. I’ve got a whole crate for the cider press.'],
@@ -80,7 +82,6 @@ const streets={
   alder:[[2,11,6,11],[11,11,16,11],[24,11,28,11],[3,21,10,21],[23,21,29,21],[16,24,16,31]],
   pinecross:[[2,11,5,11],[10,11,16,11],[21,11,24,11],[4,21,12,21],[21,21,25,21],[16,24,16,32]],
 };
-const marketWalk=[[11,3,11,8],[13,5,13,10],[12,10,12,16],[11,13,11,19],[13,14,13,20],[10,21,15,21]];
 // Short calls are written for passing by. Tap for a longer conversation.
 const calls={
   sunkist:['Fresh cider!', 'Hill day!', 'Need a patch?'],
@@ -91,17 +92,30 @@ const calls={
   amberwick:['Hear the bees?', 'Clean apples!', 'Glass apples!', 'Tart is best.', 'Rain coming?', 'Three kinds!', 'Honey rows!', 'My kite!', 'Take a breather.'],
   ringhaven:['Dry charts!', 'Port side!', 'Hot broth!', 'Mind the roots.', 'Bright red!', 'Moonrise!', 'This way!', 'Stone rings!', 'Home soon.'],
 };
-const gardenWalk=[[6,11,13,11],[18,11,26,11],[12,20,21,20]];
 const kits=['hero_woman','hero_man','hero_nonbinary'];
 const coats=['pace','grove','spark'];
 export const sameSpot=(a,b)=>a.x===b.x && a.y===b.y;
+export function streetPath(waypoints) {
+  const path=[];
+  for(let i=0;i<waypoints.length;i++){
+    const [x,y]=waypoints[i];
+    if(!i){path.push({x,y});continue;}
+    const [fromX,fromY]=waypoints[i-1];
+    if(x!==fromX&&y!==fromY)throw Error('A resident needs an axis-aligned walkway');
+    const length=Math.abs(x-fromX)+Math.abs(y-fromY);
+    for(let d=1;d<=length;d++)path.push({x:fromX+d*Math.sign(x-fromX),y:fromY+d*Math.sign(y-fromY)});
+  }
+  if(path.length<2)throw Error('A resident needs somewhere to walk');
+  return path;
+}
 export function streetResidents(town, garden, hour) {
-  const walks=garden?gardenWalk:streets[town.id]||marketWalk;
-  return walks.map(([x,y,endX,endY],i)=>{
+  const walks=garden?junctions[town.id].residentWalks:villages[town.id]?.residentWalks ||
+    streets[town.id]?.map(([x,y,endX,endY])=>[[x,y],[endX,endY]]);
+  if(!walks)throw Error('No authored walks for '+town.id);
+  return walks.map((waypoints,i)=>{
     const n=garden&&town.id!=='sunkist'?i+6:i;
     const [name,role,words]=locals[town.id][n];
-    const length=Math.abs(endX-x)+Math.abs(endY-y);
-    const path=Array.from({length:length+1},(_,d)=>({x:x+d*Math.sign(endX-x),y:y+d*Math.sign(endY-y)}));
+    const path=streetPath(waypoints);
     const step=(hour+2*i+town.tier)%path.length;
     const sign=i%2===0?1:-1;
     return {id:town.id+'-'+n,kind:'resident',kit:kits[(n+town.tier)%3],outfit:coats[Math.floor(n/3)],

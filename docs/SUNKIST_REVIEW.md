@@ -1,15 +1,35 @@
 # Companion Quest • Sunkist Lane
-**December 16, 2026 · V26 Town gardens and trail gates**
+**December 16, 2026 · V27 Distinct places**
 
-This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+This revision continues from V26 at `082e6824f98135634b9dbd1062d302fcf7fbd57f`. It preserves the opening tour and the existing progression. The opening uses the original 23 × 29 town; after Rowan finishes his tour, Sunkist expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available. [Continuation](CONTINUATION.md) records the current verification and publication status.
 
 ## Where to go after Rowan’s tour
 
-In Sunkist, walk to the **Trail Gate**. In Pinecross and Alder Reach, follow the upper street west to the edge. At the next four towns, follow the main street north through the arch. **Places → Trail junction** guides the walk in those six towns. The menu also opens the junction directly.
+In Sunkist, walk to the **Trail Gate**. In Pinecross and Alder Reach, follow the upper street west to the edge. The later towns have individual approaches: Fenlight's northwest boardwalk beyond Marsh Hide, Coppervale's northeast signal rise above Clock Works, Amberwick's west orchard climb, and Ringhaven's northeast root bridge beyond the Chart Room. **Places → Trail junction** guides the walk in those six towns. The menu also opens the junction directly.
 
-At the teal-roofed **Trail board**, compare local walks or follow the paving to an arch. Check the miles, challenge reps, level and next destination before entering. The board stays available even if the trail is locked. The sign near the bench explains the road out. The south path returns to town.
+At the **Trail board**, compare local walks or follow the paving to an arch. Check the miles, challenge reps, level and next destination before entering. The board stays available even if the trail is locked. Read the road sign for the next town, or use the marked return path to reach the main street. Every junction has a different arrangement of paths, scenery and resident walks.
 
-At [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1), go west for Saltglass Strand. Head northwest for Blackwave Traverse, east for Suncrack Trail and northeast for Glassfire Descent. Finish Glassfire Descent to open the road to Fenlight. Direct town and garden links use separate practice progress with earlier trails cleared. In a regular save, crossing Glimmerdeep early lets you explore Alder Reach. Clear Ember Grade in Pinecross before starting Saltglass Strand.
+At [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1), follow the west shore for Saltglass Strand. The north palm walk reaches Blackwave Traverse, the east dry terrace reaches Suncrack Trail, and the northeast cliffs lead to Glassfire Descent. Finish Glassfire Descent to open the road to Fenlight. Direct town and garden links use separate practice progress with earlier trails cleared. In a regular save, crossing Glimmerdeep early lets you explore Alder Reach. Clear Ember Grade in Pinecross before starting Saltglass Strand.
+
+## Recognize each place
+
+Orchard Common winds around the crooked maple. At Millrace Green, cross the
+timber bridge between the cedar yard and the waterwheel bank. Saltwind Gardens
+climbs around an open tidal inlet. Reedbank Walk follows the marsh decks;
+Switchyard Square crosses the canal; Windfall Park climbs orchard terraces;
+Tide Ring bends around the old mangrove roots. The [gate directory](LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places)
+gives all 26 trail mouths and their local unlock order.
+
+The four eastern streets also expand differently. Fenlight is 35 × 31 cells,
+Coppervale 39 × 29, Amberwick 33 × 39 and Ringhaven 39 × 35. Look for the heron
+roost, first freight chest, three-apple tree and first root. Each can be
+approached and inspected. The 24 regional interiors have individual windows,
+partitions and work areas. Enter from the street, use the service, then leave
+by the south door to return to that doorway.
+
+Surface caves and ruins lead into their hidden galleries after the existing
+puzzle conditions are met. Across all trails these are 104 different passage
+plans. Follow each room's own openings to its puzzle stations and exit.
 
 ## Maple Trail
 
@@ -20,6 +40,11 @@ Look for the stool by the old firepit, watch for ripples at the dock and follow 
 ## Check the other trailheads
 
 Use **Town stops** and select a local trail. Compare Needle-Snow Pass in Fenlight, Suncrack Trail in Alder Reach and the coast at Saltglass Strand with Maple Trail. The first four stops are at 0.05, 0.10, 0.20 and 0.30 miles. Watch where your companion looks when you reach each one. Open the stop to compare its surroundings with the walking view. Closing it should put both characters back at the same spot.
+
+Continue beyond the trailhead to see the route's selected landscape sequence.
+Canopy moves from old roots through a flooded grove to a clearing; Needle-Snow
+climbs toward a cloud saddle. All 26 routes have three named landscape chapters
+in their plan. Maple keeps its dedicated opening and landmark artwork.
 
 On narrow screens, long names can take two lines. Camp, bag and journal still have named controls. In the four east-lane interiors the room directions always describe the left and right stations. Use the centre table to follow the window box errand.
 

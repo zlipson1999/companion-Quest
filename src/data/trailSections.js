@@ -4,6 +4,7 @@
 import { TRAIL_SECTION_GEOMETRY } from './trailSectionGeometry.js';
 import { landmarks, waysideRow, waysideRows } from './waysides.js';
 import { roundedTrailPath } from './trailPath.js';
+import { landscapeChapter } from './trailItineraries.js';
 
 export const TRAIL_WORLD_PIXELS_PER_MILE = 6000;
 export const TRAIL_SECTION_OVERLAP = 64;
@@ -47,12 +48,22 @@ const BEND_APPROACH = approachLength();
 // first regional plane next to the clearing, then fit whole bends between
 // that plane and the trailhead. Zoom evenly in both axes around the road.
 // Distance is still measured along the actual curve, including the joins.
-function fitBends(remaining, nativeLength) {
+function fitBends(remaining, routeId, group) {
   const arc = remaining - BEND_APPROACH;
-  const count = Math.floor(arc / (nativeLength - TRAIL_SECTION_OVERLAP) + 1e-9);
+  let count=0, length=0;
+  const chapters=[];
+  while(true){
+    const chapter=landscapeChapter(routeId,count,group);
+    const geometry=TRAIL_SECTION_GEOMETRY[chapter.group];
+    const curve=roundedTrailPath(geometry.points.map(([x,y])=>({x,y})));
+    const next=length+curve.length;
+    if(next-(count+1)*TRAIL_SECTION_OVERLAP>arc+1e-9)break;
+    chapters.push({...chapter,geometry,curve});
+    length=next;count++;
+  }
   if (count < 1) return null;
-  const scale = (arc / count + TRAIL_SECTION_OVERLAP) / nativeLength;
-  return scale > 1.25 ? null : { count, scale };
+  const scale = (arc + count*TRAIL_SECTION_OVERLAP) / length;
+  return scale > 1.25 ? null : { count, scale,chapters };
 }
 
 export function extendTrailMap(original, trailMiles, routeId) {
@@ -80,26 +91,29 @@ export function extendTrailMap(original, trailMiles, routeId) {
   for (let index = 0; !complete; index += 1) {
     // Preserve the original short Maple walk and its northern sun gate.
     if (index === 1 && trailMiles >= 2 && routeId !== 'maple') {
-      fit = fitBends(desiredLength - walked, curve.length);
+      fit = fitBends(desiredLength - walked,routeId,original.group);
     }
     const entry = !!fit && index === fit.count + 1;
     const maple = routeId === 'maple' && original.group === 'forest' && index === 2;
+    const chapter=fit&&!entry?fit.chapters[index-1]:null;
+    const terrain=chapter?.geometry||native;
     const sourceScale = fit && !entry ? fit.scale : 1;
-    const width = native.width * sourceScale, height = native.height * sourceScale;
+    const width = terrain.width * sourceScale, height = terrain.height * sourceScale;
     const previousPlane = sections[sections.length - 1];
     const top = previousPlane.top + previousPlane.height - TRAIL_SECTION_OVERLAP;
     const mirror = entry ? original.mirror : original.mirror !== (index % 2 === 1);
     const plane = { id: entry ? 'entry-' + row : 'middle-' + index,
-      kind: 'middle', group: original.group, top, width, height, mirror, blendSouth: 0 };
+      kind: 'middle', group: chapter?.group||original.group, chapter:chapter?.label,
+      top, width, height, mirror, blendSouth: 0 };
     previousPlane.blendSouth = TRAIL_SECTION_OVERLAP;
     sections.push(plane);
     const northY = northToSouth[northToSouth.length - 1].y;
     const southY = top + height - TRAIL_SECTION_OVERLAP / 2;
     const pointAt = ([x, y]) => ({
-      x: original.width / 2 + (mirror ? native.width / 2 - x : x - native.width / 2) * sourceScale,
+      x: original.width / 2 + (mirror ? terrain.width / 2 - x : x - terrain.width / 2) * sourceScale,
       y: top + y * sourceScale,
     });
-    const trace = entry || maple ? bend : source;
+    const trace = entry || maple ? bend : chapter ? chapter.curve.points.map(({x,y})=>[x,y]) : source;
     const candidates = trace.slice().reverse().map(pointAt)
       .filter(({ y }) => y > northY && y < southY);
     candidates.push(pointAt([centerAt(trace, (southY - top) / sourceScale), (southY - top) / sourceScale]));

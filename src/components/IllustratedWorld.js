@@ -112,6 +112,7 @@ export const IllustratedSprite = memo(function IllustratedSprite({ name, width, 
 });
 
 function terrainFor(map) {
+  if (map.streetSurface) return map.streetSurface;
   if (map.id === 'home') return { indoor: true, base: '#936236', line: '#503920' };
   if (map.id === 'gym') return { indoor: true, base: '#55514C', line: '#292B29' };
   if (map.id === 'hub') return { base: '#6B7951', material: 'laneGrass', path: '#A69A87', water: '#476A65' };
@@ -229,7 +230,7 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   // lip and a wet inner edge mark the bank without adding any obstacles.
   const bank = town && sunkist && !map.regional;
   if (bank) water.edge = water.fill = 'M3.06 15.72 Q3.2 14.99 4.17 15.02 L5.52 15.06 Q6.03 15.09 6.12 15.69 L6.75 16.08 Q7.1 16.48 6.95 17.11 L6.96 18.54 Q6.85 19.04 6.26 19.12 Q5.94 19.36 5.94 19.94 Q5.29 20.94 4.57 20.98 L3.75 20.94 Q3.11 20.89 2.93 20.11 Q2 20.02 2.01 19.15 L2.09 16.85 Q2.01 16.09 2.68 16.03 Z'.replace(/[0-9.]+/g, n => String(+n * s));
-  if (map.regional && ['fenlight','ringhaven'].includes(map.visualId)) {
+  if (map.regional && !map.authoredShoreline && ['fenlight','ringhaven'].includes(map.visualId)) {
     // Trace the stepped collision shoreline through the centres of bank
     // edges. Smooth the corners without covering a walkable cell centre.
     const delta=map.visualId==='ringhaven'?2:0;
@@ -249,7 +250,7 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   return <Svg width={map.cols * s} height={map.rows * s}>
     <Defs>
       <MaterialPattern id={id + '-grass'} material={terrain.material || 'grass'} pitch={s * (town ? 5.1 : 3.4)} />
-      <MaterialPattern id={id + '-path'} material={town ? 'lanePaving' : 'earth'} pitch={s * (town ? 4.5 : 4)} />
+      <MaterialPattern id={id + '-path'} material={terrain.pathMaterial || (town ? 'lanePaving' : 'earth')} pitch={s * (town ? 4.5 : 4)} />
       <MaterialPattern id={id + '-water'} material={town ? 'laneWater' : 'water'} pitch={s * 4.2} />
       {town ? <>
         <MaterialPattern id={id + '-garden'} material="laneLoam" pitch={s * 3.8} />
@@ -527,7 +528,7 @@ function objectPresentation(object, map) {
   const footprint = worldObjectFootprint(object, map);
   if (map.id === 'home' || map.id === 'gym') return { ...footprint, name };
   if (map.id === 'hub') {
-    const sprite = code === 'T' ? (hash(x, y) % (map.visualId==='coppervale'?2:map.visualId==='amberwick'?91:7) === 0 ? 'lanePine' : 'laneBroadleaf') : LANE_SPRITES[name];
+    const sprite = code === 'T' ? (map.treeSprite || (hash(x, y) % (map.visualId==='coppervale'?2:map.visualId==='amberwick'?91:7) === 0 ? 'lanePine' : 'laneBroadleaf')) : LANE_SPRITES[name];
     return { ...footprint, name: sprite || name };
   }
   const biome = map.id.startsWith('route_') ? trailTheme(TRAIL_SCENE_GROUPS[map.id.slice(6)]) : null;
@@ -810,7 +811,7 @@ function Worktop({town,width,height,s}){
   </Svg>;
 }
 
-export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, map, tileSize: s, player, depthExperiment = false, machineMotion, wind, still }) {
+export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, map, tileSize: s, player, depthExperiment = false, machineMotion, wind, still, contacts = false }) {
   // Keep a stable React tree for each prop. Walking only swaps the handful
   // whose opacity changes as the player's feet cross a prop's back edge.
   const geometry = useMemo(() => illustratedObjects(map).map(object=>({
@@ -864,8 +865,11 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
     const behind = !layer.bench && occlusionOpacity(layer.rect, layer.bottom, player, .5, depthExperiment) < 1;
     visibility += !behind ? '0' : layer.canopy && Math.abs(layer.x - player.x) < .72 ? '2' : '1';
   }
-  return useMemo(() => <>{visible.map((layer,i) => visibility[i] === '0'
-    ? layer.normal : visibility[i] === '1' ? layer.faded : layer.clear)}</>, [visible, visibility]);
+  return useMemo(() => <>
+    {contacts ? <GroundContacts map={map} s={s} indoor={false} /> : null}
+    {visible.map((layer,i) => visibility[i] === '0'
+      ? layer.normal : visibility[i] === '1' ? layer.faded : layer.clear)}
+  </>, [visible, visibility, contacts, map, s]);
 });
 
 export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSize, style, sunkist = false, still = false, showProps = true, showStructures = true, showBuildings = true, player }) {

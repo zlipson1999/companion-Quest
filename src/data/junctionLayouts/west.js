@@ -1,0 +1,92 @@
+// Collision follows each painted road at the character's feet. The maple
+// green, the working millrace and the stepped coast have separate plans.
+// Paving rectangles are [left, top, width, height] on the 35 × 35 map.
+export const westLayouts = {
+  sunkist: {
+    name: 'Orchard Common', cols: 35, rows: 35,
+    identity: 'A rambling orchard path curls around the old crooked maple.',
+    paving: [
+      [0,15,5,2], [3,16,3,4], [4,19,3,3], [5,21,3,2],
+      [6,22,4,2], [8,24,5,2], [10,25,7,2], [11,27,5,8],
+      [13,24,5,2], [16,23,4,3], [19,22,4,3], [21,20,4,3],
+      [22,13,3,8], [23,10,3,4], [24,9,4,3], [26,8,4,2],
+      [28,6,3,3], [29,4,3,3], [24,22,3,3], [26,23,3,3],
+      [28,24,7,2],
+    ],
+    gates: [
+      {id:'maple', direction:'West orchard', x:2, y:15},
+      {id:'gale', direction:'Northeast hill', x:29, y:6},
+      {id:'cairn', direction:'East ridge', x:32, y:24},
+    ],
+    board: {x:14, y:25},
+    bench: {x:11, y:29, message:'One red leaf turns in the air before landing beside your companion.'},
+    roads: {x:26, y:22},
+    exit: {x:13, y:34, approach:{x:13,y:33}},
+    spawn: {x:13, y:32, facing:'up'},
+    walks: [
+      [[5,18],[5,20],[6,20],[6,22]],
+      [[14,28],[14,32]],
+      [[23,14],[23,18],[24,18],[24,20]],
+    ],
+  },
+  pinecross: {
+    name: 'Millrace Green', cols: 35, rows: 35,
+    identity: 'A single timber bridge joins the cedar yard to the waterwheel bank.',
+    paving: [
+      [3,6,2,3], [2,8,2,4], [3,11,1,3], [3,13,3,2],
+      [4,14,4,2], [6,15,5,2], [10,15,14,1],
+      [6,16,2,4], [5,20,2,2], [4,21,3,2], [3,22,3,1],
+      [3,23,2,6], [3,29,3,2], [2,31,3,1], [1,32,3,1],
+      [0,33,4,2],
+      [9,14,2,2], [6,19,2,2], [6,20,2,1],
+      [22,15,4,2], [25,16,10,2], [23,11,1,4],
+      [23,10,8,1], [30,10,3,2], [31,9,3,3],
+      [32,6,2,5], [31,3,2,4],
+    ],
+    gates: [
+      {id:'rill', direction:'East riverbank', x:32, y:16},
+      {id:'canopy', direction:'Northwest cedars', x:4, y:5},
+      {id:'ember', direction:'Northeast mill path', x:32, y:3},
+    ],
+    board: {x:9, y:14},
+    bench: {x:7, y:15, message:'The waterwheel answers the stream with one soft wooden knock each turn.'},
+    roads: {x:24, y:15},
+    exit: {x:2, y:34, approach:{x:2,y:33}},
+    spawn: {x:3, y:31, facing:'up'},
+    walks: [
+      [[3,9],[3,13]],
+      [[4,24],[4,28]],
+      [[26,16],[30,16]],
+    ],
+  },
+  alder: {
+    name: 'Saltwind Gardens', cols: 35, rows: 35,
+    identity: 'A limestone crescent and two stairways climb around an open tidal inlet.',
+    paving: [
+      [2,32,3,3], [1,29,3,4], [1,26,2,4], [2,23,2,4],
+      [3,20,2,4], [3,18,3,3], [0,19,5,1], [4,16,3,3],
+      [5,14,3,3], [6,13,3,2], [7,12,3,2], [7,16,3,2],
+      [8,12,3,1], [9,11,6,1], [13,10,9,1], [21,9,8,2],
+      [4,8,2,2], [5,9,2,2], [6,10,2,3], [5,6,3,2],
+      [6,3,3,4], [19,7,3,4], [17,5,9,2], [21,4,6,3],
+      [14,5,5,2], [14,6,7,1], [25,3,3,3],
+      [28,8,3,2], [30,7,3,2],
+    ],
+    gates: [
+      {id:'saltglass', direction:'West shore', x:1, y:18},
+      {id:'tideglass', direction:'North palm walk', x:7, y:2},
+      {id:'redmesa', direction:'Northeast cliffs', x:26, y:2},
+      {id:'suncrack', direction:'East dry terrace', x:32, y:6},
+    ],
+    board: {x:14, y:5},
+    bench: {x:7, y:16, message:'The water slips out of the mosaic cove, leaving a silver line around the rocks.'},
+    roads: {x:19, y:5},
+    exit: {x:3, y:34, approach:{x:3,y:33}},
+    spawn: {x:3, y:32, facing:'up'},
+    walks: [
+      [[3,24],[3,26],[2,26],[2,28]],
+      [[23,9],[27,9]],
+      [[17,6],[18,6],[18,5]],
+    ],
+  },
+};

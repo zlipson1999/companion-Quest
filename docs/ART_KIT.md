@@ -1,8 +1,47 @@
 # Current art kit
 
-## Town garden paintings
+## Individual town junction paintings
 
-The seven JPEGs under `assets/handheld-world/junctions/` are original backgrounds generated from Companion Quest’s collision layouts and the existing mill and harbour artwork. Only the active town is drawn. Keep the image at its native 11:9 framing on a 33 × 27 grid. Residents, the player and the follower are separate actors. Check the limits of the path, arch feet, board, bench and sign on each painting before replacing it. The registry is `src/components/JunctionArt.js` and the walks are in `src/data/trailJunctions.js`.
+V27 uses seven square PNGs under `assets/handheld-world/junctions-v27/`, one
+per town. Each painting is 1254 × 1254 and registers to its own 35 × 35 plan.
+The crooked maple, millrace, coastal crescent, reed islands, canal crossing,
+orchard terraces and root loop each have different routes and landmarks.
+Keep the original image proportions. Only the active town is drawn.
+
+The paintings supply terrain. Gates, the trail board, the bench and road signs
+are live objects; residents, the player and follower remain separate actors.
+Their foot positions and collision approaches must agree with the painted
+ground. A character's cell ends at its rendered foot line. Check the bridge
+decks, narrow boardwalks, stairs and coastal edges in a full-size walking view
+as well as the overview.
+
+The image registry is `src/components/JunctionArt.js`. Individual geometry
+and patrols live in `src/data/junctionLayouts/west.js` and `east.js`;
+`src/data/trailJunctions.js` registers their interactions. Do not replace an
+individual plan with a shared grid and palette variations. Each new town,
+area and playable room needs its own arrangement of routes, work and landmarks.
+
+The adjacent `.provenance.json` files record the built-in image-generation
+prompts, targeted revisions and final hashes. The seven older junction JPEGs
+are retired in the same revision that registers the seven PNGs. This replaces
+seven runtime backgrounds without increasing the 155-image inventory.
+
+## Streets, interiors and discoveries
+
+The four expanded eastern streets use the existing illustrated buildings,
+trees, shoreline materials and furnishings. Their dimensions and surface
+materials are defined individually in `src/data/villagePlans.js`. Keep the
+marsh and lagoon water open where the plan calls for it; do not paint generic
+grass over authored shorelines. New geometry does not require duplicate
+raster sheets.
+
+Regional interiors use 24 plans in `src/data/districtRoomPlans.js`, with
+different widths, windows, partitions and furniture arrangements. The 104
+cave, ruin and gallery plans in `src/data/fieldPlacePlans.js` use their
+regional terrain and puzzle art. Preserve readable passages and every
+approach when placing decorative props. The 26 trail itineraries reuse
+existing terrain paintings in individually selected sequences; Maple's
+dedicated opening stays intact.
 
 The authoritative image list is [current-art.json](../tools/current-art.json).
 Each path comes from the application import graph and carries the SHA-256

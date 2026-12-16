@@ -2,74 +2,57 @@
 // record and gate. Compass order follows the ground, not the unlock order.
 import { getRoute, ROUTES, trailGateRoute } from './routes';
 import { towns, trailTown, localTrail, whereabouts, townChallenge } from './travel';
+import { westLayouts } from './junctionLayouts/west';
+import { eastLayouts } from './junctionLayouts/east';
 
-const plans = {
-  sunkist:    ['Orchard Common',    ['maple','gale','cairn'], 'My first camp was under that crooked maple.'],
-  pinecross:  ['Millrace Green',    ['rill','canopy','ember'], 'The whistle carries all the way to Ember Grade.'],
-  alder:      ['Saltwind Gardens',  ['saltglass','tideglass','redmesa','suncrack'], 'Low tide leaves a line of blue shells on the strand.'],
-  fenlight:   ['Reedbank Walk',     ['moonfen','reedwalk','needlesnow','frostpine'], 'The reeds bend before the snow comes over the pass.'],
-  coppervale: ['Switchyard Square', ['echorail','copper','starfall','cometgrass'], 'You can hear a second train here. It’s the echo off the ridge.'],
-  amberwick:  ['Windfall Park',     ['amber','honeyfall','staticridge','thunderstep'], 'The apples from the uphill rows ripen last.'],
-  ringhaven:  ['Tide Ring',         ['rootwater','mangrove','deephorizon','ringwood'], 'The oldest roots run right under the boardwalk.'],
-};
-const positions = {
-  3: [[4,5,'West'],[16,3,'North'],[28,5,'East']],
-  4: [[4,6,'West'],[12,3,'Northwest'],[20,3,'Northeast'],[28,6,'East']],
-};
+const plans = {...westLayouts,...eastLayouts};
 
 function build(town) {
-  const [name, routes, view] = plans[town.id];
+  const plan=plans[town.id];
+  const {name,cols,rows,spawn}=plan;
+  const routes=plan.gates.map(g=>g.id);
   if (routes.length !== town.trails.length || town.trails.some(id => !routes.includes(id)))
     throw Error('Check the exits at '+name);
-  const layout = positions[routes.length];
-  const cols=33, rows=27;
-  // Only painted paving is walkable. The road is visible beyond the
-  // portals, but the local map ends under each arch.
+  // Geometry belongs to the individual place. The shared code registers
+  // interactions; it must never impose a street plan on another town.
   const grid=Array.from({length:rows},()=>Array(cols).fill('W'));
   const furnishings=[], stations=[], gates=[];
   const pave=(x,y,w,h)=>{
+    if(x<0||y<0||x+w>cols||y+h>rows)throw Error('Paving outside '+name);
     for(let j=y;j<y+h;j++)grid[j].fill('#',x,x+w);
   };
   function place(sprite,code,x,y,width,height,approach,interaction,detail) {
+    if(x<0||y<0||x+width>cols||y>=rows)throw Error('Fixture outside '+name);
     grid[y].fill(code,x,x+width);
     furnishings.push({name:sprite,code,x,y,width,height:1,visualHeight:height,approach,interaction});
-    stations.push({label:interaction.label,detail,at:{x:approach.x,y},approach});
+    stations.push({label:interaction.label,detail,at:{x:Math.min(x+width-1,Math.max(x,approach.x)),y},approach});
   }
 
-  // The upper promenade has three or four actual road openings. Behind
-  // each arch keep the path open to the horizon. Stand on the apron to use it.
-  pave(3,10,27,3);
-  pave(15,10,3,17);
-  pave(12,12,9,6);
-  for(const [i,id] of routes.entries()){
-    const [x,y,direction]=layout[i], r=getRoute(id);
-    pave(x-1,y+1,3,10-y);
-    for(const dx of [-2,2]) {
-      grid[y][x+dx]='!';
-    }
+  plan.paving.forEach(rect=>pave(...rect));
+  for(const {id,x,y,direction} of plan.gates){
+    const r=getRoute(id);
     const gate={id,direction,x,y};
     gates.push(gate);
     place('trailGate','i',x-1,y,3,2.4,{x,y:y+1},
       {kind:'trail',id,label:r.name,verb:'View '+r.name},direction+' · '+r.biomeName);
   }
 
-  // The lower loop passes the seat, then returns to the main street.
-  pave(3,19,27,2);
-  pave(3,12,2,8);
-  pave(28,12,2,8);
-  grid[26].fill('W');
-  place('wellnessBoard','@',15,14,2,2.08,{x:16,y:15},
+  const {board,bench,roads,exit}=plan;
+  place('wellnessBoard','@',board.x,board.y,2,2.08,{x:board.x+1,y:board.y+1},
     {kind:'board',label:'Trail board',verb:'Choose a trail'},'Compare every local path');
-  place('parkBench','+',9,18,2,1.13,{x:10,y:19},
+  place('parkBench','+',bench.x,bench.y,2,1.13,{x:bench.x+1,y:bench.y+1},
     {kind:'bench',label:'Garden bench',verb:'Sit on the bench',
-      seat:{center:10,foot:18.93,buddy:{x:9,y:19,facing:'right'},message:view}},'A quiet stop with your companion');
-  place('signpost','i',22,18,1,1.45,{x:22,y:19},
+      seat:{center:bench.x+1,foot:bench.y+.93,buddy:{x:bench.x,y:bench.y+1,facing:'right'},message:bench.message}},'A quiet stop with your companion');
+  place('signpost','i',roads.x,roads.y,1,1.45,{x:roads.x,y:roads.y+1},
     {kind:'roads',label:'Road sign',verb:'Read the road sign'},'Where to go after the last local trail');
-  place('signpost','i',16,26,1,1.45,{x:16,y:25},
+  place('signpost','i',exit.x,exit.y,1,1.45,exit.approach,
     {kind:'return',label:town.name,verb:'Back to '+town.name},'Return to the main street');
+  const free=p=>grid[p.y]?.[p.x]==='#';
+  if(!free(spawn)||furnishings.some(f=>!free(f.approach))||!free({x:bench.x,y:bench.y+1}))
+    throw Error('Blocked landing in '+name);
   return {id:'hub',regional:true,junction:town.id,visualId:town.id+'-junction',name,cols,rows,
     grid:grid.map(row=>row.join('')),buildings:[],interactions:{},anchors:{},
-    gates,stations:[{heading:name,stations}],furnishings,spawn:{x:16,y:22,facing:'up'}};
+    gates,stations:[{heading:name,stations}],furnishings,spawn,residentWalks:plan.walks};
 }
 export const junctions=Object.fromEntries(towns.map(t=>[t.id,build(t)]));
 

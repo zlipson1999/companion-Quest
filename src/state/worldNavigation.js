@@ -63,7 +63,7 @@ export function worldWalkTarget(map, target) {
   if(map.junction) {
     const fixture=map.furnishings.find(f=>target.x>=f.x && target.x<f.x+f.width &&
       target.y>=f.y-Math.round(f.visualHeight)+1 && target.y<=f.y);
-    if(fixture)return {x:fixture.approach.x,y:fixture.y};
+    if(fixture)return {x:Math.max(fixture.x,Math.min(fixture.x+fixture.width-1,fixture.approach.x)),y:fixture.y};
   }
   if(map.regional) {
     const gate=map.furnishings.find(f=>f.name==='trailGate' && target.x>=f.x && target.x<f.x+f.width &&
