@@ -1,4 +1,4 @@
-import {townById,towns} from '../data/travel.js';
+import {townById,towns,whereabouts} from '../data/travel.js';
 import {awardPin,setActiveTrail} from '../data/routes.js';
 
 // The compiled review copy can also be opened directly from a local file.
@@ -53,8 +53,8 @@ export function resumeChapter(state) {
   if (!state.started) return state.playerGender ? 'homeIntro' : 'intro';
   if (!meta.sparDone) return 'gym';
   if (!meta.homeTourDone || meta.sunkistAtDoor) return 'rest';
-  const trip=meta.travel;
-  if (trip?.chamber==='tunnel') return 'tunnel';
-  if (trip?.chamber || trip?.town==='alder') return 'caverns';
-  return trip?.town && trip.town!=='sunkist' ? 'station' : 'hub';
+  const {town,chamber}=whereabouts(state);
+  if (chamber==='tunnel') return 'tunnel';
+  if (chamber) return 'caverns';
+  return town.id==='alder'?'district':town.id!=='sunkist'?'station':'hub';
 }

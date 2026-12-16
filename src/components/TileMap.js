@@ -479,7 +479,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   const reducedMotion = useReducedMotion();
   const light = living && (!!state.settings?.lightTown || reducedMotion);
   const bridge = outside && !!state.meta.lane?.bridge;
-  const surface = map.id === 'district' ? (map.visualId==='alder' && player.y>24 && player.x<10?'wood':'stone') : map.visualId === 'alder' ? 'grass' : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside && !map.regional ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
+  const surface = map.id === 'district' ? (map.visualId==='alder' && player.y>24 && player.x<10?'wood':'stone') : map.id === 'tunnel' || map.id === 'fieldRoom' || map.id === 'caverns' ? 'tunnel' : !outside && !map.regional ? 'wood' : bridge && player.y === 17 && player.x >= 2 && player.x <= 6
     ? 'wood' : clock?.weather === 'snow' ? 'snow' : map.grid[player.y]?.[player.x] === '.' ? 'grass'
       : map.grid[player.y]?.[player.x] === ':' ? 'sand' : 'stone';
   const highlightTile = tourTarget || destination;
@@ -649,7 +649,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
         viewport ? null : style,
       ]}
     >
-      {Understory ? <Understory map={map} s={s} book={map.id==='district'?undefined:state.meta.lane?.passage} still={light||reducedMotion}
+      {Understory ? <Understory map={map} s={s} book={state.meta.lane?.passage} still={light||reducedMotion}
         period={map.id==='district'?clock?.period:undefined} signal={map.id==='district' && !!(state.meta.districts?.[map.visualId]?.light || state.meta.districts?.[map.visualId]?.whistle)} /> : null}
       {tunnel ? null : <IllustratedTerrain map={map} tileSize={s} sunkist={sunkistReview} still={light} showProps={false} showBuildings={false} />}
       {TunnelArt ? <TunnelArt map={map} s={s} depth={depthExperiment} /> : null}

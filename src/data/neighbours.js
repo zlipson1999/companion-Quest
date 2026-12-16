@@ -56,7 +56,7 @@ const guard = (x, y, variant, name, words) => ({
   width:1, height:1, interaction:{ label:'Guard ' + name, verb:'Talk to ' + name, words },
 });
 const entranceGuards = [
-  guard(8,34,0,'Mara','The caves are open. Take the lantern path north. The harbor is just beyond the meadow on the far side.'),
+  guard(8,34,0,'Mara','The caves are open. Take the lantern path north. The steps on the far side lead straight into Alder Reach’s harbor.'),
   guard(12,34,1,'Pax','Listen to your footsteps under the arch. Sometimes you hear a second set before your companion even moves.'),
 ];
 const farGuards = [

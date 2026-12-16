@@ -10,7 +10,7 @@ import { playSfx } from '../audio';
 import { tokens } from '../theme';
 import { getRoute, trailGateRoute } from '../data/routes';
 import { LANE_MAP, EAST } from '../data/neighbours';
-import { CAVERNS, arrival } from '../data/glimmerdeep';
+import { DISTRICTS } from '../data/districts';
 import { towns, townById, whereabouts, roadOpen, taxiPlan, localTrail, townChallenge, travelReducer } from '../data/travel';
 import { rememberSpot, forgetSpot } from './placeMemory';
 
@@ -28,7 +28,8 @@ export function Postcard({index}) {
 function setDown(stop,transfer) {
   forgetSpot('route:session');
   if (stop.id==='alder') {
-    rememberSpot('caverns',{...arrival(CAVERNS.alder,true),x:12,y:transfer?21:13,facing:transfer?'down':'up'});
+    forgetSpot('caverns');
+    rememberSpot('alder',transfer?DISTRICTS.alder.anchors.caveEntrance:DISTRICTS.alder.spawn);
   } else if (stop.id==='sunkist') {
     if (transfer) rememberSpot('hub',{...LANE_MAP.anchors.fromTunnel,facing:'up'});
     else forgetSpot('hub');
@@ -45,7 +46,7 @@ export default function TravelScreen() {
   const scroll=useRef(null);
   const {width}=useWindowDimensions();
   const wide=width>=750;
-  const landmark=town.id==='sunkist'?'hub':town.id==='alder'?'caverns':null;
+  const landmark=town.id==='sunkist'?'hub':town.id==='alder'?'district':null;
   const neighbors=towns.filter(t=>t.side===town.side && Math.abs(t.tier-town.tier)===1);
   const savedName=townById(saved?.town)?.name;
   const savedTrail=saved?.trail && getRoute(saved.trail);
@@ -74,7 +75,7 @@ export default function TravelScreen() {
   const ride=()=>{
     if (!plan || !change({type:'TRAVEL_TAXI',payload:choice})) return;
     setDown(plan.stop,plan.transfer);
-    if (plan.transfer) return navigate(plan.stop.id==='sunkist'?'hub':'caverns');
+    if (plan.transfer) return navigate(plan.stop.id==='sunkist'?'hub':'district');
     if (choice.resume && savedTrail && plan.stop.trails.includes(savedTrail.id)) return navigate('route');
     navigate(plan.stop.id==='sunkist'?'hub':'district');
   };
@@ -98,7 +99,7 @@ export default function TravelScreen() {
   const title=taxi?'Lane Taxi':town.name;
   const controls=<View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
     {taxi ? <PixelButton size="small" label="Hang up" tone="dark" onPress={goBack}/> : <>
-      {landmark && <PixelButton size="small" label={town.id==='sunkist'?'Back to the lane':'Visit the meadow'} tone="dark" onPress={()=>navigate(landmark)}/>}
+      {landmark && <PixelButton size="small" label={town.id==='sunkist'?'Back to the lane':'Return to the harbor'} tone="dark" onPress={()=>navigate(landmark)}/>}
       <PixelButton label="Bag" size="small" tone="dark" onPress={()=>navigate('bag')}/>
       <PixelButton label="The Missing Chorus" size="small" tone="dark" onPress={()=>navigate('story')}/>
       <PixelButton label="World map" size="small" tone="dark" onPress={()=>navigate('world')}/>

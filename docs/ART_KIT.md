@@ -1,5 +1,22 @@
 # Current art kit
 
+## V27.1 retired meadow background
+
+`assets/handheld-world/glimmerdeep/alder.png` belonged to the intermediate
+grassy meadow between Windrise Steps and the harbor. V27.1 removes that
+playable map and its runtime background. The three cave paintings now lead
+directly to the existing Alder Reach waterfront painting. The current runtime
+inventory is **154 image files**. The retired meadow remains available in
+Git history at the V27 commit, `c7b724d`.
+
+The red postbox moves onto the waterfront's upper street at (13, 10), with
+approach (13, 11), between Harbor Gym and Bluebell Inn. Reuse its existing
+live sprite and daily-mail interaction. Keep its base aligned to the paving.
+The harbor's arrival remains (17, 32); its south causeway at (17, 34) leads
+back to Windrise. This removal leaves the seven V27 junction paintings and
+their measured layouts intact, including `junctions-v27/alder.png` for
+Saltwind Gardens.
+
 ## Individual town junction paintings
 
 V27 uses seven square PNGs under `assets/handheld-world/junctions-v27/`, one
@@ -23,8 +40,9 @@ area and playable room needs its own arrangement of routes, work and landmarks.
 
 The adjacent `.provenance.json` files record the built-in image-generation
 prompts, targeted revisions and final hashes. The seven older junction JPEGs
-are retired in the same revision that registers the seven PNGs. This replaces
-seven runtime backgrounds without increasing the 155-image inventory.
+are retired in the same revision that registers the seven PNGs. That V27
+replacement kept its inventory at 155 images; retiring the separate meadow
+background in V27.1 brings the current inventory to 154.
 
 ## Streets, interiors and discoveries
 

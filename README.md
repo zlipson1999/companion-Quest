@@ -4,7 +4,9 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V27 Distinct places** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V27.1 Direct harbor connection** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+
+Climb north out of **Windrise Steps** to arrive directly on **Alder Reach's harbor causeway**. The intermediate grassy meadow has been removed. Follow the causeway south to return to the caves. Finch's red postbox now stands on the upper street between Harbor Gym and Bluebell Inn; delivering the daily letter still earns one Kinship Knot. **Continue** and taxi transfers bring existing Alder saves to the waterfront. See the [connection details](docs/LIVING_DEVELOPMENT_BIBLE.md#v271--direct-harbor-connection) and [current validation status](docs/CONTINUATION.md).
 
 The seven trail districts now have individual geography: a crooked maple green, a working millrace, a coastal crescent, marsh boardwalks, a canal crossing, orchard terraces and a mangrove loop. Their paintings, walking paths and resident routes belong to each place. In your regular journey, choose **Places → Trail junction** or use Sunkist’s **Trail Gate** after Rowan’s tour. Meet the 57 outdoor neighbours and compare all 26 local gates at the trail boards. The [current gate directory](docs/LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places) lists each approach.
 
@@ -18,7 +20,7 @@ After Rowan’s tour, open **The Missing Chorus** to investigate the migrations.
 
 Choose **Town stops** for local trails, roads and a return point. Visit a town on foot to add it to **Bag → Phone → Call a taxi**. Drivers stop at Glimmerdeep. Walk through to call a taxi on the other side. See [the full route guide](docs/SUNKIST_REVIEW.md).
 
-[Walk through South Tunnel](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=tunnel) or [Start inside Lantern Hollow](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) in an isolated preview. After the tour, choose **Places → South Tunnel** and travel north to explore Glimmerdeep Caves. Both bridges lead to Alder Reach.
+[Walk through South Tunnel](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=tunnel) or [Start inside Lantern Hollow](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) in an isolated preview. After the tour, choose **Places → South Tunnel** and travel north through Lantern Hollow, either bridge at Mirror Lake, and Windrise Steps to reach Alder Reach's waterfront directly.
 
 Open **Companion gallery** on the title screen to compare 177 forms across 58 families. Select the family name to search the roster. For Pebblepup, switch between the evolution line and the three adult paths. Your party and progress stay unchanged.
 
@@ -40,7 +42,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 155 images the app
+The [image inventory](tools/current-art.json) lists the 154 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

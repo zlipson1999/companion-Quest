@@ -10,7 +10,6 @@ const floors = {
   lantern: require('../../assets/handheld-world/glimmerdeep/lantern.png'),
   mirror: require('../../assets/handheld-world/glimmerdeep/mirror.png'),
   windrise: require('../../assets/handheld-world/glimmerdeep/windrise.png'),
-  alder: require('../../assets/handheld-world/glimmerdeep/alder.png'),
 };
 const pos=(left,top,width,height)=>({position:'absolute',left,top,width,height});
 const pixel=pixelFinish(Platform.OS);
@@ -22,7 +21,7 @@ const sprites={
   cache:[58,502,293,253,1.36], empty:[479,428,283,327,1.32], bell:[857,443,381,319,1.77],
   postbox:[85,849,241,366,1.02], posted:[493,847,267,368,1.13], spent:[884,846,322,347,1.34],
 };
-function CaveObject({thing,s,area,book={}}) {
+export const PassageObject=memo(function PassageObject({thing,s,area,book={}}) {
   const kind=thing.name;
   const key=kind==='stone' ? (book.stones?.[area] ? 'spent' : area)
     : kind==='cache' && book.cache ? 'empty'
@@ -49,12 +48,11 @@ function CaveObject({thing,s,area,book={}}) {
         style={[pos(-x*k,-y*k,1254*k,1254*k),pixel]}/>
     </View>
   </View>;
-}
+});
 function Marker({thing,s,area,book}) {
   const kind=thing.name;
   if (kind==='altar') return null;
   if (thing.art) return <MineObject thing={thing} s={s}/>;
-  if (kind==='gate') return <MineObject thing={{x:10,y:9,art:'lantern'}} s={s}/>;
   if (kind==='arch') {
     const up=thing.interaction.dir==='up';
     return <Svg width={s} height={s*.65} style={pos(12*s,(thing.y+.1)*s,s,s*.65)}
@@ -63,7 +61,7 @@ function Marker({thing,s,area,book}) {
         fill="#ffde8b" stroke="#4b2b27" strokeWidth="1.5"/>
     </Svg>;
   }
-  return <CaveObject thing={thing} s={s} area={area} book={book}/>;
+  return <PassageObject thing={thing} s={s} area={area} book={book}/>;
 }
 
 // One stationary image and a handful of markers. Only the camera and actors

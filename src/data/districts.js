@@ -7,6 +7,9 @@ import { caveBattle } from './glimmerdeep';
 const streets={
   alder:[
     ['gym','Harbor Gym',7,10,'Captain Lio','Cardio circuits and endurance training',[25,147,165,142,260,28,366,142,439,145,438,342,41,342]],
+    // The live mailbox overlaps the inn's painted edge, so its foreground
+    // silhouette must own the tap before the larger building outline.
+    ['postbox','Alder Reach postbox',13,10,null,'Deliver Finch’s letter between Harbor Gym and Bluebell Inn',[463,339,504,339,504,396,463,396]],
     ['inn','Bluebell Inn',18,10,'Bea','Rest your team and mark this stop',[492,150,540,98,760,92,822,158,821,364,492,364]],
     ['research','Tide Observatory',29,10,'Dr. Ines','Identify rare companions and check sightings',[914,194,955,180,971,97,1052,37,1147,97,1160,184,1216,214,1212,333,915,333]],
     ['market','Quayside Market',6,19,'Orla','Trade sea glass at the fruit stall',[46,559,107,521,343,521,409,608,390,708,73,708]],
@@ -51,7 +54,7 @@ function district(id) {
     const approach=kind==='timber'?{x:x+1,y}:{x,y:y+(['pier','exit'].includes(kind)?-1:1)};
     const inside=['gym','inn','research','beacon','lodge','mill','signal'].includes(kind);
     const verb=inside?'Enter '+label:kind==='bench'?'Sit on the bench':kind==='market'?'Shop with '+name:
-      kind==='exit'?'Leave town':kind==='pier'?'Fish from the pier':kind==='timber'?'Gather cedar':'Inspect lumber';
+      kind==='exit'?(port?'Enter Glimmerdeep':'Leave town'):kind==='postbox'?'Check postbox':kind==='pier'?'Fish from the pier':kind==='timber'?'Gather cedar':'Inspect lumber';
     const interaction={kind,label,verb,detail,name,inside};
     if(kind==='bench')interaction.seat=benches[id];
     if(kind==='lumber')interaction.words='The boards are still drying. Ida keeps the spare cedar by the chopping block, south of the market.';
@@ -68,9 +71,11 @@ function district(id) {
   furnishings.push({name:'road',x:0,y:11,code:'W',width:1,height:1,drawnSeparately:true,approach,
     interaction:{kind:'junction',label,verb:'Enter trail junction'}});
   stations.push({label,detail:'West end of the upper street',at:{x:0,y:11},approach});
-  add('exit',port?'Glimmerdeep meadow':'Pinecross road',17,34,null,'Leave by the south road');
+  add('exit',port?'Glimmerdeep Caves':'Pinecross road',17,34,null,port?'Return along the stone causeway to Windrise Steps':'Leave by the south road');
   return {id:'district',visualId:id,cols:35,rows:35,grid:tiles.map(r=>r.join('')),interactions:{},targets,
-    furnishings,spawn:{x:17,y:32,facing:'up'},stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};
+    furnishings,spawn:{x:17,y:32,facing:'up'},
+    anchors:port?{caveEntrance:{x:17,y:33,facing:'down'}}:{},
+    stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};
 }
 export const DISTRICTS={alder:district('alder'),pinecross:district('pinecross')};
 export const wares={alder:[['water','Spring Water',2],['knot','Kinship Knot',5]],pinecross:[['apple','Crisp Apple',2],['knot','Kinship Knot',5]]};

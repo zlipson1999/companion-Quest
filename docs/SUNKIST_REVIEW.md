@@ -1,7 +1,25 @@
 # Companion Quest • Sunkist Lane
-**December 16, 2026 · V27 Distinct places**
+**December 16, 2026 · V27.1 Direct harbor connection**
 
-This revision continues from V26 at `082e6824f98135634b9dbd1062d302fcf7fbd57f`. It preserves the opening tour and the existing progression. The opening uses the original 23 × 29 town; after Rowan finishes his tour, Sunkist expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available. [Continuation](CONTINUATION.md) records the current verification and publication status.
+This revision continues from V27 at `c7b724d0a5bef2b1bd4c3d990925ef10fd3785de`. It preserves the opening tour and the existing progression. The opening uses the original 23 × 29 town; after Rowan finishes his tour, Sunkist expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available. [Continuation](CONTINUATION.md) records the current verification and publication status.
+
+## V27.1 · From the caves to the harbor
+
+Walk north out of **Windrise Steps** to arrive directly on **Alder Reach's
+harbor causeway**. The separate grassy meadow has been removed. From the
+waterfront, follow the same causeway south to return to Windrise and continue
+back through Mirror Lake, Lantern Hollow and South Tunnel.
+
+Finch's **red postbox** now stands on the upper street between **Harbor Gym**
+and **Bluebell Inn**. Bring the daily letter from Finch's Wagon for one
+Kinship Knot. A letter already delivered today stays delivered after the
+update. **Continue** opens existing Alder saves at the waterfront. Taxi
+transfers also stop on the harbor causeway; drivers still require you to
+cross Glimmerdeep on foot before calling from the other side.
+
+The seven town junctions and their local trail order remain as described
+below. Verification for this change uses code checks, build exports and local
+asset inspection because the user has prohibited browser use.
 
 ## Where to go after Rowan’s tour
 
@@ -108,7 +126,7 @@ The waterfalls, lamps and echoes mark the old workings. Wild companions appear o
 
 Walk to **Pinecross** from Sunkist after earning the Gale Reach pin. Collect cedar, repair the mill and use the Signal Cabin. Visit the lodge for strength training, tracking and Ranger Jules’s Cedar seal. Trade pinecones for local supplies.
 
-Walk through the meadow north of Glimmerdeep into **Alder Reach**. Fish off the pier, wait for a bite, then reel in. Take sea glass to the Tide Observatory and install the lens at the lighthouse. Visit Harbor Gym for endurance and cardio sessions or challenge Captain Lio for the Tideglass seal. Spend sea glass at the market. In both towns, use the inn to restore Resolve and save a stop. Use the taxi for visited places on that road. Walk up to a door or tap the roof to open its service panel.
+Leave Windrise Steps north to arrive directly on **Alder Reach's harbor causeway**. The red postbox is on the upper street between Harbor Gym and Bluebell Inn. Fish off the pier, wait for a bite, then reel in. Take sea glass to the Tide Observatory and install the lens at the lighthouse. Visit Harbor Gym for endurance and cardio sessions or challenge Captain Lio for the Tideglass seal. Spend sea glass at the market. In both towns, use the inn to restore Resolve and save a stop. Use the taxi for visited places on that road. Walk up to a door or tap the roof to open its service panel.
 
 ### V19 · Companions
 
@@ -130,7 +148,7 @@ Quick previews in disposable sessions · [Amber Vault approach](https://zlipson1
 
 ## V16 · Town stops and Lane Taxi
 
-After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk at League Hall. **Save this stop** marks a town and the currently selected local trail. End a trail session to keep partial progress. Open **Bag → Phone → Call a taxi** for the saved stop, a visited town, or the road home. Your first visit is on foot. The station cards are trailheads for future settlements. The streets beyond the Alder Reach gate are still under construction.
+After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk at League Hall. **Save this stop** marks a town and the currently selected local trail. End a trail session to keep partial progress. Open **Bag → Phone → Call a taxi** for the saved stop, a visited town, or the road home. Your first visit is on foot. All seven towns have walkable streets and their own local trail junctions. Alder's eastern-road transfer stops at the harbor causeway beside the direct return to Windrise Steps.
 
 | Road | Stop | Local trails | First visit |
 | --- | --- | --- | --- |
@@ -144,13 +162,13 @@ After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk a
 
 Each local trail still requires the previous Keeper or Warden. The next town adds one challenge rep to the base move, up to six extra at Ringhaven. Opponent levels, Resolve and counter strength rise with trail progress. The player's chosen training pace and rotating move list still apply.
 
-From Ringhaven, **Go home** offers a ride to Alder Reach. Walk south through Windrise Steps, Mirror Lake and Lantern Hollow. Leave South Tunnel for Sunkist Lane. To return, walk north through the same rooms, then call again from Alder Reach. The saved destination survives both transfers. Drivers never enter caves. Training distance changes only on the trails, never in a cab or on the road.
+From Ringhaven, **Go home** offers a ride to Alder Reach's harbor causeway. Follow the causeway south directly into Windrise Steps, then continue through Mirror Lake and Lantern Hollow. Leave South Tunnel for Sunkist Lane. To return, walk north through the same rooms to the waterfront, then call again from Alder Reach. The saved destination survives both transfers. Drivers never enter caves. Training distance changes only on the trails, never in a cab or on the road.
 
 ## V15 · Glimmerdeep Caves
 
 After Rowan's tour, head south past Garden Cottage. Walk through South Tunnel between Iris and Sol, then follow the cobbles past the blue crystals to the top edge. Your companion follows you on every floor. Use the arrows, WASD, the D-pad or tap the floor. Tap the map control for an overview.
 
-Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** into daylight. The meadow and postbox at **Alder Reach** are open. Walk north into the harbor. Turn south to retrace the whole trip.
+Follow either side of the abandoned cart in **Lantern Hollow**, cross either bridge at **Mirror Lake**, and climb **Windrise Steps** directly onto **Alder Reach's harbor causeway**. Deliver letters at the red postbox between Harbor Gym and Bluebell Inn on the upper street. Follow the south causeway to return straight to Windrise and retrace the trip.
 
 Wild companions stay hidden until a chance encounter interrupts your walk. Bright moss raises the odds. Pack glowmint to quiet the caves. You can offer a Kinship Knot, battle or flee. You return to the same place with a short respite. Movement here never adds workout distance.
 
@@ -161,7 +179,7 @@ Wild companions stay hidden until a chance encounter interrupts your walk. Brigh
 | Garden Cottage | Fill your flask at Rowan’s tea table each day. |
 | Potting Shed | Pick up glowmint for a quiet round trip through the pass. |
 | Beck’s Workshop | Fit an amber lens that lights up unrecorded stones. |
-| Finch’s Wagon | Pick up a daily letter. Deliver it to the red postbox for a Kinship Knot. |
+| Finch’s Wagon | Pick up a daily letter. Deliver it to the red postbox between Harbor Gym and Bluebell Inn in Alder Reach for a Kinship Knot. |
 | Mill House | Learn Kit’s call at the packing chest or workbench. Ring the brass bell at Windrise Steps to meet Whistlet. |
 | League Hall | Turn in three rubbings for the Surveyor seal and a Bond Charm. |
 
@@ -197,7 +215,7 @@ The desktop browser playthrough covered the four-stop errand, both puzzles, loca
 
 ## V12.2 South Tunnel (historical, superseded by V15)
 
-[Enter Lantern Hollow directly](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) in a separate practice slot. For the full approach, choose **Free exploration** or **Continue** after the tour. Pick **Places → South Tunnel** and enter the lane arch. Inside, keep walking north past the guards. The cobbled floor changes to loose rock and blue crystals, then opens into Lantern Hollow at the upper edge. Walk south to retrace your steps. The north gate leads through the meadow to Alder Reach.
+[Enter Lantern Hollow directly](https://zlipson1999.github.io/companion-Quest/?sunkist=1&cave=1) in a separate practice slot. For the full approach, choose **Free exploration** or **Continue** after the tour. Pick **Places → South Tunnel** and enter the lane arch. Inside, keep walking north past the guards. The cobbled floor changes to loose rock and blue crystals, then opens into Lantern Hollow at the upper edge. Walk south to retrace your steps. In the current build, continue through Mirror Lake and Windrise Steps to arrive directly at Alder Reach's waterfront.
 
 ## V12.1 Desktop walking
 

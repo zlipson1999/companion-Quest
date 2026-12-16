@@ -34,7 +34,8 @@ for (const room of Object.values(CAVERNS)) {
 }
 for(let y=9;y<=13;y++) for(let x=0;x<25;x++)
   assert.equal(isWalkable(CAVERNS.mirror,x,y),[6,18].includes(x),'only the two bridges span the lake');
-for(let y=0;y<=9;y++) for(let x=0;x<25;x++) assert.equal(isWalkable(CAVERNS.alder,x,y),false);
+assert.deepEqual(Object.keys(CAVERNS),['lantern','mirror','windrise']);
+assert.equal(CAVERNS.windrise.after,'alder','The final cavern opens directly into Alder Reach');
 assert.equal(mossStep({footsteps:37},'.',false,()=>1).encounter,true);
 assert.ok(!mossStep({footsteps:37},'.',true,()=>0).encounter);
 let meter={quiet:0,rustle:0};

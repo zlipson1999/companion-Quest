@@ -2,6 +2,7 @@ import React,{memo,useEffect,useRef} from 'react';
 import {Animated,Platform,Image,View} from 'react-native';
 import Svg,{Path,Defs,RadialGradient,Stop,Ellipse,Image as Source,Rect,ClipPath} from 'react-native-svg';
 import {lightWash,pixelFinish} from '../data/artDirection';
+import {PassageObject} from './CavernArt';
 
 const maps={alder:require('../../assets/handheld-world/glimmerdeep/alder-port.png'),pinecross:require('../../assets/handheld-world/glimmerdeep/pinecross.png')};
 const pixel=pixelFinish(Platform.OS);
@@ -64,11 +65,13 @@ const Ripple=memo(function Ripple({port,s,still,night,signal}){
     </Svg>:null}
   </>;
 });
-export default memo(function DistrictArt({map,s,still,period,signal}){
+export default memo(function DistrictArt({map,s,still,period,signal,book}){
   const side=s*map.cols;
   return <View pointerEvents="none" style={{position:'absolute',width:side,height:side,overflow:'hidden'}}>
     <Image accessible={false} source={maps[map.visualId]} fadeDuration={0} resizeMode="stretch" style={[{width:side,height:side},pixel]}/>
     <View style={[rect(0,0,side,side),{backgroundColor:lightWash[period]||'transparent'}]}/>
     <Ripple port={map.visualId==='alder'} s={s} still={still} night={period==='night'||period==='dusk'} signal={signal}/>
+    {map.furnishings.filter(thing=>thing.name==='postbox').map(thing=>
+      <PassageObject key="postbox" thing={thing} s={s} area={map.visualId} book={book}/>)}
   </View>;
 });

@@ -17,10 +17,11 @@ export const onJourney = state => !!(state.meta?.practice && state.meta.sunkistC
 export const crossing = ['sunkist','tunnel','lantern','mirror','windrise','alder'];
 export function whereabouts(state) {
   const trip=state.meta?.travel || {};
-  const town=townById(trip.town) || towns[0];
+  // Very old location records used "alder" as an outdoor cave area.
+  const town=townById(trip.chamber==='alder'?'alder':trip.town) || towns[0];
   const chamber=trip.chamber==='vault' || crossing.slice(1,-1).includes(trip.chamber) ? trip.chamber : null;
   const visited={...trip.visited,sunkist:true,[town.id]:true};
-  // Crossing the meadow in a pre-road save is proof of a visit.
+  // A completed mountain crossing in a pre-road save is proof of a visit.
   if (state.meta?.lane?.passage?.crossed) visited.alder=true;
   const saved=townById(trip.saved?.town) && visited[trip.saved.town] ? trip.saved : null;
   return {town,chamber,visited,saved};
@@ -58,7 +59,7 @@ export function homeScreen(state) {
   if (!onJourney(state)) return 'hub';
   const {chamber,town}=whereabouts(state);
   if (chamber) return chamber==='tunnel' ? 'tunnel' : 'caverns';
-  return town.id==='sunkist' ? 'hub' : town.id==='alder' ? 'caverns' : 'station';
+  return town.id==='sunkist' ? 'hub' : town.id==='alder' ? 'district' : 'station';
 }
 // A journal link, back button or old selected trail must not jump a cave.
 export function reachableScreen(state,name) {

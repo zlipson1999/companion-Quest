@@ -10,6 +10,8 @@ import {WorldScreen,FieldCard,TrailAction,PixelButton,CompanionStatus} from '../
 import {useGame,useCompanion} from '../state';
 import {useNav} from './navContext';
 import {recallSpot,rememberSpot} from './placeMemory';
+import {CAVERNS,arrival} from '../data/glimmerdeep';
+import {visitCounter} from '../data/neighbours';
 import {isWalkable,interactionFrom} from '../data/maps';
 import {whereabouts} from '../data/travel';
 import {DISTRICTS,localToken,signalKeys,wares,waterfrontBattle} from '../data/districts';
@@ -53,9 +55,18 @@ export default function DistrictScreen(){
     if(!room && venues[id]?.[d.kind]){switchMap(venues[id][d.kind]);return false;}
     playSfx('confirm');
     if(d.kind==='junction'){navigate('junction');return false;}
-    if(d.kind==='exit'){navigate(port?'caverns':'station');return false;}
+    if(d.kind==='exit'){
+      if(port){
+        dispatch({type:'TRAVEL_STEP',payload:{id:'windrise'}});
+        rememberSpot('caverns',arrival(CAVERNS.windrise,false));
+        navigate('caverns');
+      }else navigate('station');
+      return false;
+    }
     if(d.kind==='taxi'){navigate('taxi');return false;}
-    setDoor(d);say('');tap(0);step([]);return false;
+    const reading=d.kind==='postbox'&&visitCounter(state,'postbox');
+    if(reading?.changes)dispatch({type:'LANE_PASSAGE',payload:{id:'postbox'}});
+    setDoor(reading?{...d,words:reading.text}:d);say('');tap(0);step([]);return false;
   };
   const close=()=>{setDoor(null);line(null);busy.current=false;};
   const run=(name,params)=>{close();navigate(name,params);};
@@ -76,7 +87,7 @@ export default function DistrictScreen(){
     face(false);
   };
   const instructions={
-    neighbour:door?.words,memo:door?.words,lumber:door?.words,
+    neighbour:door?.words,memo:door?.words,lumber:door?.words,postbox:door?.words,
     hall:local?.objective,
     craft:worked?local?.done:local?.task,
     gym:'I race the tide from here to the lighthouse. Pick a training session or meet my team.',

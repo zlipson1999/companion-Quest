@@ -1,6 +1,6 @@
 # Companion Quest — The Game Bible
 
-For the current V27 place layouts, Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate. [Continuation](CONTINUATION.md) records the source baseline and remaining release checks.
+For the current V27.1 direct harbor connection, V27 place layouts, Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate. [Continuation](CONTINUATION.md) records the source baseline and remaining release checks.
 
 
 > **Release gate: IP separation and title clearance.** This document is a
@@ -95,9 +95,28 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-The current build ships 155 image files including seven individual town junction paintings, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
+The current build ships 154 image files including seven individual town junction paintings, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
+
+### V27.1 direct harbor connection
+
+Glimmerdeep's three crossing chambers are Lantern Hollow, Mirror Lake and
+Windrise Steps. Windrise's north exit connects directly to the existing
+35 × 35 Alder Reach waterfront, arriving at (17, 32). The south causeway
+exit at (17, 34), approached from (17, 33), returns to Windrise's northern
+landing, (12, 5), facing south. The former grassy `CAVERNS.alder` map and its
+`assets/handheld-world/glimmerdeep/alder.png` background are retired. The
+separate Saltwind Gardens junction keeps its V27 plan and artwork.
+
+The red postbox is on Alder's upper street at (13, 10), approached from
+(13, 11), between Harbor Gym and Bluebell Inn. It uses the existing Finch
+letter state and pays one Kinship Knot per delivered daily letter. Entering
+the waterfront still records the mountain crossing, including the survey
+and Amber Vault ore-car prerequisites. Existing Alder town saves resume in
+the district; taxi transfers stop on its causeway and still require the
+Glimmerdeep crossing on foot. Saved town stops, local trails, visited towns
+and delivered-letter dates keep their existing keys.
 
 ### V27 place layouts
 
@@ -209,7 +228,7 @@ stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
 ## 4. Screens (all 50, registered in `screens/Router.js`)
 
-**Caverns** connects South Tunnel and the Alder Reach gate. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
+**Caverns** connects South Tunnel directly to the Alder Reach waterfront through three crossing chambers. The postbox is on the harbor's upper street. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
 
 Router holds the `SCREENS` map, `navigate(name, params)`, `toBattle(params)`
 (which normally plays the `BattleTransition` flash/wipe first), a `TOWN_BGM` set — every
@@ -260,9 +279,9 @@ clears it.
 | `station` | TravelScreen | Local trails, save point, town services and first visits on foot. |
 | `taxi` | TravelScreen | Phone dispatch for visited stops. Opposite-road rides end at the near cave entrance. |
 | `story` | StoryScreen | Seven chapters, migrating visitors, Vale, four champions and homecoming. |
-| `district` | DistrictScreen | Explore the six streets beyond Sunkist Lane, meet residents and enter their local services. |
+| `district` | DistrictScreen | Explore the six streets beyond Sunkist Lane, meet residents and enter their local services. Alder's causeway connects directly to Windrise Steps; its upper-street postbox accepts Finch's daily letter. |
 | `junction` | TrailJunctionScreen | Walk through a town’s outer gardens, compare local trail gates and find the next stop. |
-| `caverns` | CavernsScreen | Three crossing chambers plus Amber Vault, hidden encounters, interactive stones, the echo bell and the Alder Reach postbox. |
+| `caverns` | CavernsScreen | Three crossing chambers plus Amber Vault, hidden encounters, interactive stones and the echo bell. Windrise's north exit leads directly to Alder Reach's waterfront. |
 | `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Walk past the lamps and crystals into Lantern Hollow. The three open tiles at the bottom return to the guarded entrance. |
 | `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |
 | `reception` | ReceptionScreen | the desk (gym `N`): arrival records the day's first check-in; the Quest Ledger buys quests with Quest Credits, shows checklists and turns finished quests in for their Token (§5.6b). The Phone holds the full attendance record |

@@ -8,6 +8,7 @@ import { rememberSpot, recallSpot, forgetSpot } from './placeMemory';
 import { localTrail, whereabouts, towns, roadOpen } from '../data/travel';
 import { isWalkable, interactionFrom } from '../data/maps';
 import { directions, gateDetails, junctions } from '../data/trailJunctions';
+import { DISTRICTS } from '../data/districts';
 import { trailMapArtFor } from '../data/trailMaps';
 import { TRAIL_MAP_GROUPS } from '../data/trailMapGeometry';
 import { worldClock } from '../state/livingClock';
@@ -127,7 +128,10 @@ export default function TrailJunctionScreen() {
               {canLeave&&<TrailAction label={'Walk to '+onward.name} tone="accent"
                 sublabel={town.id==='pinecross'?'South Tunnel begins at the far end of Sunkist Lane.':'Take the connecting road.'}
                 onPress={()=>walk(onward)}/>}
-              {town.id==='alder'&&<TrailAction label="Return to Glimmerdeep" onPress={()=>navigate('caverns')} tone="primary"/>}
+              {town.id==='alder'&&<TrailAction label="Walk to cave entrance" onPress={()=>{
+                rememberSpot('alder',DISTRICTS.alder.anchors.caveEntrance);
+                navigate('district');
+              }} tone="primary"/>}
               <TrailAction label="Town stops" tone="primary" sublabel="Return roads, cave entrances and taxi" onPress={()=>navigate('station')}/>
               <TrailAction label="Trail board" tone="paper" onPress={board}/>
             </>}

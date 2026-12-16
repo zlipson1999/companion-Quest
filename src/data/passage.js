@@ -21,7 +21,7 @@ export function passageVisit(book, id, today) {
         : say('Beck clips an amber lens to your lamp. The three survey stones will glow gold, even from the other side of the room.', {lens:true});
     case 'caravan':
       if (book.delivered === today) return say('Your delivery made it across the mountain. Finch will have another letter tomorrow.');
-      return book.letter ? say('The letter goes in the red postbox at the far end of the caves, just below the town gate.')
+      return book.letter ? say('The letter goes in Alder Reach’s red postbox on the upper harbor street, between Harbor Gym and Bluebell Inn.')
         : say('Finch hands you a letter for the first settlers. Drop it in the red postbox at Alder Reach for a Kinship Knot.', {letter:true});
     case 'leagueHall': {
       const missing = Object.keys(stoneNames).filter(key => !book.stones?.[key]);

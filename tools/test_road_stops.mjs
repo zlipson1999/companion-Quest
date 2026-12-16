@@ -43,8 +43,8 @@ assert.ok(!localTrail(s,'saltglass'));
 assert.equal(directions(s),'Clear Ember Grade in Pinecross');
 assert.equal(gateDetails(s,'maple'),null);
 assert.equal(reachableScreen(s,'junction'),'junction');
-assert.equal(reachableScreen(s,'route'),'caverns');
-assert.equal(reachableScreen(s,'hub'),'caverns');
+assert.equal(reachableScreen(s,'route'),'district');
+assert.equal(reachableScreen(s,'hub'),'district');
 assert.equal(taxiPlan(s,'sunkist').stop.id,'alder');
 s=act('SAVE');s=act('TAXI','sunkist');
 assert.equal(here(),'alder');
@@ -67,7 +67,7 @@ for (const t of towns) {
   }
   reload();
   assert.equal(here(),t.id);
-  assert.equal(resumeChapter(s),t.id==='alder'?'caverns':t.tier?'station':'hub');
+  assert.equal(resumeChapter(s),t.id==='alder'?'district':t.tier?'station':'hub');
   assert.equal(s.trails.activeId,t.trails[0]);
   if (t.tier) assert.equal(set('maple'),s);
   assert.equal(reachableScreen(s,'junction'),'junction');
@@ -99,7 +99,7 @@ assert.equal(act('ROAD','alder'),s);
 assert.equal(taxiPlan(s,'pinecross').stop.id,'alder');
 s=act('TAXI','sunkist');
 assert.equal(here(),'alder');
-assert.equal(reachableScreen(s,'gym'),'caverns');
+assert.equal(reachableScreen(s,'gym'),'district');
 for (const id of crossing.slice(0,-1).reverse()) step(id);
 s=act('TAXI','pinecross');
 assert.equal(here(),'pinecross');

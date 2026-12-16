@@ -4,7 +4,7 @@ import { stoneNames } from './passage';
 
 // Each span is the inclusive horizontal extent of walkable ground in a row
 // of the original painting. Keep collision, tap targets and art in one space.
-const sequence = ['lantern','mirror','windrise','alder'];
+const sequence = ['lantern','mirror','windrise'];
 const rooms = {
   lantern: {
     title:'Lantern Hollow', tone:'rocky', pool:['pebblepup','rubblet','sporelet','lanternbud'],
@@ -42,20 +42,10 @@ const rooms = {
     moss:[[2,15,2,1],[3,17,2,3],[19,15,3,2],[19,19,2,2]],
     stone:[4,19], special:[18,15,'bell'],
   },
-  alder:{
-    title:'Alder Reach', hint:'Walk north into Alder Reach, post a letter or head south to the caves.',
-    north:9, rows:[
-      [],[],[],[],[],[],[],[],[],[10,14],[5,6,8,16,18,18],[4,18],[3,21],[3,21],[3,22],
-      [3,22],[3,21],[5,20],[3,20],[3,20],[3,19],[3,18],[6,18],[6,18],[11,13],
-    ],
-    moss:[], special:[15,12,'postbox'],
-  },
 };
 const services = {
   bell:['Echo bell','Sound the bell'],
   cache:['Survey chest','Search chest'],
-  postbox:['Alder Reach postbox','Check postbox'],
-  gate:['Alder Reach · Town gate','Enter town'],
 };
 function buildRoom(id, number) {
   const plan = rooms[id];
@@ -77,16 +67,16 @@ function buildRoom(id, number) {
   if (plan.stone) fixture(...plan.stone,'stone',stoneNames[id],'Take rubbing');
   if (plan.special) service(...plan.special);
   const south={x:12,y:24}, north={x:12,y:plan.north};
-  const before = sequence[number-1], after = sequence[number+1];
+  // Alder is the waterfront town beyond the last cave, not a fourth cavern.
+  const before = sequence[number-1], after = sequence[number+1] || 'alder';
   const from = before ? rooms[before].title : 'South Tunnel';
-  const to = after ? rooms[after].title : 'Alder Reach gate';
+  const to = rooms[after]?.title || 'Alder Reach';
   function portal(y,label,dir) {
     tiles[y].fill('X',11,14);
     furnishings.push({x:11,y,width:3,height:1,code:'X',name:'arch',drawnSeparately:true,
       interaction:{kind:'exit',label,verb:(dir==='up'?'Enter ':'Back to ')+label,dir}});
   }
-  if (after) portal(north.y,to,'up');
-  else service(10,north.y,'gate',5);
+  portal(north.y,to,'up');
   portal(24,from,'down');
   return {
     id:'caverns', visualId:id, title:plan.title, number, before, after,

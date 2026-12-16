@@ -12,6 +12,7 @@ import * as maps from '../src/data/maps.js';
 import { HOME_TRAIL_MANUAL } from '../src/data/battleMoves.js';
 import { canCollectHomeManual } from '../src/state/trailManuals.js';
 import * as caverns from '../src/data/glimmerdeep.js';
+import * as districts from '../src/data/districts.js';
 import * as passage from '../src/data/passage.js';
 import * as neighbours from '../src/data/neighbours.js';
 import * as laneReducer from '../src/state/laneReducer.js';
@@ -299,7 +300,7 @@ function room(file, entries = [], props = {}, meta = {}, { review = false, compa
   });
   const Screen = host.load('screens/' + file, {
     '../data/neighbours': neighbours,
-    '../data/glimmerdeep': caverns, '../data/passage': passage,
+    '../data/glimmerdeep': caverns, '../data/passage': passage, '../data/districts': districts,
     '../state/useNeighbours': { __esModule: true, default: useNeighbours },
     '../state/useRowanRounds': { __esModule: true, default: useRounds },
     '../components': Object.fromEntries(['Screen', 'WorldScreen', 'DialogueBox', 'CompanionStatus'].map((name) => [name, name])),
@@ -992,7 +993,7 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   assert.ok(lane.sameLaneTile(scene(inside).player, SOUTH_TUNNEL.spawn));
   for (const post of SOUTH_TUNNEL.guards) assert.equal(inspect(inside, post), post.interaction.words);
   depart(inside, SOUTH_TUNNEL.anchors.cave, 'caverns');
-  const mine = enter('CavernsScreen.js',inside.spots);
+  let mine = enter('CavernsScreen.js',inside.spots);
   function through(south=false) {
     const map=scene(mine).map;
     mine.walk(south?map.south:map.north);
@@ -1005,13 +1006,17 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
     assert.ok(lane.sameLaneTile(scene(mine).player,south?scene(mine).map.fromNorth:scene(mine).map.spawn));
   }
   assert.equal(scene(mine).map.visualId,'lantern');
-  for(let i=0;i<3;i++) through();
+  for(let i=0;i<2;i++) through();
+  depart(mine,scene(mine).map.north,'district');
   assert.equal(mine.dispatches.at(-2).payload.id,'cross');
   assert.equal(mine.dispatches.at(-1).payload.id,'alder');
-  const harbor=enter('CavernsScreen.js',mine.spots);
-  depart(harbor,scene(harbor).map.north,'district');
-  assert.equal(scene(harbor).player.y,10);
-  for(let i=0;i<3;i++) through(true);
+  assert.equal(mine.spots.has('caverns'),false,'Leaving the mountain forgets the old cavern square');
+  assert.ok(lane.sameLaneTile(mine.spots.get('alder'),districts.DISTRICTS.alder.spawn),
+    'The north arch arrives at the waterfront causeway');
+  mine=room('CavernsScreen.js',[['caverns',caverns.arrival(caverns.CAVERNS.windrise,false)]],{},
+    {...meta,travel:{town:'alder',chamber:'windrise',north:false}},{review:true});
+  assert.ok(lane.sameLaneTile(scene(mine).player,caverns.CAVERNS.windrise.fromNorth));
+  for(let i=0;i<2;i++) through(true);
   depart(mine,scene(mine).map.south,'tunnel');
   const returned = enter('SouthTunnelScreen.js',mine.spots);
   assert.equal(scene(returned).player.y,2);
@@ -1037,7 +1042,7 @@ console.log('PASS guided tour: all ' + lane.SUNKIST_TOUR.length + ' frames, seve
   const mill = enter('GardenCottageScreen.js', back.spots, millParams);
   depart(mill, scene(mill).map.anchors.door, 'hub');
   assert.ok(lane.sameLaneTile(mill.spots.get('hub'), fromMill));
-  console.log('PASS South Tunnel walk, all cave rooms, wild encounter return, town gate, guards, return lanes and mill');
+  console.log('PASS South Tunnel walk, three cave rooms, direct waterfront arrival, wild encounter return, guards, return lanes and mill');
 }
 
 {
