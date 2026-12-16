@@ -4,7 +4,22 @@ import { Animated, Easing, Platform, StyleSheet, Text, View } from 'react-native
 import Svg, { Path } from 'react-native-svg';
 import useReducedMotion from '../state/useReducedMotion';
 import CroppedSprite from './CroppedSprite';
+import {pivotFace} from '../data/streetWalk';
 import { illustratedArtFor } from '../data/characterArt';
+
+export function useTurning(facing, still){
+  const prev=useRef(facing);
+  const [pivot,setPivot]=useState(null);
+  React.useLayoutEffect(()=>{
+    const between=pivotFace(prev.current,facing);
+    prev.current=facing;
+    if(still || between===facing){setPivot(null);return;}
+    setPivot(between);
+    const id=setTimeout(()=>setPivot(null),58);
+    return ()=>clearTimeout(id);
+  },[facing,still]);
+  return pivot || facing;
+}
 
 export function useExerciseCadence(active) {
   const [foot, setFoot] = useState(0);
@@ -23,6 +38,10 @@ const sway = (height, turn, scale=1) => ({ animationKeyframes:{
   '100%':{transform:'translateY('+(-height)+'%) rotate('+turn+'deg) scaleY('+(scale-.018)+')'},
 } });
 const poses = Platform.OS === 'web' && StyleSheet.create({
+  stretch:{animationKeyframes:{
+    '0%':{transform:'rotate(0deg)'},'32%':{transform:'rotate(-9deg) translateY(-2%)'},
+    '60%':{transform:'rotate(-9deg) translateY(-2%)'},'100%':{transform:'rotate(0deg)'}}},
+  listen:sway(.5,1.8),
   rest:sway(2,0), sit:sway(2,0,.82), sleep:sway(2,0,.68), talk:sway(2,5),
   exercise:sway(5,-5), hop:sway(15,0), bounce:sway(20,0),
   accent:{animationKeyframes:{'0%':{transform:'translateY(0)'},'100%':{transform:'translateY(-18%)'}}},
@@ -75,7 +94,7 @@ export function LifePose({ pose, s, children, walker = false, seatFacing }) {
   const reduce = useReducedMotion();
   const phase = useRef(new Animated.Value(0)).current;
   const fast = ['exercise','run','celebrate','splash','chase'].includes(pose);
-  const beat = fast ? 260 : pose === 'sleep' || pose === 'sit' ? 1400 : 620;
+  const beat = pose==='stretch' ? 1550 : pose==='listen'?950 : fast ? 260 : pose === 'sleep' || pose === 'sit' ? 1400 : 620;
   useEffect(() => {
     if (poses) return undefined;
     phase.setValue(0);
@@ -91,9 +110,9 @@ export function LifePose({ pose, s, children, walker = false, seatFacing }) {
   const seated=walker && pose==='sit';
   const sitting = pose === 'sit' || pose === 'sleep';
   const offset = custom||seated ? 0 : pose === 'sleep' ? .32 : sitting ? .18 : 0;
-  const height = pose === 'exercise' ? .085 : fast ? .24 : .025;
-  const turn = pose === 'watch' || pose === 'talk' ? 5 : pose === 'exercise' ? -5 : 0;
-  const body = (custom || seated) && sitting ? 'rest' : pose === 'exercise' ? 'exercise' : sitting ? pose : turn ? 'talk' : fast ? walker ? 'hop' : 'bounce' : 'rest';
+  const height = pose==='stretch'?0:pose === 'exercise' ? .085 : fast ? .24 : .025;
+  const turn = pose==='stretch'?8:pose==='listen'?1.8:pose === 'watch' || pose === 'talk' ? 5 : pose === 'exercise' ? -5 : 0;
+  const body = pose==='stretch'||pose==='listen'?pose:(custom || seated) && sitting ? 'rest' : pose === 'exercise' ? 'exercise' : sitting ? pose : turn ? 'talk' : fast ? walker ? 'hop' : 'bounce' : 'rest';
   const interpolate = (a,b) => phase.interpolate({ inputRange: [0,1], outputRange: [a,b] });
   const accent = pose === 'sleep' ? 'zZ' : pose === 'watch' ? '?' : pose === 'celebrate' ? '!' : pose === 'meet' || pose === 'love' ? '♥' : pose === 'find' ? '✦' : '';
   return <View pointerEvents="none" style={{ alignItems:'center', justifyContent:'flex-end' }}>
@@ -101,7 +120,7 @@ export function LifePose({ pose, s, children, walker = false, seatFacing }) {
       ? reduce ? { transform:[{scaleY:1-offset}] } : [poses[body],repeat(beat)]
       : { transform:[
       { translateY: interpolate(0, -height * s) }, { rotate: interpolate(-turn + 'deg', turn + 'deg') },
-      { scaleY: interpolate(1 - offset, 1 - offset - .018) },
+      { scaleY: interpolate(1 - offset, 1 - offset + (pose==="stretch"?.027:-.018)) },
     ] }]}>{seated && seatFacing ? <SeatedTrainer s={s} body={children} facing={seatFacing}/> : seated ? <View style={{alignItems:'center'}}>
         <View style={{height:1.08*s,overflow:'hidden'}}>{children}</View>
         <Svg width={s*.93} height={s*.38} viewBox="0 0 24 10" style={{marginTop:-s*.08}}>

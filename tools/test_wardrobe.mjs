@@ -187,8 +187,9 @@ const registry = readCharacterArt(wardrobe.basePlayerOutfit);
 const { illustratedArtFor, silhouetteColorFor } = registry;
 const React = { createElement: (type, props, ...children) => ({ type, props: { ...props, children } }) };
 const wearable = load('src/components/CharacterWearables.js', {
-  react: { __esModule: true, default: React },
-  'react-native': { Image: 'Image', Platform: { OS: 'web' }, View: 'View' },
+  react: { __esModule: true, default: React, useRef:current=>({current}),useEffect:()=>{} },
+  'react-native': { Image: 'Image', Platform: { OS: 'web' }, View: 'View',
+    StyleSheet:{create:x=>x},Animated:{View:'AnimatedView',Value:class{}} },
   'react-native-svg': { __esModule: true, default: 'Svg', G: 'G', Path: 'Path', Rect: 'Rect' },
   '../data/clothingArt': clothing, '../theme/packColors': { packColors },
 });

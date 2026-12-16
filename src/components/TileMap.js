@@ -54,7 +54,7 @@ function useFloorTransition(enabled, identity, x, y, ms) {
 }
 
 const { WeatherFront, LaneGround, LanternSky, Footprints } = sunkistReview ? require('./LaneWeather') : {};
-const { LifePose, useExerciseCadence } = sunkistReview ? require('./LivingMotion')
+const { LifePose, useExerciseCadence, useTurning = face => face } = sunkistReview ? require('./LivingMotion')
   : { LifePose: ({ children }) => children, useExerciseCadence: () => 0 };
 const { cue } = sunkistReview ? require('../audio/livingSound') : {};
 const { worldClock } = sunkistReview ? require('../state/livingClock') : {};
@@ -251,13 +251,13 @@ const Walker = React.memo(function Walker({ walker, s, grounded, depthExperiment
       nextFoot.current = nextFoot.current === 1 ? 2 : 1;
       setWf(nextFoot.current);
       if (park.current) clearTimeout(park.current);
-      park.current = setTimeout(() => setWf(0), stepMs);
+      park.current = setTimeout(() => setWf(0), Math.round(stepMs*.76));
     }
   }, [walker.x, walker.y, x, s, pos, stepMs, webMotion]);
   useEffect(() => () => { if (park.current) clearTimeout(park.current); }, []);
   const isCompanion = Boolean(walker.spriteKey);
-  const facing = byBench ? 'left' : walker.facing || 'down';
   const reduce = useReducedMotion();
+  const facing = useTurning(byBench ? 'left' : walker.facing || 'down',reduce||isCompanion||seated);
   const pose = !wf && !seated ? walker.pose || (walker.training ? 'exercise' : null) : null;
   const stride = useExerciseCadence(!reduce && pose === 'exercise');
   const key = walker.spriteKey || (walker.kind === 'resident'
@@ -545,7 +545,16 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   }, [pose, activityActive, activityCycle, exerciseMs, legacyPose]);
 
   const seat=player.seat;
-  const gesture = seat ? 'sit' : living && !pose && !walkFrame ? player.pose : null;
+  // One stretch between activities. A movement or interaction cancels it.
+  const [stretch,stretchTo]=useState(false);
+  useEffect(()=>{
+    stretchTo(false);
+    if(!living||pose||seat||player.pose||reducedMotion||walkFrame)return;
+    const start=setTimeout(()=>stretchTo(true),10800);
+    const finish=setTimeout(()=>stretchTo(false),13900);
+    return ()=>{clearTimeout(start);clearTimeout(finish);};
+  },[living,pose,seat,player.pose,player.x,player.y,player.facing,reducedMotion,walkFrame,map]);
+  const gesture = seat ? 'sit' : living && !pose && !walkFrame ? player.pose || (stretch?'stretch':null) : null;
   const exerciseFoot = useExerciseCadence(!reducedMotion && gesture === 'exercise');
 
   const drive = useMemo(() => legacyPose && activityCycle.interpolate({
@@ -587,7 +596,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
       nextFoot.current = nextFoot.current === 1 ? 2 : 1;
       setWalkFrame(nextFoot.current);
       if (parkTimer.current) clearTimeout(parkTimer.current);
-      parkTimer.current = setTimeout(() => setWalkFrame(0), webMotion ? WALK_STEP_MS + 45 : STEP_MS);
+      parkTimer.current = setTimeout(() => setWalkFrame(0), Math.round((webMotion ? WALK_STEP_MS : STEP_MS)*.81));
     }
   }, [player.x, player.y, s, pos, frameKey, living, surface, webMotion]);
 
@@ -615,7 +624,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   ))), [map, s, grounded, depthExperiment]);
 
   // The mounted character faces the equipment's visible working direction.
-  const facing = seat?(seat.facing||'down'):pose ? pose.facing : (player.facing || 'down');
+  const facing = useTurning(seat?(seat.facing||'down'):pose ? pose.facing : (player.facing || 'down'), reducedMotion||!!seat||!!pose);
   const spriteKey = playerSprite(
     state.playerGender,
     facing,

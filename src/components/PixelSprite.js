@@ -221,7 +221,7 @@ export default function PixelSprite({
           <CroppedSprite art={illustratedArt} size={size} tintColor={tintColor} flash={!reduce ? flash : null} onError={() => setFailedImage(spriteKey)} />
           {partner && expression && !tintColor && !walking && illustratedArt.slot===0 &&
             <Expression art={illustratedArt} pose={expression} size={size} reduce={reduce}/>}
-          {illustratedArt.kind === 'person' && !tintColor ? <CharacterWearables art={illustratedArt}
+          {illustratedArt.kind === 'person' && !tintColor ? <CharacterWearables art={illustratedArt} still={reduce || walking || !backpack && size>112}
             size={size} outfit={outfit} backpack={backpack} /> : null}
         </Body>
       </Frame>

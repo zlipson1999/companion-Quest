@@ -61,8 +61,8 @@ export default function useNeighbours({ enabled, state, dispatch, playerRef, map
   const exchange=!message && streetExchange(actors,beat.current);
   if(exchange){
     const {speaker,target,words}=exchange;
-    actors[actors.indexOf(speaker)]={...speaker, smallTalk:words, facing:laneFacing(speaker,target),pose:'talk'};
-    actors[actors.indexOf(target)]={...target, smallTalk:null, facing:laneFacing(target,speaker)};
+    actors[actors.indexOf(speaker)]={...speaker, smallTalk:words, facing:laneFacing(speaker,target),pose:speaker.pose==='sit'?'sit':'talk'};
+    actors[actors.indexOf(target)]={...target, smallTalk:null, pose:target.pose==='sit'?'sit':'listen', facing:laneFacing(target,speaker)};
   }
   const frozen = !!(message || paused || rounds?.lines);
   const live = useRef();

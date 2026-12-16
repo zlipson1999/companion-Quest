@@ -142,3 +142,14 @@ for (const [step,pins] of [4,10,18,26].entries()){
 }
 assert.equal(hallChallenge(champ),null);
 console.log('PASS all four post-League opponents, pin gates, duplicate results and final exhibition');
+
+// The turn frame is presentation only. A conversation keeps the same pair
+// for both halves of the exchange and varies on a later lap.
+import {pivotFace, streetExchange} from '../src/data/streetWalk.js';
+assert.equal(pivotFace('right','left'),'down');
+assert.equal(pivotFace('up','down'),'right');
+assert.equal(pivotFace('left','up'),'up');
+const duo=[{id:'nia',x:2,y:21},{id:'beck',x:3,y:21}];
+assert.equal(streetExchange(duo,0).target,streetExchange(duo,6).speaker);
+assert.notEqual(streetExchange(duo,0).words,streetExchange(duo,28).words);
+assert.equal(streetExchange(duo,13),null);

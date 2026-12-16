@@ -492,6 +492,10 @@ Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool 
 
 Review each street at walking scale and full map scale. Sunkist keeps its porch landing and east crossover clear. Alder Reach and Pinecross keep the authored quayside and mill paths with seated overlooks. Fenlight follows the marsh, Coppervale opens to a canal square, Amberwick leads through the orchard and Ringhaven follows the inlet. Each of the latter four has a dedicated pull-off with a seat and a separate companion tile. Only explicit inside destinations create a room. The street tests walk the approaches, check bench interactions, and follow paved paths from home.
 
+### 3 · Acting and body language
+
+A reversal passes through a profile before the next facing settles. Both walking cycles settle on the support foot within a step. When idle, trainers blink with lids fitted to their standing frames and take a side stretch. Neighbors trade different lines on later laps and turn to listen. Seated speakers keep their knees folded. Reduced motion skips the pivot, blink and stretch.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

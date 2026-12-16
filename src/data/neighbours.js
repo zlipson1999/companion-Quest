@@ -161,7 +161,7 @@ const lanes = {
   nia: lap('nia','Garden fountain','talk','Mint for tea?', [[18,15],[20,15],[20,16],[18,16]]),
   plant: lap('nia','Mint beds','talk','A little shade.', [[18,14],[19,14],[19,15],[18,15]]),
   picnic: lap('nia','Picnic lawn','sit','Saved a seat!', [[3,21],[4,21],[3,21],[3,22]]),
-  beck: lap('beck','Pond bank','exercise','Two more boards.', [[5,21],[2,21],[2,20],[1,20],[1,21],[2,21]]),
+  beck: lap('beck','Pond bank','stretch','Good stretch.', [[5,21],[2,21],[2,20],[1,20],[1,21],[2,21]]),
   saw: lap('beck','Pond bank','exercise','Pass the saw?', [[5,13],[4,13],[4,12],[5,12]]),
   bread: lap('beck','Picnic lawn','sit','Fresh bread!', [[2,21],[1,21],[2,21],[2,22]]),
   training: lap('beck','Gym courtyard','exercise','Best of three?', [[14,11],[13,11],[13,10],[14,10]]),

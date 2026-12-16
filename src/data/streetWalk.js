@@ -51,10 +51,26 @@ const talk = [
 export function streetExchange(actors,beat) {
   const slice=beat%28;
   if(slice>11) return null;
-  for (const [first,last,line,answer] of talk){
+  const cycle=Math.floor(beat/28);
+  for(let n=0;n<talk.length;n++){
+    const [first,last,line,answer]=talk[(n+cycle)%talk.length];
     const a=actors.find(p=>p.id===first), b=actors.find(p=>p.id===last);
     if(!a||!b||Math.abs(a.x-b.x)+Math.abs(a.y-b.y)>3) continue;
-    return slice<6 ? {speaker:a,target:b,words:line} : {speaker:b,target:a,words:answer};
+    const pair=cycle%2 ? {
+      nia:['The mint took root!','Save me a cutting.'],
+      beck:['Did Kit get my note?','Just this morning.'],
+      oren:['A little slower?','I’ll count you in.'],
+    }[first] : null;
+    const [ask,reply]=pair&&!b.spriteKey&&last!=='oren'?pair:[line,answer];
+    return slice<6 ? {speaker:a,target:b,words:ask} : {speaker:b,target:a,words:reply};
   }
   return null;
+}
+
+// A half-turn goes via a profile while feet change support. Never change
+// the facing used for interactions or insert a simulated travel step.
+export function pivotFace(from,to){
+  if ((from==='left' && to==='right') || (from==='right' && to==='left')) return 'down';
+  if ((from==='down' && to==='up') || (from==='up' && to==='down')) return 'right';
+  return to;
 }

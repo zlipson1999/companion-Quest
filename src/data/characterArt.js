@@ -32,7 +32,7 @@ export function illustratedArtFor(key, { outfit, palette, walking = false, locom
     if (!kit) return null;
     const row = reduceMotion ? 0 : human[4] === '_a' ? 1 : human[4] === '_b' ? 2 : 0;
     const column = ['down', 'left', 'right', 'up'].indexOf(human[3]);
-    return { ...kit, frame: kit.frames[row * 4 + column], aspect: portrait ? (portrait[1] === 'maple' ? 128 / 88 : 2) : (kit.aspect || HUMAN_WORLD_ASPECT), kind: 'person', direction: human[3], pose: row };
+    return { ...kit, frame: kit.frames[row * 4 + column], aspect: portrait ? (portrait[1] === 'maple' ? 128 / 88 : 2) : (kit.aspect || HUMAN_WORLD_ASPECT), kind: 'person', person: human[1], direction: human[3], pose: row };
   }
   const drawing = ILLUSTRATED_COMPANIONS[key];
   if (drawing?.resolve) return drawing.resolve(key, { walking, locomotion, cycle, facing, growthPath, expression, reduceMotion });

@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, Platform, View } from 'react-native';
+import React,{useEffect,useRef} from 'react';
+import { Animated, Image, Platform, StyleSheet, View } from 'react-native';
 import Svg, { G, Path, Rect } from 'react-native-svg';
 import { clothingArtFor } from '../data/clothingArt';
 import { packColors as p } from '../theme/packColors';
@@ -36,7 +36,7 @@ export function CarriedPack({ facing, width, height }) {
   </Svg>;
 }
 
-export default function CharacterWearables({ art, size, outfit, backpack }) {
+export default function CharacterWearables({ art, size, outfit, backpack, still }) {
   if (art.kind !== 'person') return null;
   const [,, frameWidth, frameHeight] = art.frame;
   const extent = art.extent || [frameWidth, frameHeight];
@@ -55,6 +55,7 @@ export default function CharacterWearables({ art, size, outfit, backpack }) {
   const clothLeft = width * (profile ? (facing === 'left' ? 0.22 : 0.17) : 0.09);
   return <View testID="character-wearables" pointerEvents="none" style={{ position: 'absolute',
     width, height, left: (size - width) / 2, top: targetHeight - height }}>
+    {!still && !art.pose && facing==='down' && lids[art.person] && height>=32 ? <Eyelids art={art} width={width} height={height}/> : null}
     {garment ? <View testID="character-clothing" style={{ position: 'absolute', left: clothLeft, top,
       width: clothWidth, height: clothHeight, overflow: 'hidden' }}>
       <Image source={garment.source} fadeDuration={0} resizeMode="stretch" style={{ position: 'absolute',
@@ -64,4 +65,36 @@ export default function CharacterWearables({ art, size, outfit, backpack }) {
     </View> : null}
     {backpack ? <CarriedPack facing={facing} width={width} height={height} /> : null}
   </View>;
+}
+
+// Standing eye bounds measured on each front-facing crop. Use the same
+// registration as the outfit, so a change of zoom never offsets the lids.
+const lids = {
+  coach_maple:[.414,.625,.334,.061,'#ed9a53'],
+  hero_rowan:[.384,.629,.379,.077,'#f5a266'],
+  hero_man:[.399,.616,.372,.077,'#ffb876'],
+  hero_woman:[.432,.644,.406,.075,'#ffbe84'],
+  hero_nonbinary:[.406,.638,.353,.078,'#ffc284'],
+};
+const eyelidStyle=Platform.OS==='web' && StyleSheet.create({close:{
+  animationKeyframes:{'0%, 95%, 100%':{opacity:0},'96%, 99%':{opacity:1}},
+  animationIterationCount:'infinite',animationTimingFunction:'steps(1,end)'}});
+function Eyelids({art,width,height}) {
+  const phase=useRef(new Animated.Value(0)).current;
+  const cycle=3480+(art.frame[0]*37)%1440;
+  useEffect(()=>{
+    if(eyelidStyle)return;
+    const loop=Animated.loop(Animated.sequence([Animated.delay(cycle-125),
+      Animated.timing(phase,{toValue:1,duration:36,isInteraction:false,useNativeDriver:true}),
+      Animated.delay(60),Animated.timing(phase,{toValue:0,duration:29,isInteraction:false,useNativeDriver:true})]));
+    loop.start();
+    return ()=>loop.stop();
+  },[cycle,phase]);
+  const [a,b,y,h,skin]=lids[art.person];
+  return <Animated.View pointerEvents="none" style={[{position:'absolute',top:(y-h*.57)*height,left:0,width,height:h*1.17*height},
+    eyelidStyle?[eyelidStyle.close,{animationDuration:cycle+'ms',opacity:0}]:{opacity:phase}]}>
+    {[a,b].map(x=><View key={x} style={{position:'absolute',left:(x-.042)*width,width:width*.084,height:'100%',backgroundColor:skin}}>
+      <View style={{top:'52%',height:Math.max(1,height*.012),backgroundColor:'#4c241e'}}/>
+    </View>)}
+  </Animated.View>;
 }
