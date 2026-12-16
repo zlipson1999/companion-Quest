@@ -488,6 +488,10 @@ The current build is **V23.1 Beyond the pass**. The nine original milestone name
 
 Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. Fish by reading the rings on the water or advance them by hand. Other trails keep their existing walking panoramas. Keep labels in the guide and journal.
 
+### 2 · Walkable streets
+
+Review each street at walking scale and full map scale. Sunkist keeps its porch landing and east crossover clear. Alder Reach and Pinecross keep the authored quayside and mill paths with seated overlooks. Fenlight follows the marsh, Coppervale opens to a canal square, Amberwick leads through the orchard and Ringhaven follows the inlet. Each of the latter four has a dedicated pull-off with a seat and a separate companion tile. Only explicit inside destinations create a room. The street tests walk the approaches, check bench interactions, and follow paved paths from home.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

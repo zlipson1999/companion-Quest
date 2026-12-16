@@ -187,6 +187,12 @@ assert.equal(receiveTrades({...base,activeIndex:1},slip).party,base.party);
 assert.equal(receiveTrades(start,slip),start);
 console.log('PASS synthetic kilometre, loss of signal, noise, skipped timestamps and delivery replay');
 for(const [id,map] of Object.entries(villages)){
+  for(const f of map.furnishings){
+    checkLanding(map,map.spawn,f);
+    assert.equal(!!venues[id][f.interaction.kind],!!f.interaction.inside);
+    if(f.interaction.seat)assert.equal(tileAt(map,f.x,f.y),"+");
+  }
+  for(const {door} of map.buildings)assert.equal(tileAt(map,door.x,door.y+1),"#");
   for(const {at,approach,label} of map.stations[0].stations){
     assert.ok(isWalkable(map,approach.x,approach.y),label);
     assert.ok(pathToTile(map,map.spawn,at).length,label);

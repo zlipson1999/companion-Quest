@@ -35,7 +35,7 @@ const LANE_SPRITES = {
 const LANE_PLANTINGS = [
   ['laneFernClump', 7.3, 3.1, 1.6], ['laneGroundcover', 13.3, 3.4, 1.65],
   ['laneFernClump', 1.65, 8.6, 1.65], ['laneBlossoms', 2.05, 10.35, 1.3],
-  ['laneGroundcover', 8.46, 10.77, .94], ['laneMarigolds', 8.28, 10.95, 0.73],
+  ['laneGroundcover', 8.5, 10.7, .84], ['laneMarigolds', 8.6, 10.67, 0.65],
   ['laneFernClump', 13.25, 10.65, 1.55], ['laneGroundcover', 19.4, 10.65, 1.76],
   ['laneMarigolds', 19.55, 10.86, 1.06], ['laneFernClump', 21.55, 10.99, 1.42],
   ['laneCattails', 3.35, 15.55, 1.37], ['laneCattails', 2.45, 17.2, 1.34],
@@ -56,8 +56,8 @@ const LANE_PLANTINGS = [
 const EAST_BORDERS=[
   ['laneGroundcover',25.47,6.97,1.38],['laneMarigolds',26.22,7.03,1.08],
   ['laneFernClump',31.7,7.56,1.29],['laneBlossoms',30.93,7.21,1.08],
-  ['laneGroundcover',25.03,14.6,1.22],['laneFernClump',31.76,14.82,1.32],
-  ['laneGroundcover',24.97,23.86,1.06],['laneMarigolds',31.81,24.49,1.04],
+  ['laneGroundcover',25.63,14.6,1.22],['laneFernClump',31.76,14.82,1.32],
+  ['laneGroundcover',25.62,23.8,1.06],['laneMarigolds',31.81,24.49,1.04],
   ['laneFernClump',25.25,31.88,1.47],['laneBlossoms',31.73,32.27,1.4],
   ['laneMarigolds',27.45,34.64,1.32],['laneBlossoms',26.43,34.35,1.08],
   ['laneGroundcover',4.68,30.87,1.19],['laneFernClump',1.17,30.67,1.14],
@@ -191,8 +191,8 @@ const Breeze = memo(function Breeze({ name, width, height, style, delay = 0 }) {
   </Animated.View>;
 });
 
-function LanePlantings({ s, wind, extended }) {
-  return (extended?OPEN_LANE_PLANTINGS:LANE_PLANTINGS).map(([name, x, y, span]) => {
+function LanePlantings({ s, wind, extended, plantings }) {
+  return (plantings || (extended?OPEN_LANE_PLANTINGS:LANE_PLANTINGS)).map(([name, x, y, span]) => {
     const [, , inkWidth, inkHeight] = ILLUSTRATED_SPRITES[name].contentBounds;
     const width = span * s;
     const height = width * inkHeight / inkWidth;
@@ -207,16 +207,21 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   const id = 'town-ground-' + useId().replace(/[^a-zA-Z0-9]/g, '');
   const town = map.id === 'hub';
   // The guards occupy blocked tiles on a continuous paved approach.
-  const paving = town && map.guards ? { ...map, grid: map.grid.slice() } : map;
-  if (paving !== map) for (const { x, y } of map.guards) {
+  const paving = town && (map.guards || map.regional) ? { ...map, grid: map.grid.slice() } : map;
+  if (paving !== map) for (const { x, y } of map.guards || []) {
     const row = paving.grid[y];
     paving.grid[y] = row.slice(0, x) + '#' + row.slice(x + 1);
   }
-  if(map.guards && town){
+  if(paving !== map){
     for(const item of map.furnishings)if(item.name==='parkBench'){
       const {x,y,width}=item;
       paving.grid[y]=paving.grid[y].slice(0,x)+'#'.repeat(width)+paving.grid[y].slice(x+width);
     }
+  }
+  // Continuous thresholds at solid doors. A bench owns only its own pad.
+  if (paving !== map) for(const {door} of map.buildings){
+    const row=paving.grid[door.y];
+    paving.grid[door.y]=row.slice(0,door.x)+'#'+row.slice(door.x+1);
   }
   const path = surfaceShape(paving, PATH_CODES, s);
   const water = surfaceShape(map, new Set(['~']), s);
@@ -224,6 +229,17 @@ function OutdoorGround({ map, s, terrain, sunkist }) {
   // lip and a wet inner edge mark the bank without adding any obstacles.
   const bank = town && sunkist && !map.regional;
   if (bank) water.edge = water.fill = 'M3.06 15.72 Q3.2 14.99 4.17 15.02 L5.52 15.06 Q6.03 15.09 6.12 15.69 L6.75 16.08 Q7.1 16.48 6.95 17.11 L6.96 18.54 Q6.85 19.04 6.26 19.12 Q5.94 19.36 5.94 19.94 Q5.29 20.94 4.57 20.98 L3.75 20.94 Q3.11 20.89 2.93 20.11 Q2 20.02 2.01 19.15 L2.09 16.85 Q2.01 16.09 2.68 16.03 Z'.replace(/[0-9.]+/g, n => String(+n * s));
+  if (map.regional && ['fenlight','ringhaven'].includes(map.visualId)) {
+    // Trace the stepped collision shoreline through the centres of bank
+    // edges. Smooth the corners without covering a walkable cell centre.
+    const delta=map.visualId==='ringhaven'?2:0;
+    water.fill=water.edge=[false,true].map(right=>{
+      const x=n=>(right?25-Math.min(n,10):Math.min(n+1,10))*s;
+      const [a,b,c,d]=[3,5,6,8].map(n=>x(n+delta));
+      return 'M'+x(0)+' '+20*s+' H'+x(2+delta)+' Q'+a+' '+20*s+' '+a+' '+20.5*s+
+        ' T'+b+' '+21.5*s+' Q'+c+' '+22*s+' '+c+' '+22.5*s+' T'+d+' '+23.5*s+' V'+24*s+' H'+x(0)+' Z';
+    }).join(' ');
+  }
   const pad = map.trainingPad;
   const [pondWalk, ...gardenWalks] = town ? LANE_FOOTPATHS.map((route) => route.map(([x, y], i) =>
     `${i === 0 ? 'M' : 'L'}${x * s},${y * s}`).join('')) : [];
@@ -511,7 +527,7 @@ function objectPresentation(object, map) {
   const footprint = worldObjectFootprint(object, map);
   if (map.id === 'home' || map.id === 'gym') return { ...footprint, name };
   if (map.id === 'hub') {
-    const sprite = code === 'T' ? (hash(x, y) % 7 === 0 ? 'lanePine' : 'laneBroadleaf') : LANE_SPRITES[name];
+    const sprite = code === 'T' ? (hash(x, y) % (map.visualId==='coppervale'?2:map.visualId==='amberwick'?91:7) === 0 ? 'lanePine' : 'laneBroadleaf') : LANE_SPRITES[name];
     return { ...footprint, name: sprite || name };
   }
   const biome = map.id.startsWith('route_') ? trailTheme(TRAIL_SCENE_GROUPS[map.id.slice(6)]) : null;
@@ -820,7 +836,7 @@ export const IllustratedTerrain = memo(function IllustratedTerrain({ map, tileSi
   const terrain = terrainFor(map);
   return <View pointerEvents="none" style={[{ width: map.cols * s, height: map.rows * s, backgroundColor: terrain.base }, style]}>
     {terrain.indoor ? <IndoorGround map={map} s={s} /> : <OutdoorGround map={map} s={s} terrain={terrain} sunkist={sunkist} />}
-    {map.id === 'hub' && !map.regional ? <LanePlantings s={s} extended={!!map.guards} wind={sunkist && !still} /> : null}
+    {map.id === 'hub' ? <LanePlantings plantings={map.plantings} s={s} extended={!!map.guards} wind={sunkist && !still} /> : null}
     <GroundContacts map={map} s={s} indoor={terrain.indoor} />
     {showStructures && terrain.indoor ? <IndoorWalls map={map} s={s} /> : null}
     {showStructures && showBuildings ? <IllustratedStructures map={map} tileSize={s} player={player} /> : null}

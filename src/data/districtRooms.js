@@ -90,4 +90,4 @@ function makeRoom(id,f,order){
     stations:[{heading:host.label,stations}]};
 }
 export const venues=Object.fromEntries(Object.entries({...DISTRICTS,...villages}).map(([id,map])=>[id,Object.fromEntries(
-  map.furnishings.filter(f=>map.regional?f.interaction.kind!=='exit':f.interaction.inside).map((f,i)=>[f.interaction.kind,makeRoom(id,f,i)]))]));
+  map.furnishings.filter(f=>f.interaction.inside).map((f,i)=>[f.interaction.kind,makeRoom(id,f,i)]))]));

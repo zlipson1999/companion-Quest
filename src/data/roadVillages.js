@@ -38,7 +38,7 @@ const art={cottage:[1085,1122,418],pottingShed:[587,537,295],leagueHall:[601,579
 function village(id,i){
   const info=villageLife[id],name=townById(id).name;
   const grid=Array.from({length:25},(_,y)=>Array.from({length:25},(_,x)=>
-    x===0||x===24||y===0||y===24?'T':Math.abs(x-12)<2||[8,9,18,19].includes(y)?'#':'.'));
+    x===0||x===24||y===0||y===24?'T':'.'));
   const buildings=[],furnishings=[],stations=[];
   const sites=[
     ['hall',info.hall,info.host,'Hear the local story','leagueHall'],
@@ -46,7 +46,23 @@ function village(id,i){
     ['inn',info.inn,['Lark','Bo','Cora','Ren'][i],'Rest and mark a return point','cottage'],
     ['taxi','Lane Taxi','Dispatcher','Travel to a visited stop','caravan'],
   ];
-  const lots=[[5,7],[18,7],[5,17],[18,17]];
+  // The markets grew along the water in Fenlight, a square in Coppervale,
+  // staggered orchard plots in Amberwick and a tidal inlet at Ringhaven.
+  const lots=[
+    [[5,7],[18,8],[5,16],[18,17]], [[5,7],[18,7],[5,17],[18,17]],
+    [[5,8],[18,6],[5,17],[18,16]], [[5,6],[18,8],[5,15],[18,17]],
+  ][i];
+  const plantings=[];
+  const verge=['laneCattails','laneGroundcover','laneMarigolds','laneFernClump'][i];
+  for(let y=1;y<24;y++){
+    const half=i===1&&y>=9&&y<=18?2:1;
+    for(let x=12-half;x<=12+half;x++)grid[y][x]='#';
+  }
+  for(const [x,y] of lots){
+    for(let j=y+1;j<=y+2;j++) grid[j].fill('#',Math.min(x-1,12),Math.max(13,x+2));
+    // Local flowers frame the steps. Never plant across the landing.
+    plantings.push([verge,x-2.3,y+1.34,1.35],['laneBlossoms',x+2.8,y+1.27,1.1]);
+  }
   sites.forEach(([kind,label,person,detail,sprite],n)=>{
     const [x,y]=lots[(n+i)%4],door={x,y},approach={x,y:y+1},[width,height,footX]=art[sprite];
     const footprint={x:x-3,y:y-3,width:7,height:4};
@@ -55,28 +71,41 @@ function village(id,i){
     grid[y][x+4]='!';
     buildings.push({name:sprite,label,door,x:x-3,y:y-5,width:7.6,height:6,entryArt:{width,height,footX},footprint});
     furnishings.push({name:'doorway',...door,code:'H',width:1,height:1,drawnSeparately:true,approach,
-      interaction:{kind,label,name:person,detail,verb:'Enter '+label}});
+      interaction:{kind,inside:true,label,name:person,detail,verb:'Enter '+label}});
     stations.push({label,detail,at:door,approach});
   });
-  // Pond banks, railway ballast, autumn borders and tidal islands.
-  for(let y=20;y<=23;y++)for(let x=1;x<24;x++){
+  for(let y=20;y<24;y++)for(let x=1;x<=23;x++){
     const bank=Math.min(x,24-x);
     if(bank>=10)continue;
-    const edge=(bank+y)%3===0;
-    grid[y][x]=[
-      bank<6+(y%2)?'~':edge?'^':',',
-      y%2===1?'~':edge?'*':':',
-      edge?'T':bank%2?',':'^',
-      bank<4||y===22?'~':edge?'T':':',
-    ][i];
+    const edge=([3,5,6,8][y-20]+(x>12?0:1));
+    if(i===0)grid[y][x]=bank<edge?'~':bank===edge?'^':'.';
+    if(i===1)grid[y][x]=y===22?'~':y===21&&bank<=7?'-':bank%3===0?'*':'.';
+    if(i===2)grid[y][x]=y%2===1 && bank%3===2?'T':bank%3===0?',':'.';
+    if(i===3)grid[y][x]=bank<edge+2?'~':bank===edge+2?'T':'.';
   }
-  for(const x of [1,10,14,23])for(const y of [2,4,6,12,14,16])grid[y][x]=i===1&&x%2?'*':'T';
-  for(const y of [10,20])for(const x of [10,14])grid[y][x]='!';
+  for(let y=2;y<=17;y+=2)for(const x of [1,10,14,23]){
+    if(grid[y][x]==='.' && !(y===10&&x===10)) grid[y][x]=i===1&&x%2?'*':'T';
+  }
+  if(i===0||i===3) for(const x of [2,21,4,19]){
+    plantings.push(['laneLilies',x+.4,22.75,1.05],['laneCattails',x+.4,20.95,1.13]);
+  }
+  if(i===2)for(const x of [2,5,8,16,19,22])plantings.push(['laneMarigolds',x+.35,21.1,1.12]);
+  // A pull-off beside the south road, facing the view. The neighboring
+  // companion and approach have their own clear cells on the path.
+  const bx=8, by=20, approach={x:9,y:21};
+  grid[by][bx]=grid[by][bx+1]='+';
+  grid[21].fill('#',8,12);grid[20][10]='!';
+  const label=['Birdwatch bench','Canal bench','Orchard bench','Inlet bench'][i];
+  const message=['A heron steps into its reflection.','A bell carries across the canal.',
+    'One apple drops into the grass.','The tide lifts a trail of leaves.'][i];
+  furnishings.push({name:'parkBench',code:'+',x:bx,y:by,width:2,height:1,visualHeight:1.12,approach,
+    interaction:{kind:'bench',label,verb:'Sit on the bench',seat:{center:9,foot:20.93,buddy:{x:8,y:21,facing:'right'},message}}});
+  stations.push({label,detail:message,at:{x:bx+1,y:by},approach});
   grid[24][12]='i';
-  furnishings.push({name:'signpost',x:12,y:24,width:1,height:1,code:'i',interaction:{kind:'exit',label:'Town stops',verb:'Take the road'}});
+  furnishings.push({name:'signpost',x:12,y:24,width:1,height:1,code:'i',approach:{x:12,y:23},interaction:{kind:'exit',label:'Town stops',verb:'Take the road'}});
   stations.push({label:'Town stops',detail:'Roads and trails',at:{x:12,y:24},approach:{x:12,y:23}});
   return {id:'hub',regional:true,visualId:id,cols:25,rows:25,anchors:{},grid:grid.map(row=>row.join('')),
-    buildings,furnishings,stations:[{heading:name,stations}],interactions:{},spawn:{x:12,y:22,facing:'up'},objective:info.objective};
+    buildings,plantings,furnishings,stations:[{heading:name,stations}],interactions:{},spawn:{x:12,y:22,facing:'up'},objective:info.objective};
 }
 export const villages=Object.fromEntries(Object.keys(villageLife).map((id,i)=>[id,village(id,i)]));
 export function localShift(state,{payload}){
