@@ -244,6 +244,11 @@ export default function Router() {
         label: returnLabel ? `Back to ${returnLabel}` : 'Back',
       },
       toBattle: (params = {}) => {
+        // A League bout starts at the shield. Preserve the room underneath
+        // it so Back still reaches the same counter after the results.
+        if (params.hall && route.name === 'legacy') {
+          setStack(s=>[...s,{name:'legacy',params:{...route.params,tab:'Rowan'}}].slice(-8));
+        }
         // The Keeper is already standing with us on this ledge. Preserve that
         // view while the controls change; an encounter wipe implies travel.
         if (params.from === 'route' && params.warden && params.trailViewport) {

@@ -4,7 +4,9 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V23.1 Beyond the pass** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V24 The world comes alive** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+
+For the new trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
 
 Explore all seven towns on foot. Try the [Fenlight sanctuary](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=fenlight) or [Coppervale clock works](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=coppervale). The six towns beyond the lane have 24 interiors. Sit under the shelter in Alder Reach or Pinecross and shop at the open-air stalls. In Sunkist, try the porch, pond and garden benches and follow the paved paths east. Help a local at each stop, search the trails for 52 hidden puzzle rooms, and try the new expressions in the companion gallery. See the [development bible](docs/LIVING_DEVELOPMENT_BIBLE.md#v23--beyond-the-pass) for the full tour.
 
@@ -34,7 +36,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 142 images the app
+The [image inventory](tools/current-art.json) lists the 145 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

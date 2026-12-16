@@ -480,13 +480,13 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current build is **V23.1 Beyond the pass**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
+The current build is **V24 The world comes alive**. The nine original milestone names below track areas of work. They do not imply release approval for future versions.
 
 ## V24 · The world comes alive
 
 ### 1 · Maple Trail and field discoveries
 
-Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. Fish by reading the rings on the water or advance them by hand. Other trails keep their existing walking panoramas. Keep labels in the guide and journal.
+Maple’s first bend contains a canvas shelter, cold fire ring, firewood, stool and a spring feeding the fishing dock. Follow the road past the cart and fallen trunk. The old sun gate stands above the later switchback. These are two full terrain sections sharing the walking camera. On all 26 trails, opening a shelter, pool, merchant or ruin reveals one of four regional paintings for that stop. The campsite portrait and discovery thumbnails use the same artwork. Fish by reading the rings on the water or advance them by hand. Other trails keep their existing walking panoramas. Keep labels in the guide and journal.
 
 ### 2 · Walkable streets
 
@@ -519,6 +519,14 @@ Carry the backpack’s stitching and brass into the shared controls. The book fa
 ### 9 · Walking and scene loading
 
 Batch ground shadows, grass, reflections and puddles by material. Prepare prop views only in the padded camera area. Keep the trail image and join mask stable during a pan, share one motion listener and wait for Form Check to load the camera. Repeated walks north and south from the Sunkist spawn at noon in a 390 × 844 Chromium viewport ended with 1,695 page elements, down from 2,006. Both versions averaged about 59 fps here. This measures desktop Chromium, with physical phone performance still to be checked.
+
+### 10 · From the first spar to the cedar shield
+
+In the browser, choose Battle Rowan in a fresh practice save. Advance promptly, including with reduced motion. The three counters should take Sproutle from 60 to 39, 18 and 0 Resolve. Shale should hold 60 of 78. Wake in bed, follow Maple across both floors, walk through the front door and follow Rowan and Shale until they enter Garden Cottage. Fast dialogue now waits for the counter before another turn can start.
+
+Run `node --import ./tools/register-esm.mjs tools/test_finish.mjs` for a continuous campaign simulation. It uses the game reducer and reloads after each accepted action. It covers the loss, stops on both floors, starter pack, move learning, all seven towns, 26 trails, 104 puzzles, backtracking across Glimmerdeep, saved stop, both gym rematches and the four League carvings. It simulates exercise inputs and bout results. Stale claims must never advance the shield a second time.
+
+The final victory belongs on the shield. A gym relay win earns the gym title. Only the fourth Hall win earns League champions. Win, loss and retreat return to the shield, with Back leading to the room where you started. A browser that declines to keep the screen awake can still run the session.
 
 ## V23 · Beyond the pass
 

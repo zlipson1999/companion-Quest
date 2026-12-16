@@ -79,7 +79,7 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
     'react-native': { View: 'View', ScrollView: 'ScrollView', Modal: 'Modal', Pressable: 'Pressable',
       Platform: { OS: practice ? 'web' : 'ios' }, useWindowDimensions: () => ({ width: 390, height: 780 }),
       AppState: appState },
-    'expo-keep-awake': { useKeepAwake: () => {} },
+    '../state/useSessionAwake': { useSessionAwake: () => {} },
     '../components': { ...components, TOP_INSET: 12 },
     '../components/PixelHud': { HudButton: 'HudButton', HudPanel: 'HudPanel' },
     '../components/TrailScene': { __esModule: true, default: 'TrailScene' },

@@ -29,7 +29,7 @@ import { SUNKIST_PARTNER } from '../data/rowanSpar';
 import { playSfx } from '../audio';
 import { GYM, GYM_STATIONS, HUB, furnishingAt, mapWithout, isWalkable, tileAt, triggerForCode, interactionForCode } from '../data/maps';
 import { recallSpot, rememberSpot } from './placeMemory';
-import { useKeepAwake } from 'expo-keep-awake';
+import { useSessionAwake } from '../state/useSessionAwake';
 import useCardio, {
   confirmationGapMs, STROKE_CONFIRM_GAP_MS, STROKE_MOVING_MS,
 } from './useCardio';
@@ -50,7 +50,7 @@ import StationPanel from '../components/StationPanel';
 // conditionally, and a phone that sleeps halfway through a run on the deck is
 // a phone that stops counting.
 function KeepAwakeOnDeck() {
-  useKeepAwake();
+  useSessionAwake();
   return null;
 }
 
@@ -406,17 +406,18 @@ export default function GymScreen() {
     return () => clearTimeout(t);
   }, [rush]);
 
+  const cardioOpen = !!cardio;
   // Leaving the app mid-session pauses it. The phone keeps counting steps with
   // the screen off, but it cannot tell whether you are still on the machine,
   // so banking paid active time through a backgrounded app would be the one
   // thing this game does not do: pay for movement nobody verified.
   useEffect(() => {
-    if (!cardio) return undefined;
+    if (!cardioOpen) return undefined;
     const sub = AppState.addEventListener('change', (next) => {
       if (next !== 'active') setCardio((cur) => backgroundSession(cur));
     });
     return () => sub.remove();
-  }, [!!cardio]);
+  }, [cardioOpen]);
 
   const machine = cardio ? getCardioMachine(cardio.machineId) : null;
   const sessionKey = cardio ? `${cardio.machineId}:${cardio.startedAt}` : null;
@@ -471,12 +472,12 @@ export default function GymScreen() {
   // only the already-elapsed interval before it as active. Nothing predicts
   // movement into the future, so the tail after stopping is always unpaid.
   useEffect(() => {
-    if (!cardio) return undefined;
+    if (!cardioOpen) return undefined;
     const t = setInterval(() => {
       setCardio((s) => tickSession(s, false));
     }, 1000);
     return () => clearInterval(t);
-  }, [!!cardio]);
+  }, [cardioOpen]);
 
   const metrics = cardio ? sessionMetrics(cardio, state.stats) : { miles: 0, steps: 0 };
   const bodyWeight = state.settings.bodyWeightLb || DEFAULT_BODY_WEIGHT_LB;

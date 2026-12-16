@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { FieldCard, PixelButton, PixelSprite, PixelText, Screen, TrailAction } from '../components';
-import DiscoveryLandscape from '../components/DiscoveryLandscape';
+import { playSfx } from '../audio';
+import DiscoveryLandscape, {hasLandscape} from '../components/DiscoveryLandscape';
 import FieldRoom from '../components/FieldRoom';
 import { TrailPhotograph, Waymark } from '../components/WildernessArt';
 import { tokens, space } from '../theme';
@@ -140,7 +141,7 @@ function Site({ stop, view, act, open, challenge, photo, credits, enter }) {
   }
   return <FieldCard tone="paper" pad={14}>
     <View style={stack}>
-      <View style={row}><Waymark id={stop.id} kit={kit} />
+      <View style={row}>{!hasLandscape(stop.id) && <Waymark id={stop.id} kit={kit} />}
         <View style={fill}><PixelText size="heading">{stop.title}</PixelText>
           <PixelText size="tiny" color={tokens.successOnPaper}>{stop.shortcut ? 'Reached by side path' : formatMiles(stop.miles)}</PixelText></View>
       </View>
@@ -175,7 +176,7 @@ function Camp({ state, dispatch, view, act, companion, party, photo, rowan }) {
           onPress={() => { if (exchange === 2) dispatch({ type: 'LANE_HIKE_DONE' }); else setExchange(exchange + 1); }} />
       </View>
     </FieldCard> : null}
-    <FieldCard title="By the fire" tone="paper" pad={12}>
+    <FieldCard title="Around the firepit" tone="paper" pad={12}>
       <View style={stack}>
         <View style={row}>
           <PixelButton size="small" style={slim} tone="primary" disabled={today('care')} onPress={() => act('care')}
@@ -275,10 +276,10 @@ export default function TrailCampScreen({ params = {}, onClose, onChallenge }) {
           </> : <>
             <PixelText size="small">{stops.filter((s) => s.reached).length} of {stops.length} places reached. Revisit a marked stop at any time.</PixelText>
             {stops.map((s) => <Pressable key={s.id} accessibilityRole="button" accessibilityLabel={s.title} disabled={!s.reached}
-              accessibilityState={{ disabled: !s.reached }} onPress={() => open(s.id)}>
+              accessibilityState={{ disabled: !s.reached }} onPress={() => {playSfx('cursor');open(s.id);}}>
               <FieldCard tone={s.reached ? 'paper' : 'ink'} pad={10}>
                 <View style={row}>
-                  <Waymark id={s.id} kit={view.kit} />
+                  <Waymark id={s.id} kit={view.kit} route={view.route} />
                   <View style={fill}>
                     <PixelText size="label">{s.title}</PixelText>
                     <PixelText size="tiny">{s.shortcut ? 'Side path' : formatMiles(s.miles)} · {s.reached ? 'Explore' : 'Keep walking'}</PixelText>

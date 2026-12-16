@@ -8,7 +8,7 @@ import { onJourney, townChallenge } from '../data/travel';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Animated, Easing, useWindowDimensions, View } from 'react-native';
-import { useKeepAwake } from 'expo-keep-awake';
+import { useSessionAwake } from '../state/useSessionAwake';
 import { Screen, DualPane, Menu, DialogueBox, BattleStage, Platform, StatusPlate, PixelText, PixelSprite, PixelButton, GrowthCeremony, FieldCard } from '../components';
 import { palette, space, tokens, scale } from '../theme';
 import { useGame, useCompanion, useParty } from '../state';
@@ -117,7 +117,7 @@ export default function BattleScreen({ params }) {
 }
 
 function BattleRound({ params, onRelay }) {
-  useKeepAwake();
+  useSessionAwake();
   const { state, dispatch } = useGame();
   const companion = useCompanion();
   const party = useParty();
@@ -298,7 +298,7 @@ function BattleRound({ params, onRelay }) {
     );
   }
 
-  const finish = () => drill ? goBack() : navigate(returnTo);
+  const finish = () => drill || params.hall ? goBack() : navigate(returnTo);
 
   const maybeEvolve = (level, done) => {
     const creature = getCreature(companion.id);
@@ -383,7 +383,9 @@ function BattleRound({ params, onRelay }) {
     const dmg = scripted ? sparDamage(power, wildHp, params.stoneGuard) : power;
     const newWildHp = Math.max(0, wildHp - dmg);
     setFx({...choreography(move,params.stageTone),key:charmRef.current.moves,answer:newWildHp>0,guard:match(move)||['Core','Agility'].includes(move.art)});
-    if (rotating) settledAt.current = Date.now() + (newWildHp ? 810 : move.skill.rank >= 4 ? 1200 : 440);
+    // Fast taps and instant text must still wait for the 790 ms counter.
+    // Otherwise the next exchange reads the previous turn’s Resolve.
+    settledAt.current = Date.now() + (newWildHp ? 810 : rotating && move.skill.rank >= 4 ? 1200 : 440);
     // Hydration Bead pays its sip the moment the movement is done — before
     // any counter lands, and before a victory is banked.
     const sipped = clamp(companionHp + charmAfterMoveHeal(charmId) + (plan?.heal || 0), 0, companion.maxHp);
@@ -560,7 +562,7 @@ function BattleRound({ params, onRelay }) {
       () => {
         if (newCompHp <= 0) {
           setCompanionFaint(true);
-          setTimeout(doDefeat, 500);
+          later(500,doDefeat);
         } else {
           setPhase('menu');
         }
@@ -616,6 +618,7 @@ function BattleRound({ params, onRelay }) {
         notes.push({ speaker: 'Narration', text: `${charmName} holds! ${companion.creature.name} stands at 1 Resolve.` });
       }
       setWildLunge((n) => n + 1);
+      settledAt.current=Date.now()+160;
       later(140, () => {
         setCompanionHp(newCompHp);
         setCompanionHit((h) => h + 1);
@@ -625,7 +628,7 @@ function BattleRound({ params, onRelay }) {
       say([{ speaker: 'Narration', text: catchFailLine(wild.name) + ` (-${counter})` }, ...notes], () => {
         if (newCompHp <= 0) {
           setCompanionFaint(true);
-          setTimeout(doDefeat, 500);
+          later(500,doDefeat);
         } else {
           setPhase('menu');
         }
@@ -671,6 +674,7 @@ function BattleRound({ params, onRelay }) {
       newCompHp = 1;
       notes.push({ speaker: 'Narration', text: `${charmName} holds! ${companion.creature.name} stands at 1 Resolve.` });
     }
+    settledAt.current = Date.now() + 810;
     later(650, () => setWildLunge((n) => n + 1));
     later(790, () => {
       setCompanionHp(newCompHp);
@@ -687,7 +691,7 @@ function BattleRound({ params, onRelay }) {
       () => {
         if (newCompHp <= 0) {
           setCompanionFaint(true);
-          setTimeout(doDefeat, 500);
+          later(500,doDefeat);
         } else {
           setPhase('menu');
         }
@@ -738,13 +742,13 @@ function BattleRound({ params, onRelay }) {
       );
       return;
     }
-    say(defeatLines(companion.creature.name), () => navigate(returnTo));
+    say(defeatLines(companion.creature.name), finish);
   };
 
   const flee = () => {
     if (params.sparIntro || params.warden) return;
     playSfx('cancel');
-    navigate(returnTo);
+    finish();
   };
 
   const move = selected;

@@ -1,11 +1,17 @@
 # Companion Quest • Sunkist Lane
-**December 15, 2026 · V23.1 Beyond the pass**
+**December 15, 2026 · V24 The world comes alive**
 
-This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
+This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
 
 ## Maple Trail
 
 From **Trails → The Grove → Maple Trail**, choose **Explore farther**. Watch the named stop beside the walking controls change to **Visit now** when you reach the abandoned camp at 0.05 mi. Use it to enter the camp, then resume the walk to reach the fishing pool at 0.10 mi. Find earlier stops in **Camp → Discoveries**.
+
+Look for the stool by the old firepit, watch for ripples at the dock and follow the trail to the wagon. There are 16 discovery scenes across four climates for camps, fishing, trade and ruins. Your partner may investigate a stop without triggering a battle.
+
+## League Hall
+
+Beat Rowan in the gym after one trail clear. After four clears you can return for his three-part relay. In Sunkist Lane choose **Places → League Hall**, enter, and use **Stations → See the League**. Beck, Nia, Finch and Rowan unlock in order at 4, 10, 18 and 26 clears. After a bout, check your carving on the shield and choose **Back** to return to the counter.
 
 ## V23 · Beyond the pass
 

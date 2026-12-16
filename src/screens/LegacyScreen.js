@@ -125,8 +125,8 @@ function Rowan() {
           </View>)}
       </View>
     </FieldCard>
-    <FieldCard tone="paper" title={wins === 2 ? 'League champions' : wins ? 'The final three' : 'A second chance'}>
-      <PixelText size="body">{wins === 2 ? 'You defeated Rowan’s entire team in the gym where your adventure began. He keeps a record of that match beside your first one.'
+    <FieldCard tone="paper" title={count===HALL_BOUTS.length ? 'League champions' : wins === 2 ? 'Gym champions' : wins ? 'The final three' : 'A second chance'}>
+      <PixelText size="body">{count===HALL_BOUTS.length ? 'The last carving is yours. Rowan saved you a seat on the bench where he and Shale waited that first morning.' : wins === 2 ? 'You defeated Rowan’s entire team in the gym where your adventure began. He keeps a record of that match beside your first one.'
         : wins ? 'Shale has grown into Cairn. Take on all three in order. You may switch companions between attacks. Your Resolve carries over.'
           : 'The first time, Shale barely moved. This time, you can win. Bring your entire rotation to the same gym.'}</PixelText>
       {wins < 2 ? <PixelText size="small" style={{ marginVertical: 12 }}>

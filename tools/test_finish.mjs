@@ -221,17 +221,70 @@ console.log('PASS every transferable form matches the game catalog');
 
 // One continuous, simulated save, with no pre-granted towns, pins or story wins.
 // Simulate the results of workouts and duels, then exercise their real gates.
-import {livingJourney} from '../src/state/livingJourney.js';
+import dispatch from './campaign-reducer.mjs';
+import {resumeChapter} from '../src/state/sunkistReview.js';
+import {morningWalk} from '../src/state/homeWalk.js';
+import {SUNKIST_TOUR} from '../src/data/laneRoutine.js';
+import {rowanSparFor,sparDamage} from '../src/data/rowanSpar.js';
+import {rowanRematch,hallChallenge,completedTrails} from '../src/state/combatReducer.js';
 import {survey} from '../src/state/wildernessReducer.js';
-import {emptyTrails,setActiveTrail,addTrailMiles,addTrailReps,getRoute,awardPin,trailReady} from '../src/data/routes.js';
+import {getRoute,wardenBattle,isTrailUnlocked,trailReady} from '../src/data/routes.js';
 import {crossing,whereabouts,localTrail,reachableScreen} from '../src/data/travel.js';
 import {chorus} from '../src/data/chorus.js';
-let journey=hydrateSave({...start,trails:emptyTrails()});
-const core=(s,a)=>a.type==='SET_TRAIL'?{...s,trails:setActiveTrail(s.trails,a.payload.routeId)}:s;
+let journey=hydrateSave(episodeState(FRESH,createPracticeSave(FRESH,FRESH.meta.lastPlayedDate),'gym'));
+let checkpoints=0;
 function doAction(type,payload){
-  const next=livingJourney(journey,{type,payload},core);
+  const next=dispatch(journey,{type,payload});
   assert.notEqual(next,journey,type+' '+JSON.stringify(payload));
   journey=hydrateSave(JSON.parse(JSON.stringify(next)));
+  checkpoints++;
+  assert.equal(journey.meta.practice,true);
+  assert.equal(journey.meta.sunkistChapter,'gym');
+}
+assert.equal(resumeChapter(journey),'gym');
+assert.equal(completedTrails(journey),0);
+const spar=rowanSparFor(true);
+assert.equal(spar.targetId,'cairnhound');
+let resolve=spar.hp;
+for(let turn=0;turn<3;turn++)resolve-=sparDamage(18,resolve,spar.stoneGuard);
+assert.equal(resolve,spar.hp-18);
+doAction('LOSE_BATTLE',{targetId:spar.targetId});
+doAction('MARK_META',{sparDone:true});
+doAction('HEAL_FULL');
+assert.equal(resumeChapter(journey),'rest');
+const morning=morningWalk('Sproutle',false);
+assert.equal(morning[0].player.inBed,true);
+for (const [i,stop] of morning.entries())if(stop.lines){
+  doAction('MARK_META',{sunkistHomeStop:i});
+  assert.equal(resumeChapter(journey),'rest');
+  assert.deepEqual(morningWalk('Sproutle',false)[journey.meta.sunkistHomeStop],stop);
+}
+assert.equal(morning.at(-1).floor,'downstairs');
+doAction('MARK_META',{homeTourDone:true,sunkistHomeStop:null,sunkistAtDoor:true});
+assert.equal(resumeChapter(journey),'rest');
+doAction('MARK_META',{sunkistAtDoor:false});
+assert.equal(resumeChapter(journey),'hub');
+assert.equal(SUNKIST_TOUR[0].actors[1].id,spar.targetId);
+assert.ok(SUNKIST_TOUR.some(f=>f.label==='Garden Cottage'));
+assert.equal(SUNKIST_TOUR.at(-1).actors.length,0);
+doAction('MARK_META',{townTourDone:true,rowanStartedAt:Date.now()});
+doAction('LEARN_GYM_MOVES',{gymIds:['squat','pushup']});
+assert.ok(journey.party[0].gymMoves.includes('gym-squat'));
+doAction('CLAIM_STARTER_PACK');
+assert.equal(dispatch(journey,{type:'CLAIM_STARTER_PACK'}),journey);
+assert.equal(rowanRematch(journey),null);
+assert.equal(hallChallenge(journey),null);
+assert.equal(dispatch(journey,{type:'TRAVEL_TAXI',payload:{id:'ringhaven'}}),journey);
+const win=(battle)=>doAction('WIN_BATTLE',{...battle,targetId:battle.targetId||battle.creatureId,spar:!battle.warden});
+function beatRowan(stage){
+  assert.equal(whereabouts(journey).town.id,'sunkist');
+  const bout=rowanRematch(journey);
+  assert.equal(bout.rowanStage,stage);
+  assert.equal(bout.lineup.length,stage==='mid'?1:3);
+  win(bout);
+  doAction('COMBAT_ROWAN',{stage});
+  doAction('LANE_ROWAN_RESULT',{stage,result:'win'});
+  assert.equal(dispatch(journey,{type:'COMBAT_ROWAN',payload:{stage}}),journey);
 }
 const travel=(kind,id)=>doAction('TRAVEL_'+kind,{id});
 const cross=back=>{
@@ -260,9 +313,10 @@ for(const town of towns){
     const r=getRoute(routeId);
     assert.ok(localTrail(journey,routeId),routeId);
     if(journey.trails.activeId!==routeId)doAction('SET_TRAIL',{routeId});
-    let tracks=addTrailReps(addTrailMiles(journey.trails,routeId,r.miles),routeId,r.reps);
-    assert.ok(trailReady(r,tracks.progress[routeId]));
-    journey={...journey,trails:tracks};
+    assert.ok(isTrailUnlocked(routeId,journey.trails));
+    doAction('ADD_DISTANCE',{routeId,miles:r.miles,activity:'walk'});
+    doAction('LOG_EXERCISE',{routeId,id:'squat',kind:'reps',target:r.reps});
+    assert.ok(trailReady(r,journey.trails.progress[routeId]));
     const visit=(job,value)=>doAction('WILD_LIFE_DO',{job,routeId,value});
     visit('mend');visit('photograph');
     visit('search',survey(journey).tunnel);visit('decipher',survey(journey).runes.join('/'));
@@ -270,7 +324,17 @@ for(const town of towns){
       const p=underPlan(routeId,type);
       visit(type+'Deep',[[2,2],[...p.notes].reverse(),[0,2],[2,1,0]][p.kind]);
     }
-    journey={...journey,trails:awardPin(journey.trails,routeId).trails};
+    win(wardenBattle(r));
+    assert.ok(journey.trails.progress[routeId].pin);
+    const pins=completedTrails(journey);
+    if(pins===1)beatRowan('mid');
+    if(pins===4){
+      travel('TAXI','sunkist');
+      beatRowan('final');
+      assert.equal(rowanRematch(journey),null);
+      travel('TAXI','pinecross');
+    }
+    if(pins<4)assert.equal(hallChallenge(journey),null);
   }
   if(id==='ringhaven')doAction('STORY_REPLY',{id:story.id,notes:'LSS'});
   assert.ok(chorus(journey).ready,id);
@@ -288,4 +352,21 @@ doAction('ERRAND_END',{id:'ringhaven',answer:1});
 assert.ok(journey.meta.chorus.home);
 assert.ok(ROUTE_ORDER.every(id=>journey.trails.progress[id].pin&&journey.meta.wilderness.routes[id].ruinsDeep&&journey.meta.wilderness.routes[id].caveDeep));
 assert.ok(towns.every(({id})=>Number.isInteger(journey.meta.errands[id].answer)));
-console.log('PASS continuous simulated campaign, all 26 pins, 104 puzzles, seven calls and errands, homecoming and saved stop');
+travel('TAXI','sunkist');
+cross(true);
+assert.equal(resumeChapter(journey),'hub');
+for (const [index,trainer] of ['Beck','Nia','Finch','Rowan'].entries()){
+  const bout=hallChallenge(journey);
+  assert.equal(bout.trainer,trainer);
+  assert.equal(bout.hall,index+1);
+  assert.equal(dispatch(journey,{type:'COMBAT_HALL',payload:{hall:index+2}}),journey);
+  win(bout);
+  doAction('COMBAT_HALL',{hall:bout.hall});
+  assert.equal(journey.meta.hallWins,index+1);
+  assert.equal(dispatch(journey,{type:'COMBAT_HALL',payload:{hall:bout.hall}}),journey);
+}
+assert.equal(hallChallenge(journey),null);
+assert.equal(journey.meta.rowanWins,2);
+assert.equal(journey.meta.hallWins,4);
+assert.ok(journey.meta.milestones.some(m=>m.text.includes('4 of 4')));
+console.log('PASS simulated opening loss, wake, tours, gym lesson, 26 trail clears, 104 puzzles, seven calls and errands, saved stop, two rematches, League and '+checkpoints+' save reloads');

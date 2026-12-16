@@ -52,7 +52,7 @@ export default function ForgeEditScreen({ params }) {
   const [query, setQuery] = useState('');
   const [pattern, setPattern] = useState(null);
   const [equipment, setEquipment] = useState(null);
-  const startedEmpty = useMemo(() => !!original && original.blocks.length === 0, []);
+  const [startedEmpty] = useState(() => !!original && original.blocks.length === 0);
 
   const analysis = useMemo(() => (draft ? analysePlan(draft) : null), [draft]);
   // 140 rows re-filtered on every keystroke is worth memoising.

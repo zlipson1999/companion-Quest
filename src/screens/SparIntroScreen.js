@@ -27,7 +27,7 @@ export default function SparIntroScreen() {
   const { toBattle } = useNav();
   useEffect(() => {
     toBattle({ ...SPAR_PARAMS });
-  }, []);
+  }, [toBattle]);
 
   return (
     <Screen style={{ padding: space.md, justifyContent: 'center' }}>

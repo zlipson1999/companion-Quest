@@ -6,7 +6,7 @@ import { localTrail, onJourney, trailTown, whereabouts } from '../data/travel';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isPracticeMode } from '../state/practice';
 import { AppState, Modal, Platform, Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
-import { useKeepAwake } from 'expo-keep-awake';
+import { useSessionAwake } from '../state/useSessionAwake';
 import { Screen, ProgressBar, PixelText, PixelButton, TrailAction, CardioConsole, TOP_INSET, FieldCard, CompanionStatus } from '../components';
 import { HudButton, HudPanel } from '../components/PixelHud';
 import TrailScene from '../components/TrailScene';
@@ -48,7 +48,7 @@ import { cue } from '../audio/livingSound';
 const campTip = 'Open Camp to revisit the places you’ve reached.';
 
 export default function RouteScreen({ params = {} }) {
-  useKeepAwake();
+  useSessionAwake();
   const { state, dispatch } = useGame();
   const companion = useCompanion();
   const { navigate, toBattle } = useNav();

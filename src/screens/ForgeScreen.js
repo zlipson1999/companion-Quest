@@ -150,7 +150,7 @@ export default function ForgeScreen({ params }) {
 
   const module = getModule(FORGE_ID);
   const modState = moduleStateFor(state.modules, FORGE_ID);
-  const plans = modState.plans || [];
+  const plans = useMemo(() => modState.plans || [], [modState.plans]);
 
   // Coming back from the form-check screen re-enters the session exactly where
   // it was left — the router unmounts us, so the session carries its own state
