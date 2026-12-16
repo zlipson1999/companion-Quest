@@ -500,6 +500,10 @@ A reversal passes through a profile before the next facing settles. Both walking
 
 Each partner remembers the first care choice on up to seven separate days. Two matching visits establish a visible habit in the companion book. The latest choice breaks a tie. Play invites races, rest brings a quiet pause, and petting and watching result in different greetings. Snow, shyness and storms change those responses. On Maple, your partner steps closer and looks toward the dock, camp, cart and ruins. Investigations use the traced ground without adding distance, rewards or collisions.
 
+### 5 · Combat and growth
+
+Technique trails reach the target at the damage beat. A small push follows the strike, the target recoils, and counters shift the focus back. Guards shorten the recoil. Gauges remain fixed. Terrain sets spray, grit or leaves. A companion’s form and branch determine its growth orbit, with a family motif, angle, number of shapes and rise. Reduced motion skips the camera and rings. Check the two Resolve changes in the Move Learner practice spar against Shale.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

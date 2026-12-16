@@ -1,4 +1,5 @@
-import {EvolutionHalo} from './DuelArt';
+import {growthSignature} from '../data/duels';
+import {EvolutionHalo,GrowthOrbit} from './DuelArt';
 // Growth ceremony — a companion's new form, held long enough to see.
 //
 // Battle used a 120ms white strobe. That is a flash, not a ceremony.
@@ -45,6 +46,8 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
   }, [reduce, fromCreature, toCreature, fade, tint]);
 
   if (!fromCreature || !toCreature) return null;
+  const signature=growthSignature(toCreature);
+  const color=tint||signature.color;
   const creature = shown === 'to' ? toCreature : fromCreature;
   return (
     <View style={{ alignItems: 'center', justifyContent: 'center', minHeight: 140, padding: 16, borderWidth: 2, borderColor: tokens.frameLight, borderRadius: scale.radius.panel, backgroundColor: tint && shown === 'to' ? '#183733' : tokens.surfaceRaised }} accessibilityRole="summary">
@@ -57,11 +60,17 @@ export default function GrowthCeremony({ fromCreature, toCreature, checks, onDon
           ))}
         </View>
       ) : null}
-      <Animated.View style={{ opacity: fade, transform: tint && !reduce ? [{ scale: fade.interpolate({ inputRange: [0, 1], outputRange: [0.72, 1] }) }] : undefined }}>
+      <View style={{width:96,height:96,marginVertical:16}}>
+      <GrowthOrbit signature={signature} shade={color}/>
+      <EvolutionHalo tint={color}/>
+      <Animated.View style={{ opacity: fade, transform: !reduce ? [
+        {translateY:fade.interpolate({inputRange:[.12,.72,1],outputRange:[-signature.rise,shown==='to'?-4:-signature.rise*.65,0]})},
+        {scale:fade.interpolate({inputRange:[.12,.86,1],outputRange:[.72,shown==='to'?1.055:.96,1]})}] : undefined }}>
         {tint && shown === 'to' ? <CombatBloom tint={tint} size={120} finish /> : null}
-        <EvolutionHalo tint={tint || '#f5ce77'}/>
+
         <PixelSprite growthPath={creature.growthPath} spriteKey={creature.sprite} palette={creature.palette} size={96} />
       </Animated.View>
+      </View>
       <PixelText size="tiny" color={tokens.textOnDark} style={{ marginTop: scale.gap.sm }} align="center">
         {reduce
           ? `${fromCreature.name} becomes ${toCreature.name}.`

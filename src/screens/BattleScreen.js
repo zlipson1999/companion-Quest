@@ -1,5 +1,5 @@
 import {choreography,forecast,duelStats} from '../data/duels';
-import {Technique,ArrivalBand} from '../components/DuelArt';
+import {Technique,ArrivalBand,useImpactCamera} from '../components/DuelArt';
 import {bondArts} from '../data/bondArts';
 import { onJourney, townChallenge } from '../data/travel';
 // Exercise challenge. Your active companion channels real exercises into
@@ -238,6 +238,7 @@ function BattleRound({ params, onRelay }) {
   const wildEnter = useRef(new Animated.Value(finaleAtTrailEnd ? 0 : 90)).current;
   const compEnter = useRef(new Animated.Value(finaleAtTrailEnd ? 0 : -110)).current;
   const reduceMotion = useReducedMotion();
+  const shot=useImpactCamera(fx,wildLunge,sceneSize.width,reduceMotion);
   useEffect(() => {
     // Both combatants slide in from off-screen, which is a lot of travel at
     // once. Reduced motion puts them where they belong and lets the scene
@@ -812,6 +813,8 @@ function BattleRound({ params, onRelay }) {
 
   const Stage = clearingFrame ? TrailClearingStage : BattleStage;
   const top = (
+    <View style={{flex:1,overflow:'hidden'}}>
+    <Animated.View style={{flex:1,transform:shot.camera}}>
     <Stage frame={clearingFrame} tone={stageTone} horizon={stageHorizon} groundAt={layout.enemy.feet / Math.max(1, sceneSize.height)}>
       <View
         style={{ flex: 1 }}
@@ -828,7 +831,7 @@ function BattleRound({ params, onRelay }) {
 
         {fx && <Technique key={fx.key} fx={fx} layout={layout}/>}
         {!clearingFrame && !fx && <ArrivalBand title={params.trainer||encounterLabel} detail={wild.name} kit={params.trainer ? keeperSprite : null}/>}
-        {!clearingFrame ? statusPlates : null}
+
 
         {(params.warden || params.duel) && params.trainer ? (
           <View style={{ position: 'absolute',
@@ -858,7 +861,7 @@ function BattleRound({ params, onRelay }) {
           position: 'absolute', left: leftCenter - creatureSize / 2,
           top: layout.ally.feet - creatureSize, width: creatureSize, height: creatureSize,
           alignItems: 'center', justifyContent: 'flex-end',
-          transform: [{ translateX: compEnter }], zIndex: 2,
+          transform: [{ translateX: compEnter },...shot.ally], zIndex: 2,
         }}>
           {clearingFrame ? <GroundShadow width={layout.ally.shadowWidth} color={shadowColor} /> :
             <View pointerEvents="none" style={{ position: 'absolute', bottom: -creatureSize * 0.06 }}>
@@ -885,7 +888,7 @@ function BattleRound({ params, onRelay }) {
           position: 'absolute', left: rightCenter - enemySize / 2,
           top: layout.enemy.feet - enemySize, width: enemySize, height: enemySize,
           alignItems: 'center', justifyContent: 'flex-end',
-          transform: [{ translateX: wildEnter }], zIndex: 2,
+          transform: [{ translateX: wildEnter },...shot.enemy], zIndex: 2,
         }}>
           {clearingFrame ? <GroundShadow width={layout.enemy.shadowWidth} color={shadowColor} /> :
             <View pointerEvents="none" style={{ position: 'absolute', bottom: -enemySize * 0.06 }}>
@@ -909,6 +912,9 @@ function BattleRound({ params, onRelay }) {
         </Animated.View>
       </View>
     </Stage>
+    </Animated.View>
+    {!clearingFrame ? statusPlates : null}
+    </View>
   );
 
   let bottom;

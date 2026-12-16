@@ -102,3 +102,12 @@ for (const [key, path] of Object.entries(PATHS)) {
   assert.equal(run(state, 'EVOLVE', { memberId: 'cairnhound', path: key }), state);
 }
 console.log('ok   two rematch gates, three-part finale, 58 family paths, named alternatives and lasting memories');
+
+import { cameraCue, growthSignature } from '../src/data/duels.js';
+for (const width of [280,390,844,1280]) for (const shape of ['leaf','star','arc','fissure','spiral','wave','ring']){
+  const a=cameraCue({shape},width),b=cameraCue({guard:true,shape},width,true);
+  for (const shot of [a,b])assert.ok(Math.abs(shot.pan)<width*(shot.zoom-1)/2);
+  assert.ok(a.pan<0&&b.pan>0&&Math.abs(b.lean)<Math.abs(a.lean));
+}
+const stars=['bloomtail','pyrelynx','dewbble','cairnhound'].map(id=>growthSignature({id,type:'grove'}));
+assert.equal(new Set(stars.map(s=>s.shape)).size,4);

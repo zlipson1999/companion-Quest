@@ -2,7 +2,7 @@ import React,{useEffect,useRef} from 'react';
 import {Animated,Easing,View} from 'react-native';
 import Svg,{Path,Circle} from 'react-native-svg';
 import useReducedMotion from '../state/useReducedMotion';
-import {motionPath} from '../data/duels';
+import {motionPath,cameraCue} from '../data/duels';
 import PixelText from './PixelText';
 import PixelSprite from './PixelSprite';
 
@@ -35,7 +35,7 @@ export function Technique({fx,layout}){
     {[2,1,0].map(i=>{
       const t=.006*fx.delay*i;
       const points=motionPath(fx,i);
-      const times=points.map((_,j)=>t+j*.04);
+      const times=points.map((_,j)=>t+j*.14/(points.length-1));
       return <Animated.View key={i} style={{position:'absolute',width:d,height:d,left:-d/2,top:-d/2,
         opacity:value([t,t+.03,t+.15,t+.34],[0,1-i*.31,1-i*.31,0]),
         transform:[{translateX:value(times,points.map(([u])=>ax+u*(bx-ax)))},{translateY:value(times,points.map(([u,v])=>ay+u*(by-ay)-v*Math.min(fx.height,enemy.size*.56)))},
@@ -82,6 +82,52 @@ export function EvolutionHalo({tint}){
     <Svg width={160} height={160} viewBox="0 0 160 160">
       <Circle cx="80" cy="80" r="63" fill="none" stroke={tint} strokeWidth="2" strokeDasharray="7 4"/>
       {Array.from({length:10},(_,i)=><Path key={i} d="M80 2L85 13L80 27L75 13Z" fill={i%2?tint:'#ffe8a8'} transform={'rotate('+i*36+' 80 80)'}/>)}
+    </Svg>
+  </Animated.View>;
+}
+
+// Drive the field, both bodies and contact compression from the same
+// advance. Keep all gauges outside so they never move with the camera.
+export function useImpactCamera(fx,counter,width,reduce){
+  const advance=useRef(new Animated.Value(0)).current;
+  const answer=useRef(new Animated.Value(0)).current;
+  useEffect(()=>{
+    if(!fx||reduce)return;
+    advance.setValue(0);
+    const run=Animated.timing(advance,{toValue:1,duration:510,easing:Easing.linear,useNativeDriver:true,isInteraction:false});
+    run.start();return ()=>run.stop();
+  },[fx,advance,reduce]);
+  useEffect(()=>{
+    if(!counter||reduce)return;
+    answer.setValue(0);
+    const run=Animated.timing(answer,{toValue:1,duration:510,easing:Easing.linear,useNativeDriver:true,isInteraction:false});
+    run.start();return ()=>run.stop();
+  },[counter,answer,reduce]);
+  if(reduce||(!fx&&!counter))return {camera:[],ally:[],enemy:[]};
+  const a=cameraCue(fx,width),b=cameraCue(fx,width,true);
+  const track=(p,outputRange)=>p.interpolate({inputRange:[0,.16,.275,.38,.63,1],outputRange});
+  const zoom=(p,c)=>track(p,[1,1.012,c.zoom,c.zoom,1.012,1]);
+  const pan=(p,c)=>track(p,[0,0,c.pan,c.pan*.65,0,0]);
+  const body=(p,q,c)=>[
+    {translateY:track(p,[0,-c.lift*.65,-c.lift,-c.lift*.41,0,0])},
+    {rotate:track(q,['0deg','0deg','0deg',c.lean+'deg',(-c.lean*.23)+'deg','0deg'])},
+    {scaleY:track(q,[1,1,1,.93,1.017,1])}];
+  return {camera:[{translateX:Animated.add(pan(advance,a),pan(answer,b))},
+    {scale:Animated.multiply(zoom(advance,a),zoom(answer,b))}],
+    ally:body(advance,answer,b),enemy:body(answer,advance,a)};
+}
+
+export function GrowthOrbit({signature,shade}){
+  const reduce=useReducedMotion(),v=useBeat(2480,reduce);
+  if(reduce)return null;
+  const count=signature.count;
+  return <Animated.View pointerEvents="none" style={{position:'absolute',top:-32,left:-32,width:160,height:160,
+    opacity:v([0,.15,.48,.61,.92,1],[0,.8,1,.93,.5,0]),transform:[
+      {rotate:v([0,.5,1],['0deg',signature.turn*.6+'deg',signature.turn+'deg'])},
+      {scale:v([0,.22,.5,.8,1],[.91,.83,.25,1,1.14])}]}}>
+    <Svg width={160} height={160} viewBox="0 0 160 160">
+      {Array.from({length:count},(_,i)=><Path key={i} fill={i%2?shade:'#fff1be'} d={glyph[signature.shape]}
+        transform={'rotate('+(signature.tilt+360*i/count)+' 80 80) translate(71 6) scale(.28)'}/>)}
     </Svg>
   </Animated.View>;
 }

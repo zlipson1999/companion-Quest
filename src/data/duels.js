@@ -66,3 +66,23 @@ export function duelStats(level,hp){
   const regular=18+2*(level-1);
   return {hp:Math.max(hp,Math.round(regular*(level<10?2.7:level<26?3.4:3.9))),counter:Math.min(15,3+Math.floor(level*.24))};
 }
+
+// One measured movement per strike. Both zoom and lateral travel resolve
+// back to zero before a counter. Limit travel to the overscan at peak zoom.
+export function cameraCue(fx, width, hitByRival=false) {
+  const strength = hitByRival && fx?.guard ? .022 : fx?.shape==='fissure'||fx?.shape==='star' ? .064 : .042;
+  const sign = hitByRival ? 1 : -1;
+  return { zoom:1+strength, pan:sign*Math.min(10,Math.max(0,width)*strength*.32),
+    lean:-sign*(fx?.guard && hitByRival?2.5:6), lift: ['arc','leaf','spiral'].includes(fx?.shape) ? 9 : 3 };
+}
+export function growthSignature(creature) {
+  const name=creature?.id||creature?.sprite||'';
+  let seed=1;
+  for(const ch of name+'-'+(creature?.growthPath||''))seed=(seed*31+ch.charCodeAt(0))>>>0;
+  const theme=/ember|pyre|cinder|flame/.test(name)?'ember':/dewb|splash|fin|brine/.test(name)?'tide':
+    /hound|pebble|granite/.test(name)?'stone':creature?.type;
+  const [shape,color]=({grove:['leaf','#9cdd72'],ember:['star','#ff9956'],stone:['fissure','#f6c47f'],
+    wind:['arc','#94daff'],tide:['wave','#63d9d5'],rest:['ring','#dcb1fa']})[theme]||['spiral','#ffdc83'];
+  return {shape,color,turn:(seed%2?-1:1)*(58+seed%230),count:5+seed%5,
+    rise:(creature?.stage===3?16:8)+seed%9,tilt:seed%33-16};
+}
