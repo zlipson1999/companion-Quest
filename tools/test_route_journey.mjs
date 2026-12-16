@@ -84,7 +84,7 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
     '../components/PixelHud': { HudButton: 'HudButton', HudPanel: 'HudPanel' },
     '../components/TrailScene': { __esModule: true, default: 'TrailScene' },
     './TrailCampScreen': { __esModule: true, default: 'TrailCampScreen' },
-    '../components/WildernessArt': { FieldMarkers: 'FieldMarkers', SkyTint: 'SkyTint' },
+    '../components/WildernessArt': { SkyTint: 'SkyTint' },
     '../components/LaneWeather': { WeatherFront: 'WeatherFront' },
     '../state/wildernessReducer': wilderness,
     '../audio/livingSound': { cue() {} },
@@ -149,6 +149,7 @@ function mount(initialState, { practice = true, hasCompanion = true } = {}) {
       nativeListeners.forEach((listener) => listener(appState.currentState));
       visibilityListeners.forEach((listener) => listener()); render();
     },
+    viewport: () => descendants(tree).find(entry => entry.props.testID === 'trail-scene-viewport').props.ref,
     measure: (id, width, height) => {
       const node = descendants(tree).find((entry) => entry.props.testID === id);
       assert.ok(node, id + ' exists'); node.props.onLayout({ nativeEvent: { layout: { width, height } } }); render();
@@ -379,16 +380,43 @@ wildFixture.meta = { practice: true, sunkistChapter: 'free' };
 wildFixture.party = [{ id: 'sproutle', xp: 0, bond: 0 }];
 wildFixture.activeIndex = 0;
 const hike = mount(wildFixture);
-assert.equal(typeof hike.scene().renderSites, 'function');
+assert.equal(hike.scene().renderSites, undefined, 'No map symbols on top of the trail painting');
+const firstPreview='Abandoned camp, 0.05 mi ahead. View discoveries';
+assert.equal(hike.scene().finishSteps,true);
+hike.press(firstPreview);
+assert.equal(hike.scene().finishSteps,false);
+assert.equal(hike.camp().params.site,'Discoveries');
+hike.camp().onClose();
+// A late event from the stacked layout cannot crop the wider desktop camera.
+let rect={width:1111,height:880};
+hike.viewport().current={getBoundingClientRect:()=>rect};
+hike.measure('trail-scene-viewport',1363,681);
+assert.equal(hike.scene().width,1111);
+assert.equal(hike.scene().height,880);
+rect={width:390,height:485};
+hike.measure('trail-scene-viewport',1111,880);
+assert.equal(hike.scene().width,390);
+assert.equal(hike.scene().height,485);
+hike.viewport().current=null;
 hike.press('Trail camp');
 assert.equal(hike.camp().params.site, 'Camp');
 hike.camp().onClose();
 hike.travel(0);
 hike.accept(0.05);
 assert.ok(!hike.button('Abandoned camp'));
+assert.ok(hike.button(firstPreview));
+hike.travel(0.049);
+assert.ok(hike.button('Abandoned camp, 0.01 mi ahead. View discoveries'));
 hike.travel(0.05);
 hike.press('Abandoned camp');
 assert.equal(hike.camp().params.site, 'tent');
 assert.equal(hike.state().trails.progress.maple.miles, 0.05);
+hike.camp().onClose();
+hike.accept(.01);
+hike.travel(.06);
+assert.ok(hike.button('Abandoned camp'), 'Camp stays open at 0.06 miles');
+hike.accept(.035);
+hike.travel(.095);
+assert.ok(hike.button('Fishing pool, 0.01 mi ahead. View discoveries'));
 hike.dispose();
 console.log('ok   trail camp opens from the HUD, and the shelter appears after the walking animation reaches it');

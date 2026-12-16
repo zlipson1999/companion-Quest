@@ -296,6 +296,21 @@ for (let frame = 0; frame < 8; frame += 1) walk.render();
 assert.equal(walk.animations.length, countAfterArrival, 'Completing a target never appends another journey segment');
 close(walk.motion().frame.miles, 0.13, 'An unchanged target remains still');
 
+// Stopping a Sunkist practice walk at 0.06 mi should leave the party
+// beyond the 0.05-mi camp even if the camera was still catching up.
+const atCamp = mount({initialProps:{progressMiles:.044, moving:true, finishSteps:true}});
+atCamp.render();
+atCamp.render({progressMiles:.06});
+atCamp.tick(.25);
+assert.ok(atCamp.motion().frame.miles<.05);
+const inFlight = atCamp.latest();
+atCamp.render({moving:false});
+assert.equal(inFlight.stopped,false,'Let the last accepted steps finish');
+atCamp.complete();
+close(atCamp.motion().frame.miles,.06,'Arrival stops on the accepted mileage');
+assert.equal(atCamp.motion().walking,false);
+assert.equal(atCamp.animations.length,1);
+
 // Pausing retains an interpolation's reached position. Resuming can only use
 // its already accepted remainder, and an obsolete callback cannot revive it.
 walk.render({ progressMiles: 0.14 });

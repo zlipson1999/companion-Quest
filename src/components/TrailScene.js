@@ -86,12 +86,11 @@ export function TrailDestination({ layout, frame, keeper, group = 'forest' }) {
   </View>;
 }
 
-function TrailWorld({ layout, motion, group, playerGender, playerOutfit, companion, keeper, renderSites }) {
+function TrailWorld({ layout, motion, group, playerGender, playerOutfit, companion, keeper }) {
   const { frame } = motion;
   return (
     <>
       <TrailGround layout={layout} frame={frame} group={group} />
-      {renderSites?.(layout, frame)}
       <TrailDestination layout={layout} frame={frame} keeper={keeper} group={group} />
       <TrailParty layout={layout} motion={motion} playerGender={playerGender} playerOutfit={playerOutfit} companion={companion} group={group} />
     </>
@@ -99,22 +98,22 @@ function TrailWorld({ layout, motion, group, playerGender, playerOutfit, compani
 }
 
 export default function TrailScene({
-  width, height, moving, playerGender, playerOutfit, companion, keeper, tone = 'maple',
+  width, height, moving, finishSteps, playerGender, playerOutfit, companion, keeper, tone = 'maple',
   routeId = tone, progressMiles = 0, trailMiles = 1.5,
-  endpointState = 'walking', onArrivalChange, onTravelFrame, renderOptions, renderSites,
+  endpointState = 'walking', onArrivalChange, onTravelFrame, renderOptions,
 }) {
   const group = TRAIL_SCENE_GROUPS[tone] || (TRAIL_BIOMES[tone] ? tone : 'forest');
   const layout = useMemo(() => finiteTrailLayout({ width, height, trailMiles, routeId, group }), [width, height, trailMiles, routeId, group]);
   const rendering = renderOptions?.snapCamera
     ? { ...renderOptions, dpr: renderOptions.dpr ?? PixelRatio.get() } : renderOptions;
-  return <View testID="finite-trail-scene" pointerEvents={renderSites ? 'box-none' : 'none'}
+  return <View testID="finite-trail-scene" pointerEvents="none"
     style={{ position: 'absolute', left: 0, top: 0, width, height, overflow: 'hidden', backgroundColor: trailBiome(group).ground }}>
-    <ScrollingTrail key={routeId} layout={layout} progressMiles={progressMiles} moving={moving} endpointState={endpointState}
+    <ScrollingTrail key={routeId} layout={layout} progressMiles={progressMiles} moving={moving} finishSteps={finishSteps} endpointState={endpointState}
       onArrivalChange={onArrivalChange} onTravelFrame={onTravelFrame}>
       {(motion) => {
         const frame = trailRenderFrame(layout, motion.frame, rendering);
         const renderedMotion = frame === motion.frame ? motion : { ...motion, frame };
-        return <TrailWorld layout={layout} motion={renderedMotion} group={group} renderSites={renderSites}
+        return <TrailWorld layout={layout} motion={renderedMotion} group={group}
           playerGender={playerGender} playerOutfit={playerOutfit} companion={companion} keeper={keeper} />;
       }}
     </ScrollingTrail>

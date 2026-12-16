@@ -1,7 +1,6 @@
 import React, { memo, useEffect, useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { finiteTrailPosition, finiteTrailProject } from '../data/finiteTrail';
 import { getCreature } from '../data/creatures';
 import { getRoute } from '../data/routes';
 import { sceneArtFor } from '../data/sceneArt';
@@ -12,8 +11,8 @@ import useReducedMotion from '../state/useReducedMotion';
 import AdventureScene from './AdventureScene';
 import PixelSprite from './PixelSprite';
 
-// Pixel-cut silhouettes share a 32-unit grid so the same object can mark
-// the road and illustrate its entry in the field journal.
+// These symbols illustrate named entries in the field journal and camp.
+// They do not have terrain coordinates or a place on the walking surface.
 const shapes = {
   tent: [
     ['#392e29','M1 28v-4h2v-4h2v-4h2v-4h2V8h2V5h11v3h2v4h2v4h2v4h2v4h1v4z'],
@@ -87,28 +86,6 @@ export const Waymark = memo(function Waymark({ id, size = 42, kit }) {
     {(shapes[id] || shapes.pass).map(([color, path], i) => <Path key={i} d={path} fill={color} />)}
   </Svg>;
 });
-
-export function FieldMarkers({ layout, frame, sites, onInspect, kit, cleared }) {
-  const size = Math.round(Math.max(34, Math.min(54, 64 * layout.scaleX)));
-  const box = Math.max(size, 46);
-  return sites.map((place) => {
-    const point = finiteTrailPosition(layout, place.miles);
-    const x = point.x - point.tangent.y * place.side * 49;
-    const y = point.y + point.tangent.x * place.side * 49;
-    const p = finiteTrailProject(layout, frame, { x, y });
-    if (p.y < -8 || p.y > layout.height + size + 10 || p.x < -size || p.x > layout.width + size) return null;
-    const canVisit = place.reached && frame.miles + 1e-6 >= place.miles;
-    return <Pressable key={place.id} accessibilityRole="button" accessibilityLabel={place.title + (canVisit ? '' : ', up ahead')}
-      style={{ position: 'absolute', left: p.x - box / 2, top: p.y - box, width: box, height: box,
-        alignItems: 'center', justifyContent: 'flex-end' }}
-      onPress={() => onInspect(place, canVisit)}>
-      <View style={{ position: 'absolute', bottom: 1, width: size * 0.9, height: size * 0.19, borderRadius: 30, backgroundColor: '#1d180f66' }} />
-      <Waymark id={cleared && place.id === 'tree' ? 'pass' : place.id} size={size} kit={kit} />
-      {canVisit ? <View style={{ position: 'absolute', top: -10, width: 11, height: 11, borderWidth: 2,
-        transform: [{ rotate: '45deg' }], borderColor: '#533626', backgroundColor: '#ffde74' }} /> : null}
-    </Pressable>;
-  });
-}
 
 export function SkyTint({ clock }) {
   const color = clock.night ? '#18245177' : clock.period === 'dusk' ? '#b9512c36'

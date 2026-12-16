@@ -7,9 +7,13 @@ import { trailTravelDuration } from '../data/trailMotion';
 import useReducedMotion from '../state/useReducedMotion';
 
 const EPSILON = 0.0000001;
-export default function ScrollingTrail({ layout, progressMiles = 0, moving = false, endpointState = 'walking', onArrivalChange, onTravelFrame, children }) {
+export default function ScrollingTrail({ layout, progressMiles = 0, moving = false, finishSteps = false, endpointState = 'walking', onArrivalChange, onTravelFrame, children }) {
   const reduce = useReducedMotion();
   const target = endpointState === 'cleared' ? layout.trailMiles : Math.max(0, Math.min(layout.trailMiles, Number(progressMiles) || 0));
+  // On Sunkist trails, Stop walking stops the step source immediately.
+  // Finish only the distance already accepted before the tap. The position
+  // stays frozen for a modal pause and the other trail modes keep their rules.
+  const followTarget = moving || finishSteps;
   const distance = useRef(new Animated.Value(target)).current;
   const position = useRef(target);
   const requested = useRef(target);
@@ -48,7 +52,7 @@ export default function ScrollingTrail({ layout, progressMiles = 0, moving = fal
       return undefined;
     }
     const arriving = target >= layout.trailMiles && target > position.current + EPSILON;
-    if ((!moving && !changed && !arriving) || Math.abs(target - position.current) < EPSILON) return undefined;
+    if ((!followTarget && !changed && !arriving) || Math.abs(target - position.current) < EPSILON) return undefined;
     let cancelled = false;
     setAnimating(true);
     const animation = Animated.timing(distance, {
@@ -63,7 +67,7 @@ export default function ScrollingTrail({ layout, progressMiles = 0, moving = fal
       setAnimating(false);
     });
     return () => { cancelled = true; animation.stop(); };
-  }, [target, moving, active, reduce, distance, layout.pixelsPerMile, layout.trailMiles]);
+  }, [target, followTarget, active, reduce, distance, layout.pixelsPerMile, layout.trailMiles]);
 
   const frame = useMemo(() => finiteTrailFrame(layout, renderedMiles, endpointState),
     [layout, renderedMiles, endpointState]);

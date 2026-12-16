@@ -45,9 +45,18 @@ export function waypointsFor(route, progress, notes = {}) {
   return waypoints.map(([id, title, hint, offset], idx) => {
     const miles = idx < 4 ? offset : Math.round(route.miles * offset * 100) / 100;
     const shortcut = id === 'habitat' && !!notes.pass && mi + EPSILON < miles;
-    return { id, title, hint, miles, shortcut, side: idx % 2 ? -1 : 1,
+    return { id, title, hint, miles, shortcut,
       reached: shortcut || mi + EPSILON >= miles };
   });
+}
+
+// The walking party can be behind the fitness total during a long step
+// batch. Show only the next named stop until both distances agree on entry.
+export function trailGuideAt(stops, miles) {
+  const here = stops.find(s => s.reached && miles + EPSILON >= s.miles && miles - s.miles < .044);
+  const ahead = stops.find(s => !s.shortcut && s.miles > miles + EPSILON);
+  const remaining = ahead ? Math.ceil((ahead.miles - miles - EPSILON) * 100) / 100 : 0;
+  return {site:here?.id, next:ahead?.id, remaining};
 }
 
 export function survey(state, clock = worldClock(state)) {

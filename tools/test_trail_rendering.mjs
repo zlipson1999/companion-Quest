@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { runInNewContext } from 'node:vm';
 import { transformSync } from '@babel/core';
+import * as artDirection from '../src/data/artDirection.js';
 import * as finite from '../src/data/finiteTrail.js';
 import * as destination from '../src/data/trailDestination.js';
 import * as party from '../src/data/trailParty.js';
@@ -152,6 +153,7 @@ const dependencies = {
   react: { __esModule: true, default: React, ...React },
   'react-native': { View: 'View', Platform: { OS: 'web' }, PixelRatio: { get: () => { ratioReads += 1; return 2; } } },
   'react-native-svg': { __esModule: true, default: 'Svg', ...Object.fromEntries(['Defs', 'Image', 'LinearGradient', 'Mask', 'Rect', 'Stop'].map((name) => [name, name])) },
+  '../data/artDirection': artDirection,
   '../data/finiteTrail': finite, '../data/trailDestination': destination, '../data/trailParty': party,
   '../data/trailBiomes': biomes, '../data/trailSections': sections, '../data/sceneArt': sceneArt,
   '../data/trailMaps': mapArt, '../data/trailSectionArt': sectionArt,
@@ -204,6 +206,7 @@ for (const fixture of fixtures) for (const [width, height] of [[390,600], [844,2
     if (!renderOptions?.snapCamera) assert.equal(world.props.motion, motion, 'Disabled rendering keeps the exact motion object');
     assert.equal(world.props.motion.cycle, motion.cycle, 'Gait does not change');
     const children = world.type(world.props).children;
+    assert.equal(children.length, 3, 'Only terrain, the waiting pair and the walking pair occupy the scene');
     assert.equal(children[0].props.frame, rendered, 'Terrain receives the shared render frame');
     assert.equal(children[1].props.frame, rendered, 'Waiting challengers receive the shared render frame');
     assert.equal(children[2].props.motion.frame, rendered, 'Both arriving actors receive the shared render frame');

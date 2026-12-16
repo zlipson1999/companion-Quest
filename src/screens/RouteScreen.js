@@ -1,6 +1,6 @@
 import { localTrail, onJourney, trailTown, whereabouts } from '../data/travel';
 // Route 1. Real distance moves you: steps become miles (or GPS on a run), your
-// character advances, milestones drop items, and trail markers reveal
+// character advances, milestones drop items, and the party discovers
 // encounters — companions to meet and bad habits to work through.
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
@@ -40,10 +40,12 @@ import { saveGame } from '../state/storage';
 import { trailEndpointState, trailEncounterLandmark } from '../state/trailJourney';
 import BagScreen from './BagScreen';
 import TrailCampScreen from './TrailCampScreen';
-import { FieldMarkers, SkyTint } from '../components/WildernessArt';
+import { SkyTint } from '../components/WildernessArt';
 import { WeatherFront } from '../components/LaneWeather';
-import { survey, weatherHour } from '../state/wildernessReducer';
+import { survey, weatherHour, trailGuideAt } from '../state/wildernessReducer';
 import { cue } from '../audio/livingSound';
+
+const campTip = 'Open Camp to revisit the places you’ve reached.';
 
 export default function RouteScreen({ params = {} }) {
   useKeepAwake();
@@ -54,6 +56,24 @@ export default function RouteScreen({ params = {} }) {
   const landscape = width >= 620 && width > height * 1.45;
   const wide = width >= 900 || landscape;
   const [sceneSize, setSceneSize] = useState({ width, height });
+  // The HUD switches between a bottom panel and a side rail. On web a
+  // delayed layout event from the previous arrangement can otherwise leave
+  // the scenery narrower or shorter than the viewport until another resize.
+  const viewport = useRef(null);
+  const measureScene = useCallback((event) => {
+    const bounds = viewport.current?.getBoundingClientRect?.() || event?.nativeEvent?.layout;
+    if (!(bounds?.width > 0 && bounds.height > 0)) return;
+    const { width: w, height: h } = bounds;
+    setSceneSize(last => last.width === w && last.height === h ? last : {width:w, height:h});
+  }, []);
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !viewport.current) return undefined;
+    measureScene();
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    const observer = new ResizeObserver(() => measureScene());
+    observer.observe(viewport.current);
+    return () => observer.disconnect();
+  }, [measureScene, landscape, wide]);
   const [frameHeight, setFrameHeight] = useState(height);
   const [headerHeight, setHeaderHeight] = useState(0);
   const pacing = pacingForGoal(state.goalId);
@@ -79,8 +99,14 @@ export default function RouteScreen({ params = {} }) {
   const exploring = !!(state.meta?.sunkistChapter && practice && companion);
   const wild = exploring ? survey(state) : null;
   const [campPage, setCampPage] = useState('Camp');
-  const [footprint, setFootprint] = useState(null);
-  const here = wild?.stops.find((s) => s.id === footprint);
+  // Only update the guide when the displayed hundredth of a mile or the
+  // available action changes. Keep continuous motion local to the scene.
+  const [guide, setGuide] = useState(() => wild && ({
+    routeId:route.id, ...trailGuideAt(wild.stops, progress.miles),
+  }));
+  const currentGuide = guide?.routeId === route.id ? guide : wild && trailGuideAt(wild.stops, progress.miles);
+  const here = wild?.stops.find(s => s.reached && s.id === currentGuide?.site);
+  const ahead = wild?.stops.find(s => s.id === currentGuide?.next);
   const invitation = exploring && state.meta.lane?.hike === 'invited';
   const stepSound = useRef(0);
   const climateContext = wild ? {
@@ -88,7 +114,7 @@ export default function RouteScreen({ params = {} }) {
     unusual: !!wild.notes.cave || ['rain', 'storm'].includes(wild.clock.weather),
   } : {};
   const [message, setMessage] = useState(
-    exploring ? invitation ? 'Rowan is waiting with his partner at camp.' : 'Tap a marker or open Camp. Your first discovery is 0.05 mi ahead.'
+    exploring ? invitation ? 'Rowan is waiting with his partner at camp.' : campTip
       : practice
       ? 'Follow the path into the woods. The trail ends at a clearing.'
       : Platform.OS === 'web'
@@ -132,14 +158,15 @@ export default function RouteScreen({ params = {} }) {
   const trailRef = useRef(route);
   trailRef.current = route;
 
-  // Only the visible feet, never a future distance batch, announce a marker.
+  // Announce a stop once the visible party reaches it.
   const wildRef = useRef(null);
   wildRef.current = wild;
   const onTravelFrame = useCallback((frame) => {
     const land = wildRef.current;
     if (land && frame.active && land.route.id === frame.routeId) {
-      const near = land.stops.find((site) => site.reached && frame.miles + 1e-6 >= site.miles && frame.miles - site.miles < 0.044);
-      setFootprint(near?.id || null);
+      const {site,next,remaining} = trailGuideAt(land.stops, frame.miles);
+      setGuide(last => last?.routeId === frame.routeId && last.site === site && last.next === next && last.remaining === remaining
+        ? last : {routeId:frame.routeId, site, next, remaining});
       if (!sheetOpen && !endingSession && Math.abs(frame.miles - stepSound.current) > 0.0026) {
         stepSound.current = frame.miles;
         const ground = land.clock.weather === 'snow' ? 'snow' : ['arid','coast'].includes(land.route.edge) ? 'sand'
@@ -394,11 +421,26 @@ export default function RouteScreen({ params = {} }) {
     setSheet('camp');
     cue('page');
   };
-  const inspect = (place, canVisit) => {
-    if (busyRef.current) return;
-    if (canVisit) makeCamp(place.id);
-    else setMessage(place.title + ' at ' + formatMiles(place.miles) + '. Keep walking to reach it.');
-  };
+  // Show one named stop in the controls. A fishing float or a tiny tent
+  // placed at a fixed offset from a bend can land on rocks, grass or trees.
+  const stopTitle = here?.title || (invitation ? 'Tea with Rowan' : ahead?.title);
+  const visit = !!(here || invitation);
+  const distanceLabel = ahead ? formatMiles(currentGuide.remaining) + ' ahead' : '';
+  const guideButton = exploring && !atTrailEnd && stopTitle && !busyRef.current && !endingSession ? (
+    <PixelButton size="small" tone={visit ? 'gold' : 'dark'}
+      label={visit ? stopTitle : stopTitle + ', ' + distanceLabel + '. View discoveries'}
+      onPress={() => makeCamp(here?.id || (invitation ? 'Camp' : 'Discoveries'))}
+      style={{paddingHorizontal:9,paddingVertical:6,flex:wide && !landscape ? 1 : undefined}}>
+      <View style={{width:'100%',flexDirection:landscape?'column':'row',alignItems:landscape?'flex-start':'center',
+        justifyContent:'space-between',gap:landscape?2:6}}>
+        <PixelText size="small" numberOfLines={1} style={{flexShrink:1,fontWeight:'800'}}
+          color={visit?tokens.textOnPaper:tokens.textOnDark}>{stopTitle}</PixelText>
+        <PixelText size="tiny" color={visit?tokens.textOnPaper:tokens.accent} style={{fontWeight:'700'}}>
+          {visit ? 'Visit now  ›' : distanceLabel + '  ›'}
+        </PixelText>
+      </View>
+    </PixelButton>
+  ) : null;
   const sideBattle = (battle) => {
     if (endingSession || busyRef.current) return;
     busyRef.current = true;
@@ -515,24 +557,17 @@ export default function RouteScreen({ params = {} }) {
             onPress={() => setSheet('journal')} />
         </HudPanel>
 
-        <View testID="trail-scene-viewport" onLayout={(e) => {
-          const { width: w, height: h } = e.nativeEvent.layout;
-          if (w && h && (w !== sceneSize.width || h !== sceneSize.height)) setSceneSize({ width: w, height: h });
-        }} style={{ flex: 1, overflow: 'hidden', backgroundColor: tokens.surfaceRaised }}>
+        <View testID="trail-scene-viewport" ref={viewport} onLayout={measureScene}
+          style={{ flex: 1, minHeight:0, minWidth:0, overflow: 'hidden', backgroundColor: tokens.surfaceRaised }}>
           <TrailScene width={sceneSize.width} height={sceneSize.height} moving={trailMoving}
+            finishSteps={exploring && !sheetOpen && !endingSession}
             playerGender={state.playerGender} playerOutfit={state.playerOutfit} companion={companion} keeper={keeper} tone={route.stageTone || route.id}
             routeId={route.id} progressMiles={sceneProgressMiles} trailMiles={route.miles}
             encounterAtMiles={encounterAtMiles} encounterProgress={encMeter} endpointState={endpointState}
-            onArrivalChange={setVisuallyArrived} onTravelFrame={onTravelFrame}
-            renderSites={wild ? (layout, frame) => <FieldMarkers layout={layout} frame={frame} sites={wild.stops}
-              kit={wild.kit} cleared={wild.notes.tree} onInspect={inspect} /> : undefined} />
+            onArrivalChange={setVisuallyArrived} onTravelFrame={onTravelFrame} />
           {wild ? <>
             <SkyTint clock={wild.clock} />
             <WeatherFront {...wild.clock} width={sceneSize.width} height={sceneSize.height} />
-            {!busyRef.current && !endingSession && (here?.reached || invitation) ? <View style={{ position: 'absolute', left: 10, bottom: 10 }}>
-              <PixelButton size="small" icon="compass" tone="gold" label={here?.reached ? here.title : 'Tea with Rowan'}
-                onPress={() => makeCamp(here?.reached ? here.id : 'Camp')} />
-            </View> : null}
           </> : null}
           {companion ? <View pointerEvents="none" style={{ position: 'absolute', left: 8, top: 8, width: landscape ? 144 : 164 }}>
             <CompanionStatus companion={companion} compact />
@@ -546,7 +581,7 @@ export default function RouteScreen({ params = {} }) {
             contentContainerStyle={{ paddingTop: 12, paddingBottom: 12 }}>
             <View style={{ width: '100%', maxWidth: 1060, alignSelf: 'center' }}>
               <View style={{ flexDirection: wide && !landscape ? 'row' : 'column', gap: wide && !landscape ? 32 : 12, alignItems: wide && !landscape ? 'center' : 'stretch' }}>
-                {!landscape ? <PixelText size="small" color={tokens.textOnDark} style={{ flex: wide ? 1 : undefined, lineHeight: 20 }}>
+                {(!guideButton || wide || visibleMessage !== campTip) ? <PixelText size="small" color={tokens.textOnDark} style={{ flex: wide && !landscape ? 1 : undefined, lineHeight: 20 }}>
                   {visibleMessage}
                 </PixelText> : null}
                 <View style={{ flexDirection: 'row', flexWrap: landscape ? 'wrap' : 'nowrap', alignItems: 'center', gap: landscape ? 12 : wide ? 24 : 18, width: wide && !landscape ? 390 : '100%' }}>
@@ -583,6 +618,7 @@ export default function RouteScreen({ params = {} }) {
 
           <View style={{ width: '100%', maxWidth: 1060, alignSelf: 'center', paddingBottom: 12,
             flexDirection: wide && !landscape ? 'row' : 'column', gap: 8 }}>
+            {guideButton}
             {practice ? (
               <View style={{ flex: wide && !landscape ? 1 : undefined, flexDirection: landscape ? 'column' : 'row', gap: 8 }}>
                 {!atTrailEnd ? <PixelButton label={practiceWalking ? 'Stop walking' : 'Start walking'} tone={practiceWalking ? 'dark' : 'primary'} size="small"

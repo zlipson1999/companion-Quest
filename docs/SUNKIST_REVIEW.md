@@ -3,6 +3,10 @@
 
 This build uses the December 5 source at `a479b0b8706d718a334422c294ada62cf6ef1019`. It supersedes the December 3 `09d082a` prototype for development. The opening tour uses the original 23 × 29 town. After Rowan finishes his tour, the town expands to 23 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available.
 
+## Maple Trail
+
+From **Trails → The Grove → Maple Trail**, choose **Explore farther**. Watch the named stop beside the walking controls change to **Visit now** when you reach the abandoned camp at 0.05 mi. Use it to enter the camp, then resume the walk to reach the fishing pool at 0.10 mi. Find earlier stops in **Camp → Discoveries**.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

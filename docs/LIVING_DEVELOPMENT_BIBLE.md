@@ -268,9 +268,9 @@ Start with `BackpackFrame.js`, `BagScreen.js`, `FieldJournal.js` and `PocketGuid
 
 ### A walk with a reason to stop
 
-A tent on the shoulder of the trail should feel like something your partner noticed. At the start of Maple Trail, open Camp to pick a companion, gather berries or sit by the fire. Return to the path and choose **Explore farther** once. After the party reaches 0.05 mi, a gold diamond marks the old shelter. Tap the tent or the labeled action to repair it. The next stop is a fishing pool at 0.10 mi.
+Keep the walking view clear. On Maple Trail, the stop guide sits beside the walking controls. It shows the next place by name and the distance left. Select the guide to browse **Discoveries**. Use **Explore farther** once. When the party reaches 0.05 mi, the guide turns gold and offers **Abandoned camp**. Choose **Visit now** to repair the shelter. The fishing pool follows at 0.10 mi.
 
-All 26 trails have ten discoveries. The first four appear within 0.30 mi. Later landmarks follow the length of the painted route. The camera and the world objects use the same path coordinates. Discoveries stay available from Camp after you pass them, including on a previously cleared trail.
+All 26 trails have ten discoveries. The first four appear within 0.30 mi. Stopping a practice walk finishes only the steps you already earned. The guide follows the party’s position, so the camp stays available when you stop at 0.06 mi. You can revisit any reached place through **Camp → Discoveries**, including on previously cleared trails. Keep the tent, bobber and other illustrated symbols with their labels in the journal. The scenery behind the party stays clear of icons and floating diamonds.
 
 ### The field journal
 

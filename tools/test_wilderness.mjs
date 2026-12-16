@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { ROUTES, emptyTrails } from '../src/data/routes.js';
 import { priceOf } from '../src/data/shop.js';
-import { finiteTrailFrame, finiteTrailLayout, finiteTrailPosition, finiteTrailProject } from '../src/data/finiteTrail.js';
+import { finiteTrailFrame, finiteTrailLayout } from '../src/data/finiteTrail.js';
 import { FRESH, hydrateSave } from '../src/state/hydrate.js';
 import { createPracticeSave } from '../src/state/practice.js';
 import { episodeState } from '../src/state/sunkistReview.js';
-import { expeditionBattle, survey, trailNotes, waypointsFor, wildernessReducer, wildDay } from '../src/state/wildernessReducer.js';
+import { expeditionBattle, survey, trailNotes, trailGuideAt, waypointsFor, wildernessReducer, wildDay } from '../src/state/wildernessReducer.js';
 
 const make = (miles = 0) => {
   const s = hydrateSave(episodeState(FRESH, createPracticeSave(FRESH, FRESH.meta.createdAt), 'free'));
@@ -137,12 +137,15 @@ for (const route of ROUTES) {
     const layout = finiteTrailLayout({ width, height, routeId: route.id, trailMiles: route.miles, group: route.stageTone });
     for (const site of sites) {
       const frame = finiteTrailFrame(layout, site.miles);
-      const point = finiteTrailPosition(layout, site.miles);
-      const marker = finiteTrailProject(layout, frame, { x: point.x - point.tangent.y * site.side * 49,
-        y: point.y + point.tangent.x * site.side * 49 });
-      assert.ok(marker.x > 20 && marker.x < width - 20 && marker.y > 35 && marker.y < height + 1,
-        route.id + ' ' + site.id + ' is visible at arrival');
+      const reached = waypointsFor(route, { miles: site.miles });
+      const before = trailGuideAt(reached, frame.miles - 0.001);
+      assert.equal(before.next, site.id);
+      assert.equal(before.remaining, 0.01);
+      assert.equal(before.site, undefined);
+      assert.equal(trailGuideAt(sites,frame.miles).site, undefined, 'No distance credit from rendering');
+      assert.equal(trailGuideAt(reached,frame.miles).site, site.id, route.id+' '+site.id);
+      assert.ok(frame.screen.x>0 && frame.screen.x<width && frame.screen.y>0 && frame.screen.y<height);
     }
   }
 }
-console.log('ok  ', ROUTES.length * 10, 'trail-side landmarks align with the moving terrain at three screen sizes');
+console.log('ok  ', ROUTES.length * 10, 'named stops unlock as the visible party arrives at three screen sizes');
