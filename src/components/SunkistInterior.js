@@ -162,6 +162,8 @@ export default memo(function SunkistInterior({ map, tileSize: s, layer }) {
         </RadialGradient>
       </Defs>
       <Joinery map={map} light={light} />
+      {map.furnishings.filter(f=>f.name==='floorLamp').map(f=>
+        <Ellipse key={f.x+'-'+f.y} cx={(f.x+.5)*U} cy={(f.y+.78)*U} rx={U*1.36} ry={U*.86} fill={light} />)}
       {map.id === 'home' ? <SunPanes map={map} light={light} /> : <TrainingMarks map={map} />}
     </Svg>
     {map.visualId === 'home-downstairs' ? <>

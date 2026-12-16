@@ -335,7 +335,7 @@ function IndoorGround({ map, s }) {
       const width = (zone.x1 - zone.x0 + 1) * s - inset * 2;
       const height = (zone.y1 - zone.y0 + 1) * s - inset * 2;
       const style = { position: 'absolute', left: zone.x0 * s + inset, top: zone.y0 * s + inset, width, height };
-      if (zone.runner) return <View key={field} style={[style, { backgroundColor: '#365849',
+      if (zone.runner) return <View key={field} style={[style, { backgroundColor: zone.color || '#365849',
         borderWidth: Math.max(1, s * 0.08), borderColor: '#BA9361', overflow: 'hidden' }]}>
         <WorldMaterial material="fabric" width={width} height={height} pitch={s * 1.4} opacity={0.46} />
         <View style={{ position: 'absolute', left: s * 0.17, right: s * 0.17, top: s * 0.13, bottom: s * 0.13,
@@ -775,6 +775,41 @@ function KitchenSegments({ object, name, width, height, s }) {
   })}</>;
 }
 
+// The working surface is part of its fixture so its shadows, depth and
+// collision stay together when the camera scrolls behind a visitor.
+function Worktop({town,width,height,s}){
+  const w=Math.min(width*.76,s*1.74);
+  return <Svg pointerEvents="none" width={w} height={w*2/3} viewBox="0 0 48 32"
+    style={{position:'absolute',left:(width-w)/2,bottom:height*(town==='amberwick'?.51:.4)}}>
+    <Ellipse cx={24} cy={26} rx={19} ry={4} fill="#432018" opacity={.42}/>
+    {town==='fenlight'?<>
+      <Path d="M13 22L3 12L10 15L8 4L14 9L14 16L19 9L18 22M35 20L35 8L40 1L39 14L46 9L39 21" stroke="#364329" strokeWidth={1.5} fill="#849739"/>
+      <Ellipse cx={24} cy={21} rx={16} ry={7} fill="#B57538" stroke="#42281B" strokeWidth={2}/>
+      <Ellipse cx={24} cy={19} rx={12} ry={4} fill="#583622"/>
+      {[18,25,30].map((x,i)=><Ellipse key={x} cx={x} cy={i===1?15:18} rx={4} ry={5} fill={i===1?'#C8E1C4':'#91C7B5'} stroke="#453728" strokeWidth={1.5}/>)}
+      <Path d="M7 19L18 23L31 21L40 18M12 25L20 24M24 26L38 22" stroke="#EDB55E" strokeWidth={2}/>
+    </>:town==='coppervale'?<>
+      <Path d="M18 8V2H25V7M22 3C40 1 46 20 34 24L27 24" fill="none" stroke="#673E1E" strokeWidth={4}/>
+      <Path d="M22 3C40 1 46 20 34 24L27 24" stroke="#E0A330" strokeWidth={2} fill="none"/>
+      <Ellipse cx={21} cy={17} rx={12} ry={12} fill="#D98123" stroke="#46281B" strokeWidth={2}/>
+      <Ellipse cx={21} cy={17} rx={9} ry={9} fill="#FFF2B6" stroke="#F4BD42" strokeWidth={2}/>
+      <Path d="M15 14L21 17L25 11" fill="none" stroke="#492529" strokeWidth={2}/>
+      <Path d="M18 9L20 12L18 14L24 23" stroke="#946857" fill="none"/>
+    </>:town==='amberwick'?<>
+      <Path d="M9 15Q25 -8 38 15" fill="none" stroke="#653C24" strokeWidth={4}/>
+      {[13,19,26,34,29,17,23].map((x,i)=><Ellipse key={x} cx={x} cy={i<4?16:i===4?10:12} rx={5} ry={5} fill={i%3?'#CF3922':'#F6A234'} stroke="#632619" strokeWidth={1.5}/>)}
+      <Path d="M8 17L40 17L37 26L32 28H16L11 26Z" fill="#B7632D" stroke="#4A251A" strokeWidth={2}/>
+      <Path d="M9 19H39M13 24H35M17 19V26M25 19V26M32 19V26" stroke="#F8BC5D" strokeWidth={1.6}/>
+      <Path d="M17 9L11 4L17 5ZM26 7L30 2L35 3L31 7Z" fill="#88AD36" stroke="#564023"/>
+    </>:<>
+      <Path d="M6 9L17 5L30 8L41 5L43 24L30 28L17 25L5 28Z" stroke="#482A25" strokeWidth={2} fill="#F5D593"/>
+      <Path d="M8 15L17 11L22 14L32 12L40 9L39 18L32 17L22 20L17 17L8 22Z" fill="#569EA6"/>
+      <Path d="M17 6V24M30 9V27" stroke="#9E6C38"/>
+      <Path d="M34 19L39 23M39 19L34 23" stroke="#A6381B" strokeWidth={2}/>
+    </>}
+  </Svg>;
+}
+
 export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, map, tileSize: s, player, depthExperiment = false, machineMotion, wind, still }) {
   // Keep a stable React tree for each prop. Walking only swaps the handful
   // whose opacity changes as the player's feet cross a prop's back edge.
@@ -803,6 +838,7 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
           </CardioMachineParts> : wind && object.code === 'T' && object.x % 2 === 0
             ? <Breeze name={look.name} width={width} height={height} delay={object.y * 19} />
             : <IllustratedSprite name={look.name} width={width} height={height} />}
+        {object.worktop ? <Worktop town={object.worktop} width={width} height={height} s={s}/> : null}
         {object.display ? <IllustratedSprite name={object.display} width={width*.55} height={s*1.01}
           style={{position:'absolute',left:width*.225, bottom:height*.52}} /> : null}
         {object.code === ';' && !still ? <FountainRipple width={width} height={height} /> : null}

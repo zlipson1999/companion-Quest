@@ -114,7 +114,7 @@ export default function WorldScreen({ map, player, onMove:advance, place, object
   const seat=rest?.map===map&&rest.x===player.x&&rest.y===player.y?rest.seat:null;
   const objective=seat?seat.message:goal;
   const onMove=dir=>{
-    if(!townGuide)return advance(dir);
+    if(!townGuide&&!map.venue)return advance(dir);
     const [dx,dy]=DIRS[dir];
     const thing=interactionFrom(map,player.x+dx,player.y+dy,player);
     if(seat)sit(null);

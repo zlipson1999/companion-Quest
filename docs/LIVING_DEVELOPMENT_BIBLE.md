@@ -508,6 +508,10 @@ Technique trails reach the target at the damage beat. A small push follows the s
 
 Maple’s dock sits on the painted pond. A fish breaks the surface, rings spread at the landing and streaks of foam travel down the falls. Regional streets carry their weather into the scene with moving foliage, smoke, leaves, wet reflections and directional shadows. The clock sets the light. Reduced motion holds the scene still. Check the dock at 0.10 mi and a snowy evening in Fenlight.
 
+### 7 · Rooms built around their work
+
+The 24 regional rooms now place mats by the equipment, tile below the lens table, and use locally dyed runners and reading rugs. Hall, waiting room and inn seats let you sit with a partner and get back up on the same walkable tile. Check Pip’s nest, Bram’s watch, Alba’s apples and Ori’s chart on their working surfaces. The east lane’s greenhouse, workshop, post and gallery each have their own floor plan details and things to read. Leave the home stairs and original return landings intact. Every guided station must have a free approach and every seated buddy a free floor tile.
+
 ## V23 · Beyond the pass
 
 ### V23.1 · Sitting outside

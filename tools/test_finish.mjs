@@ -19,6 +19,12 @@ for(const [name,list] of Object.entries(venues)){
   for(const room of Object.values(list)){
     assert.ok(isWalkable(room,5,9)&&isWalkable(room,5,10));
     assert.ok(room.furnishings.some(f=>f.interaction.kind===room.venue));
+    for(const f of room.furnishings.filter(f=>f.interaction.seat)){
+      const {buddy}=f.interaction.seat;
+      assert.ok(isWalkable(room,buddy.x,buddy.y),room.visualId);
+      assert.ok(pathToTile(room,room.spawn,f.approach).length);
+      assert.equal(interactionFrom(room,f.x+1,f.y+f.height-1,f.approach),f.interaction);
+    }
     for(const {label,at,approach} of room.stations[0].stations.slice(0,-1)){
       const msg=room.label+' '+label;
       assert.ok(isWalkable(room,approach.x,approach.y),msg);

@@ -42,13 +42,24 @@ places.forEach(([name,label,y,detail,sprite,verb,words,screen,service],index) =>
     ['bookshelf','bookshelf','armchair','armchair','Four trail pins glint in the case. Beat Rowan in a rematch and clear four trails to challenge his relay.'],
   ][index];
   const flavor=inspect(detail,fixture[4]);
-  put(1,1,fixture[0],2,1,flavor);put(8,1,fixture[1],2,1,flavor);
+  const [left,right,lamp]=[
+    [['Seed trays','Two rows of seedlings bend toward the west window. A third row is marked for the pond.'],['Mother fern','Every fern along the lane started here as a cutting.'],'A shield keeps the heat off the seedlings.'],
+    [['Offcuts','Short lengths of cedar are sorted by size. One has a paw print in the sawdust.'],['Pattern book','A foldout plan shows how to fit a planter around a low sill.'],'Beck has turned the reflector toward the workbench.'],
+    [['Mail slots','Mail for the inns is stacked by town. A blue ribbon binds the letters going through the pass.'],['Parcel trunk','A roll of twine runs through a hole in the lid so Finch can wrap parcels one-handed.'],'The coach timetable is pinned just above the flame.'],
+    [['First champions','The first entry is a relay time. Someone has written all four partners’ names alongside it.'],['Relay records','Rowan’s last split is circled twice. The ink runs where a wet nose touched the page.'],'By lamplight you can see little leaves engraved in the brass.'],
+  ][index];
+  put(1,1,fixture[0],2,1,inspect(...left));put(8,1,fixture[1],2,1,inspect(...right));
   put(1,5,fixture[2],2,1,{...counter,passage:name});put(1,8,fixture[3],1,1,flavor);
-  put(9,8,'floorLamp',1,1,inspect('Brass lamp','The wick smells faintly of mint.'));
-  if(!index) for(const x of [3,7]) put(x,7,'herbPots',1,1,flavor);
-  if(index===3) for(const x of [3,7]) put(x,7,'readingBench',1,1,flavor);
+  put(9,8,'floorLamp',1,1,inspect('Brass lamp',lamp));
+  if(!index) for(const x of [3,7]) put(x,7,'herbPots',1,1,inspect('Mint pots',x===3?'A broken stem has already taken root.':'New leaves smell faintly of lemon.'));
+  if(index===3) for(const x of [2,7]) put(x,7,'readingBench',2,1,inspect('Gallery bench',x===2?'The wood is worn smooth where partners wait for the relay.':'Someone has carved a tiny paw beside each winning year.'));
   const room={...GARDEN_COTTAGE,visualId:name,grid,furnishings,interactions:{},
-    zones:[{field:'tile_home_rug',x0:3,y0:4,x1:7,y1:7,rug:true,sprite:index%2?'wovenRug':'roundRug'}]};
+    zones:[
+      [{field:'kitchen',x0:1,y0:6,x1:3,y1:8},{field:'rug',sprite:'roundRug',x0:4,y0:2,x1:6,y1:4}],
+      [{field:'rug',sprite:'wovenRug',x0:3,y0:2,x1:7,y1:5}],
+      [{field:'runner',runner:true,color:'#794035',x0:2,y0:4,x1:8,y1:5}],
+      [{field:'runner',runner:true,color:'#324665',x0:4,y0:3,x1:6,y1:9}],
+    ][index]};
   const guide=[{heading:label,stations:[
     {label:verb,detail,at:{x:5,y:index===1?3:2},approach:{x:5,y:index===1?4:3}},
     {label:counter.verb,detail:counter.detail,at:{x:2,y:5},approach:{x:3,y:5}},

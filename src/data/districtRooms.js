@@ -36,20 +36,20 @@ function taxi(port,eastern=port){
   return ['Use the dispatch desk or the phone to call Lane Taxi.',
     ['desk',port?2:6,2,3,1,'Dispatch desk'],['television',port?7:2,2,2,1,'Call Lane Taxi'],
     ['readingBench',1,6,2,1,'Waiting bench','The drivers change shifts at dusk. Your home stop stays on the register.'],
-    ['readingBench',7,6,2,1,'Road map',eastern?'East road. The last stop to the west is Alder Reach.':'West road. Drivers turn back at Sunkist Lane.'],
-    ['pottedFern',port?9:1,8,1,1,'Lost property','Someone left a hat here. A tiny paw print marks the brim.']];
+    ['bookshelf',7,6,2,1,'Road atlas',eastern?'East road. The last stop to the west is Alder Reach.':'West road. Drivers turn back at Sunkist Lane.'],
+    ['storageChest',port?8:1,8,2,1,'Lost property','Someone left a hat here. A tiny paw print marks the brim.']];
 }
 for(const [i,[id,info]] of Object.entries(villageLife).entries()){
   const east=i%2===1,north=i<2;
   rooms[id+'-hall']=['Ask '+info.host+' about the next call or lend a hand.',
     ['desk',east?1:7,3,3,1,info.host+'’s desk'],
     ['bookshelf',east?7:1,1,2,1,'Signal book'],
-    ['readingBench',north?6:1,7,2,1,'Visitor log',info.log],
+    ['desk',north?6:1,7,2,1,'Visitor log',info.log],
     ['floorLamp',north?9:4,7,1,1,'Signal light','The glass has the same color as the badge on the signal book.']];
   rooms[id+'-craft']=[info.task,
-    [info.feature,east?6:1,2,3,info.feature==='diningTable'?2:1,info.field],
+    [id==='amberwick'?info.feature:'coffeeTable',east?6:1,2,3,id==='amberwick'?2:1,info.field],
     ['desk',east?1:7,6,3,1,info.keeper+'’s workspace'],
-    ['pottedFern',east?2:9,1,1,1,'Pinned note',info.log],
+    ['bookshelf',east?1:8,1,2,1,'Workshop journal',info.log],
     ['storageChest',east?8:1,7,2,1,'Delivery box','The next delivery leaves with the evening coach.']];
   rooms[id+'-inn']=['Take a break at '+info.inn+' and save this stop.',
     ['bed',east?8:1,1,2,3,'Rest by the window'],
@@ -57,11 +57,38 @@ for(const [i,[id,info]] of Object.entries(villageLife).entries()){
     ['desk',east?1:7,north?4:6,3,1,'Register'],
     ['armchair',east?7:1,7,2,2,'Window seat','A soft cushion, a woollen rug and the murmur of the street.'],
     ['floorLamp',east?9:3,7,1,1,'Reading light','A local map is pinned to the shade.']];
-  rooms[id+'-taxi']=[...taxi(east,true),['windowBox',5,5,1,1,'Driver’s note','The last pickup before Glimmerdeep is at Alder Reach. Keep your walking shoes handy.']];
+  rooms[id+'-taxi']=[...taxi(east,true),['nightstand',east?1:9,2,1,1,'Driver’s note','The last pickup before Glimmerdeep is at Alder Reach. Keep your walking shoes handy.']];
+}
+// Keep service counters on the main route. The quieter corners tell the
+// story of the work done here, and always have a clear approach from below.
+const craftDetails={
+  fenlight:['pottedFern',1,5,1,1,'Quiet corner','Two spotted eggs lie under the lowest frond. You back away on tiptoe.'],
+  coppervale:['floorLamp',9,5,1,1,'Timing lamp','A pendulum crosses the pool of light. Every other swing it misses a beat.'],
+  amberwick:['herbPots',1,5,2,1,'Tasting shelf','Alba crushes a leaf of mint into each jug of late cider.'],
+  ringhaven:['diningTable',8,4,2,2,'Tide table','The map is pinned down with shells. At low tide the two eastern islands touch.'],
+};
+const colors={alder:'#375972',pinecross:'#42594B',fenlight:'#35685F',coppervale:'#7D493A',amberwick:'#955123',ringhaven:'#4A536C'};
+const runner=(x0,y0,x1,y1,color)=>({field:'runner',runner:true,x0,y0,x1,y1,color});
+const rug=(x0,y0,x1,y1,sprite='wovenRug')=>({field:'tile_home_rug',x0,y0,x1,y1,rug:true,sprite});
+function floors(id,kind,layout){
+  const color=colors[id],east=layout[0][1]>4;
+  switch(kind){
+    case 'gym': case 'lodge':return [{field:'tile_gym_mats',x0:1,y0:2,x1:9,y1:4},runner(4,7,6,9,color)];
+    case 'taxi':return [rug(1,6,3,7),runner(4,4,6,9,color)];
+    case 'hall':return [runner(4,2,6,9,color)];
+    case 'research': return [{field:'kitchen',x0:1,y0:4,x1:4,y1:7}];
+    case 'beacon':return [rug(4,1,6,3,'roundRug'),runner(4,5,6,9,color)];
+    case 'mill':return [rug(5,2,9,5)];
+    case 'signal':return [runner(2,3,8,4,color)];
+    case 'inn':return [rug(east?6:1,5,east?9:4,8,'roundRug'),runner(4,1,6,3,color)];
+    default:return [runner(east?6:1,4,east?9:4,5,color)];
+  }
 }
 function makeRoom(id,f,order){
   const host=f.interaction,key=id+'-'+host.kind;
   const [objective,...layout]=rooms[key];
+  if(host.kind==='craft')layout.push(craftDetails[id]);
+  if(host.kind==='hall')layout.push(['readingBench',layout[2][1]===1?7:1,7,2,1,'Listening bench',villageLife[id].log]);
   const grid=['WWHHWWWHHWW', ...Array(9).fill('W.........W'), 'WWWWWXWWWWW'];
   const furnishings=[],stations=[],actors=[];
   const block=(x,y,w,h)=>{
@@ -73,9 +100,16 @@ function makeRoom(id,f,order){
   for(const [name,x,y,width,height,label,words] of layout){
     block(x,y,width,height);
     const interaction=words?{label,kind:'memo',verb:'Inspect '+label,words}:{...host,label,verb:label};
-    furnishings.push({x,y,name,width,height,code:'p',interaction});
-    const col=x+Math.floor(width/2);
-    stations.push({label,detail:words?'Inspect':host.label,at:{x:col,y:y+height-1},approach:{x:col,y:y+height}});
+    const col=x+Math.floor(width/2),approach={x:col,y:y+height};
+    const chair=['readingBench','armchair'].includes(name);
+    if(chair){
+      interaction.verb='Sit down';
+      interaction.seat={center:x+width/2,foot:y+height-.07,
+        buddy:{x:col-1,y:approach.y,facing:'right'},message:words};
+    }
+    const worktop=host.kind==='craft'&&label===villageLife[id].field?id:null;
+    furnishings.push({x,y,name,width,height,code:'p',interaction,worktop,...(chair?{approach}:{})});
+    stations.push({label,detail:chair?'Sit down':words?'Inspect':host.label,at:{x:col,y:y+height-1},approach});
   }
   const main=layout.find(a=>a[0]==='desk'||a[0]==='reception')||layout.find(a=>a[0]==='diningTable');
   if(main){
@@ -86,7 +120,7 @@ function makeRoom(id,f,order){
   }
   stations.push({label:'Outside',detail:'Return to the street',at:{x:5,y:10},approach:{x:5,y:9}});
   return {...GARDEN_COTTAGE,visualId:key,label:host.label,objective,grid,furnishings,actors,venue:host.kind,
-    interactions:{},zones:[{field:'tile_home_rug',x0:4,y0:4,x1:6,y1:7,rug:true,sprite:id==='alder'?'roundRug':'wovenRug'}],
+    interactions:{},zones:floors(id,host.kind,layout),
     stations:[{heading:host.label,stations}]};
 }
 export const venues=Object.fromEntries(Object.entries({...DISTRICTS,...villages}).map(([id,map])=>[id,Object.fromEntries(
