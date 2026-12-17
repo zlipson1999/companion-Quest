@@ -6,7 +6,11 @@ import { livingJourney } from '../src/state/livingJourney.js';
 import { awardPin, ROUTE_ORDER, setActiveTrail, getRoute } from '../src/data/routes.js';
 import { towns, localTrail, taxiPlan, whereabouts, roadOpen, reachableScreen, crossing, townChallenge } from '../src/data/travel.js';
 
-import {junctions,gateDetails,directions} from '../src/data/trailJunctions.js';
+import {gateDetails,directions} from '../src/data/trailAccess.js';
+import {LANE_MAP} from '../src/data/neighbours.js';
+import {DISTRICTS} from '../src/data/districts.js';
+import {villages} from '../src/data/roadVillages.js';
+const townMaps={sunkist:LANE_MAP,...DISTRICTS,...villages};
 
 const seed=episodeState(FRESH,createPracticeSave(FRESH,FRESH.meta.lastPlayedDate),'free');
 let s=hydrateSave(seed);
@@ -42,7 +46,7 @@ assert.equal(here(),'alder');
 assert.ok(!localTrail(s,'saltglass'));
 assert.equal(directions(s),'Clear Ember Grade in Pinecross');
 assert.equal(gateDetails(s,'maple'),null);
-assert.equal(reachableScreen(s,'junction'),'junction');
+assert.equal(reachableScreen(s,'junction'),here()==='sunkist'?'hub':'district');
 assert.equal(reachableScreen(s,'route'),'district');
 assert.equal(reachableScreen(s,'hub'),'district');
 assert.equal(taxiPlan(s,'sunkist').stop.id,'alder');
@@ -67,15 +71,15 @@ for (const t of towns) {
   }
   reload();
   assert.equal(here(),t.id);
-  assert.equal(resumeChapter(s),t.id==='alder'?'district':t.tier?'station':'hub');
+  assert.equal(resumeChapter(s),t.tier?'district':'hub');
   assert.equal(s.trails.activeId,t.trails[0]);
   if (t.tier) assert.equal(set('maple'),s);
-  assert.equal(reachableScreen(s,'junction'),'junction');
-  assert.deepEqual(new Set(junctions[t.id].gates.map(g=>g.id)),new Set(t.trails));
+  assert.equal(reachableScreen(s,'junction'),here()==='sunkist'?'hub':'district');
+  assert.deepEqual(new Set(townMaps[t.id].gates.map(g=>g.id)),new Set(t.trails));
   assert.deepEqual(t.trails.filter(id=>gateDetails(s,id).open),[t.trails[0]]);
   for (const id of t.trails) {
     const gate=gateDetails(s,id);
-    assert.ok(gate.open && directions(s).includes(gate.direction+' gate'));
+    assert.ok(gate.open && directions(s).includes('Next trail'));
     assert.ok(directions(s).includes(getRoute(id).name));
     const next=ROUTE_ORDER[ROUTE_ORDER.indexOf(id)+1];
     if(next)assert.ok(gate.unlock.includes(getRoute(next).name));
@@ -108,7 +112,7 @@ for (const id of crossing.slice(1)) step(id);
 s=backToSave();reload();
 assert.equal(here(),'ringhaven');
 assert.equal(s.trails.activeId,'deephorizon');
-assert.equal(reachableScreen(s,'hub'),'station');
+assert.equal(reachableScreen(s,'hub'),'district');
 assert.equal(reachableScreen(s,'route'),'route');
 assert.equal(Object.keys(whereabouts(s).visited).length,7);
 sameStats();

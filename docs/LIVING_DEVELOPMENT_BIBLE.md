@@ -1,6 +1,6 @@
 # Companion Quest
 
-Current source revision: [V27.1 · Direct harbor connection](#v271--direct-harbor-connection).
+Current source revision: [V28 · Town streets and direct trailheads](#v28--town-streets-and-direct-trailheads).
 [Continuation](CONTINUATION.md) records the recovered baseline, implementation
 files and validation status for the next session.
 
@@ -484,7 +484,109 @@ Test two different saves. Import the same gift twice, decline a loan, finish a r
 
 ## 14   Release plan and acceptance
 
-The current source revision is **V27.1 Direct harbor connection**. The nine original milestone names below track areas of work. They do not imply release approval for future versions. See [Continuation](CONTINUATION.md) for the recorded checks and publication status.
+The current source revision is **V28 Town streets and direct trailheads**. The nine original milestone names below track areas of work. They do not imply release approval for future versions. See [Continuation](CONTINUATION.md) for the recorded checks and publication status.
+
+## V28 · Town streets and direct trailheads
+
+The extra trail-selection landscapes made the world harder to understand.
+Retire those seven maps and their screen. Each town now owns its trailheads
+as part of its ordinary street plan. Walking into an open entrance selects
+its permanent route ID and starts the trail immediately. A closed entrance
+explains its real prerequisite in place. The optional **Local trails** field
+guide stays over the current town; it does not load another outdoor area.
+Ending a trail resumes that town at the remembered approach.
+
+Expand the towns according to their terrain and work. Preserve Sunkist's
+intro, home, gym, Garden Cottage, mill and tunnel; its orchard and workshop
+edges become part of one continuous town. Preserve the 35 × 35 painted core
+of Pinecross and Alder at its original scale and coordinates, extending their
+river/work yards and harbor/limestone terraces on the same map. Fenlight,
+Coppervale, Amberwick and Ringhaven have individually authored island,
+freight, orchard and root-boardwalk extensions, not resized copies of one plan.
+
+The 57 outdoor neighbors remain present. The three former junction residents
+in each town now have patrols in its expanded outskirts. The six regional
+main-street residents retain their own routes. The original Sunkist cast
+continues its schedule and the three orchard residents join the free-play map.
+
+### Current town bounds and trail directory
+
+Coordinates below belong to the actual town map. Gate approaches are the
+walkable tile immediately in front of each entrance. The 26 permanent trail
+IDs and local unlock order remain unchanged.
+
+| Town | Map cells | Boundary character |
+| --- | --- | --- |
+| Sunkist Lane | 43 × 42 | Orchard lane joins the existing workshop courts |
+| Pinecross | 47 × 35 | Mill stream, cedar courts and drying yards |
+| Alder Reach | 47 × 35 | Harbor streets join shore walk and limestone terraces |
+| Fenlight | 45 × 39 | Reed islands linked by raised boardwalks |
+| Coppervale | 47 × 37 | Canal crossings, goods yards and rail approaches |
+| Amberwick | 43 × 47 | Uneven orchard terraces and working fruit courts |
+| Ringhaven | 47 × 43 | Lagoon edge, mangrove walks and dock landings |
+
+| Town | Trail | Street direction | Gate | Approach |
+| --- | --- | --- | --- | --- |
+| Sunkist Lane | Maple Trail | North lane gate | (10, 0) | (10, 1) |
+| Sunkist Lane | Gale Reach | Northeast orchard climb | (38, 4) | (38, 5) |
+| Sunkist Lane | Cairn Cut | East ridge path | (40, 24) | (40, 25) |
+| Pinecross | Canopy Run | North cedar climb | (39, 2) | (39, 3) |
+| Pinecross | Rill Crossing | East riverbank | (45, 19) | (45, 20) |
+| Pinecross | Ember Grade | Southeast seasoning road | (45, 26) | (45, 27) |
+| Alder Reach | Saltglass Strand | Lower shore walk | (45, 18) | (45, 19) |
+| Alder Reach | Blackwave Traverse | Palm steps | (40, 1) | (40, 2) |
+| Alder Reach | Suncrack Trail | East dry terrace | (45, 10) | (45, 11) |
+| Alder Reach | Glassfire Descent | Upper limestone path | (45, 1) | (45, 2) |
+| Fenlight | Silver Reed Walk | Northwest reed boardwalk | (3, 3) | (3, 4) |
+| Fenlight | Petalwater Trail | East lotus landing | (40, 19) | (40, 20) |
+| Fenlight | Needle-Snow Pass | North ridge approach | (18, 4) | (18, 5) |
+| Fenlight | Iceflower Circuit | Northeast spring path | (39, 3) | (39, 4) |
+| Coppervale | Echo Rail | Northwest rail cut | (3, 3) | (3, 4) |
+| Coppervale | Steamstone Walk | Northeast signal rise | (35, 4) | (35, 5) |
+| Coppervale | Cometgrass Run | East prairie road | (43, 23) | (43, 24) |
+| Coppervale | Grainwheel Road | North grain road | (14, 3) | (14, 4) |
+| Amberwick | Honeyfall Lane | Northwest honey rows | (4, 3) | (4, 4) |
+| Amberwick | Cindergrass Route | East cinder meadow | (39, 20) | (39, 21) |
+| Amberwick | Static Ridge | Northeast ridge climb | (37, 3) | (37, 4) |
+| Amberwick | Heartstone Walk | Upper orchard steps | (37, 31) | (37, 32) |
+| Ringhaven | Rootwater Boardwalk | Northeast root bridge | (35, 3) | (35, 4) |
+| Ringhaven | Giant Step Trail | Northwest old-growth path | (3, 3) | (3, 4) |
+| Ringhaven | Ringwood Path | East stone grove | (43, 18) | (43, 19) |
+| Ringhaven | Bubble Archway | Moonstone shore landing | (40, 35) | (40, 36) |
+
+### Buildings worth entering
+
+Each of the 16 eastern buildings has its own illustrated façade, measured
+doorway and architectural detail. The interior echoes that feature: a nesting
+annex, exposed pendulum bay, carriage sleeping wing, honeyglass sunroom,
+compass bay or dock dispatch lantern. Existing services remain at their
+staffed counters. All 24 regional interiors now also include one usable
+local exhibit with its own drawing and controls. These are optional
+exploration interactions; they do not dispatch fitness or reward actions.
+
+Sunkist's eight enterable buildings already have separate roles and stories:
+the home, gym, Garden Cottage, Mill House, Potting Shed, Beck's Workshop,
+Finch's Wagon and League Hall. [Building identities](BUILDING_IDENTITIES.md)
+records all 32 buildings, exterior cues, services and interactive details.
+
+### Continuity and verification
+
+Keep all 26 trail IDs, unlocks, quotas, difficulty curves, save keys and
+real/practice boundaries. Existing saves resume on the actual town street.
+Legacy `junction` navigation and preview parameters resolve to the town.
+The direct Windrise-to-Alder crossing, daily mail and on-foot mountain
+transfer remain as released in V27.1. Town movement never creates trail miles.
+
+Verify every physical gate through the actual town screen handler, locked
+prerequisites, all service approaches, terrain/collision alignment, resident
+patrols, route returns and old saves. Check façade door positions against
+artwork. The user's prohibition on browser use remains in force. Record
+actual test/build results in [Continuation](CONTINUATION.md).
+
+## Earlier geography revisions (historical)
+
+The following V27/V27.1 descriptions record the previous design. V28 above
+supersedes their standalone junctions, gate positions and outdoor dimensions.
 
 ## V27.1 · Direct harbor connection
 

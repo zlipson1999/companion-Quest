@@ -7,6 +7,7 @@ export const cottageGuide = (key, x, y) => [{heading:'Mountain passage',stations
 import { HUB, GARDEN_COTTAGE, TOWN_PLACES } from './maps';
 import { NEIGHBORS } from '../state/laneReducer';
 import { laneFacing, sameLaneTile } from './laneRoutine';
+import { expandSunkist } from './westernTownBounds';
 
 // The opening tour keeps its original map. In free play, the south road
 // forks around the hill and rejoins in front of the two tunnel lanterns.
@@ -34,7 +35,8 @@ const mapGrid = [
 ];
 import { eastRow, eastBuildings, eastDoors, eastStations } from './eastLane';
 export { EAST, errandHint } from './eastLane';
-const expanded = mapGrid.map(eastRow);
+const outskirts=expandSunkist(mapGrid.map(eastRow));
+const expanded=outskirts.grid;
 const bridgeGrid = expanded.map((row, y) => y === 17 ? row.slice(0, 2) + ':::::' + row.slice(7) : row);
 const anchors = { ...HUB.anchors,
   millDoor: { x:3, y:30 }, fromMill: { x:3, y:31, facing:'down' },
@@ -44,7 +46,8 @@ export const millDoor = p => sameLaneTile(p, anchors.millDoor);
 const porch={x:6,y:10,width:2,height:1,code:'+',name:'parkBench',visualHeight:1.08,
   approach:{x:6,y:11},interaction:{kind:'bench',label:'Porch bench',verb:'Sit on the bench',
     seat:{center:6.85,foot:10.91,buddy:{x:7,y:11,facing:'left'},message:'From here you can see the gym and the path down to the pond.'}}};
-export const LANE_PLACES = [...TOWN_PLACES,{heading:'Outside home',stations:[
+export const LANE_PLACES = [...TOWN_PLACES.map(group=>({...group,stations:group.stations.filter(st=>st.label!=='Trail Gate')})),
+  {heading:'Town trailheads and orchard',stations:outskirts.stations},{heading:'Outside home',stations:[
   {label:'Porch bench',detail:'Rest where Rowan waited for you',at:{x:porch.x,y:porch.y},approach:porch.approach}
 ]}, {heading:'East lane',stations:eastStations}, { heading:'South road', stations:[
   { label:'South Tunnel', at:anchors.tunnelDoor, approach:anchors.fromTunnel, detail:'Glimmerdeep Caves → Alder Reach' },
@@ -67,14 +70,15 @@ const doorway = (door, approach, interaction) => ({
   ...door, code:'H', name:'doorway', width:1, height:1, drawnSeparately:true, approach, interaction,
 });
 export const LANE_MAP = {
-  ...HUB, cols:expanded[0].length, rows:expanded.length, grid:expanded, anchors, guards:entranceGuards,
+  ...HUB, cols:outskirts.cols, rows:outskirts.rows, grid:expanded, anchors, guards:entranceGuards,
+  gates:outskirts.gates,trailWalks:outskirts.trailWalks,
   buildings:[...HUB.buildings, ...eastBuildings,
     { name:'millHouse', label:'MILL HOUSE', door:anchors.millDoor, x:.72, y:25.8, width:5.65, height:5.2,
       entryArt:{ width:1180, height:946, footX:555 }, footprint:{x:1,y:27,width:5,height:4} },
     { name:'southTunnel', label:'SOUTH TUNNEL', door:anchors.tunnelDoor, x:6.2, y:30, width:8.6, height:4,
       entryArt:{ width:1744, height:720, footX:867 }, footprint:{x:7,y:30,width:8,height:4}, apron:2.32 },
   ],
-  furnishings:[...HUB.furnishings, porch, ...eastDoors,
+  furnishings:[...HUB.furnishings, porch, ...eastDoors, ...outskirts.furnishings,
     doorway(anchors.millDoor, anchors.fromMill, { label:'Mill House', verb:'Visit Mill House', screen:'cottage', params:{mill:true} }),
     doorway(anchors.tunnelDoor, anchors.fromTunnel, { label:'South Tunnel', verb:'Enter tunnel', screen:'tunnel' }),
     { x:10,y:29,code:'i',name:'signpost',width:1,height:1,visualHeight:1.4,approach:{x:10,y:28},

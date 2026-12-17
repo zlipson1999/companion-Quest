@@ -276,8 +276,8 @@ export default function WorldMapScreen({ params = {} }) {
     <Screen style={{ padding: space.md }}>
       <ObjectiveRibbon place={region ? region.name : 'World Map'} objective={objective} tone={region && region.id === 'redmesa' ? 'ember' : 'grove'} />
       <ScrollView showsVerticalScrollIndicator={false} style={{ marginTop: space.md }}>
-        {onJourney(state) && !whereabouts(state).chamber && <TrailAction label="Trail junction"
-          tone="primary" sublabel={'Walk the gates in '+whereabouts(state).town.name} onPress={()=>navigate('junction')} style={{marginBottom:9}}/>}
+        {onJourney(state) && !whereabouts(state).chamber && <TrailAction label={'Back to '+whereabouts(state).town.name}
+          tone="primary" sublabel="Trail entrances lead directly from the town" onPress={()=>navigate(whereabouts(state).town.id==='sunkist'?'hub':'district')} style={{marginBottom:9}}/>}
         {onJourney(state) && !whereabouts(state).chamber && <TrailAction label={whereabouts(state).town.name+' · Town stops'}
           tone="accent" sublabel="See local trails and roads" onPress={()=>navigate('station')} style={{marginBottom:12}}/>}
         {region ? (

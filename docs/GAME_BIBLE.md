@@ -1,6 +1,6 @@
 # Companion Quest — The Game Bible
 
-For the current V27.1 direct harbor connection, V27 place layouts, Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate. [Continuation](CONTINUATION.md) records the source baseline and remaining release checks.
+For the current V28 expanded towns and direct trailheads, Wildforms and the Sunkist Lane chapter, read the [Living Sunkist Lane development bible](LIVING_DEVELOPMENT_BIBLE.md). The core adventure and local Sunkist slot are separate. [Continuation](CONTINUATION.md) records the source baseline and remaining release checks.
 
 
 > **Release gate: IP separation and title clearance.** This document is a
@@ -95,7 +95,7 @@ navigation or state library. Current raster art is loaded from the compact
 human, companion portrait/walk, and `assets/handheld-world` registries. World
 art follows the user's selected detailed pixel references (§8). `GameIcon`
 supplies current code-native items, charms, tokens, badges, and module icons.
-The current build ships 154 image files including seven individual town junction paintings, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
+The current build ships 153 image files including two expanded town-edge paintings, four unique regional façade sheets, the four trailhead paintings, the Maple sun gate and the regional discovery atlas. The [art kit](ART_KIT.md) describes the current
 registries and checks. Historical image assets are available at `60836bc`.
 Image errors use a quiet vector emblem. Original WAV effects and music remain under `assets/sfx/`.
 
@@ -103,11 +103,11 @@ Image errors use a quiet vector emblem. Original WAV effects and music remain un
 
 Glimmerdeep's three crossing chambers are Lantern Hollow, Mirror Lake and
 Windrise Steps. Windrise's north exit connects directly to the existing
-35 × 35 Alder Reach waterfront, arriving at (17, 32). The south causeway
+Alder Reach waterfront, arriving at (17, 32). The south causeway
 exit at (17, 34), approached from (17, 33), returns to Windrise's northern
 landing, (12, 5), facing south. The former grassy `CAVERNS.alder` map and its
 `assets/handheld-world/glimmerdeep/alder.png` background are retired. The
-separate Saltwind Gardens junction keeps its V27 plan and artwork.
+V28 town expansion retires the separate Saltwind Gardens junction.
 
 The red postbox is on Alder's upper street at (13, 10), approached from
 (13, 11), between Harbor Gym and Bluebell Inn. It uses the existing Finch
@@ -118,20 +118,31 @@ the district; taxi transfers stop on its causeway and still require the
 Glimmerdeep crossing on foot. Saved town stops, local trails, visited towns
 and delivered-letter dates keep their existing keys.
 
-### V27 place layouts
+### V28 town layouts and buildings
 
-Seven 35 × 35 trail junctions have independent paintings and measured walking
-plans in `junctionLayouts/west.js` and `junctionLayouts/east.js`. Gates, boards,
-benches and road signs are live objects with explicit approach cells. The 26
-trail IDs, 26 local gates and 57 outdoor residents remain attached to their
-existing towns and progression.
+The seven towns contain all 26 physical local trailheads. An open entrance
+starts its trail directly; a locked entrance explains the real prerequisite
+without changing the selected route. The optional `LocalTrails` field guide
+is a modal over the same town, not a destination. `trailAccess.js` supplies
+access details and next-stop guidance. The old junction maps, screen and seven
+backgrounds are retired. Legacy junction links resolve to the current town.
 
-The later streets use `villagePlans.js`: Fenlight is 35 × 31, Coppervale
-39 × 29, Amberwick 33 × 39 and Ringhaven 39 × 35. Each places its own arrival
-road, trail connection, four businesses, local landmark and six resident
-walks. `districtRoomPlans.js` defines 24 separate regional interiors, with
-widths from 11 to 15 cells and 11 rows. Their preserved return sill is at
-(5, 10), approached from (5, 9); the rest of each room is planned around its work.
+The outdoor plans extend around each town's terrain and working lots, with
+reachable service doors, individual trail approaches and resident paths.
+The 57 outdoor neighbors formerly split between streets and junctions are
+now on town streets. Each regional town has its original six residents plus
+three outer-street residents; Sunkist retains its established cast and adds
+the three former orchard-junction residents. The original Sunkist tour uses
+its unchanged 23 × 29 map before the expanded town becomes available.
+
+The 16 eastern buildings use four illustrated façade atlases, with their
+actual doorway positions measured in `villageFacades.js`. `districtRoomPlans.js`
+retains 24 individual regional floor plans, 11–15 cells wide and 11 rows deep.
+Each contains one working local exhibit from `buildingIdentity.js`. These
+controls change only the open exhibit, never fitness rewards or progression.
+The return sill stays at (5, 10), approached from (5, 9).
+[Building identities](BUILDING_IDENTITIES.md) records all 32 enterable buildings,
+including Sunkist's eight existing homes, workshops and public spaces.
 
 `fieldPlacePlans.js` defines 104 discovery floor plans: 26 trails × cave or
 ruins × surface or hidden gallery. Each 17 × 20 room has its own passages,
@@ -226,7 +237,7 @@ the bed sleeps or logs last night, the desk is your habits,
 the kitchen counters log a meal, the kitchen shelf is the cookbook, the sofa is
 stillness, and the wardrobe opens the clothing closet with a route to your bag.
 
-## 4. Screens (all 50, registered in `screens/Router.js`)
+## 4. Screens (all 49, registered in `screens/Router.js`)
 
 **Caverns** connects South Tunnel directly to the Alder Reach waterfront through three crossing chambers. The postbox is on the harbor's upper street. See [Glimmerdeep](SUNKIST_REVIEW.md) for the field controls, encounters and station rewards.
 
@@ -280,7 +291,6 @@ clears it.
 | `taxi` | TravelScreen | Phone dispatch for visited stops. Opposite-road rides end at the near cave entrance. |
 | `story` | StoryScreen | Seven chapters, migrating visitors, Vale, four champions and homecoming. |
 | `district` | DistrictScreen | Explore the six streets beyond Sunkist Lane, meet residents and enter their local services. Alder's causeway connects directly to Windrise Steps; its upper-street postbox accepts Finch's daily letter. |
-| `junction` | TrailJunctionScreen | Walk through a town’s outer gardens, compare local trail gates and find the next stop. |
 | `caverns` | CavernsScreen | Three crossing chambers plus Amber Vault, hidden encounters, interactive stones and the echo bell. Windrise's north exit leads directly to Alder Reach's waterfront. |
 | `tunnel` | SouthTunnelScreen | Lantern-lit South Tunnel. Walk past the lamps and crystals into Lantern Hollow. The three open tiles at the bottom return to the guarded entrance. |
 | `cottage` | GardenCottageScreen | Mill House on the west fork and the community cottage south of the garden. Offers the Creature Index, trail almanac, cookbook and Stillness |

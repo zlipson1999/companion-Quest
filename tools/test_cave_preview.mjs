@@ -23,11 +23,11 @@ const original=JSON.stringify(sample);
 for(const t of towns)for(const gates of [0,1]){
   window.location.search='?sunkist=1&visit='+t.id+'&gates='+gates;
   const preview=await import('../src/state/sunkistReview.js'+window.location.search);
-  assert.equal(preview.previewScene(),gates?'junction':t.tier?'district':'hub');
+  assert.equal(preview.previewScene(),t.tier?'district':'hub');
   const state=hydrateSave(preview.previewState(FRESH,sample));
   assert.equal(canSyncState(state),false);
   assert.equal(state.trails.activeId,t.trails[0]);
   assert.deepEqual(t.trails.filter(id=>localTrail(state,id)),[t.trails[0]]);
   assert.equal(JSON.stringify(sample),original);
 }
-console.log('PASS isolated tunnel, cave, town and trail junction previews');
+console.log('PASS isolated tunnel, cave, town and legacy gate previews');

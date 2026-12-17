@@ -2,12 +2,14 @@ import {villageLife,villages} from './roadVillages';
 import {GARDEN_COTTAGE,isWalkable,interactionFrom} from './maps';
 import {DISTRICTS} from './districts';
 import {districtRoomPlans} from './districtRoomPlans';
+import {buildingFeatures} from './buildingIdentity';
 
 // Compile an authored room without moving its service or return contract.
 // Furniture, staff, windows and partitions all occupy the same live grid.
 function makeRoom(id,f,order){
-  const host=f.interaction,key=id+'-'+host.kind,plan=districtRoomPlans[key];
+  const host=f.interaction,key=id+'-'+host.kind,plan=districtRoomPlans[key],feature=buildingFeatures[key];
   if(!plan)throw Error('Missing room plan for '+key);
+  if(!feature)throw Error('Missing building identity for '+key);
   const cols=plan.cols,rows=11;
   const cells=Array.from({length:rows},(_,y)=>Array.from({length:cols},(_,x)=>
     x===0||x===cols-1||y===0||y===rows-1?'W':'.'));
@@ -28,7 +30,9 @@ function makeRoom(id,f,order){
   }
   for(const [name,x,y,width,height,label,words] of plan.items){
     block(x,y,width,height,label);
-    const interaction=words?{label,kind:'memo',verb:'Inspect '+label,words}:{...host,label,verb:label};
+    const signature=label===feature.fixture;
+    const interaction=signature?{label:feature.title,kind:'venueFeature',feature:key,verb:'Use '+feature.title}:
+      words?{label,kind:'memo',verb:'Inspect '+label,words}:{...host,label,verb:label};
     const col=x+Math.floor(width/2),approach={x:col,y:y+height};
     const chair=['readingBench','armchair'].includes(name);
     if(chair){
@@ -37,10 +41,12 @@ function makeRoom(id,f,order){
         buddy:{x:col-1,y:approach.y,facing:'right'},message:words};
     }
     const worktop=host.kind==='craft'&&label===villageLife[id].field?id:null;
-    furnishings.push({x,y,name,width,height,code:'p',interaction,worktop,approach});
-    stations.push({label,detail:chair?'Sit down':words?'Inspect':host.label,
+    furnishings.push({x,y,name,width,height,code:'p',interaction,worktop,approach,
+      ...(signature?{venueFeature:key}:null)});
+    stations.push({label:interaction.label,detail:signature?'Use the working exhibit':chair?'Sit down':words?'Inspect':host.label,
       at:{x:col,y:y+height-1},approach});
   }
+  if(furnishings.filter(p=>p.venueFeature).length!==1)throw Error('Place one signature feature in '+key);
   const [sx,sy]=plan.staff;
   block(sx,sy,1,1,host.name||'Dispatcher');
   actors.push({id:key,name:host.name||'Dispatcher',x:sx,y:sy,kind:'resident',
@@ -48,7 +54,7 @@ function makeRoom(id,f,order){
   furnishings.push({name:'host',width:1,height:1,x:sx,y:sy,code:'p',drawnSeparately:true,interaction:host});
   stations.push({label:'Outside',detail:'Return to the street',at:{x:5,y:10},approach:{x:5,y:9}});
   const map={...GARDEN_COTTAGE,cols,rows,visualId:key,label:host.label,objective:plan.objective,
-    grid:cells.map(row=>row.join('')),furnishings,actors,venue:host.kind,
+    grid:cells.map(row=>row.join('')),furnishings,actors,venue:host.kind,buildingFeature:key,
     interactions:{},zones:plan.zones,wallDecor:plan.wallDecor||[],
     stations:[{heading:host.label,stations}]};
   validateRoom(map);

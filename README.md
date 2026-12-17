@@ -4,13 +4,13 @@ An original creature-companion adventure where walking, exercise sessions, and
 daily care grow a shared journey. Explore Sunkist Lane, train at Quest Fitness,
 befriend companions on the trails, and develop a Circle that evolves with you.
 
-**V27.1 Direct harbor connection** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
+**V28 Town streets and direct trailheads** · [Play Sunkist Lane](https://zlipson1999.github.io/companion-Quest/?sunkist=1) · [Standard adventure](https://zlipson1999.github.io/companion-Quest/) · [Practice adventure](https://zlipson1999.github.io/companion-Quest/?practice=1)
 
-Climb north out of **Windrise Steps** to arrive directly on **Alder Reach's harbor causeway**. The intermediate grassy meadow has been removed. Follow the causeway south to return to the caves. Finch's red postbox now stands on the upper street between Harbor Gym and Bluebell Inn; delivering the daily letter still earns one Kinship Knot. **Continue** and taxi transfers bring existing Alder saves to the waterfront. See the [connection details](docs/LIVING_DEVELOPMENT_BIBLE.md#v271--direct-harbor-connection) and [current validation status](docs/CONTINUATION.md).
+Trail entrances now belong to the towns themselves. Walk into an open trailhead to begin that trail immediately; a locked entrance explains its prerequisite. **Local trails** is an optional guide over the current town. Ending a trail returns to the same town approach. The separate trail-junction maps have been retired.
 
-The seven trail districts now have individual geography: a crooked maple green, a working millrace, a coastal crescent, marsh boardwalks, a canal crossing, orchard terraces and a mangrove loop. Their paintings, walking paths and resident routes belong to each place. In your regular journey, choose **Places → Trail junction** or use Sunkist’s **Trail Gate** after Rowan’s tour. Meet the 57 outdoor neighbours and compare all 26 local gates at the trail boards. The [current gate directory](docs/LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places) lists each approach.
+Each town expands around its own work and terrain: Sunkist's orchard and workshops, Pinecross's cedar yards, Alder's harbor terraces, Fenlight's reed islands, Coppervale's freight streets, Amberwick's orchard slopes and Ringhaven's root boardwalks. The original 57 outdoor neighbors now walk within the expanded towns. The 16 buildings across the four eastern towns have individual illustrated façades with matching interior details. All 24 regional rooms contain a unique working exhibit alongside their existing services. See the [32-building guide](docs/BUILDING_IDENTITIES.md) and [V28 development notes](docs/LIVING_DEVELOPMENT_BIBLE.md#v28--town-streets-and-direct-trailheads).
 
-Walk west along the upper street in [Alder Reach](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder) to reach [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1). Beyond the harbour, Fenlight spreads across reed islands, Coppervale crosses two canal bridges, Amberwick climbs through orchard terraces and Ringhaven wraps around a lagoon. These four streets have different sizes, arrival roads, business locations and landmarks.
+**Windrise Steps** still opens directly onto **Alder Reach's harbor causeway**. Follow it south to return to the caves. Finch's red postbox stands between Harbor Gym and Bluebell Inn. Existing saves retain their towns, trails and deliveries. **Continue** resumes the town street. The [continuation record](docs/CONTINUATION.md) contains the build and validation status.
 
 For the trail artwork, choose **Continue → Trails → The Grove → Maple Trail** after the town tour. Look for the cold campfire at 0.05 mi and the pool below the falls at 0.10 mi, then the wagon at 0.20 mi and fallen tree at 0.30 mi. All 26 trails have their own three-part landscape itinerary. Maple retains its dedicated opening; the other routes move through their selected terrain sequence after the trailhead. On your first visit you can choose **Battle Rowan** for the gym, bedroom and town sequence.
 
@@ -42,7 +42,7 @@ includes artwork beyond the map grid; a closer view is optional. Natural prop
 proportions, visible doors and stations, and clear controls remain part of the
 verified room presentation.
 
-The [image inventory](tools/current-art.json) lists the 154 images the app
+The [image inventory](tools/current-art.json) lists the 153 images the app
 loads. The [art kit](docs/ART_KIT.md) explains how to update them. Retired
 pictures and reference boards remain in Git history at `60836bc`. The game
 uses a vector emblem if an image fails to load.

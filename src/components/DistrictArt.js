@@ -5,6 +5,7 @@ import {lightWash,pixelFinish} from '../data/artDirection';
 import {PassageObject} from './CavernArt';
 
 const maps={alder:require('../../assets/handheld-world/glimmerdeep/alder-port.png'),pinecross:require('../../assets/handheld-world/glimmerdeep/pinecross.png')};
+const extensions={alder:require('../../assets/handheld-world/town-edges-v28/alder.png'),pinecross:require('../../assets/handheld-world/town-edges-v28/pinecross.png')};
 const pixel=pixelFinish(Platform.OS);
 const rect=(x,y,w,h)=>({position:'absolute',left:x,top:y,width:w,height:h});
 const tide=[[.7,32],[10,31],[22,27],[26,31],[29,29],[31,33]];
@@ -66,10 +67,13 @@ const Ripple=memo(function Ripple({port,s,still,night,signal}){
   </>;
 });
 export default memo(function DistrictArt({map,s,still,period,signal,book}){
-  const side=s*map.cols;
-  return <View pointerEvents="none" style={{position:'absolute',width:side,height:side,overflow:'hidden'}}>
-    <Image accessible={false} source={maps[map.visualId]} fadeDuration={0} resizeMode="stretch" style={[{width:side,height:side},pixel]}/>
-    <View style={[rect(0,0,side,side),{backgroundColor:lightWash[period]||'transparent'}]}/>
+  const width=s*map.cols,height=s*map.rows,panorama=map.panorama||{cols:35,rows:35};
+  return <View pointerEvents="none" style={{position:'absolute',width,height,overflow:'hidden'}}>
+    {map.extensionArt&&<Image accessible={false} source={extensions[map.extensionArt]} fadeDuration={0}
+      resizeMode="stretch" style={[rect(0,0,width,height),pixel]}/>}
+    <Image accessible={false} source={maps[map.visualId]} fadeDuration={0} resizeMode="stretch"
+      style={[rect(0,0,panorama.cols*s,panorama.rows*s),pixel]}/>
+    <View style={[rect(0,0,width,height),{backgroundColor:lightWash[period]||'transparent'}]}/>
     <Ripple port={map.visualId==='alder'} s={s} still={still} night={period==='night'||period==='dusk'} signal={signal}/>
     {map.furnishings.filter(thing=>thing.name==='postbox').map(thing=>
       <PassageObject key="postbox" thing={thing} s={s} area={map.visualId} book={book}/>)}

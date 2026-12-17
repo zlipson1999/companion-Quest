@@ -1,5 +1,6 @@
 import { whereabouts, onJourney } from './travel';
 import { caveBattle } from './glimmerdeep';
+import { districtEdges,trailhead } from './westernTownBounds';
 
 // The fourth and fifth stops in each panorama are open stalls and a bench.
 // Only solid façades with a threshold can lead indoors. Coordinates for the
@@ -33,7 +34,7 @@ const benches={
   pinecross:{center:16.34,foot:19.86,buddy:{x:17,y:20,facing:'left'},message:'The wheel turns slowly. The waterfall fills the pauses.'},
 };
 function district(id) {
-  const port=id==='alder',tiles=Array.from({length:35},()=>Array(35).fill('W'));
+  const port=id==='alder',edge=districtEdges[id],tiles=Array.from({length:edge.rows},()=>Array(edge.cols).fill('W'));
   const open=(x,y,w,h)=>{for(let j=y;j<y+h;j++)tiles[j].fill('.',x,x+w);};
   // Keep feet on the cobbles. The front of the lower block obscures the
   // far pavement, and neither flower beds nor tree tops are walkable.
@@ -65,14 +66,24 @@ function district(id) {
     if(shape)targets.push({shape,at:{x,y}});
   }
   streets[id].forEach(s=>add(...s));
-  // The western edge of the high street is already an open road in both paintings.
-  const approach={x:1,y:11};
-  const label='Trail junction';
-  furnishings.push({name:'road',x:0,y:11,code:'W',width:1,height:1,drawnSeparately:true,approach,
-    interaction:{kind:'junction',label,verb:'Enter trail junction'}});
-  stations.push({label,detail:'West end of the upper street',at:{x:0,y:11},approach});
+  // Streets continue through the actual working edge of town. The former
+  // selection map is gone; each open gate starts its own trail immediately.
+  edge.paving.forEach(r=>open(...r));
+  const gates=[];
+  for(const spec of edge.trails){
+    const t=trailhead(spec);
+    tiles[spec.y].fill('i',spec.x-1,spec.x+2);
+    gates.push(t.gate);furnishings.push(t.furnishing);stations.push(t.station);
+  }
+  for(const f of edge.fixtures){
+    tiles[f.y][f.x]='W';
+    const interaction={kind:'memo',label:f.label,verb:'Inspect '+f.label,words:f.words};
+    furnishings.push({...f,code:'W',width:1,height:1,drawnSeparately:true,interaction});
+    stations.push({label:f.label,detail:f.words,at:{x:f.x,y:f.y},approach:f.approach});
+  }
   add('exit',port?'Glimmerdeep Caves':'Pinecross road',17,34,null,port?'Return along the stone causeway to Windrise Steps':'Leave by the south road');
-  return {id:'district',visualId:id,cols:35,rows:35,grid:tiles.map(r=>r.join('')),interactions:{},targets,
+  return {id:'district',visualId:id,cols:edge.cols,rows:edge.rows,grid:tiles.map(r=>r.join('')),interactions:{},targets,
+    panorama:{cols:35,rows:35},extensionArt:id,gates,trailWalks:edge.trailWalks,
     furnishings,spawn:{x:17,y:32,facing:'up'},
     anchors:port?{caveEntrance:{x:17,y:33,facing:'down'}}:{},
     stations:[{heading:port?'Alder Reach':'Pinecross',stations}]};

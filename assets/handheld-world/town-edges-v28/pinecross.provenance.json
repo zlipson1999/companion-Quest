@@ -1,0 +1,19 @@
+{
+  "title": "Pinecross east millstream extension",
+  "version": "V28",
+  "date": "2026-12-17",
+  "generator": "Built-in image_gen",
+  "kind": "Original environment underpainting",
+  "prompt": null,
+  "promptStatus": "Original generation prompt unavailable from the preceding interrupted agent. It has not been reconstructed.",
+  "observedContent": "The original millstream town continues across a small bridge into a cedar workyard. A winding forest lane connects a northbound cedar climb, an east riverbank trail and a southeast road. Open-air timber stacks, a waterwheel lookout and a drying rack occupy the extension; no additional closed buildings are introduced.",
+  "sourceWidth": 1455,
+  "sourceHeight": 1081,
+  "bytes": 4187112,
+  "sha256": "b2f19a4a3b5c8bb60353a96f8d78f84d64814776dce5b03ebc9062771787cadb",
+  "registration": "Full 47 by 35 tile underpainting. The unchanged glimmerdeep/pinecross.png painting is overlaid at x=0, y=0 with its original 35 by 35 tile dimensions. Only columns 35 through 46 of this underpainting are exposed at runtime.",
+  "collisionSource": "src/data/westernTownBounds.js: districtEdges.pinecross",
+  "runtimeProps": "Live trail gates are rendered by IllustratedObjects; no baked gateway is used as an active interaction.",
+  "review": "Inspected the exact original-core composite and collision-grid diagnostic without a browser. The bridge joins the existing lower street, and blocked cells cover the drying boards. All three route approaches, original doors, three new inspection points and nine non-overlapping resident paths pass reachability checks.",
+  "postprocessing": "None by the continuation agent. SVG/Sharp composites were temporary diagnostic renders only."
+}

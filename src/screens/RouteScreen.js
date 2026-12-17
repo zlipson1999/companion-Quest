@@ -366,8 +366,7 @@ export default function RouteScreen({ params = {} }) {
     }
 
     forgetSpot('route:session');
-    if (localTown && params.from==='junction') navigate('junction');
-    else if (localTown && localTown.id!=='sunkist') navigate('station');
+    if (localTown) navigate(localTown.id==='sunkist'?'hub':'district');
     else navigate('hub', { entry: 'trail' });
   };
 

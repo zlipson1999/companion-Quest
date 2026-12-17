@@ -20,6 +20,9 @@ import * as laneClock from '../src/state/livingClock.js';
 import * as roundsData from '../src/data/rowanRounds.js';
 import * as lane from '../src/data/laneRoutine.js';
 import * as rowanSpar from '../src/data/rowanSpar.js';
+import * as travel from '../src/data/travel.js';
+import * as trailAccess from '../src/data/trailAccess.js';
+import { FRESH } from '../src/state/hydrate.js';
 
 const compiled = new Map();
 function source(file) {
@@ -284,7 +287,7 @@ for (const [map, landing] of [[maps.DOWNSTAIRS, maps.DOWNSTAIRS.anchors.fromStai
 
 function room(file, entries = [], props = {}, meta = {}, { review = false, companion = null } = {}) {
   const host = runtime(), spots = new Map(entries), visits = [], dispatches = [];
-  const state = { meta, party: companion ? [companion] : [], stats: { distanceMi: 0 } };
+  const state = { meta, party: companion ? [companion] : [], stats: { distanceMi: 0 }, trails: FRESH.trails };
   const dispatch = (action) => {
     dispatches.push(action);
     if (action.type === 'MARK_META') state.meta = { ...state.meta, ...action.payload };
@@ -300,6 +303,9 @@ function room(file, entries = [], props = {}, meta = {}, { review = false, compa
   });
   const Screen = host.load('screens/' + file, {
     '../data/neighbours': neighbours,
+    '../data/travel': travel, '../data/trailAccess': trailAccess,
+    '../components/LocalTrails': {__esModule:true,default:'LocalTrails'},
+    '../state/useStreetLife': {__esModule:true,default:()=>({actors:[],pass:()=>true,approach(){}})},
     '../data/glimmerdeep': caverns, '../data/passage': passage, '../data/districts': districts,
     '../state/useNeighbours': { __esModule: true, default: useNeighbours },
     '../state/useRowanRounds': { __esModule: true, default: useRounds },
@@ -326,6 +332,9 @@ function room(file, entries = [], props = {}, meta = {}, { review = false, compa
     },
   });
   host.mount(Screen, props);
+  const currentTree=host.current;
+  const worldNode=node=>!node||typeof node!=='object'?null:Array.isArray(node)?node.map(worldNode).find(Boolean):node.type==='WorldScreen'?node:worldNode(node.children);
+  host.current=()=>worldNode(currentTree())||currentTree();
   const walk = (target) => {
     const before = host.current().props;
     const path = navigation.pathToTile(before.map, before.player, target);

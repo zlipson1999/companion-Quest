@@ -2,6 +2,9 @@ import {townById,whereabouts,onJourney} from './travel';
 import {worldClock} from '../state/livingClock';
 import {isWalkable,interactionFrom} from './maps';
 import {villagePlans} from './villagePlans';
+import {getRoute} from './routes';
+import {villageFacades} from './villageFacades';
+import {worldBuildingLayouts} from './worldFrame';
 
 // Work and people keep their identities when their streets expand. The
 // authored ground plans live separately from service and reward rules.
@@ -35,9 +38,6 @@ export const villageLife={
     done:'The skiff slips into the dock. Ori saves a piece of fruit for your companion.',
     log:'A water stain marks the highest tide. The boardwalk sits one hand above it.'},
 };
-const art={cottage:[1085,1122,418],pottingShed:[587,537,295],leagueHall:[601,579,300],
-  workshop:[595,535,300],caravan:[557,523,278],gardenCottage:[1232,879,485],millHouse:[1180,946,555]};
-
 function village(id){
   const info=villageLife[id],plan=villagePlans[id],name=townById(id).name;
   const {cols,rows}=plan;
@@ -52,6 +52,7 @@ function village(id){
   for(const rect of plan.water||[])paint('~',rect);
   for(const rect of [...plan.paths,...plan.extraPaths||[]])paint('#',rect);
   for(const rect of plan.fences||[])paint('-',rect);
+  for(const gate of plan.trails)for(const rect of gate.continuation||[])paint('#',rect);
 
   const services={
     hall:[info.hall,info.host,'Hear the local story'],
@@ -61,11 +62,12 @@ function village(id){
   };
   for(const [kind,[x,y,sprite]] of Object.entries(plan.sites)){
     const [label,person,detail]=services[kind],door={x,y},approach={x,y:y+1};
-    const [width,height,footX]=art[sprite],footprint={x:x-3,y:y-3,width:7,height:4};
+    const facade=id+':'+kind,spec=villageFacades[facade],footprint={x:x-3,y:y-3,width:7,height:4};
+    if(!spec)throw Error('Missing facade for '+facade);
     paint('h',[footprint.x,footprint.y,footprint.width,footprint.height]);
     grid[y][x]='H';
-    buildings.push({name:sprite,label,door,x:x-3,y:y-5,width:7.6,height:6,
-      entryArt:{width,height,footX},footprint});
+    buildings.push({name:sprite,facade,label,door,x:x-3,y:y-5,width:7.6,height:6,
+      entryArt:{...spec.entryArt,shape:spec.outline},footprint});
     furnishings.push({name:'doorway',...door,code:'H',width:1,height:1,drawnSeparately:true,approach,
       interaction:{kind,inside:true,label,name:person,detail,verb:'Enter '+label}});
     stations.push({label,detail,at:door,approach});
@@ -90,13 +92,19 @@ function village(id){
     approach:{x:landmark.x+Math.floor(landmark.width/2),y:landmark.y+landmark.height},
     interaction:{kind:'memo',label:landmark.label,verb:'Inspect '+landmark.label,words:landmark.words},
     detail:'A local landmark'});
-  const gate=plan.junction;
-  // The continuation behind the arch is visible but the sill remains the
-  // interaction boundary. Entering it opens this town's own trail district.
-  if(gate.y>0)paint('#',[gate.x-1,0,3,gate.y]);
-  fixture({sprite:'trailGate',code:'i',x:gate.x-1,y:gate.y,width:3,visualHeight:2.4,
-    approach:{x:gate.x,y:gate.y+1},detail:gate.detail,
-    interaction:{kind:'junction',label:'Trail junction',verb:'Enter trail junction'}});
+  for(const feature of plan.features||[]){
+    fixture({...feature,sprite:feature.name,code:'p',detail:'A working part of '+name,
+      interaction:{kind:'memo',label:feature.label,verb:'Inspect '+feature.label,words:feature.words}});
+  }
+  // Each arch is the entrance to its own trail. Its street-side approach is
+  // also the return point, so there is no second outdoor selection map.
+  const gates=plan.trails.map(gate=>{
+    const route=getRoute(gate.id),approach={x:gate.x,y:gate.y+1};
+    fixture({sprite:'trailGate',code:'i',x:gate.x-1,y:gate.y,width:3,visualHeight:2.4,
+      approach,detail:gate.direction,
+      interaction:{kind:'trail',id:gate.id,direction:gate.direction,label:route.name,verb:'Enter '+route.name}});
+    return {id:gate.id,direction:gate.direction,x:gate.x,y:gate.y,approach};
+  });
   const exit=plan.exit;
   fixture({sprite:'signpost',code:'i',x:exit.x,y:exit.y,visualHeight:1.45,
     approach:exit.approach,detail:exit.detail,
@@ -106,7 +114,17 @@ function village(id){
   const map={id:'hub',regional:true,authoredShoreline:true,visualId:id,cols,rows,anchors:{},
     grid:grid.map(row=>row.join('')),buildings,plantings:plan.plantings,furnishings,
     stations:[{heading:name,stations}],interactions:{},spawn:plan.spawn,objective:info.objective,
-    residentWalks:plan.residentWalks,streetSurface:plan.surface,treeSprite:plan.treeSprite};
+    residentWalks:plan.residentWalks,trailWalks:plan.trailWalks,gates,
+    streetSurface:plan.surface,treeSprite:plan.treeSprite};
+  // Clicks use the same measured silhouette, crop and scale as rendering.
+  // The shared target system stores source coordinates at 1254 px / 35 tiles.
+  map.targets=worldBuildingLayouts(map).map(building=>{
+    const project=shape=>shape.map((coordinate,index)=>1254/35*(index%2
+      ?building.y+coordinate/building.entryArt.height*building.height
+      :building.x+coordinate/building.entryArt.width*building.width));
+    return {at:building.door,shape:project(building.entryArt.shape),
+      holes:villageFacades[building.facade].holes.map(project)};
+  });
   validateStreet(map);
   return map;
 }
@@ -132,7 +150,11 @@ function validateStreet(map){
     if(buddy&&!seen.has(buddy.x+','+buddy.y))throw Error('No companion space at '+title+' bench');
   }
   if(map.residentWalks.length!==6)throw Error('Six street residents belong in '+title);
-  for(const waypoints of map.residentWalks)for(let i=1;i<waypoints.length;i++){
+  if(map.trailWalks.length!==3)throw Error('Three outer-street residents belong in '+title);
+  const local=townById(title).trails;
+  if(map.gates.length!==local.length||new Set(map.gates.map(g=>g.id)).size!==local.length||
+    map.gates.some(g=>!local.includes(g.id)))throw Error('Wrong town trails in '+title);
+  for(const waypoints of [...map.residentWalks,...map.trailWalks])for(let i=1;i<waypoints.length;i++){
     const [x0,y0]=waypoints[i-1],[x1,y1]=waypoints[i];
     if(x0!==x1&&y0!==y1)throw Error('Diagonal street patrol in '+title);
     const length=Math.abs(x1-x0)+Math.abs(y1-y0);

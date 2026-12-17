@@ -1,0 +1,21 @@
+{
+  "title": "Alder Reach east harbor extension",
+  "version": "V28",
+  "date": "2026-12-17",
+  "generator": "Built-in image_gen",
+  "kind": "Original environment underpainting with a regenerated eastern seam",
+  "prompt": null,
+  "promptStatus": "The initial generation prompt is unavailable. The exact wording of the final correction prompt was not retained across context compaction. The following instruction summary is non-verbatim, not a reconstructed prompt.",
+  "finalCorrectionInstructionSummary": "Use the existing exact-core harbor composite as the reference. Keep the original western 35-column town core and edit the eastern 12-column extension. Continue the high street at roughly 32 percent image height and the lower quay at roughly 61 percent image height without a vertical vegetation seam. Add four connected outgoing paths: two northbound paths, an eastern dry terrace, and the lower shore walk. Keep the old buildings and cave causeway in place. Fill the east edge with working harbor courts, nets, limestone retaining walls, coastal plants and a sea-facing recess, matching the existing pixel-art palette and scale. No additional buildings or generated characters, labels, gates or UI.",
+  "finalCorrectionReference": "/tmp/cq-alder-composite.png",
+  "finalGenerationOutput": "exec-edffe367-f942-49b6-9d96-3d9a996a70f1.png",
+  "sourceWidth": 1453,
+  "sourceHeight": 1082,
+  "bytes": 3731182,
+  "sha256": "e43e33f715977bb083c2a33f7e92abd58fb68c8c91af4cc3fa5d454b7a62120a",
+  "registration": "Full 47 by 35 tile underpainting. The unchanged glimmerdeep/alder-port.png painting is overlaid at x=0, y=0 with its original 35 by 35 tile dimensions. Only columns 35 through 46 of this underpainting are exposed at runtime.",
+  "collisionSource": "src/data/westernTownBounds.js: districtEdges.alder",
+  "runtimeProps": "Live trail gates are rendered by IllustratedObjects; no baked gateway is used as an active interaction.",
+  "review": "Inspected the exact original-core composite and a collision-grid diagnostic without a browser. Narrowed courtyard walk cells to keep feet off the planting edge. All four route approaches, original doors, two new inspection points and nine non-overlapping resident paths pass reachability checks. The original south cave exit and arrival coordinates are unchanged.",
+  "postprocessing": "None. Final imagegen PNG copied unchanged into the repository. SVG/Sharp composites were temporary diagnostic renders only."
+}

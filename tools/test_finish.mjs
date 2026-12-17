@@ -51,7 +51,7 @@ function checkLanding(map,start,f){
     x+=dx;y+=dy;
     assert.ok(isWalkable(map,x,y));
   }
-  assert.deepEqual({x,y},f.approach,f.name);
+  assert.deepEqual({x,y},{x:f.approach.x,y:f.approach.y},f.name);
   const [dx,dy]=stepDelta[bump];
   assert.equal(interactionFrom(map,x+dx,y+dy,{x,y}),f.interaction);
   assert.equal(interactionFrom(map,x+dx,y+dy,{x:x+1,y}),null);
@@ -68,7 +68,7 @@ for(const [id,map] of Object.entries(DISTRICTS)){
   }
   for(const [x,y,kind] of targetsInArt[id]){
     for(const side of [630,1254,2016]){
-      const hit=tileForWorldPress({nativeEvent:{locationX:x*side/1254,locationY:y*side/1254}},{...map,tileSize:side/map.cols});
+      const hit=tileForWorldPress({nativeEvent:{locationX:x*side/1254,locationY:y*side/1254}},{...map,tileSize:side/map.panorama.cols});
       const target=worldWalkTarget(map,hit);
       assert.equal(interactionAt(map,target.x,target.y)?.kind,kind,id+' '+x+','+y);
     }
@@ -76,11 +76,12 @@ for(const [id,map] of Object.entries(DISTRICTS)){
 }
 for(const map of [LANE_MAP,BRIDGE_MAP]){
   const seats=map.furnishings.filter(f=>f.code==='+');
-  assert.equal(seats.length,3);
+  assert.equal(seats.length,4);
   assert.equal(interactionAt(map,8,17).seat.facing,'left','Look over the pond');
   assert.equal(interactionAt(map,17,19).seat.facing,'up','Look toward the fountain');
   for(const f of seats){
-    assert.ok(LANE_PLACES.some(group=>group.stations.some(s=>s.at.x===f.x&&s.at.y===f.y)));
+    assert.ok(LANE_PLACES.some(group=>group.stations.some(s=>
+      s.at.x>=f.x&&s.at.x<f.x+f.width&&s.at.y>=f.y&&s.at.y<f.y+f.height)));
     assert.ok(f.interaction.seat&&!f.interaction.screen);
     checkLanding(map,map.anchors.fromHouse,f);
     for(let x=f.x;x<f.x+f.width;x++){
@@ -99,7 +100,7 @@ for(const map of [LANE_MAP,BRIDGE_MAP]){
   }
   for(const {door} of map.buildings)if(door)assert.ok(road.has([door.x,door.y+1].join()),JSON.stringify(door));
 }
-console.log('PASS five outdoor seats, stall and lumber taps, door approaches, and paved routes from home');
+console.log('PASS six western outdoor seats, stall and lumber taps, door approaches, and paved routes from home');
 import {scripts} from '../src/data/moveScripts.js';
 import {choreography,motionPath,leaders,duelStats} from '../src/data/duels.js';
 import {chapters} from '../src/data/chorus.js';
@@ -134,22 +135,22 @@ console.log('PASS 52 unique hidden galleries and four puzzle rules');
 import {scoreFor,compositions} from '../src/audio/livingSound.js';
 import {phraseAt,tunes} from '../src/audio/arrangements.js';
 import {towns} from '../src/data/travel.js';
-import {junctions} from '../src/data/trailJunctions.js';
 import {streetResidents,streetStep,yieldSpace,sameSpot} from '../src/data/streetLife.js';
 
 const neighbours=new Set();
 for(const town of towns){
-  const garden=junctions[town.id];
-  for(const f of garden.furnishings){
-    checkLanding(garden,garden.spawn,f);
+  const street=town.id==='sunkist'?LANE_MAP:DISTRICTS[town.id]||villages[town.id];
+  for(const f of street.furnishings){
+    if(!f.interaction||!f.approach)continue;
+    checkLanding(street,street.spawn,f);
     if(f.name==='trailGate'){
-      const {x,y}=worldWalkTarget(garden,{x:f.x,y:f.y-2});
+      const {x,y}=worldWalkTarget(street,{x:f.x,y:f.y-2});
       assert.deepEqual({x,y},{x:f.approach.x,y:f.y});
-      assert.equal(interactionAt(garden,x,y).id,f.interaction.id);
+      assert.equal(interactionAt(street,x,y).id,f.interaction.id);
     }
   }
-  for(const map of [DISTRICTS[town.id]||villages[town.id],garden].filter(Boolean)){
-    const walkers=h=>streetResidents(town,map===garden,h);
+  for(const map of [street]){
+    const walkers=h=>streetResidents(town,town.id==='sunkist',h);
     for(const a of walkers(0)){
       neighbours.add(a.name);
       assert.ok(a.call && a.words && a.role);
@@ -178,7 +179,7 @@ for(const town of towns){
   }
 }
 assert.equal(neighbours.size,57);
-console.log('PASS 57 neighbours, 24 starting hours, 7 garden loops, 26 archways, benches and return paths');
+console.log('PASS 57 neighbours, 24 starting hours, 7 expanded towns, 26 direct trailheads, benches and return paths');
 import {errand,errandAction} from '../src/data/errands.js';
 import {FRESH,hydrateSave} from '../src/state/hydrate.js';
 import {createPracticeSave} from '../src/state/practice.js';

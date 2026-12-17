@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {ROUTES} from '../src/data/routes.js';
 import {towns} from '../src/data/travel.js';
-import {junctions} from '../src/data/trailJunctions.js';
+import {LANE_MAP} from '../src/data/neighbours.js';
+import {DISTRICTS} from '../src/data/districts.js';
 import {villages} from '../src/data/roadVillages.js';
 import {venues} from '../src/data/districtRooms.js';
 import {fieldRoom} from '../src/data/fieldRooms.js';
@@ -43,25 +44,27 @@ function distinct(maps,label){
   return seen.size;
 }
 
-const outside=[...Object.values(junctions),...Object.values(villages)];
+const outside=[LANE_MAP,...Object.values(DISTRICTS),...Object.values(villages)];
 distinct(outside,'Outdoor layout');
 let controls=0;
 for(const map of outside){
   assert.ok(isWalkable(map,map.spawn.x,map.spawn.y),map.visualId+' spawn');
   for(const f of map.furnishings){
-    walk(map,{x:f.x,y:f.y},f.approach);controls++;
+    if(!f.interaction||!f.approach)continue;
+    const target={x:Math.max(f.x,Math.min(f.x+f.width-1,f.approach.x)),y:Math.max(f.y,Math.min(f.y+f.height-1,f.approach.y))};
+    walk(map,target,{x:f.approach.x,y:f.approach.y});controls++;
     if(f.interaction.seat){
       const b=f.interaction.seat.buddy;
       assert.ok(isWalkable(map,b.x,b.y),map.visualId+' companion seat');
     }
   }
-  const town=towns.find(t=>t.id===(map.junction||map.visualId));
+  const town=towns.find(t=>t.id===(map===LANE_MAP?'sunkist':map.visualId));
   for(const h of [0,6,12,18,23]){
-    const residents=streetResidents(town,!!map.junction,h);
+    const residents=streetResidents(town,map===LANE_MAP,h);
     for(const actor of residents)for(const point of actor.path)
       assert.ok(isWalkable(map,point.x,point.y),actor.name+' leaves the path');
   }
-  if(map.junction)assert.deepEqual(new Set(map.gates.map(g=>g.id)),new Set(town.trails));
+  assert.deepEqual(new Set(map.gates.map(g=>g.id)),new Set(town.trails));
 }
 const interiors=Object.values(venues).flatMap(Object.values);
 distinct(interiors,'Interior layout');
@@ -98,6 +101,6 @@ for(const route of ROUTES){
   }
   assert.ok(Math.abs(layout.worldLength/route.miles-6000)<1e-7,route.name+' changed distance scale');
 }
-console.log('PASS 11 distinct outdoor plans, 24 distinct interiors, 104 distinct discovery plans (including mirror check)');
+console.log('PASS 7 distinct expanded town plans, 24 distinct interiors, 104 distinct discovery plans (including mirror check)');
 console.log('PASS '+controls+' usable controls, local gates, resident paths, exits and unchanged puzzle solutions');
 console.log('PASS 26 trail identities, fixed discovery mileage and 6000 world pixels per mile');

@@ -1,53 +1,54 @@
 # Companion Quest • Sunkist Lane
-**December 16, 2026 · V27.1 Direct harbor connection**
+**December 17, 2026 · V28 Town streets and direct trailheads**
 
-This revision continues from V27 at `c7b724d0a5bef2b1bd4c3d990925ef10fd3785de`. It preserves the opening tour and the existing progression. The opening uses the original 23 × 29 town; after Rowan finishes his tour, Sunkist expands to 35 × 38. Both floors of the player's house, the gym, Garden Cottage and the leather backpack remain available. [Continuation](CONTINUATION.md) records the current verification and publication status.
+## Continue your existing game
 
-## V27.1 · From the caves to the harbor
+Use **Continue** from the regular Sunkist game link. The update retains your
+companions, trail progress, visited towns, saved stop and daily deliveries.
+Existing town saves resume on the street. The original home/gym/Rowan tour
+keeps its familiar coordinates; the expanded Sunkist map follows the tour.
 
-Walk north out of **Windrise Steps** to arrive directly on **Alder Reach's
-harbor causeway**. The separate grassy meadow has been removed. From the
-waterfront, follow the same causeway south to return to Windrise and continue
-back through Mirror Lake, Lantern Hollow and South Tunnel.
+## Enter trails directly from town
 
-Finch's **red postbox** now stands on the upper street between **Harbor Gym**
-and **Bluebell Inn**. Bring the daily letter from Finch's Wagon for one
-Kinship Knot. A letter already delivered today stays delivered after the
-update. **Continue** opens existing Alder saves at the waterfront. Taxi
-transfers also stop on the harbor causeway; drivers still require you to
-cross Glimmerdeep on foot before calling from the other side.
+Walk along the town streets to a named trailhead. **An open entrance starts
+that trail immediately.** A closed entrance explains which earlier trail
+needs to be cleared. **Places** can guide you to an entrance; **Local trails**
+opens an optional field guide over the town. There is no separate outdoor
+selection area to cross. End the trail session to return to the same town
+approach with your partial progress saved.
 
-The seven town junctions and their local trail order remain as described
-below. Verification for this change uses code checks, build exports and local
-asset inspection because the user has prohibited browser use.
+The 26 routes keep their existing local ownership, order, mileage and
+challenges. Town walking does not add fitness distance. Clear a town's last
+trail to open the next connecting road. Pinecross returns through Sunkist
+and Glimmerdeep before the first eastern town.
 
-## Where to go after Rowan’s tour
+## Towns with their own boundaries
 
-In Sunkist, walk to the **Trail Gate**. In Pinecross and Alder Reach, follow the upper street west to the edge. The later towns have individual approaches: Fenlight's northwest boardwalk beyond Marsh Hide, Coppervale's northeast signal rise above Clock Works, Amberwick's west orchard climb, and Ringhaven's northeast root bridge beyond the Chart Room. **Places → Trail junction** guides the walk in those six towns. The menu also opens the junction directly.
+Sunkist grows around the orchard and workshops. Pinecross extends along the
+river into working cedar yards. Alder follows its harbor into stone terraces.
+Fenlight uses raised paths across reed islands; Coppervale connects freight
+streets across its canal; Amberwick follows orchard slopes; Ringhaven's
+boardwalks bend around mangrove roots. The local people now occupy these
+streets and outskirts, including the former junction residents.
 
-At the **Trail board**, compare local walks or follow the paving to an arch. Check the miles, challenge reps, level and next destination before entering. The board stays available even if the trail is locked. Read the road sign for the next town, or use the marked return path to reach the main street. Every junction has a different arrangement of paths, scenery and resident walks.
+Every regional room has a distinctive working detail alongside its normal
+service. Turn Ines's prism, open Bluebell Inn's shutters, compare ranger tracks,
+try Coppervale's carriage blinds, weave a finish ribbon or inspect a tide
+projection. The [building guide](BUILDING_IDENTITIES.md) lists all 32 enterable
+buildings and their purposes. Eastern façades are individually illustrated.
 
-At [Saltwind Gardens](https://zlipson1999.github.io/companion-Quest/?sunkist=1&visit=alder&gates=1), follow the west shore for Saltglass Strand. The north palm walk reaches Blackwave Traverse, the east dry terrace reaches Suncrack Trail, and the northeast cliffs lead to Glassfire Descent. Finish Glassfire Descent to open the road to Fenlight. Direct town and garden links use separate practice progress with earlier trails cleared. In a regular save, crossing Glimmerdeep early lets you explore Alder Reach. Clear Ember Grade in Pinecross before starting Saltglass Strand.
+## The cave and water town
 
-## Recognize each place
+Leave **Windrise Steps** to arrive directly on **Alder Reach's harbor causeway**.
+Follow the causeway south to return through the caves. Finch's red postbox
+stands on the upper street between **Harbor Gym** and **Bluebell Inn**. The
+daily letter still earns one Kinship Knot, once per delivered letter.
+Taxi transfers stop at the cave entrance; cross Glimmerdeep on foot before
+calling from the other side.
 
-Orchard Common winds around the crooked maple. At Millrace Green, cross the
-timber bridge between the cedar yard and the waterwheel bank. Saltwind Gardens
-climbs around an open tidal inlet. Reedbank Walk follows the marsh decks;
-Switchyard Square crosses the canal; Windfall Park climbs orchard terraces;
-Tide Ring bends around the old mangrove roots. The [gate directory](LIVING_DEVELOPMENT_BIBLE.md#v27--distinct-places)
-gives all 26 trail mouths and their local unlock order.
-
-The four eastern streets also expand differently. Fenlight is 35 × 31 cells,
-Coppervale 39 × 29, Amberwick 33 × 39 and Ringhaven 39 × 35. Look for the heron
-roost, first freight chest, three-apple tree and first root. Each can be
-approached and inspected. The 24 regional interiors have individual windows,
-partitions and work areas. Enter from the street, use the service, then leave
-by the south door to return to that doorway.
-
-Surface caves and ruins lead into their hidden galleries after the existing
-puzzle conditions are met. Across all trails these are 104 different passage
-plans. Follow each room's own openings to its puzzle stations and exit.
+The [continuation record](CONTINUATION.md) contains actual verification results.
+The user has prohibited browser use; current checks use source, local asset
+inspection, automated navigation and export builds.
 
 ## Maple Trail
 
@@ -148,7 +149,7 @@ Quick previews in disposable sessions · [Amber Vault approach](https://zlipson1
 
 ## V16 · Town stops and Lane Taxi
 
-After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk at League Hall. **Save this stop** marks a town and the currently selected local trail. End a trail session to keep partial progress. Open **Bag → Phone → Call a taxi** for the saved stop, a visited town, or the road home. Your first visit is on foot. All seven towns have walkable streets and their own local trail junctions. Alder's eastern-road transfer stops at the harbor causeway beside the direct return to Windrise Steps.
+After Rowan’s tour, open **Town stops** from Sunkist Lane or the travel desk at League Hall. **Save this stop** marks a town and the currently selected local trail. End a trail session to keep partial progress. Open **Bag → Phone → Call a taxi** for the saved stop, a visited town, or the road home. Your first visit is on foot. All seven towns have walkable streets and their own trail entrances along the streets. Alder's eastern-road transfer stops at the harbor causeway beside the direct return to Windrise Steps.
 
 | Road | Stop | Local trails | First visit |
 | --- | --- | --- | --- |
@@ -209,7 +210,7 @@ Only exchange direct network cards with a trusted person. They may disclose loca
 
 ### Development checks
 
-Use the repository root for a rebuild. Run `npm test` and check `tools/test_east_lane.mjs` for the new route, seasonal, reward, co-op and League checks. The three new PNG masters are `east-lane.png`, `starter-rest.png` and `stone-paths.png` in `assets/handheld-world/cohesive-v3`. Keep the original frame bounds in `illustratedAssets.js` and `PathArt.js`. The 35 × 38 outdoor grid applies after the tour. Expanding east preserves the original coordinates and the south fork.
+Use the repository root for a rebuild. Run `npm test` and check `tools/test_east_lane.mjs` for the new route, seasonal, reward, co-op and League checks. The three new PNG masters are `east-lane.png`, `starter-rest.png` and `stone-paths.png` in `assets/handheld-world/cohesive-v3`. Keep the original frame bounds in `illustratedAssets.js` and `PathArt.js`. That earlier 35 × 38 outdoor grid was the V24 baseline. V28 expands it further while preserving the original coordinates and the south fork.
 
 The desktop browser playthrough covered the four-stop errand, both puzzles, local controls and a 38-move two-tab win with reset and disconnect. Check two physical devices for the direct connection. Check frame pacing on a physical phone and on the player’s computer. The generated route variations share two room designs. Per-species poses for the entire roster, commercial sound production, public matchmaking and permanent player-to-player transfers remain outside this build.
 

@@ -45,27 +45,26 @@ export function tileForWorldPress(event, { tileSize, cols, rows, guards, targets
 // between structures and paths alongside them must not turn into portals.
 function paintedTarget(targets,column,row){
   const x=column*1254/35,y=row*1254/35;
-  for(const {shape,at} of targets){
-    let hit=false;
-    for(let i=0,j=shape.length-2;i<shape.length;j=i,i+=2){
-      const a=shape[i+1],b=shape[j+1];
-      if((a>y)!==(b>y)&&x<shape[i]+(shape[j]-shape[i])*(y-a)/(b-a))hit=!hit;
-    }
-    if(hit)return at;
+  for(const {shape,holes=[],at} of targets){
+    if(insideShape(shape,x,y)&&!holes.some(hole=>insideShape(hole,x,y)))return at;
   }
   return null;
+}
+
+function insideShape(shape,x,y){
+  let hit=false;
+  for(let i=0,j=shape.length-2;i<shape.length;j=i,i+=2){
+    const a=shape[i+1],b=shape[j+1];
+    if((a>y)!==(b>y)&&x<shape[i]+(shape[j]-shape[i])*(y-a)/(b-a))hit=!hit;
+  }
+  return hit;
 }
 
 export function worldWalkTarget(map, target) {
   if (!map || !target || !Number.isInteger(target.x) || !Number.isInteger(target.y)) return target;
   // A tap on the lintel is a tap on the opening, including the portion
   // of the arch drawn above the base row.
-  if(map.junction) {
-    const fixture=map.furnishings.find(f=>target.x>=f.x && target.x<f.x+f.width &&
-      target.y>=f.y-Math.round(f.visualHeight)+1 && target.y<=f.y);
-    if(fixture)return {x:Math.max(fixture.x,Math.min(fixture.x+fixture.width-1,fixture.approach.x)),y:fixture.y};
-  }
-  if(map.regional) {
+  if(map.gates?.length) {
     const gate=map.furnishings.find(f=>f.name==='trailGate' && target.x>=f.x && target.x<f.x+f.width &&
       target.y>=f.y-2 && target.y<=f.y);
     if(gate)return {x:gate.approach.x,y:gate.y};

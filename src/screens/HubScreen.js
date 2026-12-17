@@ -18,6 +18,11 @@ import useWorldTransition from '../state/useWorldTransition';
 import useRowanRounds from '../state/useRowanRounds';
 import useLaneResidents from '../state/useLaneResidents';
 import useNeighbours from '../state/useNeighbours';
+import useStreetLife from '../state/useStreetLife';
+import { worldClock } from '../state/livingClock';
+import { townById, localTrail } from '../data/travel';
+import { directions } from '../data/trailAccess';
+import LocalTrails from '../components/LocalTrails';
 import { LANE_MAP, BRIDGE_MAP, LANE_PLACES } from '../data/neighbours';
 
 const MENU = [
@@ -51,17 +56,22 @@ export default function HubScreen({ params = {} }) {
   );
   const [arrivalLocked, setArrivalLocked] = useState(arrivingFromTrail);
   const [notice, setNotice] = useState(null);
+  const [trailPanel,showTrails]=useState(null);
   const [facingThing, setFacingThing] = useState(null);
   const playerRef = useRef(player);
-  const rounds = useRowanRounds({ place: 'hub', meta: state.meta, map, state, dispatch, playerRef, paused: arrivalLocked || !!notice });
+  const rounds = useRowanRounds({ place: 'hub', meta: state.meta, map, state, dispatch, playerRef, paused: arrivalLocked || !!notice || !!trailPanel });
   const guidedResidents = useLaneResidents({
     available: tourReady && !arrivalLocked && !rounds, toured: townTourDone, player, playerRef, escort, onWalk: (position) => apply(position),
   });
   const residents = rounds || guidedResidents;
-  const neighbors = useNeighbours({ enabled: alive && !arrivalLocked, paused: !!notice, state, dispatch, playerRef, map, rounds, navigate, toBattle });
+  const neighbors = useNeighbours({ enabled: alive && !arrivalLocked, paused: !!notice || !!trailPanel, state, dispatch, playerRef, map, rounds, navigate, toBattle });
+  const streetPeople=useStreetLife(townById('sunkist'),true,playerRef,worldClock(state).hour,
+    !alive||arrivalLocked||!!notice||!!trailPanel||!!residents.lines||!!neighbors.lines,
+    person=>setNotice([{speaker:person.name,text:person.words}]),state.settings?.lightTown);
   const talking = notice || residents.lines || neighbors.lines;
-  const faces = neighbors.actors.length ? [...(residents.actors || []), ...neighbors.actors] : residents.actors;
-  const choices = alive ? [{ label:'Trail junction', value:'junction', sublabel:'Orchard Common · three local paths' }, { label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label:'The Missing Chorus', value:'story', sublabel:'Rowan’s signal book' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
+  const regularFaces=neighbors.actors.length?[...(residents.actors||[]),...neighbors.actors]:residents.actors;
+  const faces=alive?[...(regularFaces||[]),...streetPeople.actors]:regularFaces;
+  const choices = alive ? [{ label:'Local trails', value:'trails', sublabel:directions(state) }, { label:'Town stops', value:'station', sublabel:'local trails, roads and save point' }, { label:'The Missing Chorus', value:'story', sublabel:'Rowan’s signal book' }, { label: 'Around town', value: 'laneLife', sublabel: 'neighbors, news and events' }, ...MENU] : MENU;
   const tourFinished = guidedResidents.finished;
   useLayoutEffect(() => {
     if (tourFinished && !townTourDone) dispatch({ type: 'MARK_META', payload: escort ? { townTourDone: true, rowanStartedAt: Date.now() } : { townTourDone: true } });
@@ -85,8 +95,15 @@ export default function HubScreen({ params = {} }) {
     return () => { active = false; timers.forEach(clearTimeout); };
   }, [arrivingFromTrail]);
 
+  function enterTrail(routeId){
+    if(!localTrail(state,routeId)){showTrails({id:routeId});return;}
+    showTrails(null);
+    playSfx('confirm');
+    transition.schedule(()=>{dispatch({type:'SET_TRAIL',payload:{routeId}});navigate('route',{from:'town'});},130);
+  }
+
   const move = (dir) => {
-    if (residents.guiding || arrivalLocked || talking || transition.isBlocked()) return false;
+    if (residents.guiding || arrivalLocked || talking || trailPanel || transition.isBlocked()) return false;
     const { x, y } = playerRef.current;
     const nx = dir === 'left' ? x - 1 : dir === 'right' ? x + 1 : x;
     const ny = dir === 'up' ? y - 1 : dir === 'down' ? y + 1 : y;
@@ -98,6 +115,7 @@ export default function HubScreen({ params = {} }) {
       // the label goes to the ribbon and nothing is navigated.
       const thing = interactionFrom(map, nx, ny, { x, y });
       setFacingThing(thing || (interactionAt(map, nx, ny) ? { label: 'Walk around to the open side to use it.' } : null));
+      if(thing?.kind==='trail'){enterTrail(thing.id);return false;}
       if (thing?.words) {
         setNotice([{ speaker:thing.label, text:thing.words }]);
         return false;
@@ -112,16 +130,11 @@ export default function HubScreen({ params = {} }) {
       return false;
     }
     if (!residents.makeRoom({ x: nx, y: ny }) || !neighbors.makeRoom({ x: nx, y: ny })) return false;
+    if(alive&&!streetPeople.pass({x,y},{x:nx,y:ny}))return false;
     apply({ x: nx, y: ny, facing: dir });
     setFacingThing(null);
     if (alive) neighbors.passLamp({ x: nx, y: ny });
     const trigger = triggerForCode(tileAt(map, nx, ny));
-    if (alive && trigger==='route') {
-      rememberSpot('hub',{x,y,facing:'down'});
-      playSfx('confirm');
-      transition.schedule(()=>navigate('junction'),130);
-      return false;
-    }
     if (trigger) {
       playSfx('confirm');
       transition.schedule(() => navigate(trigger), 130);
@@ -143,6 +156,7 @@ export default function HubScreen({ params = {} }) {
         : 'The Wellness Board marks places to drink water, warm up, and take a quiet break');
 
   return (
+    <>
     <WorldScreen
       map={map}
       player={player}
@@ -150,17 +164,21 @@ export default function HubScreen({ params = {} }) {
       place="Sunkist Lane"
       objective={objective}
       status={<CompanionStatus companion={companion} stats={state.stats} />}
-      menu={residents.guiding || arrivalLocked || talking ? [] : choices}
+      menu={residents.guiding || arrivalLocked || talking || trailPanel ? [] : choices}
       stationGuide={residents.guiding ? [] : alive ? LANE_PLACES : TOWN_PLACES}
-      showControl={!residents.guiding && !arrivalLocked && !talking}
+      showControl={!residents.guiding && !arrivalLocked && !talking && !trailPanel}
       townResidents={faces}
-      residentAction={residents.action || neighbors.action} onResidentApproach={(x, y) => {
+      residentAction={residents.action || neighbors.action || (alive&&streetPeople.action)} onResidentApproach={(x, y) => {
         rounds?.approach(x, y);
         neighbors.approach(x, y);
+        if(alive)streetPeople.approach(x,y);
       }}
       prominentObjective={Boolean(residents.objective)}
       dialogue={talking ? <DialogueBox lines={talking} onComplete={notice ? () => setNotice(null) : residents.lines ? residents.finishTalk : neighbors.finishTalk} /> : null}
-      onSelect={(item) => navigate(item.value)}
+      onSelect={(item) => item.value==='trails'?showTrails({id:null}):navigate(item.value)}
     />
+    {trailPanel&&<LocalTrails state={state} gates={map.gates} selected={trailPanel.id}
+      onSelect={routeId=>showTrails({id:routeId})} onEnter={enterTrail} onClose={()=>showTrails(null)}/>}
+    </>
   );
 }

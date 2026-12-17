@@ -1,6 +1,7 @@
 // These neighbours stay outside. The owners of shops and inns are still at
 // their counters. Each walk is a return trip between two points on real paving.
-import {junctions} from './trailJunctions';
+import {DISTRICTS} from './districts';
+import {LANE_MAP} from './neighbours';
 import {villages} from './roadVillages';
 const locals={
   sunkist:[
@@ -27,7 +28,7 @@ const locals={
     ['Teo','Lamp keeper','Two quick flashes and one long one. That’s how Sol says we’re home.'],
     ['Boone','Boat builder','My father built this pier. The last board is still the one we put in together.'],
     ['Azra','Tide reader','Saltglass Strand is our first shore walk. The tide goes all the way out at the glass flats.'],
-    ['Perry','Ferry hand','Follow the dry side of the gardens for Suncrack and Glassfire.'],
+    ['Perry','Ferry hand','The dry terraces above the harbor lead toward Suncrack and Glassfire.'],
     ['Luz','Shell painter','I draw the reef in charcoal first. The light changes so quickly here.'],
   ],
   fenlight:[
@@ -109,8 +110,10 @@ export function streetPath(waypoints) {
   return path;
 }
 export function streetResidents(town, garden, hour) {
-  const walks=garden?junctions[town.id].residentWalks:villages[town.id]?.residentWalks ||
-    streets[town.id]?.map(([x,y,endX,endY])=>[[x,y],[endX,endY]]);
+  const map=town.id==='sunkist'?LANE_MAP:DISTRICTS[town.id]||villages[town.id];
+  const outer=map.trailWalks||[];
+  const core=map.residentWalks||streets[town.id]?.map(([x,y,endX,endY])=>[[x,y],[endX,endY]])||[];
+  const walks=garden?outer:[...core,...outer];
   if(!walks)throw Error('No authored walks for '+town.id);
   return walks.map((waypoints,i)=>{
     const n=garden&&town.id!=='sunkist'?i+6:i;

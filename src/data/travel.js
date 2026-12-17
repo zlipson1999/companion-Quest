@@ -59,16 +59,17 @@ export function homeScreen(state) {
   if (!onJourney(state)) return 'hub';
   const {chamber,town}=whereabouts(state);
   if (chamber) return chamber==='tunnel' ? 'tunnel' : 'caverns';
-  return town.id==='sunkist' ? 'hub' : town.id==='alder' ? 'district' : 'station';
+  return town.id==='sunkist' ? 'hub' : 'district';
 }
 // A journal link, back button or old selected trail must not jump a cave.
 export function reachableScreen(state,name) {
   if (!onJourney(state)) return name==='junction' ? 'hub' : name;
   const {town,chamber}=whereabouts(state);
   const here=homeScreen(state);
+  if(name==='junction')return here;
   if(name==='district' && (chamber || town.id==='sunkist'))return here;
   if (name==='route' && !localTrail(state,state.trails.activeId)) return here==='hub' ? 'station' : here;
-  if (['station','story','junction'].includes(name) && chamber) return here;
+  if (['station','story'].includes(name) && chamber) return here;
   if (['caverns','tunnel'].includes(name) && name!==here) return here;
   if (['hub','gym','rest','cottage','homeIntro','clubhouse','homestead','laneLife','townWellness'].includes(name)
     && (town.id!=='sunkist' || chamber)) return here;

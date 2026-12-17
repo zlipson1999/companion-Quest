@@ -633,7 +633,7 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
   );
 
   const costume = useMemo(() => outfitPalette(playerOutfit, playerGender, spriteKey), [playerOutfit, playerGender, spriteKey]);
-  const Understory = map.junction ? require('./JunctionArt').default : map.id==='district' ? require('./DistrictArt').default : map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
+  const Understory = map.id==='district' ? require('./DistrictArt').default : map.id==='caverns' ? require('./CavernArt').default : map.id==='fieldRoom' ? require('./FieldRoom').Understory : null;
   const Edge=map.id==='district'?require('./DistrictArt').DistrictEdge:null;
   const tunnel = map.id === 'tunnel' || !!Understory;
   const TunnelArt = map.guards ? require('./TunnelArt').default : null;
@@ -653,13 +653,13 @@ export default function TileMap({ map, player, tileSize, style, viewport, fit = 
         period={map.id==='district'?clock?.period:undefined} signal={map.id==='district' && !!(state.meta.districts?.[map.visualId]?.light || state.meta.districts?.[map.visualId]?.whistle)} /> : null}
       {tunnel ? null : <IllustratedTerrain map={map} tileSize={s} sunkist={sunkistReview} still={light} showProps={false} showBuildings={false} />}
       {TunnelArt ? <TunnelArt map={map} s={s} depth={depthExperiment} /> : null}
-      {outside && !map.junction ? <LaneGround light={light} hour={clock.hour} map={map} s={s} bridge={bridge} weather={clock.weather} period={clock.period} season={clock.season} /> : null}
+      {outside ? <LaneGround light={light} hour={clock.hour} map={map} s={s} bridge={bridge} weather={clock.weather} period={clock.period} season={clock.season} /> : null}
       {outside && !light ? <Footprints x={player.x} y={player.y} s={s} surface={surface}/> : null}
       {Finish ? <Finish map={map} tileSize={s} layer="floor" /> : null}
       {Understory ? null : <><IllustratedStructures paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment} porchSeat={Boolean(porch&&!map.guards&&townResidents?.some(r=>r.id==='rowan'))} />
       <IllustratedObjects paintArea={paintArea} map={map} tileSize={s} player={renderedPlayer} depthExperiment={depthExperiment}
         machineMotion={machineMotion} wind={outside && !light} still={light} /></>}
-      {map.junction ? <IllustratedObjects paintArea={paintArea} map={map} tileSize={s}
+      {map.id==='district' ? <IllustratedObjects paintArea={paintArea} map={map} tileSize={s}
         player={renderedPlayer} depthExperiment={depthExperiment} still={light} contacts /> : null}
       {Finish ? <Finish map={map} tileSize={s} layer="foreground" /> : null}
       {people}

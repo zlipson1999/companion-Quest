@@ -1,198 +1,165 @@
 # Companion Quest continuation
 
-**December 16, 2026 · V27.1 Direct harbor connection**
+**December 17, 2026 · V28 Town streets and direct trailheads**
 
-## Recovered stopping point
+## Active direction and source of truth
 
-This work continues the chat **Package Companion Quest Files**. The last
-saved GitHub baseline was `082e6824f98135634b9dbd1062d302fcf7fbd57f` on `main`:
-**V26 Expand seven towns with walkable trail junctions, 26 local gates and
-57 new neighbours**. The old chat stopped just as the next geography pass
-began. The Library's V14 package is older than that baseline and must not
-replace the current repository.
+This work continues **Package Companion Quest Files**. The user's current
+instruction is: remove the extra trail-selection place, expand the towns
+within believable bounds, and give every building a unique twist. Their
+standing instruction covers every town, area and new playable place: its
+layout must follow its terrain and local work, rather than a repeated template.
+Continue implementation, update the bible and publish the verified source to
+GitHub **main**.
 
-The previous published V27 baseline is
-`c7b724d0a5bef2b1bd4c3d990925ef10fd3785de`, **V27 Give every town, junction and
-discovery its own geography**. V27.1 continues from that commit.
+**The user explicitly prohibited browser use. Do not open, read or control any
+browser, including a headless or cloud browser, for this work.** Use local
+source checks, asset inspection, screen-callback tests, export builds and
+repository/deployment APIs. Older browser-review instructions do not override
+that restriction. Do not claim a browser or physical-device walkthrough.
 
-The user's standing direction applies to every town, area and new playable
-place: give each its own look and layout, expand the towns, give residents
-real places to walk, and connect each town to its specific trails through
-visible entrances and understandable onward choices. Continue implementing
-the work, update the bible and save it to GitHub as it progresses. The target
-branch remains `main`.
-
-The latest specific request is to remove or change the intermediate area
-between the caves and the water town because it does not fit. This pass
-removes the grassy meadow and connects Windrise Steps directly to Alder
-Reach's existing waterfront.
-
-**The user has explicitly prohibited browser use. Do not open, read or control
-any browser for this work.** Verify through code checks, export builds, local
-asset inspection and repository/deployment metadata. Earlier instructions to
-inspect a published browser build do not authorize browser use in this pass.
+V28 was built from `36d10e06c7164e87983e622c6bf8eacd988da5fc`, the published
+V27.1 direct cave-to-harbor connection. Its Pages run `49837497263` completed
+successfully. The older Library V14 package must not replace this repository.
 
 Before continuing, read `git log -1`, `git status --short`, `CLAUDE.md` and
-`docs/AGENTS.md`. The current commit and working tree determine what has
-already landed. This document accompanies the V27.1 source changes and records
-their completed local checks. Query the remote commit's GitHub Actions run to
-establish its publication status.
+`docs/AGENTS.md`. The actual working tree and remote `main` determine what
+has landed. Query workflow runs for that exact remote commit before treating
+publication as unfinished.
 
-## What the current source changes
+## What V28 changes
 
-| Area | V27.1 implementation |
+| Area | Current implementation |
 | --- | --- |
-| Cave to harbor | Windrise Steps' north portal arrives directly in `DISTRICTS.alder` at its existing causeway spawn, (17, 32), facing north. |
-| Harbor to cave | The south causeway exit at (17, 34), approached from (17, 33), dispatches the step to Windrise and uses `Windrise.fromNorth`, (12, 5), facing south. |
-| Finch's letter | The existing red postbox moves to (13, 10), approached from (13, 11), between Harbor Gym and Bluebell Inn. Its letter, delivery date and one-Kinship-Knot daily reward retain the same state and reducer action. |
-| Save and taxi return | Existing Alder town saves resume in the waterfront district. Eastern-road taxi transfers stop there with no active cavern chamber; crossing the mountain remains on foot. |
-| Retired area and artwork | Remove `CAVERNS.alder` and `assets/handheld-world/glimmerdeep/alder.png`. The runtime image inventory becomes 154. |
+| Town-to-trail travel | All 26 trailheads are physical fixtures inside the seven towns. An unlocked gate starts its trail immediately. A locked gate explains its actual prerequisite. |
+| Optional guide | **Local trails** opens a modal over the current town with route status, distance, challenge and direction. It does not introduce another map. Walking and street activity pause while it is open. |
+| Trail return | Ending a local trail returns to its town and remembered entrance approach. Repeated or stale departure callbacks cannot start another transition. |
+| Old links and saves | The retired `junction` screen and old `gates=1` preview parameter resolve to the appropriate town. Route IDs, earned progression and save version remain unchanged. |
+| Western bounds | Sunkist gains an orchard/workyard lane. Alder gains shore paths and limestone terraces. Pinecross expands along its working mill stream and timber yards. Their established buildings and approaches retain their coordinates. |
+| Eastern towns | Fenlight follows marsh islands and boardwalks; Coppervale follows a canal and goods yards; Amberwick climbs orchard terraces; Ringhaven follows a lagoon and its docks. Their existing arrivals remain in place. |
+| Population | The former junction residents now belong to town streets: three additional Sunkist residents and nine residents in each of six regional towns, retaining all 57 people. |
+| Buildings | Sixteen new eastern facades have measured doorsteps and silhouette tap targets. All 24 regional buildings have individual working interior features. The eight Sunkist buildings retain their established distinct uses; see `BUILDING_IDENTITIES.md` for all 32. |
+| Artwork | Remove the seven junction paintings. Add two western terrain extensions and four eastern facade atlases, for 153 current runtime images. |
 
-The crossing's town endpoint remains `alder`. Reaching it must still record
-`LANE_PASSAGE` with `cross`, which preserves survey text, older visited-town
-recognition and the Amber Keeper ore-car prerequisite. The three cavern
-maps, Amber Vault, local trail progression and existing town/junction layouts
-remain in place. The harbor postbox uses `LANE_PASSAGE` with `postbox`;
-the unrelated friend correspondence system needs no migration.
+## Continuity that must remain intact
 
-### V27 geography retained by this pass
+The caves still exist. Sunkist's tunnel leads through Glimmerdeep's three
+chambers and Windrise Steps directly into Alder Reach's harbor. There is no
+grassy meadow or Saltwind Gardens stop between them.
 
-| Area | Implementation |
-| --- | --- |
-| Seven trail junctions | Independent 35 × 35 paintings and measured paths: orchard green, millrace, coastal crescent, reed boardwalk, canal crossing, orchard terraces and mangrove loop. Live gates, boards, benches and signs keep explicit approaches. |
-| Four later main streets | Fenlight 35 × 31; Coppervale 39 × 29; Amberwick 33 × 39; Ringhaven 39 × 35. Each has its own arrival road, trail connection, four businesses, landmark and resident routes. |
-| Regional interiors | 24 individual plans, 11–15 cells wide and 11 rows deep, with separate windows, partitions, furniture and staff positions. The south return sill stays at (5, 10), approached from (5, 9). |
-| Cave and ruin discoveries | 104 passage plans: 26 trails × cave/ruins × surface/hidden gallery. They retain the existing puzzle solutions, reward conditions and exit behavior. |
-| Walking landscapes | 26 authored three-part itineraries select the terrain sequence along each route. Maple preserves its dedicated opening. |
-| Artwork | Seven junction PNGs replace the seven former junction JPEGs and retain their prompt, revision and hash records. V27 shipped 155 runtime images; removal of the separate meadow background in V27.1 reduces the current inventory to 154. |
+The harbor arrival remains (17, 32), facing north. Its south causeway at
+(17, 34), approached from (17, 33), returns to Windrise at (12, 5), facing
+south. Entering Alder from the cave must still record `LANE_PASSAGE` with
+`cross`, preserving older saves and the Amber Keeper ore-car prerequisite.
+The red postbox remains at (13, 10), approached from (13, 11); its letter,
+delivery date and one-Kinship-Knot daily payment retain their existing state.
 
-The 26 route IDs and local trail ownership remain stable. There are still 26
-physical trail gates and 57 outdoor residents. Local trail order, Keeper and
-Warden prerequisites, the Glimmerdeep crossing and taxi restrictions remain
-part of the progression contract.
+Taxi trips still require an eligible visited stop and cannot cross the cave
+mountain. Existing town saves resume in the actual town. Keep the original
+gym loss, bedroom sequence, guided house tour, Rowan's walk and Garden Cottage
+arrival. The initial Sunkist tour map is distinct from the expanded playable
+lane and retains its original geometry.
 
-Keep the camp, fishing dock, merchant wagon and fallen tree at **0.05, 0.10,
-0.20 and 0.30 miles**, respectively. The trail geometry remains **6,000 world
-pixels per mile**. Town, interior and gallery walking does not earn training
-distance. Standard and practice saves stay separate. Preserve the opening
-loss, bedroom sequence, house tour, Rowan's walk and Garden Cottage arrival.
+All 26 route IDs and their local order, Keeper/Warden prerequisites, 104
+cave/ruin/gallery discoveries and trail itineraries remain stable. Camp,
+fishing dock, merchant wagon and fallen tree remain at **0.05, 0.10, 0.20 and
+0.30 miles**. Trail geometry remains **6,000 world pixels per mile**. Town,
+interior and gallery walking never earns training distance. Standard and
+practice saves remain separate. Working building features are local
+illustrations and do not dispatch progression or reward actions.
 
 ## Where the work lives
 
 | Source | Responsibility |
 | --- | --- |
-| `src/data/glimmerdeep.js`, `src/screens/CavernsScreen.js` | Three crossing chambers, Amber Vault and the direct north transition from Windrise to the harbor |
-| `src/data/districts.js`, `src/screens/DistrictScreen.js` | Waterfront causeway return, relocated postbox and its existing daily-letter action |
-| `src/data/travel.js`, `src/state/sunkistReview.js` | Valid town/chamber routing, existing-save continuation and taxi restrictions |
-| `src/screens/TravelScreen.js`, `TrailJunctionScreen.js` | Alder arrivals and explicit return to the cave entrance |
-| `src/data/passage.js`, `src/state/laneReducer.js` | Finch's letter, delivery date, crossing flag and one-time daily courier payment |
-| `src/data/junctionLayouts/west.js`, `east.js` | Each junction's paths, entrances, fixtures and patrol waypoints |
-| `src/data/trailJunctions.js` | Registers those plans and retains trail prerequisites and next-stop guidance |
-| `src/components/JunctionArt.js`, `TileMap.js` | Background registration and live objects/actors |
-| `assets/handheld-world/junctions-v27/` | Seven paintings and their provenance records |
-| `src/data/villagePlans.js`, `roadVillages.js` | Expanded street plans, landmarks and service entrances |
-| `src/data/districtRoomPlans.js`, `districtRooms.js` | Regional room plans and their service/return contracts |
-| `src/data/streetLife.js` | Residents follow the individual place's routes |
-| `src/data/fieldPlacePlans.js`, `fieldRooms.js`, `underways.js` | Cave, ruin and hidden-gallery passage plans and puzzle positions |
-| `src/components/FieldRoom.js`, `Underway.js` | Draw the discovery room's own geometry and mechanisms |
-| `src/data/trailItineraries.js`, `trailSections.js` | Named landscape sequences and mileage-preserving terrain assembly |
-| `tools/test_place_identity.mjs` | Distinct footprints, usable approaches, residents, exits, puzzle answers and distance invariants |
+| `src/data/westernTownBounds.js` | Western expansion paths, trailheads, fixtures and extra resident patrols |
+| `src/data/neighbours.js`, `districts.js` | Expanded Sunkist and registered western districts |
+| `src/data/villagePlans.js`, `roadVillages.js` | Four individually authored eastern towns, compiled service doors, gates and patrols |
+| `src/data/villageFacades.js`, `src/components/VillageFacade.js` | Measured atlas crops, doorsteps and building silhouettes |
+| `src/data/worldFrame.js`, `src/state/worldNavigation.js` | Shared drawing geometry and visible-object tap targets |
+| `src/components/DistrictArt.js`, `IllustratedWorld.js`, `TileMap.js` | Original-scale painted cores, extension ground, live buildings and town objects |
+| `src/data/trailAccess.js`, `src/components/LocalTrails.js` | Pure trail guidance and optional in-town guide |
+| `src/screens/HubScreen.js`, `DistrictScreen.js`, `RouteScreen.js` | Physical gate entry, locked explanations, modal pause and town return |
+| `src/data/travel.js`, `src/state/sunkistReview.js`, `Router.js` | Save-safe redirects and existing journey continuation |
+| `src/data/streetLife.js` | The 57 former street/junction residents on actual town patrols |
+| `src/data/buildingIdentity.js`, `venueDiagrams.js` | Twenty-four distinct working interior mechanisms and their local control states |
+| `src/components/VenueFeature.js`, `src/data/districtRooms.js` | Mount each feature without replacing the room's main service |
+| `src/data/glimmerdeep.js`, `src/screens/CavernsScreen.js` | Preserved cave crossing and direct harbor arrival |
+| `tools/test_alder_connection.mjs` | Actual screen callbacks, all 26 gate entries, locked prerequisites, save/mail/cave/taxi continuity and departure lifetime |
+| `tools/test_building_features.mjs` | Fixture reachability, retained services, all bounded control states and actual feature callbacks |
+| `tools/test_place_identity.mjs`, `test_finish.mjs` | Seven town layouts, all resident patrols, interior/discovery approaches and unchanged mileage |
 
-The shared compilers register a place's plan. They must not impose a common
-street or room layout. Adding a different palette, reflecting a grid, or
-moving the same four buildings slightly does not satisfy the user's direction.
-Use the terrain and local work to decide where the roads, doors and landmarks go.
+The shared compilers register individually authored places; they must not
+impose a common layout. Retired `TrailJunctionScreen`, `JunctionArt`,
+`trailJunctions` and `junctionLayouts` modules are deleted. Historical V27
+sections in the living bible describe superseded geography, not the current
+map or its gate coordinates.
 
-## V27.1 validation status
+## Verification status
 
-The direct harbor connection is implemented. The following checks completed
-successfully on December 16, 2026:
+The integrated V28 source passed the final verification on December 17, 2026:
 
-- Full `npm test`, including the eight focused Alder connection groups in
-  `tools/test_alder_connection.mjs`. They exercise the actual cave, district,
-  taxi and junction callbacks, both crossing directions, old-save continuation,
-  daily mail after reload and the next day, and unchanged fitness progression.
-- The final focused run additionally checked twelve postbox tap positions at
-  three tile scales, including the wider delivered-letter flag. All ten harbor
-  fixture approaches are reachable.
-- `npm run lint` and a final targeted ESLint run passed. `git diff --check`
-  passed for the completed changes.
-- `python3 tools/check_docs.py` passed all 47 figures and guardrails.
-  `python3 tools/check_art.py` validated 154 runtime images, 177 companion
-  forms and 58 families. The refreshed runtime inventory covers 334 modules,
-  154 raster images and 21 audio files; the retired meadow has no runtime import.
-- Final Android export: `Android Bundled 13527ms index.js (1268 modules)`;
-  output `/tmp/cq-v271-android-final`.
-- Final GitHub Pages web export: `Web Bundled 4128ms index.js (922 modules)`;
-  output `/tmp/cq-v271-pages-final`.
+- Full `npm test`, including lint, documentation/art checks, server auth and
+  friends tests, world navigation, save/reward guards and the living journey.
+  The finish simulation retained its opening sequence, all 26 trail clears,
+  104 puzzles, seven town calls, errands, League and **371 save reloads**.
+- All **11 world-connection regression groups** passed: cave travel both ways,
+  postbox delivery and reload/day guards, taxi boundaries, legacy saves and
+  links, one-shot/lifetime entry guards, **26 actual town gate callbacks**,
+  remembered return approaches and locked prerequisites.
+- The seven town plans, 24 interiors and 104 discoveries passed identity and
+  reachability checks for **405 usable controls**. All **57 residents** passed
+  the patrol checks at every starting hour.
+- All **16 new facades** passed measured doorstep alignment, real approach
+  paths, **1,868 opaque roof taps** and **2,499 clear-gap samples**, using the
+  original RGBA pixels and both native and scaled web coordinate conversion.
+  Enclosed transparent spaces remain excluded from building tap targets.
+- The **24 building features** passed **174 reachable control states** and
+  **450 transitions**, including actual panel callbacks and preserved room
+  services and exits.
+- `python3 tools/check_docs.py` passed all **47 checked figures** and the
+  matching client/server coach guardrail. The art checks passed **153 runtime
+  images**, **177 forms** and **58 families**. The refreshed application graph
+  contains **337 local modules**, **153 raster assets** and **21 audio files**.
+- `git diff --check` and the staged equivalent passed.
+- Final Android export: `Android Bundled 22570ms index.js (1270 modules)`;
+  output `/tmp/cq-v28-android-final`.
+- Final web export: `Web Bundled 50814ms index.js (924 modules)`;
+  output `/tmp/cq-v28-pages-final`.
 
-Browser inspection is excluded by the user's explicit instruction. Local
-asset inspection and code checks are the authorized validation methods for
-the revised map, postbox placement and both crossing directions. Do not claim
-a rendered browser walkthrough was performed.
+The exact-core western artwork composites and all four eastern facade/street
+registration renders were inspected locally. Registration diagnostics use
+simplified ground to inspect placement; they are not in-game screenshots.
+No browser or CUA was opened.
 
-## Prior V27 validation
+Browser and physical-device inspection are excluded from these checks.
+Local painted-ground composites, measured alpha outlines, navigation paths,
+real screen/feature callbacks and Android/web exports establish only those
+specific results. Native pedometer/GPS, permissions and two-account online
+recovery remain separate release checks.
 
-The three western paintings were visually inspected, and Pinecross received
-a targeted revision to make the roads around the timber yard and mill visibly
-continuous. Direct flood-fill checks passed their station approaches, bench
-companion positions and nine disjoint patrols. Imports of the integrated
-junction and regional-room data completed while checking the current gate
-names and room sizes.
+### Existing standalone hosting limitation
 
-The complete `npm test` run passed **68 commands**. Its documentation checks
-passed all **47 checked figures** and the matching client/server coach
-guardrail. The runtime-art checks validated **155 image hashes** across
-**334 modules**. `git diff --check` passed for the edited documentation.
+The optional `npm run build` packaging path previously exceeded its **256 MiB**
+budget at **306.47 MiB**, despite passing 149 pixel-exact RGBA conversion
+checks. Keep that budget and its checks. GitHub Pages has a separate Expo web
+export path. A successful Pages export does not resolve this optional-package
+size limit, and V28 does not claim to do so.
 
-The place-identity check passed the distinct outdoor, interior and discovery
-plans, their usable approaches, local gates, resident routes, puzzle answers
-and distance invariants. Its trail comparison was strengthened to compare the
-actual terrain-group sequences without relying on chapter labels; that check
-also passed.
+## Publication and player entry
 
-The final Android export after the contact-shadow update passed in **11,502 ms**
-with **1,269 modules**. The final GitHub Pages web export from the same source
-passed in **20,168 ms** with **923 modules** into `/tmp/cq-v27-pages`, producing
-`index-1caf294011447b03c49d203fa25a7d98.js` at **5.81 MB**.
+Publish the verified tree to `main` with an expected-head lease. Confirm the
+Pages and art workflows for that exact commit through repository APIs. The
+normal game link is:
 
-### Standalone hosting limitation
+`https://zlipson1999.github.io/companion-Quest/?sunkist=1`
 
-The optional `npm run build` packaging path failed its **256 MiB** budget: the
-result was **306.47 MiB**, after **149 pixel-exact RGBA checks** of PNG-to-WebP
-conversions. Keep that budget in place. Further work on standalone packaging
-must reduce the delivered size while retaining the image checks. GitHub Pages
-uses its separate export path without that packaging limit, and its export
-succeeded as recorded above.
+The player should choose **Continue** to keep their existing Sunkist journey.
+Do not present an isolated preview as the player's main save. Developer
+`visit=<town-id>` links use separate practice storage; the retired `gates=1`
+option now simply opens that town. These URLs are player directions, not
+permission to open a browser.
 
-During V27, both available browser connections refused local preview access.
-Commit `c7b724d` was pushed to `main`; Pages run `49830746203` succeeded on
-December 16 at 15:20:56 UTC, and art run `49830746413` also succeeded. Those
-deployment results do not establish a rendered browser walkthrough. The new
-user instruction prohibits further browser work.
-
-## Publication and continuation
-
-This document ships with the verified source, retired meadow deletion,
-refreshed inventory and regression coverage in the V27.1 commit. After pushing,
-check the Pages and art workflows for that exact commit through repository
-metadata. At the next continuation, read the remote `main` ref and its workflow
-results before deciding that publication remains unfinished. Keep the earlier
-standalone-hosting size limitation separate from Pages.
-
-Physical-device pedometer/GPS, native permissions and two-account online
-recovery remain separate release checks; this map connection does not
-establish those results.
-
-## Entry points for review
-
-Use **Continue** for an existing Sunkist journey. A fresh isolated view can use
-`?sunkist=1&visit=<town-id>&gates=1`, with `sunkist`, `pinecross`, `alder`,
-`fenlight`, `coppervale`, `amberwick` or `ringhaven`. Direct previews use their
-separate practice storage and earlier-town clears.
-
-These entry points are player directions, not authorization to use a browser.
-The player guide is `docs/SUNKIST_REVIEW.md`. Current V27.1 directions and the
-full V27 geography explanation are in `docs/LIVING_DEVELOPMENT_BIBLE.md`;
-V26's old uniform gate directory remains there only as history. Do not use its
-old coordinates when checking the new places.
+The player guide is `docs/SUNKIST_REVIEW.md`. The current topology and gate
+directory belong in the V28 section of `docs/LIVING_DEVELOPMENT_BIBLE.md`.
+The 32 building identities are in `docs/BUILDING_IDENTITIES.md`.

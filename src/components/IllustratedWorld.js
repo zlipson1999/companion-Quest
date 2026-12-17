@@ -1,3 +1,4 @@
+import VillageFacade from './VillageFacade';
 import {pixelFinish} from '../data/artDirection';
 // The authored grid is still the world. This layer paints it with continuous
 // surfaces and full-resolution objects; navigation, collisions and triggers
@@ -5,6 +6,7 @@ import {pixelFinish} from '../data/artDirection';
 
 import TrailManualMark from './TrailManualMark';
 import CardioMachineParts from './CardioMachineParts';
+import {VenueFeatureProp} from './VenueFeature';
 import React, { memo, useEffect, useId, useMemo, useRef } from 'react';
 import { Animated, Image, Platform, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, Ellipse, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -511,14 +513,14 @@ function beyond(area,x,y,width,height) {
   return area && (x+width<area.left||y+height<area.top||x>area.right||y>area.bottom);
 }
 function Buildings({ map, s, player, depthExperiment = false, paintArea }) {
-  return <>{worldBuildingLayouts(map).map(({ name, x, y, width: unitsW, height: unitsH }) => {
+  return <>{worldBuildingLayouts(map).map(({ name, facade, x, y, width: unitsW, height: unitsH }) => {
     if(beyond(paintArea,x,y,unitsW,unitsH)) return null;
     const width = unitsW * s;
     const height = unitsH * s;
     return <View key={name} pointerEvents="none" style={{ position: 'absolute', left: x * s, top: y * s, width, height,
       zIndex: worldDepthIndex(y + unitsH, 0, depthExperiment),
       opacity: occlusionOpacity({ x, y, width: unitsW, height: unitsH }, y + unitsH, player, 0.48, depthExperiment) }}>
-      <IllustratedSprite name={name} width={width} height={height} />
+      {facade?<VillageFacade id={facade} width={width} height={height}/>:<IllustratedSprite name={name} width={width} height={height}/>}
     </View>;
   })}</>;
 }
@@ -845,6 +847,7 @@ export const IllustratedObjects = memo(function IllustratedObjects({ paintArea, 
             ? <Breeze name={look.name} width={width} height={height} delay={object.y * 19} />
             : <IllustratedSprite name={look.name} width={width} height={height} />}
         {object.worktop ? <Worktop town={object.worktop} width={width} height={height} s={s}/> : null}
+        {object.venueFeature ? <VenueFeatureProp id={object.venueFeature} width={width} height={height}/> : null}
         {object.display ? <IllustratedSprite name={object.display} width={width*.55} height={s*1.01}
           style={{position:'absolute',left:width*.225, bottom:height*.52}} /> : null}
         {object.code === ';' && !still ? <FountainRipple width={width} height={height} /> : null}

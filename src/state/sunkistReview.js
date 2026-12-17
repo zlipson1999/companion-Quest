@@ -9,8 +9,7 @@ export const isSunkistReview = () => review;
 const preview = review && new URLSearchParams(window.location?.search || '').get('cave');
 const visit=review && new URLSearchParams(window.location?.search||'').get('visit');
 const destination=visit && townById(visit);
-const atGate=review && new URLSearchParams(window.location?.search||'').get('gates')==='1';
-export const previewScene = () => visit==='story'?'story':destination ? (atGate?'junction':destination.tier?'district':'hub')
+export const previewScene = () => visit==='story'?'story':destination ? (destination.tier?'district':'hub')
   : preview === 'tunnel' ? 'tunnel' : preview === '1' ? 'caverns' : null;
 export const isCavePreview = () => !!previewScene();
 
@@ -56,5 +55,5 @@ export function resumeChapter(state) {
   const {town,chamber}=whereabouts(state);
   if (chamber==='tunnel') return 'tunnel';
   if (chamber) return 'caverns';
-  return town.id==='alder'?'district':town.id!=='sunkist'?'station':'hub';
+  return town.id!=='sunkist'?'district':'hub';
 }

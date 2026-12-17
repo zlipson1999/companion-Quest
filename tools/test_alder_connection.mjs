@@ -11,7 +11,7 @@ import * as travel from '../src/data/travel.js';
 import * as neighbours from '../src/data/neighbours.js';
 import * as passage from '../src/data/passage.js';
 import * as villages from '../src/data/roadVillages.js';
-import * as junctions from '../src/data/trailJunctions.js';
+import * as trailAccess from '../src/data/trailAccess.js';
 import * as rooms from '../src/data/districtRooms.js';
 import * as duels from '../src/data/duels.js';
 import * as routes from '../src/data/routes.js';
@@ -27,7 +27,8 @@ const clone = value => JSON.parse(JSON.stringify(value));
 const base = hydrateSave(episodeState(FRESH, createPracticeSave(FRESH, FRESH.meta.lastPlayedDate), 'free'));
 const harbor = districts.DISTRICTS.alder;
 const windrise = caverns.CAVERNS.windrise;
-const apply = (state, action) => livingJourney(state, action, previous => previous);
+const apply = (state, action) => livingJourney(state, action, (previous,a) =>
+  a.type==='SET_TRAIL'?{...previous,trails:routes.setActiveTrail(previous.trails,a.payload.routeId)}:previous);
 const step = (state, id) => apply(state, { type: 'TRAVEL_STEP', payload: { id } });
 const at = (trip, book = {}) => ({ ...clone(base), meta: { ...clone(base.meta),
   travel: clone(trip), lane: { ...clone(base.meta.lane || {}), passage: clone(book) } } });
@@ -76,16 +77,22 @@ function mount(file, scenario, route = 'district') {
     '../components': Object.fromEntries(['WorldScreen', 'Screen', 'FieldCard', 'TrailAction',
       'PixelText', 'PixelButton', 'CompanionStatus', 'DialogueBox'].map(name => [name, name])),
     '../components/Errand': { __esModule: true, default: 'Errand' },
+    '../components/LocalTrails': { __esModule: true, default: 'LocalTrails' },
+    '../components/VenueFeature': { __esModule: true, default: 'VenueFeature' },
     '../theme': { tokens: {} }, '../audio': { playSfx() {} },
     '../state': { useGame: () => ({ state: scenario.state, dispatch }), useCompanion: () => null },
     '../state/livingClock': clock,
+    '../state/practice': {isPracticeMode:()=>true},
+    '../state/useRowanRounds': {__esModule:true,default:()=>null},
+    '../state/useLaneResidents': {__esModule:true,default:()=>({actors:[],makeRoom:()=>true,finished:false})},
+    '../state/useNeighbours': {__esModule:true,default:()=>({actors:[],makeRoom:()=>true,passLamp(){},approach(){}})},
     '../state/useStreetLife': { __esModule: true, default: () => ({ actors: [], pass: () => true }) },
     './navContext': { useNav: () => ({ route: { name: route }, navigate: (name, params) => visits.push({ name, params }),
       toBattle: params => visits.push({ name: 'battle', params }), goBack() {} }) },
     './placeMemory': memory,
     '../data/maps': maps, '../data/glimmerdeep': caverns, '../data/districts': districts,
     '../data/travel': travel, '../data/neighbours': neighbours, '../data/passage': passage,
-    '../data/roadVillages': villages, '../data/trailJunctions': junctions, '../data/districtRooms': rooms,
+    '../data/roadVillages': villages, '../data/trailAccess': trailAccess, '../data/districtRooms': rooms,
     '../data/duels': duels, '../data/routes': routes,
     '../data/trailMaps': { trailMapArtFor: () => ({ source: 'trail.png' }) },
     '../data/trailMapGeometry': { TRAIL_MAP_GROUPS: {} },
@@ -113,7 +120,7 @@ function mount(file, scenario, route = 'district') {
     let passes = 0;
     do {
       assert.ok(++passes < 20, file + ': hook tree settles');
-      cursor = 0; dirty = false; effects = []; tree = Screen();
+      cursor = 0; dirty = false; effects = []; tree = Screen({});
       effects.forEach(effect => effect());
     } while (dirty);
   };
@@ -300,7 +307,8 @@ check('visible postbox taps reach the mailbox instead of the inn at three map sc
     const knots = scenario.state.bag.knot || 0;
     const town = mount('DistrictScreen.js', scenario);
     for (const [x, y] of pixels) {
-      const scale = harbor.cols * tileSize / 1254;
+      // The wider town preserves the original 35-cell painting at (0, 0).
+      const scale = harbor.panorama.cols * tileSize / 1254;
       const target = tileForWorldPress({ nativeEvent: { locationX: x * scale, locationY: y * scale } },
         { ...harbor, tileSize });
       assert.deepEqual(target, { x: 13, y: 10 }, 'Postbox pixel ' + x + ',' + y + ' at tile size ' + tileSize);
@@ -352,18 +360,96 @@ check('taxi transfers stop outside the cave and direct rides arrive on the water
   direct.dispose();
 });
 
-check('the trail junction shortcut lands at the harbor cave entrance without skipping a crossing', () => {
-  const scenario = { state: at({ town: 'alder' }), actions: [] };
-  const junction = mount('TrailJunctionScreen.js', scenario);
-  const roads = junction.world().menu.find(item => item.value === 'roads');
-  junction.world().onSelect(roads); junction.render();
-  junction.press('Walk to cave entrance');
-  assert.deepEqual(junction.visits.map(visit => visit.name), ['district']);
-  assert.equal(scenario.actions.length, 0);
-  assert.equal(travel.whereabouts(scenario.state).chamber, null);
-  assert.deepEqual(memory.recallSpot('alder', null), harbor.anchors.caveEntrance);
-  junction.dispose();
+check('legacy junction links resume the actual harbor without a detour or cave shortcut', () => {
+  const state=at({town:'alder',visited:{sunkist:true,alder:true}});
+  assert.equal(travel.reachableScreen(state,'junction'),'district');
+  assert.equal(resumeChapter(state),'district');
+  assert.equal(travel.whereabouts(state).chamber,null);
 });
 
-memory.forgetAll();
-console.log('PASS ' + passed + ' Alder connection regressions: direct arrival, legacy saves, return cave, mail, taxi and junction');
+check('the optional trail guide accepts one departure and ignores callbacks after unmount', () => {
+  let state=at({town:'alder',visited:{alder:true}});
+  for(const id of routes.ROUTE_ORDER)state={...state,trails:routes.awardPin(state.trails,id).trails};
+  const scenario={state,actions:[]};
+  const screen=mount('DistrictScreen.js',scenario);
+  screen.world().onSelect(screen.world().menu.find(item=>item.value==='trails'));
+  screen.render();
+  const enter=screen.nodes().find(node=>node.type==='LocalTrails').props.onEnter;
+  const before=clone(fitness(scenario.state));
+  enter('saltglass');
+  enter('tideglass');
+  screen.render();
+  assert.equal(scenario.state.trails.activeId,'saltglass');
+  assert.equal(scenario.actions.filter(action=>action.type==='SET_TRAIL').length,1);
+  assert.deepEqual(clone(screen.visits),[{name:'route',params:{from:'town'}}]);
+  assert.deepEqual(fitness(scenario.state),before);
+  screen.dispose();
+  enter('tideglass');
+  assert.equal(screen.visits.length,1);
+  assert.equal(scenario.actions.length,1);
+
+  // A guide can also disappear without having started a trail at all.
+  // Its old callback must not revive a departed town or change the route.
+  const abandoned={state:clone(state),actions:[]};
+  const old=mount('DistrictScreen.js',abandoned);
+  old.world().onSelect(old.world().menu.find(item=>item.value==='trails'));
+  old.render();
+  const stale=old.nodes().find(node=>node.type==='LocalTrails').props.onEnter;
+  old.dispose();
+  stale('saltglass');
+  assert.equal(old.visits.length,0);
+  assert.equal(abandoned.actions.length,0);
+});
+
+check('all 26 open trailheads enter directly from their own town and return to the same approach', () => {
+  let gates=0;
+  for(const town of travel.towns){
+    const map=town.id==='sunkist'?neighbours.LANE_MAP:districts.DISTRICTS[town.id]||villages.villages[town.id];
+    assert.deepEqual(new Set(map.gates.map(g=>g.id)),new Set(town.trails));
+    assert.ok(!map.furnishings.some(f=>f.interaction?.kind==='junction'));
+    for(const id of town.trails){
+      memory.forgetAll();
+      let state=at({town:town.id,visited:{[town.id]:true}});
+      for(const previous of routes.ROUTE_ORDER.slice(0,routes.ROUTE_ORDER.indexOf(id)))
+        state={...state,trails:routes.awardPin(state.trails,previous).trails};
+      const before=clone(fitness(state));
+      const scenario={state,actions:[]},file=town.id==='sunkist'?'HubScreen.js':'DistrictScreen.js';
+      const screen=mount(file,scenario,town.id==='sunkist'?'hub':'district');
+      const gate=map.furnishings.find(f=>f.interaction?.kind==='trail'&&f.interaction.id===id);
+      assert.ok(gate,id+' has a physical entrance');
+      const target={x:Math.max(gate.x,Math.min(gate.x+gate.width-1,gate.approach.x)),y:gate.y};
+      screen.walk(target);
+      for(const timer of screen.timers.filter(t=>t.active))screen.fire(timer);
+      assert.deepEqual(clone(screen.visits),[{name:'route',params:{from:'town'}}],id+' enters without a selection map');
+      assert.equal(scenario.state.trails.activeId,id);
+      assert.equal(scenario.actions.filter(a=>a.type==='SET_TRAIL').length,1);
+      assert.deepEqual(fitness(scenario.state),before,id+' town walking adds no fitness rewards');
+      const remembered={x:screen.world().player.x,y:screen.world().player.y};
+      assert.deepEqual(remembered,{x:gate.approach.x,y:gate.approach.y});
+      screen.dispose();
+      const back=mount(file,scenario,town.id==='sunkist'?'hub':'district');
+      assert.deepEqual({x:back.world().player.x,y:back.world().player.y},remembered,id+' return landing');
+      back.dispose();gates++;
+    }
+  }
+  assert.equal(gates,26);
+});
+
+check('locked physical trailheads stay in town and explain the real predecessor', () => {
+  for(const town of travel.towns){
+    memory.forgetAll();
+    const scenario={state:at({town:town.id}),actions:[]};
+    const screen=mount(town.id==='sunkist'?'HubScreen.js':'DistrictScreen.js',scenario);
+    const map=screen.world().map;
+    const id=town.trails.at(-1),gate=map.furnishings.find(f=>f.interaction?.kind==='trail'&&f.interaction.id===id);
+    screen.walk({x:gate.approach.x,y:gate.y});
+    assert.equal(screen.visits.length,0,id+' cannot bypass a gate');
+    assert.equal(scenario.actions.length,0,id+' cannot select a locked route');
+    const panel=screen.nodes().find(n=>n.type==='LocalTrails');
+    assert.equal(panel?.props.selected,id);
+    assert.ok(trailAccess.gateDetails(scenario.state,id).locked.includes(routes.trailGateRoute(id).name));
+    screen.dispose();
+  }
+});
+
+console.log('PASS '+passed+' world connection regressions: caves, mail, saves, taxi, 26 direct trailheads and locked entrances');

@@ -1,4 +1,4 @@
-import { junctions, directions } from '../data/trailJunctions';
+import { directions } from '../data/trailAccess';
 import {villageLife} from '../data/roadVillages';
 import Errand from '../components/Errand';
 import React, { useState, useRef } from 'react';
@@ -46,7 +46,7 @@ export default function TravelScreen() {
   const scroll=useRef(null);
   const {width}=useWindowDimensions();
   const wide=width>=750;
-  const landmark=town.id==='sunkist'?'hub':town.id==='alder'?'district':null;
+  const landmark=town.id==='sunkist'?'hub':'district';
   const neighbors=towns.filter(t=>t.side===town.side && Math.abs(t.tier-town.tier)===1);
   const savedName=townById(saved?.town)?.name;
   const savedTrail=saved?.trail && getRoute(saved.trail);
@@ -99,7 +99,7 @@ export default function TravelScreen() {
   const title=taxi?'Lane Taxi':town.name;
   const controls=<View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
     {taxi ? <PixelButton size="small" label="Hang up" tone="dark" onPress={goBack}/> : <>
-      {landmark && <PixelButton size="small" label={town.id==='sunkist'?'Back to the lane':'Return to the harbor'} tone="dark" onPress={()=>navigate(landmark)}/>}
+      {landmark && <PixelButton size="small" label={town.id==='sunkist'?'Back to the lane':'Back to '+town.name} tone="dark" onPress={()=>navigate(landmark)}/>}
       <PixelButton label="Bag" size="small" tone="dark" onPress={()=>navigate('bag')}/>
       <PixelButton label="The Missing Chorus" size="small" tone="dark" onPress={()=>navigate('story')}/>
       <PixelButton label="World map" size="small" tone="dark" onPress={()=>navigate('world')}/>
@@ -129,7 +129,7 @@ export default function TravelScreen() {
               <PixelButton label="Choose another stop" size="small" style={button} tone="plain" onPress={()=>choose(null)}/>
             </FieldCard>) : <>
               {town.id!=='sunkist' && <TrailAction label={'Explore '+town.name} tone="accent" sublabel={villageLife[town.id]?.objective||(town.id==='alder'?'Harbor Gym, pier and lighthouse':'Ranger lodge, mill and signal cabin')} onPress={()=>navigate('district')}/>}
-              <TrailAction label="Trail junction" tone="primary" sublabel={junctions[town.id].name+' · '+directions(state)} onPress={()=>navigate('junction')}/>
+              <TrailAction label="Find the trail entrances" tone="primary" sublabel={directions(state)} onPress={()=>navigate(landmark)}/>
               <Errand/>
               <FieldCard tone="paper" title="Return point" caption={savedText}>
                 <View style={rows}>

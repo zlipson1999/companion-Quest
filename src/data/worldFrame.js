@@ -150,11 +150,11 @@ export function worldBuildingLayouts(map) {
     if (!door || !entryArt) return building;
     // A three-quarter facade's steps are off-center within its silhouette.
     // Fit the art envelope with the actual step midpoint over the doorway.
-    const { width, height, footX } = entryArt;
+    const { width, height, footX, footY=height } = entryArt;
     const entry = door.x + 0.5;
     const scale = Math.min(building.height / height,
       (entry - building.x) / footX, (building.x + building.width - entry) / (width - footX));
-    return { ...building, x: entry - footX * scale, y: door.y + 1 - height * scale,
+    return { ...building, x: entry - footX * scale, y: door.y + 1 - footY * scale,
       width: width * scale, height: height * scale };
   });
   const result = [];
